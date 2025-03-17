@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "CoffeeShopPointOfSale (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "CoffeeShopPointOfSale (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
