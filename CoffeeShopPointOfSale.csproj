@@ -68,4 +68,12 @@
   <ItemGroup>
     <PRIResource Remove="Source\View\**" />
   </ItemGroup>
+  <ItemGroup>
+    <None Remove="Source\Views\DashboardWindow.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\DashboardWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
 </Project>

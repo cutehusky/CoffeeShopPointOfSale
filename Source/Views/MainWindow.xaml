@@ -6,13 +6,84 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:CoffeeShopPointOfSale.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="CoffeeShopPointOfSale"
-    mc:Ignorable="d">
+    Title="CoffeeShopPointOfSale">
 
-    <StackPanel
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center"
-        Orientation="Horizontal">
-        <Button x:Name="myButton" Click="myButton_Click">Click Me</Button>
-    </StackPanel>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Padding="12" VerticalAlignment="Center">
+            <FontIcon x:Name="HeaderIcon" Glyph="&#xE700;" FontFamily="Segoe MDL2 Assets" Margin="0,0,8,0" FontSize="18"/>
+            <TextBlock x:Name="HeaderText" Text="Main Header" FontSize="18" FontWeight="Bold"/>
+        </StackPanel>
+
+        <NavigationView Grid.Row="1" x:Name="navigation" IsBackButtonVisible="Collapsed" ItemInvoked="navigation_ItemInvoked" SelectionChanged="navigation_SelectionChanged">
+            <NavigationView.MenuItems>
+                <!--Dashboard-->
+                <NavigationViewItem Content="Dashboard" IsExpanded="True">
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="Home" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Báo cáo Doanh thu - Lợi nhuận" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Báo cáo sản phẩm" Tag="ProductsPage" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--Hoa Don-->
+                <NavigationViewItem Content="Hóa đơn" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xEC5B;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Quản lý đơn hàng" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Quản lý chi tiêu và nhập hàng" Tag="ProductsPage" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--Ton Kho-->
+                <NavigationViewItem Content="Tồn kho" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xF133;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Thống kê nguyên liệu trong tiệm" Tag="ProductsPage" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--Khuyen Mai-->
+                <NavigationViewItem Content="Khuyến mãi" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE728;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Xem khuyến mãi" Tag="ProductsPage" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--Thiet bi-->
+                <NavigationViewItem Content="Thiết bị" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xEC7A;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Xem thiết bị" Tag="ProductsPage" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--San pham-->
+                <NavigationViewItem Content="Sản phẩm" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xEC5B;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Xem sản phẩm" Tag="ProductsPage" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+            <Frame x:Name="container"/>
+        </NavigationView>
+    </Grid>
 </Window>

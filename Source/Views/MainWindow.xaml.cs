@@ -13,9 +13,6 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
-
 namespace CoffeeShopPointOfSale.Views
 {
     /// <summary>
@@ -26,11 +23,44 @@ namespace CoffeeShopPointOfSale.Views
         public MainWindow()
         {
             this.InitializeComponent();
+
+            HeaderText.Text = "Dashboard";
+            HeaderIcon.Glyph = "\uE80F";
         }
 
-        private void myButton_Click(object sender, RoutedEventArgs e)
+        private void navigation_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
         {
-            myButton.Content = "Clicked";
+            if (args.IsSettingsInvoked)
+            {
+                return;
+            }
+
+            var item = (NavigationViewItem)sender.SelectedItem;
+
+            if (item.Tag != null)
+            {
+                string tag = (string)item.Tag;
+                container.Navigate(Type.GetType($"{GetType().Namespace}.{tag}"));
+            }
+        }
+
+        private void navigation_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
+        {
+            if (args.SelectedItem is NavigationViewItem selectedItem)
+            {
+                // Get the selected item's text
+                HeaderText.Text = selectedItem.Content.ToString();
+
+                // Find the icon inside the selected item
+                if (selectedItem.Icon is FontIcon fontIcon)
+                {
+                    HeaderIcon.Glyph = fontIcon.Glyph;
+                }
+                else if (selectedItem.Icon is SymbolIcon symbolIcon)
+                {
+                    HeaderIcon.Glyph = ((char)symbolIcon.Symbol).ToString();
+                }
+            }
         }
     }
 }
