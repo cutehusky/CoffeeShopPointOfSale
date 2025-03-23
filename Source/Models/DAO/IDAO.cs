@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace CoffeeShopPointOfSale.Models;
+namespace CoffeeShopPointOfSale.Models.DAO;
 
 public interface IDao<T>
 {
