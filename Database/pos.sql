@@ -1,23 +1,10 @@
-
-CREATE TABLE Customer (
-  customer_id varchar(36) PRIMARY KEY default (gen_random_uuid()::TEXT),
-  name TEXT NOT NULL
-);
-
-CREATE TABLE Category (
-  category_id varchar(36) PRIMARY KEY default (gen_random_uuid()::TEXT),
-  name TEXT NOT NULL
-);
-
 CREATE TABLE Product (
   product_id varchar(36) PRIMARY KEY default (gen_random_uuid()::TEXT),
-  category_id varchar(36),
   name TEXT NOT NULL,
   price REAL NOT NULL,
   description TEXT,
   image_url TEXT,
   estimated_prep_time INTEGER,  -- In minutes
-  FOREIGN KEY (category_id) REFERENCES Category(category_id)
 );
 
 CREATE TABLE CustomerOrder (
@@ -56,7 +43,7 @@ CREATE TABLE Product_Ingredient (
   FOREIGN KEY (product_id) REFERENCES Product(product_id),
   FOREIGN KEY (ingredient_id) REFERENCES Ingredient(ingredient_id)
 );
-
+-- Matches UI
 CREATE TABLE Voucher (
   voucher_id varchar(36) PRIMARY KEY default (gen_random_uuid()::TEXT),
   code TEXT UNIQUE NOT NULL,
@@ -82,18 +69,53 @@ CREATE TABLE Sales_Promotion_Product ( -- used in promotion type: product
     FOREIGN KEY (product_id) REFERENCES Product(product_id)
 );
 
+-- Matches UI
 CREATE TABLE Device (
   device_id varchar(36) PRIMARY KEY default(gen_random_uuid()::TEXT),
   name TEXT NOT NULL,
-  bought_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  manufacturer TEXT NOT NULL
+  device_state TEXT CHECK(state IN ('active', 'inactive')) NOT NULL,
+  description TEXT,
 );
 
+CREATE TABLE Product_Device (
+  product_id varchar(36) NOT NULL,
+  device_id varchar(36) NOT NULL,
+  PRIMARY KEY (product_id, device_id),
+  FOREIGN KEY (product_id) REFERENCES Product(product_id),
+  FOREIGN KEY (device_id) REFERENCES Device(device_id)
+);
+
+-- We can get revenue report by querying the invoice table
 CREATE TABLE Invoice (
   invoice_id varchar(36) PRIMARY KEY default(gen_random_uuid()::TEXT),
+  -- If expense is < 0, it is a revenue
+  -- If expense is > 0, it is an expense 
   expense_amount REAL NOT NULL,
-  description TEXT NOT NULL
+  invoice_state TEXT CHECK(state IN ('pending', 'paid', 'canceled')) NOT NULL,
+  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 ); -- should add type of Invoice ???
+
+CREATE TABLE Detail (
+  detail_id varchar(36) PRIMARY KEY default(gen_random_uuid()::TEXT),
+  label TEXT NOT NULL,
+  description TEXT NOT NULL,
+)
+
+CREATE TABLE Invoice_Detail (
+  invoice_id varchar(36) NOT NULL,
+  detail_id varchar(36) NOT NULL,
+  PRIMARY KEY (invoice_id, detail_id),
+  FOREIGN KEY (invoice_id) REFERENCES Invoice(invoice_id),
+  FOREIGN KEY (detail_id) REFERENCES Detail(detail_id)
+);
+CREATE TABLE Product_Sale (
+  product_id varchar(36) NOT NULL,
+  sale_timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  quantity INTEGER NOT NULL,
+  PRIMARY KEY (product_id, sale_timestamp),
+  FOREIGN KEY (product_id) REFERENCES Product(product_id),
+);
+
 
 -- add later
 /*
