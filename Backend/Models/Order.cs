@@ -1,0 +1,38 @@
+﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
+
+namespace Backend.Models;
+
+public enum OrderStatus
+{
+    Pending,
+    Processing, 
+    Completed, 
+    Canceled
+}
+
+public class Order
+{
+    [Key]
+    public Guid OrderId { get; set; } = Guid.NewGuid();
+    public float TotalPrice { get; set; } = 0;
+    public float DiscountApplied { get; set; } = 0;
+    public float Tax { get; set; } = 0;
+    public float ServiceCharge { get; set; } = 0;
+    public OrderStatus Status { get; set; } = OrderStatus.Pending;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public string? CustomerName { get; set; }
+    public string? CustomerTable { get; set; }
+    public ICollection<OrderDetail>? OrderDetails { get; set; }
+}
+
+[PrimaryKey(nameof(OrderId), nameof(No))]
+public class OrderDetail
+{
+    public Guid OrderId { get; set; }
+    public int No { get; set; }
+    public int Quantity { get; set; }
+    public float Price { get; set; }
+    public Guid ProductId { get; set; }
+    public Product? Product { get; set; }
+}

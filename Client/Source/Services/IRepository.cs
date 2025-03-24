@@ -1,6 +1,11 @@
-﻿namespace CoffeeShopPointOfSale.Services;
+﻿using System.Collections.Generic;
 
-public interface IRepository
+namespace CoffeeShopPointOfSale.Services;
+
+public interface IRepository<T>
 {
-    
+    List<T> GetAll(int offset, int limit);
+    T? GetById(string id);
+    void Update(T newValue);
+    void DeleteById(string id);
 }

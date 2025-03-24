@@ -6,7 +6,7 @@ services:
     restart: always
     environment:
       POSTGRES_PORT: 5432
-      POSTGRES_DB: coffeeshop
+      POSTGRES_DB: coffeeshop_pos
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: "1234"
     ports:

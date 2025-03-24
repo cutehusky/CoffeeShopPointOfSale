@@ -1,0 +1,27 @@
+﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
+
+namespace Backend.Models;
+
+public class Invoice
+{
+    [Key]
+    public Guid InvoiceId { get; set; } = Guid.NewGuid();
+    public float ExpenseAmount { get; set; }
+    public string? InvoiceDescription { get; set; }
+    public DateTime Timestamp { get; set; } = DateTime.UtcNow;
+    public ICollection<InvoiceDetail>? InvoiceDetail { get; set; }
+}
+
+[PrimaryKey(nameof(InvoiceId), nameof(No))]
+public class InvoiceDetail
+{
+    public Guid InvoiceId { get; set; }
+    public int No { get; set; }
+    public string Name { get; set; } = "";
+    public float ExpenseAmount { get; set; }
+    
+    public float Quantity { get; set; } = 0;
+    public Guid? IngredientId { get; set; }
+    public Ingredient? Ingredient { get; set; }
+}
