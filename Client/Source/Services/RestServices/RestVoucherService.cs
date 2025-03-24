@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using DTO;
 
@@ -10,23 +12,28 @@ public class RestVoucherService: RestService, IVoucherService
     public RestVoucherService(HttpClient httpClient) : base(httpClient)
     {
     }
-    
-    public List<VoucherDTO> GetAll(int offset, int limit)
+
+    public Task<bool> Add(VoucherDTO value)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<List<VoucherDTO>> GetAll(int offset, int limit)
     {
         throw new System.NotImplementedException();
     }
 
-    public VoucherDTO? GetById(string id)
+    public Task<VoucherDTO?> GetById(Guid id)
     {
         throw new System.NotImplementedException();
     }
 
-    public void Update(VoucherDTO newValue)
+    public Task<bool> Update(VoucherDTO newValue)
     {
         throw new System.NotImplementedException();
     }
 
-    public void DeleteById(string id)
+    public Task<bool> DeleteById(Guid id)
     {
         throw new System.NotImplementedException();
     }

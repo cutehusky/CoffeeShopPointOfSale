@@ -11,18 +11,18 @@ namespace Backend.Controllers;
 public class TestController : Controller
 {
     private readonly ILogger<TestController> _logger;
-    private AppDbContext _dbContext;
+    private AppDbContext _appDbContext;
 
-    public TestController(ILogger<TestController> logger, AppDbContext dbContext)
+    public TestController(ILogger<TestController> logger, AppDbContext appDbContext)
     {
         _logger = logger;
-        _dbContext = dbContext;
+        _appDbContext = appDbContext;
     }
 
     [HttpGet("[action]")]
     public async Task<IActionResult> GetTest()
     {
-        var products = await _dbContext.Products.Select(product => new ProductDTO()
+        var products = await _appDbContext.Products.Select(product => new ProductDTO()
         {
             Name = product.Name,
             Category = product.Category,

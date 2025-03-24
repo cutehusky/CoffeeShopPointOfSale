@@ -1,4 +1,5 @@
 using Backend.Services;
+using Backend.Services.Application;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +8,14 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddControllers();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddDbContext<AppDbContext>();
+
+builder.Services.AddScoped<DeviceService>();
+builder.Services.AddScoped<IngredientService>();
+builder.Services.AddScoped<InvoiceService>();
+builder.Services.AddScoped<OrderService>();
+builder.Services.AddScoped<ProductService>();
+builder.Services.AddScoped<SalesPromotionService>();
+builder.Services.AddScoped<VoucherService>();
 
 var app = builder.Build();
 

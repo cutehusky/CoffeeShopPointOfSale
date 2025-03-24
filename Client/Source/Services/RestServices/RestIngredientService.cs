@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using DTO;
 
@@ -11,22 +13,27 @@ public class RestIngredientService: RestService, IIngredientService
     {
     }
 
-    public List<IngredientDTO> GetAll(int offset, int limit)
+    public Task<bool> Add(IngredientDTO value)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<List<IngredientDTO>> GetAll(int offset, int limit)
     {
         throw new System.NotImplementedException();
     }
 
-    public IngredientDTO? GetById(string id)
+    public Task<IngredientDTO?> GetById(Guid id)
     {
         throw new System.NotImplementedException();
     }
 
-    public void Update(IngredientDTO newValue)
+    public Task<bool> Update(IngredientDTO newValue)
     {
         throw new System.NotImplementedException();
     }
 
-    public void DeleteById(string id)
+    public Task<bool> DeleteById(Guid id)
     {
         throw new System.NotImplementedException();
     }

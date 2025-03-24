@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using DTO;
 
@@ -6,22 +8,27 @@ namespace CoffeeShopPointOfSale.Services.MockServices;
 
 public class MockDeviceService: IDeviceService
 {
-    public List<DeviceDTO> GetAll(int offset, int limit)
+    public Task<bool> Add(DeviceDTO value)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<List<DeviceDTO>> GetAll(int offset, int limit)
     {
         throw new System.NotImplementedException();
     }
 
-    public DeviceDTO? GetById(string id)
+    public Task<DeviceDTO?> GetById(Guid id)
     {
         throw new System.NotImplementedException();
     }
 
-    public void Update(DeviceDTO newValue)
+    public Task<bool> Update(DeviceDTO newValue)
     {
         throw new System.NotImplementedException();
     }
 
-    public void DeleteById(string id)
+    public Task<bool> DeleteById(Guid id)
     {
         throw new System.NotImplementedException();
     }
