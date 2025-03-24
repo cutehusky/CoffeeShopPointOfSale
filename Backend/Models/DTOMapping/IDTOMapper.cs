@@ -5,4 +5,7 @@ public interface IDTOMapper<TFrom, TTo>
     public TTo ConvertTo(TFrom obj);
     
     public TFrom ConvertFrom(TTo obj);
+
+    public void CopyTo(TFrom to, TTo from);
+    public void CopyFrom(TFrom from, TTo to);
 }
