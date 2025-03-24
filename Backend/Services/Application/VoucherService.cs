@@ -1,4 +1,5 @@
-﻿using Backend.Models.DTOMapping;
+﻿using Backend.Models;
+using Backend.Models.DTOMapping;
 using DTO;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,28 +11,57 @@ public class VoucherService: EntityFrameworkService, IRepository<VoucherDTO>
     {
     }
 
-    public Task<bool> Add(VoucherDTO value)
+    public async Task<bool> Add(VoucherDTO value)
     {
-        throw new NotImplementedException();
+        try
+        {
+            await AppDbContext.Vouchers.AddAsync(
+                new VoucherDTOMapper().ConvertFrom(value));
+            var rowAffected = await AppDbContext.SaveChangesAsync();
+            return rowAffected != 0;
+        }
+        catch (Exception e)
+        {
+            return false;
+        }
     }
 
-    public Task<List<VoucherDTO>> GetAll(int offset, int limit)
+    public async Task<List<VoucherDTO>> GetAll(int offset, int limit)
     {
-        throw new NotImplementedException();
+        if (offset < 0)
+            offset = 0;
+        if (limit <= 0)
+            return await AppDbContext.Vouchers.Select(voucher =>
+                new VoucherDTOMapper().ConvertTo(voucher)).ToListAsync();
+        return await AppDbContext.Vouchers.AsNoTracking().Select(voucher =>
+            new VoucherDTOMapper().ConvertTo(voucher)).Skip(offset).Take(limit).ToListAsync();
     }
 
-    public Task<VoucherDTO?> GetById(Guid id)
+    public async Task<VoucherDTO?> GetById(Guid id)
     {
-        throw new NotImplementedException();
+        return await AppDbContext.Vouchers.Where(voucher => voucher.VoucherId == id).Select(voucher =>
+            new VoucherDTOMapper().ConvertTo(voucher)).AsNoTracking().FirstOrDefaultAsync();
     }
 
-    public Task<bool> Update(VoucherDTO newValue)
+    public async Task<bool> Update(VoucherDTO newValue)
     {
-        throw new NotImplementedException();
+        var target = await AppDbContext.Vouchers.Where(voucher => newValue.VoucherId == voucher.VoucherId)
+            .FirstOrDefaultAsync();
+        if (target == null)
+        {
+            return false;
+        }
+
+        new VoucherDTOMapper().CopyFrom(target, newValue);
+        var rowAffect = await AppDbContext.SaveChangesAsync();
+        return rowAffect != 0;
     }
 
-    public Task<bool> DeleteById(Guid id)
+    public async Task<bool> DeleteById(Guid id)
     {
-        throw new NotImplementedException();
+        var rowAffected = await AppDbContext.Vouchers
+            .Where(v => v.VoucherId == id)
+            .ExecuteDeleteAsync();
+        return rowAffected != 0;
     }
 }
