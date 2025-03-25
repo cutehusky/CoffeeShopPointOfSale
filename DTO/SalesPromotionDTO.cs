@@ -9,11 +9,11 @@ public enum PromotionType
 public class SalesPromotionDTO
 {
     public Guid PromoId { get; set; } = Guid.NewGuid();
-    public string Name { get; set; } = "";
-    public PromotionType PromotionType { get; set; } = PromotionType.MinCount;
-    public float DiscountAmount { get; set; }
-    public float MinOrderAmount { get; set; }
-    public DateTime ValidUntil { get; set; }
+    public string? Name { get; set; }
+    public PromotionType? PromotionType { get; set; }
+    public float? DiscountAmount { get; set; }
+    public float? MinOrderAmount { get; set; }
+    public DateTime? ValidUntil { get; set; }
     /// <summary>
     /// key: product id, value: count
     /// </summary>

@@ -3,9 +3,9 @@
 public class InvoiceDTO
 {
     public Guid InvoiceId { get; set; } = Guid.NewGuid();
-    public float ExpenseAmount { get; set; }
+    public float? ExpenseAmount { get; set; }
     public string? InvoiceDescription { get; set; }
-    public DateTime Timestamp { get; set; } = DateTime.UtcNow;
+    public DateTime? Timestamp { get; set; }
     public ICollection<InvoiceDetailDTO>? InvoiceDetail { get; set; }
 }
 

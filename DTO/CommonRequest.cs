@@ -1,4 +1,4 @@
-﻿namespace Backend.Models.DTO;
+﻿namespace DTO;
 
 public class IdRequest
 {

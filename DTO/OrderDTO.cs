@@ -11,12 +11,12 @@ public enum OrderStatus
 public class OrderDTO
 {
     public Guid OrderId { get; set; } = Guid.NewGuid();
-    public float TotalPrice { get; set; } = 0;
-    public float DiscountApplied { get; set; } = 0;
-    public float Tax { get; set; } = 0;
-    public float ServiceCharge { get; set; } = 0;
-    public OrderStatus Status { get; set; } = OrderStatus.Pending;
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public float? TotalPrice { get; set; }
+    public float? DiscountApplied { get; set; }
+    public float? Tax { get; set; }
+    public float? ServiceCharge { get; set; }
+    public OrderStatus? Status { get; set; }
+    public DateTime? CreatedAt { get; set; }
     public string? CustomerName { get; set; }
     public string? CustomerTable { get; set; }
     public ICollection<OrderDetailDTO>? OrderDetails { get; set; }

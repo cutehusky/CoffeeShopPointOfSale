@@ -1,10 +1,6 @@
-﻿using Backend.Models.DTO;
-using Backend.Models.DTOMapping;
-using Backend.Services;
-using Backend.Services.Application;
+﻿using Backend.Services.Application;
 using DTO;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Controllers;
 
@@ -34,14 +30,14 @@ public class VoucherController: Controller
     public async Task<IActionResult> Add([FromBody] VoucherDTO data)
     {
         var res = await _voucherService.Add(data);
-        return Ok(res);
+        return Ok(new ActionResponse<bool>(){Result = res});
     }
 
     [HttpPost("[action]")]
     public async Task<IActionResult> Update([FromBody] VoucherDTO data)
     {
         var voucher = await _voucherService.Update(data);
-        return Ok(voucher);
+        return Ok(new ActionResponse<bool>(){Result = voucher});
     }
     
 
@@ -50,8 +46,8 @@ public class VoucherController: Controller
     {
         if (Guid.TryParse(request.Id, out var uid))
         {
-            var voucher = await _voucherService.DeleteById(uid);
-            return Ok(voucher);
+            var res = await _voucherService.DeleteById(uid);
+            return Ok(new  ActionResponse<bool>(){Result = res});
         }
         return BadRequest("Invalid id");
     }
