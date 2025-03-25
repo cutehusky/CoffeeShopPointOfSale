@@ -8,10 +8,10 @@ namespace Backend.Controllers;
 [ApiController]
 public class VoucherController: Controller
 {
-    private readonly ILogger<TestController> _logger;
+    private readonly ILogger<VoucherController> _logger;
     private VoucherService _voucherService;
 
-    public VoucherController(ILogger<TestController> logger, 
+    public VoucherController(ILogger<VoucherController> logger, 
         VoucherService voucherService)
     {
         _logger = logger;
