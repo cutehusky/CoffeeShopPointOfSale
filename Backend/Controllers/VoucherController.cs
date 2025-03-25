@@ -6,48 +6,48 @@ namespace Backend.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class VoucherController: Controller
+public class InvoiceController : Controller
 {
-    private readonly ILogger<VoucherController> _logger;
-    private VoucherService _voucherService;
+    private readonly ILogger<InvoiceController> _logger;
+    private InvoiceService _invoiceService;
 
-    public VoucherController(ILogger<VoucherController> logger, 
-        VoucherService voucherService)
+    public InvoiceController(ILogger<InvoiceController> logger,
+        InvoiceService invoiceService)
     {
         _logger = logger;
-        _voucherService = voucherService;
+        _invoiceService = invoiceService;
     }
 
-    
+
     [HttpGet("[action]")]
-    public async Task<IActionResult> GetAll([FromQuery] int limit,[FromQuery] int offset)
+    public async Task<IActionResult> GetAll([FromQuery] int limit, [FromQuery] int offset)
     {
-        var vouchers = await _voucherService.GetAll(offset, limit);
-        return Ok(vouchers);
+        var invoices = await _invoiceService.GetAll(offset, limit);
+        return Ok(invoices);
     }
 
     [HttpPost("[action]")]
-    public async Task<IActionResult> Add([FromBody] VoucherDTO data)
+    public async Task<IActionResult> Add([FromBody] InvoiceDTO data)
     {
-        var res = await _voucherService.Add(data);
-        return Ok(new ActionResponse<bool>(){Result = res});
+        var createInvoice = await _invoiceService.Add(data);
+        return Ok(new ActionResponse<bool>() { Result = createInvoice });
     }
 
     [HttpPost("[action]")]
-    public async Task<IActionResult> Update([FromBody] VoucherDTO data)
+    public async Task<IActionResult> Update([FromBody] InvoiceDTO data)
     {
-        var voucher = await _voucherService.Update(data);
-        return Ok(new ActionResponse<bool>(){Result = voucher});
+        var invoice = await _invoiceService.Update(data);
+        return Ok(new ActionResponse<bool>() { Result = invoice });
     }
-    
+
 
     [HttpPost("[action]")]
     public async Task<IActionResult> DeleteById([FromBody] IdRequest request)
     {
         if (Guid.TryParse(request.Id, out var uid))
         {
-            var res = await _voucherService.DeleteById(uid);
-            return Ok(new  ActionResponse<bool>(){Result = res});
+            var res = await _invoiceService.DeleteById(uid);
+            return Ok(new ActionResponse<bool>() { Result = res });
         }
         return BadRequest("Invalid id");
     }
@@ -57,8 +57,8 @@ public class VoucherController: Controller
     {
         if (Guid.TryParse(id, out var uid))
         {
-            var voucher = await _voucherService.GetById(uid);
-            return Ok(voucher);
+            var invoice = await _invoiceService.GetById(uid);
+            return Ok(invoice);
         }
         return BadRequest("Invalid id");
     }
