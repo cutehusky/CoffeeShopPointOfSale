@@ -1,36 +1,76 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Backend.Models;
+using Backend.Models.DTOMapping;
+using DTO;
+using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Services.Application;
 
-public class OrderService: EntityFrameworkService, IRepository<OrderService>
+public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
 {
-
     public OrderService(AppDbContext appDbContext) : base(appDbContext)
     {
     }
 
-    public Task<bool> Add(OrderService value)
+    public async Task<bool> Add(OrderDTO value)
     {
-        throw new NotImplementedException();
+        try
+        {
+            await AppDbContext.Orders.AddAsync(
+                new OrderDTOMapper().ConvertFrom(value));
+            var rowAffected = await AppDbContext.SaveChangesAsync();
+            return rowAffected != 0;
+        }
+        catch (Exception)
+        {
+            return false;
+        }
     }
 
-    public Task<List<OrderService>> GetAll(int offset, int limit)
+    public async Task<List<OrderDTO>> GetAll(int offset, int limit)
     {
-        throw new NotImplementedException();
+        if (offset < 0)
+            offset = 0;
+        if (limit <= 0)
+            return await AppDbContext.Orders.Select(order =>
+                new OrderDTOMapper().ConvertTo(order)).ToListAsync();
+
+        return await AppDbContext.Orders.AsNoTracking()
+            .Select(order => new OrderDTOMapper().ConvertTo(order))
+            .Skip(offset)
+            .Take(limit)
+            .ToListAsync();
     }
 
-    public Task<OrderService?> GetById(Guid id)
+    public async Task<OrderDTO?> GetById(Guid id)
     {
-        throw new NotImplementedException();
+        return await AppDbContext.Orders
+            .Where(order => order.OrderId == id)
+            .Select(order => new OrderDTOMapper().ConvertTo(order))
+            .AsNoTracking()
+            .FirstOrDefaultAsync();
     }
 
-    public Task<bool> Update(OrderService newValue)
+    public async Task<bool> Update(OrderDTO newValue)
     {
-        throw new NotImplementedException();
+        var target = await AppDbContext.Orders
+            .Where(order => newValue.OrderId == order.OrderId)
+            .FirstOrDefaultAsync();
+
+        if (target == null)
+        {
+            return false;
+        }
+
+        new OrderDTOMapper().CopyFrom(target, newValue);
+        var rowAffected = await AppDbContext.SaveChangesAsync();
+        return rowAffected != 0;
     }
 
-    public Task<bool> DeleteById(Guid id)
+    public async Task<bool> DeleteById(Guid id)
     {
-        throw new NotImplementedException();
+        var rowAffected = await AppDbContext.Orders
+            .Where(order => order.OrderId == id)
+            .ExecuteDeleteAsync();
+        return rowAffected != 0;
     }
 }
