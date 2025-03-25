@@ -1,4 +1,5 @@
-﻿using DTO;
+﻿using Backend.Models.DTOMapping;
+using DTO;
 using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Services.Application;
@@ -9,28 +10,66 @@ public class SalesPromotionService: EntityFrameworkService, IRepository<SalesPro
     {
     }
 
-    public Task<bool> Add(SalesPromotionDTO value)
+    public async Task<bool> Add(SalesPromotionDTO value)
     {
-        throw new NotImplementedException();
+        try
+        {
+            await AppDbContext.SalesPromotions.AddAsync(
+                new SalesPromotionDTOMapper().ConvertFrom(value));
+            var rowAffected = await AppDbContext.SaveChangesAsync();
+            return rowAffected != 0;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            return false;
+        }
     }
 
-    public Task<List<SalesPromotionDTO>> GetAll(int offset, int limit)
+    public async Task<List<SalesPromotionDTO>> GetAll(int offset, int limit)
     {
-        throw new NotImplementedException();
+        if (offset < 0)
+            offset = 0;
+        if (limit <= 0)
+            return await AppDbContext.SalesPromotions
+                .Include(promotion => promotion.ProductRequired)
+                .AsNoTracking()
+                .Select(salesPromotion =>
+                new SalesPromotionDTOMapper().ConvertTo(salesPromotion)).ToListAsync();
+        return await AppDbContext.SalesPromotions.AsNoTracking().Select(salesPromotion =>
+            new SalesPromotionDTOMapper().ConvertTo(salesPromotion)).Skip(offset).Take(limit).ToListAsync();
     }
 
-    public Task<SalesPromotionDTO?> GetById(Guid id)
+    public async Task<SalesPromotionDTO?> GetById(Guid id)
     {
-        throw new NotImplementedException();
+        return await AppDbContext.SalesPromotions
+            .Where(salesPromotion => salesPromotion.PromoId == id)
+            .Include((promotion => promotion.ProductRequired))
+            .Select(salesPromotion =>
+            new SalesPromotionDTOMapper().ConvertTo(salesPromotion)).AsNoTracking().FirstOrDefaultAsync();
     }
 
-    public Task<bool> Update(SalesPromotionDTO newValue)
+    public async Task<bool> Update(SalesPromotionDTO newValue)
     {
-        throw new NotImplementedException();
+        var target = await AppDbContext.SalesPromotions
+            .Where(salesPromotion => newValue.PromoId == salesPromotion.PromoId)
+            .Include(promotion => promotion.ProductRequired)
+            .FirstOrDefaultAsync();
+        if (target == null)
+        {
+            return false;
+        }
+
+        new SalesPromotionDTOMapper().CopyFrom(target, newValue);
+        var rowAffect = await AppDbContext.SaveChangesAsync();
+        return rowAffect != 0;
     }
 
-    public Task<bool> DeleteById(Guid id)
+    public async Task<bool> DeleteById(Guid id)
     {
-        throw new NotImplementedException();
+        var rowAffected = await AppDbContext.SalesPromotions
+            .Where(v => v.PromoId == id)
+            .ExecuteDeleteAsync();
+        return rowAffected != 0;
     }
 }
