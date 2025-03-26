@@ -1,6 +1,0 @@
-﻿namespace Backend.Models.DAO.Interfaces;
-
-public interface ICustomerOrderDAO: IDAO<Order>
-{
-    
-}
