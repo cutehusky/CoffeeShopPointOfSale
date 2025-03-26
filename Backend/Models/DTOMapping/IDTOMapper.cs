@@ -6,6 +6,6 @@ public interface IDTOMapper<TFrom, TTo>
     
     public TFrom ConvertFrom(TTo obj);
 
-    public void CopyTo(TFrom to, TTo from);
+    public void CopyTo(TFrom from, TTo to);
     public void CopyFrom(TFrom from, TTo to);
 }
