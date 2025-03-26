@@ -44,7 +44,6 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
             CustomerTable = orderDto.CustomerTable,
             OrderDetails = orderDto.OrderDetails?.Select((od, index) => new OrderDetail
             {
-                OrderId = orderDto.OrderId,
                 No = index + 1,
                 Quantity = od.Quantity,
                 Price = od.Price,
