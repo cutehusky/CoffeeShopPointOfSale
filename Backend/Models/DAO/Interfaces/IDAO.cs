@@ -1,9 +1,9 @@
-﻿namespace Backend.Models.DAO;
+﻿namespace Backend.Models.DAO.Interfaces;
 
 public interface IDAO<T>
 {
     List<T> GetAll(int offset, int limit);
-    T? GetById(string id);
+    T? GetById(Guid id);
     void Update(T newValue);
-    void DeleteById(string id);
+    void DeleteById(Guid id);
 }

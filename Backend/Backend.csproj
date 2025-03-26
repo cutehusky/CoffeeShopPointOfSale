@@ -18,6 +18,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Folder Include="Models\DAO\EF\" />
       <Folder Include="Models\DTO\" />
       <Folder Include="wwwroot\" />
     </ItemGroup>

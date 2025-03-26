@@ -1,4 +1,4 @@
-﻿namespace Backend.Models.DAO;
+﻿namespace Backend.Models.DAO.Interfaces;
 
 public interface IIngredientDAO: IDAO<Ingredient>
 {
