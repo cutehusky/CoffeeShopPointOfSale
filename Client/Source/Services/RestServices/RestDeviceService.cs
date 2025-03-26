@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Net.Http;
+using System.Net.Http.Json;
 using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using DTO;
@@ -13,28 +15,63 @@ public class RestDeviceService: RestService, IDeviceService
     {
     }
 
-    public Task<bool> Add(DeviceDTO value)
+    public async Task<bool> Add(DeviceDTO value)
     {
-        throw new NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync("api/Device/Add", value);
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return false;
     }
 
-    public Task<List<DeviceDTO>> GetAll(int offset, int limit)
+    public async Task<List<DeviceDTO>> GetAll(int offset, int limit)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.GetAsync($"api/Device/GetAll?limit={limit}&offset={offset}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<List<DeviceDTO>>();
+            return result ?? new List<DeviceDTO>();
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return [];
     }
 
-    public Task<DeviceDTO?> GetById(Guid id)
+    public async Task<DeviceDTO?> GetById(Guid id)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.GetAsync($"api/Device/GetById?id={id}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<DeviceDTO>();
+            return result;
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return null;
     }
 
-    public Task<bool> Update(DeviceDTO newValue)
+    public async Task<bool> Update(DeviceDTO newValue)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync("api/Device/Update", newValue);
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return false;
     }
 
-    public Task<bool> DeleteById(Guid id)
+    public async Task<bool> DeleteById(Guid id)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync($"api/Device/DeleteById", new IdRequest() {Id = id.ToString()});
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return false;
     }
 }

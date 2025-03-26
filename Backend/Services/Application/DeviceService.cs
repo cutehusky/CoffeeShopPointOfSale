@@ -1,4 +1,5 @@
-﻿using DTO;
+﻿using Backend.Models.DTOMapping;
+using DTO;
 using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Services.Application;
@@ -8,29 +9,64 @@ public class DeviceService: EntityFrameworkService, IRepository<DeviceDTO>
     public DeviceService(AppDbContext appDbContext) : base(appDbContext)
     {
     }
-
-    public Task<bool> Add(DeviceDTO value)
+    
+    public async Task<bool> Add(DeviceDTO value)
     {
-        throw new NotImplementedException();
+        try
+        {
+            await AppDbContext.Devices.AddAsync(
+                new DeviceDTOMapper().ConvertFrom(value));
+            var rowAffected = await AppDbContext.SaveChangesAsync();
+            return rowAffected != 0;
+        }
+        catch (Exception e)
+        {
+            // Console.WriteLine(e);
+            return false;
+        }
     }
 
-    public Task<List<DeviceDTO>> GetAll(int offset, int limit)
+    public async Task<List<DeviceDTO>> GetAll(int offset, int limit)
     {
-        throw new NotImplementedException();
+        if (offset < 0)
+            offset = 0;
+        if (limit <= 0)
+            return await AppDbContext.Devices
+                .AsNoTracking()
+                .Select(device =>
+                new DeviceDTOMapper().ConvertTo(device)).ToListAsync();
+        return await AppDbContext.Devices.AsNoTracking().Select(device =>
+            new DeviceDTOMapper().ConvertTo(device)).Skip(offset).Take(limit).ToListAsync();
     }
 
-    public Task<DeviceDTO?> GetById(Guid id)
+    public async Task<DeviceDTO?> GetById(Guid id)
     {
-        throw new NotImplementedException();
+        return await AppDbContext.Devices
+            .Where(device => device.DeviceId == id)
+            .Select(device =>
+            new DeviceDTOMapper().ConvertTo(device)).AsNoTracking().FirstOrDefaultAsync();
     }
 
-    public Task<bool> Update(DeviceDTO newValue)
+    public async Task<bool> Update(DeviceDTO newValue)
     {
-        throw new NotImplementedException();
+        var target = await AppDbContext.Devices
+            .Where(device => newValue.DeviceId == device.DeviceId)
+            .FirstOrDefaultAsync();
+        if (target == null)
+        {
+            return false;
+        }
+
+        new DeviceDTOMapper().CopyFrom(target, newValue);
+        var rowAffect = await AppDbContext.SaveChangesAsync();
+        return rowAffect != 0;
     }
 
-    public Task<bool> DeleteById(Guid id)
+    public async Task<bool> DeleteById(Guid id)
     {
-        throw new NotImplementedException();
+        var rowAffected = await AppDbContext.Devices
+            .Where(v => v.DeviceId == id)
+            .ExecuteDeleteAsync();
+        return rowAffected != 0;
     }
 }
