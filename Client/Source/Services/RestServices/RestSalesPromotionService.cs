@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net;
 using System.Net.Http;
+using System.Net.Http.Json;
 using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using DTO;
@@ -13,28 +16,63 @@ public class RestSalesPromotionService: RestService, ISalesPromotionService
     {
     }
 
-    public Task<bool> Add(SalesPromotionDTO value)
+    public async Task<bool> Add(SalesPromotionDTO value)
     {
-        throw new NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync("api/SalesPromotion/Add", value);
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        Debug.WriteLine(response.StatusCode);
+        return false;
     }
 
-    public Task<List<SalesPromotionDTO>> GetAll(int offset, int limit)
+    public async Task<List<SalesPromotionDTO>> GetAll(int offset, int limit)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.GetAsync($"api/SalesPromotion/GetAll?limit={limit}&offset={offset}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<List<SalesPromotionDTO>>();
+            return result ?? [];
+        }
+        Debug.WriteLine(response.StatusCode);
+        return [];
     }
 
-    public Task<SalesPromotionDTO?> GetById(Guid id)
+    public async Task<SalesPromotionDTO?> GetById(Guid id)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.GetAsync($"api/SalesPromotion/GetById?id={id}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<SalesPromotionDTO>();
+            return result;
+        }
+        Debug.WriteLine(response.StatusCode);
+        return null;
     }
 
-    public Task<bool> Update(SalesPromotionDTO newValue)
+    public async Task<bool> Update(SalesPromotionDTO newValue)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync("api/SalesPromotion/Update", newValue);
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        Debug.WriteLine(response.StatusCode);
+        return false;
     }
 
-    public Task<bool> DeleteById(Guid id)
+    public async Task<bool> DeleteById(Guid id)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync($"api/SalesPromotion/DeleteById", new IdRequest() {Id = id.ToString()});
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        Debug.WriteLine(response.StatusCode);
+        return false;
     }
 }

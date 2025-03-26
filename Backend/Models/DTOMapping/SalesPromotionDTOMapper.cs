@@ -41,6 +41,16 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
 
     public SalesPromotion ConvertFrom(SalesPromotionDTO dto)
     {
+        switch (dto.PromotionType)
+        {
+            case DTO.PromotionType.Product:
+                dto.MinOrderAmount = 0;
+                break;
+            case DTO.PromotionType.MinCount:
+                dto.ProductRequired = null;
+                break;
+        }
+
         return new SalesPromotion
         {
             PromoId = dto.PromoId,
@@ -96,6 +106,16 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
                     ProductId = p.Item1,
                     Quantity = p.Item2
                 }).ToList();
+        }
+
+        switch (from.PromotionType)
+        {
+            case PromotionType.Product:
+                from.MinOrderAmount = 0;
+                break;
+            case PromotionType.MinCount:
+                from.ProductRequired = null;
+                break;
         }
     }
 }
