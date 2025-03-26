@@ -1,0 +1,14 @@
+POST http://localhost:7160/api/Order/Add
+Content-Type: application/json
+
+{
+  "OrderId": "af855413-49cb-45e7-ba15-2ae64c7b6ca4",
+  "TotalPrice":"1000",
+  "DiscountApplied":300,
+  "Tax":100,
+  "ServiceCharge":50",
+  "Status":"Pending",
+  "CreatedAt":"2025-10-19T01:44:17Z",
+  "CustomerName":"John Doe",
+  "CustomerTable":"Table 1",
+}
