@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Net.Http;
+using System.Net.Http.Json;
 using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using DTO;
@@ -13,28 +15,63 @@ public class RestIngredientService: RestService, IIngredientService
     {
     }
 
-    public Task<bool> Add(IngredientDTO value)
+    public async Task<bool> Add(IngredientDTO value)
     {
-        throw new NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync("api/Ingredient/Add", value);
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return false;
     }
 
-    public Task<List<IngredientDTO>> GetAll(int offset, int limit)
+    public async Task<List<IngredientDTO>> GetAll(int offset, int limit)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.GetAsync($"api/Ingredient/GetAll?limit={limit}&offset={offset}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<List<IngredientDTO>>();
+            return result ?? new List<IngredientDTO>();
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return [];
     }
 
-    public Task<IngredientDTO?> GetById(Guid id)
+    public async Task<IngredientDTO?> GetById(Guid id)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.GetAsync($"api/Ingredient/GetById?id={id}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<IngredientDTO>();
+            return result;
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return null;
     }
 
-    public Task<bool> Update(IngredientDTO newValue)
+    public async Task<bool> Update(IngredientDTO newValue)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync("api/Ingredient/Update", newValue);
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return false;
     }
 
-    public Task<bool> DeleteById(Guid id)
+    public async Task<bool> DeleteById(Guid id)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync($"api/Ingredient/DeleteById", new IdRequest() { Id = id.ToString() });
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return false;
     }
 }
