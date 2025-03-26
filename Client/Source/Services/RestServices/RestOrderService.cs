@@ -1,40 +1,72 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Net.Http;
+using System.Net.Http.Json;
 using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using DTO;
 
 namespace CoffeeShopPointOfSale.Services.RestServices;
 
-public class RestOrderService: RestService, IOrderService
+public class RestOrderService : RestService, IOrderService
 {
     public RestOrderService(HttpClient httpClient) : base(httpClient)
     {
     }
 
-    public Task<bool> Add(OrderDTO value)
+    public async Task<bool> Add(OrderDTO value)
     {
-        throw new NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync("api/Order/Add", value);
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        return false;
     }
 
-    public Task<List<OrderDTO>> GetAll(int offset, int limit)
+    public async Task<List<OrderDTO>> GetAll(int offset, int limit)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.GetAsync($"api/Order/GetAll?limit={limit}&offset={offset}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<List<OrderDTO>>();
+            return result ?? new List<OrderDTO>();
+        }
+        return [];
     }
 
-    public Task<OrderDTO?> GetById(Guid id)
+    public async Task<OrderDTO?> GetById(Guid id)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.GetAsync($"api/Order/GetById?id={id}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<OrderDTO>();
+            return result;
+        }
+        return null;
     }
 
-    public Task<bool> Update(OrderDTO newValue)
+    public async Task<bool> Update(OrderDTO newValue)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync("api/Order/Update", newValue);
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        return false;
     }
 
-    public Task<bool> DeleteById(Guid id)
+    public async Task<bool> DeleteById(Guid id)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync("api/Order/DeleteById", new IdRequest { Id = id.ToString() });
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        return false;
     }
 }
