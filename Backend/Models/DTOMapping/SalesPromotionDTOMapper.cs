@@ -78,7 +78,8 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
         from.PromoId = to.PromoId;
         if (to.Name != null)
             from.Name = to.Name;
-        from.PromotionType = ConvertFrom(to.PromotionType);
+        if (to.PromotionType != null)
+            from.PromotionType = ConvertFrom(to.PromotionType);
         if (to.DiscountAmount != null)
             from.DiscountAmount = (float)to.DiscountAmount;
         if (to.MinOrderAmount != null)
