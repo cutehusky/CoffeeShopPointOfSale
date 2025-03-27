@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Collections.Generic;
 using Backend.Models;
+using System.ComponentModel.DataAnnotations;
 
 namespace Backend.Models.DTOMapping;
 
@@ -22,7 +23,8 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
             {
                 IngredientId = pi.IngredientId,
                 Quantity = pi.Quantity
-            }).ToList())
+            }).ToList()),
+            ProductDevices = product.ProductDevices?.Select(pd => pd.DeviceId).ToList()
         };
     }
 
@@ -41,6 +43,10 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
             {
                 IngredientId = pi.IngredientId,
                 Quantity = pi.Quantity
+            }).ToList(),
+            ProductDevices = productDto.ProductDevices?.Select(deviceId => new Device
+            {
+                DeviceId = deviceId
             }).ToList()
         };
     }
@@ -59,6 +65,8 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
             IngredientId = pi.IngredientId,
             Quantity = pi.Quantity
         }).ToList());
+        target.ProductDevices = source.ProductDevices?.Select(pd => pd.DeviceId).ToList();
+        target.ProductDevices = source.ProductDevices?.Select(pd => pd.DeviceId).ToList();
     }
 
     public void CopyFrom(Product source, ProductDTO target)
@@ -84,5 +92,6 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
                 Quantity = pi.Quantity
             }).ToList();
         }
+
     }
 }
