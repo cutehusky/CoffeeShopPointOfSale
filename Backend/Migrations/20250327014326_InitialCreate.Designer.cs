@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Backend.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250324094715_InitialCreate")]
+    [Migration("20250327014326_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -300,12 +300,12 @@ namespace Backend.Migrations
                     b.Property<Guid>("ProductDevicesDeviceId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("ProductsProductId")
+                    b.Property<Guid>("ProductId")
                         .HasColumnType("uuid");
 
-                    b.HasKey("ProductDevicesDeviceId", "ProductsProductId");
+                    b.HasKey("ProductDevicesDeviceId", "ProductId");
 
-                    b.HasIndex("ProductsProductId");
+                    b.HasIndex("ProductId");
 
                     b.ToTable("Product_Device", (string)null);
                 });
@@ -390,7 +390,7 @@ namespace Backend.Migrations
 
                     b.HasOne("Backend.Models.Product", null)
                         .WithMany()
-                        .HasForeignKey("ProductsProductId")
+                        .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

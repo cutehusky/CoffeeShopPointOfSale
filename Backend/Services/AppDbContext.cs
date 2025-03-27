@@ -19,7 +19,7 @@ public class AppDbContext : DbContext
     {
         modelBuilder.Entity<Product>()
             .HasMany(p => p.ProductDevices)
-            .WithMany(d => d.Products)
+            .WithMany()
             .UsingEntity(j => j.ToTable("Product_Device"));
         
         modelBuilder.Entity<Product_Ingredient>()
