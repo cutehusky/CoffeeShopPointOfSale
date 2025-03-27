@@ -297,12 +297,12 @@ namespace Backend.Migrations
                     b.Property<Guid>("ProductDevicesDeviceId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("ProductsProductId")
+                    b.Property<Guid>("ProductId")
                         .HasColumnType("uuid");
 
-                    b.HasKey("ProductDevicesDeviceId", "ProductsProductId");
+                    b.HasKey("ProductDevicesDeviceId", "ProductId");
 
-                    b.HasIndex("ProductsProductId");
+                    b.HasIndex("ProductId");
 
                     b.ToTable("Product_Device", (string)null);
                 });
@@ -387,7 +387,7 @@ namespace Backend.Migrations
 
                     b.HasOne("Backend.Models.Product", null)
                         .WithMany()
-                        .HasForeignKey("ProductsProductId")
+                        .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

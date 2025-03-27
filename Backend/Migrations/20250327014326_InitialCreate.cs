@@ -180,11 +180,11 @@ namespace Backend.Migrations
                 columns: table => new
                 {
                     ProductDevicesDeviceId = table.Column<Guid>(type: "uuid", nullable: false),
-                    ProductsProductId = table.Column<Guid>(type: "uuid", nullable: false)
+                    ProductId = table.Column<Guid>(type: "uuid", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Product_Device", x => new { x.ProductDevicesDeviceId, x.ProductsProductId });
+                    table.PrimaryKey("PK_Product_Device", x => new { x.ProductDevicesDeviceId, x.ProductId });
                     table.ForeignKey(
                         name: "FK_Product_Device_Devices_ProductDevicesDeviceId",
                         column: x => x.ProductDevicesDeviceId,
@@ -192,8 +192,8 @@ namespace Backend.Migrations
                         principalColumn: "DeviceId",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Product_Device_Products_ProductsProductId",
-                        column: x => x.ProductsProductId,
+                        name: "FK_Product_Device_Products_ProductId",
+                        column: x => x.ProductId,
                         principalTable: "Products",
                         principalColumn: "ProductId",
                         onDelete: ReferentialAction.Cascade);
@@ -260,9 +260,9 @@ namespace Backend.Migrations
                 column: "ProductId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Product_Device_ProductsProductId",
+                name: "IX_Product_Device_ProductId",
                 table: "Product_Device",
-                column: "ProductsProductId");
+                column: "ProductId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Product_Ingredient_IngredientId",

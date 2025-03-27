@@ -18,5 +18,4 @@ public class Device
     public DeviceStatus DeviceStatus { get; set; } = DeviceStatus.Active;
 
     public string? Description { get; set; }
-    public ICollection<Product>? Products;
 }
