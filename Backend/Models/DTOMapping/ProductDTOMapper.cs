@@ -18,7 +18,7 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
             Description = product.Description,
             ImageUrl = product.ImageUrl,
             EstimatedPrepTime = product.EstimatedPrepTime,
-            ProductIngredients = (ICollection<Tuple<Guid, float>>)(product.ProductIngredients?.Select(pi => new ProductIngredientDTO
+            ProductIngredients = (product.ProductIngredients?.Select(pi => new ProductIngredientDTO
             {
                 IngredientId = pi.IngredientId,
                 Quantity = pi.Quantity
@@ -39,8 +39,8 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
             EstimatedPrepTime = productDto.EstimatedPrepTime ?? 0,
             ProductIngredients = productDto.ProductIngredients?.Select(pi => new Product_Ingredient
             {
-                IngredientId = pi.Item1,
-                Quantity = pi.Item2
+                IngredientId = pi.IngredientId,
+                Quantity = pi.Quantity
             }).ToList()
         };
     }
@@ -54,7 +54,7 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
         target.Description = source.Description;
         target.ImageUrl = source.ImageUrl;
         target.EstimatedPrepTime = source.EstimatedPrepTime;
-        target.ProductIngredients = (ICollection<Tuple<Guid, float>>?)(source.ProductIngredients?.Select(pi => new ProductIngredientDTO
+        target.ProductIngredients = (source.ProductIngredients?.Select(pi => new ProductIngredientDTO
         {
             IngredientId = pi.IngredientId,
             Quantity = pi.Quantity
@@ -80,8 +80,8 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
         {
             source.ProductIngredients = target.ProductIngredients.Select(pi => new Product_Ingredient
             {
-                IngredientId = pi.Item1,
-                Quantity = pi.Item2
+                IngredientId = pi.IngredientId,
+                Quantity = pi.Quantity
             }).ToList();
         }
     }
