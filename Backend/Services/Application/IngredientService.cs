@@ -1,5 +1,7 @@
 ﻿using DTO;
+using Backend.Models.DTOMapping;
 using Microsoft.EntityFrameworkCore;
+using Backend.Models;
 
 namespace Backend.Services.Application;
 
@@ -9,28 +11,67 @@ public class IngredientService: EntityFrameworkService, IRepository<IngredientDT
     {
     }
 
-    public Task<bool> Add(IngredientDTO value)
+    public async Task<bool> Add(IngredientDTO value)
     {
-        throw new NotImplementedException();
+        try
+        {
+            var ingredient = new IngredientDTOMapper().ConvertFrom(value);
+            await AppDbContext.Ingredients.AddAsync(ingredient);
+
+            var rowAffected = await AppDbContext.SaveChangesAsync();
+            return rowAffected != 0;
+
+        }
+        catch (Exception ex)
+        {
+            return false;
+        }
     }
 
-    public Task<List<IngredientDTO>> GetAll(int offset, int limit)
+    public async Task<List<IngredientDTO>> GetAll(int offset, int limit)
     {
-        throw new NotImplementedException();
+        if (offset < 0)
+            offset = 0;
+        if (limit <= 0)
+            return await AppDbContext.Ingredients.AsNoTracking().Select(ingredient =>
+                    new IngredientDTOMapper().ConvertTo(ingredient)).ToListAsync();
+        return await AppDbContext.Ingredients.AsNoTracking()
+                .Select(ingredient => new IngredientDTOMapper().ConvertTo(ingredient))
+                .Skip(offset)
+                .Take(limit)
+                .ToListAsync();
     }
 
-    public Task<IngredientDTO?> GetById(Guid id)
+    public async Task<IngredientDTO?> GetById(Guid id)
     {
-        throw new NotImplementedException();
+        return await AppDbContext.Ingredients
+                .Where(ingredient => ingredient.IngredientId == id)
+                .Select(ingredient => new IngredientDTOMapper()
+                .ConvertTo(ingredient))
+                .AsNoTracking()
+                .FirstOrDefaultAsync();
     }
 
-    public Task<bool> Update(IngredientDTO newValue)
+    public async Task<bool> Update(IngredientDTO newValue)
     {
-        throw new NotImplementedException();
+        var target = await AppDbContext.Ingredients
+            .Where(ingredient => newValue.IngredientId == ingredient.IngredientId)
+            .FirstOrDefaultAsync();
+        if (target == null)
+        {
+            return false;
+        }
+
+        new IngredientDTOMapper().CopyFrom(target, newValue);
+        var rowAffected = await AppDbContext.SaveChangesAsync();
+        return rowAffected != 0;
     }
 
-    public Task<bool> DeleteById(Guid id)
+    public async Task<bool> DeleteById(Guid id)
     {
-        throw new NotImplementedException();
+        var rowAffected = await AppDbContext.Ingredients
+                            .Where(ingredient => ingredient.IngredientId == id)
+                            .ExecuteDeleteAsync();
+        return rowAffected != 0;
     }
 }
