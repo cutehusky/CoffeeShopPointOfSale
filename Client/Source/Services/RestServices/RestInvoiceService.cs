@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Net.Http;
+using System.Net.Http.Json;
 using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using DTO;
@@ -13,28 +15,60 @@ public class RestInvoiceService: RestService, IInvoiceService
     {
     }
 
-    public Task<bool> Add(InvoiceDTO value)
+    public async Task<bool> Add(InvoiceDTO value)
     {
-        throw new NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync("api/Invoice/Add", value);
+        if (response.StatusCode == HttpStatusCode.OK) 
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is {  Result: true };
+        }
+        return false;
     }
 
-    public Task<List<InvoiceDTO>> GetAll(int offset, int limit)
+    public async Task<List<InvoiceDTO>> GetAll(int offset, int limit)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.GetAsync($"api/Invoice/GetAll?limit={limit}&offset={offset}");
+        if (response.StatusCode == HttpStatusCode.OK) { 
+            var result = await response.Content.ReadFromJsonAsync<List<InvoiceDTO>>();
+            return result ?? new List<InvoiceDTO>();
+        }
+        return [];
     }
 
-    public Task<InvoiceDTO?> GetById(Guid id)
+    public async Task<InvoiceDTO?> GetById(Guid id)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.GetAsync($"api/Invoice/GetById?id={id}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<InvoiceDTO>();
+            return result;
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return null;
     }
 
-    public Task<bool> Update(InvoiceDTO newValue)
+    public async Task<bool> Update(InvoiceDTO newValue)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync("api/Invoice/Update", newValue);
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return false;
     }
 
-    public Task<bool> DeleteById(Guid id)
+    public async Task<bool> DeleteById(Guid id)
     {
-        throw new System.NotImplementedException();
+        var response = await HttpClient.PostAsJsonAsync($"api/Invoice/DeleteById", new IdRequest() { Id = id.ToString() });
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+            return result is { Result: true };
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return false;
     }
 }

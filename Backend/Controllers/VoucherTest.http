@@ -35,4 +35,65 @@ Content-Type: application/json
 ###
 ### GET request to example server
 GET http://localhost:5057/api/Voucher/GetAll?limit=0
-###
+
+### Get All Invoices (Paginated)
+GET http://localhost:5057/api/Invoice/GetAll?limit=10&offset=0
+Accept: application/json
+
+### Add New Invoice
+POST http://localhost:5057/api/Invoice/Add
+Content-Type: application/json
+
+{
+    "ExpenseAmount": 500.75,
+    "InvoiceDescription": "Office supplies purchase",
+    "Timestamp": "2025-03-25T14:00:00Z",
+    "InvoiceDetail": [
+        {
+            "No": 1,
+            "Name": "Printer Paper",
+            "ExpenseAmount": 250.50,
+            "Quantity": 5,
+            "IngredientId": "550e8400-e29b-41d4-a716-446655440000"
+        },
+        {
+            "No": 2,
+            "Name": "Ink Cartridge",
+            "ExpenseAmount": 250.25,
+            "Quantity": 2,
+            "IngredientId": "550e8400-e29b-41d4-a716-446655440000"
+        }
+    ]
+}
+
+### Update Invoice
+POST http://localhost:5057/api/Invoice/Update
+Content-Type: application/json
+
+{
+    "InvoiceId": "eebd3b0c-4230-4f3f-beb7-ed42c48e661d",
+    "ExpenseAmount": 550.00,
+    "InvoiceDescription": "Updated office supplies purchase",
+    "Timestamp": "2025-03-26T15:00:00Z",
+    "InvoiceDetail": [
+        {
+            "No": 1,
+            "Name": "Printer Paper (Updated)",
+            "ExpenseAmount": 270.50,
+            "Quantity": 6,
+            "IngredientId": "550e8400-e29b-41d4-a716-446655440000"
+        }
+    ]
+}
+
+### Delete Invoice By ID
+POST http://localhost:5057/api/Invoice/DeleteById
+Content-Type: application/json
+
+{
+    "id": "3c8279ae-9206-4170-bbdd-81786e96a2cc"
+}
+
+### Get Invoice By ID
+GET http://localhost:5057/api/Invoice/GetById?id=eebd3b0c-4230-4f3f-beb7-ed42c48e661d
+Accept: application/json
