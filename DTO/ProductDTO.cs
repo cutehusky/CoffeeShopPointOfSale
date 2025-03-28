@@ -15,9 +15,17 @@ public class ProductDTO
     /// <summary>
     /// key: IngredientId, value: quantity
     /// </summary>
-    public ICollection<Tuple<Guid, float>>? ProductIngredients { get; set; }
+    public ICollection<ProductIngredientDTO>? ProductIngredients { get; set; }
     /// <summary>
     /// device id
     /// </summary>
     public ICollection<Guid>? ProductDevices { get; set; }
 }
+
+
+public class ProductIngredientDTO
+{
+    public Guid IngredientId { get; set; }
+    public float Quantity { get; set; }
+}
+
