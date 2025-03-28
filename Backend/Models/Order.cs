@@ -23,7 +23,7 @@ public class Order
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public string? CustomerName { get; set; }
     public string? CustomerTable { get; set; }
-    public ICollection<OrderDetail>? OrderDetails { get; set; }
+    public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
 }
 
 [PrimaryKey(nameof(OrderId), nameof(No))]

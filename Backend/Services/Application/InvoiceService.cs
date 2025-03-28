@@ -16,8 +16,6 @@ public class InvoiceService : EntityFrameworkService, IRepository<InvoiceDTO>
         try
         {
             var invoice = new InvoiceDTOMapper().ConvertFrom(value);
-            invoice.InvoiceDetail ??= new List<InvoiceDetail>();
-
             await AppDbContext.Invoices.AddAsync(invoice);
             var rowAffected = await AppDbContext.SaveChangesAsync();
             return rowAffected != 0;
@@ -35,10 +33,12 @@ public class InvoiceService : EntityFrameworkService, IRepository<InvoiceDTO>
         if (limit <= 0)
             return await AppDbContext.Invoices
                 .Include(invoice => invoice.InvoiceDetail)
+                .ThenInclude(detail => detail.Ingredient)
                 .Select(invoice =>
                 new InvoiceDTOMapper().ConvertTo(invoice)).ToListAsync();
         return await AppDbContext.Invoices.AsNoTracking()
             .Include(invoice => invoice.InvoiceDetail)
+            .ThenInclude(detail => detail.Ingredient)
             .Select(invoice => new InvoiceDTOMapper().ConvertTo(invoice))
             .Skip(offset)
             .Take(limit)
@@ -50,6 +50,7 @@ public class InvoiceService : EntityFrameworkService, IRepository<InvoiceDTO>
         return await AppDbContext.Invoices
             .Where(invoice => invoice.InvoiceId == id)
             .Include(invoice => invoice.InvoiceDetail)
+            .ThenInclude(detail => detail.Ingredient)
             .Select(invoice => new InvoiceDTOMapper().ConvertTo(invoice))
             .AsNoTracking()
             .FirstOrDefaultAsync();

@@ -69,11 +69,11 @@ Content-Type: application/json
   "ValidUntil": "2025-06-30T23:59:59Z",
   "ProductRequired": [
     {
-      "Item1": "ab27e06b-1429-42e4-a90b-16bc084c4d17",
+      "Item1": "fef6e0c3-2feb-4bb4-aee3-fd7693299576",
       "Item2": 2
     },
     {
-      "Item1": "efd5c3d2-60d1-4483-9312-a9f900041357",
+      "Item1": "f08a0308-0560-4941-8b41-6ab55e3dd011",
       "Item2": 1
     }
   ]

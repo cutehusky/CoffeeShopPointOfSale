@@ -10,7 +10,7 @@ public class Invoice
     public float ExpenseAmount { get; set; }
     public string? InvoiceDescription { get; set; }
     public DateTime Timestamp { get; set; } = DateTime.UtcNow;
-    public ICollection<InvoiceDetail>? InvoiceDetail { get; set; }
+    public ICollection<InvoiceDetail> InvoiceDetail { get; set; } = new List<InvoiceDetail>();
 }
 
 [PrimaryKey(nameof(InvoiceId), nameof(No))]

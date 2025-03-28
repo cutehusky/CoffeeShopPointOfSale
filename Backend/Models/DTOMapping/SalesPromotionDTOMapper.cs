@@ -4,38 +4,20 @@ namespace Backend.Models.DTOMapping;
 
 public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionDTO>
 {
-    private DTO.PromotionType ConvertTo(PromotionType type)
-    {
-        return type switch
-        {
-            PromotionType.Product => DTO.PromotionType.Product,
-            PromotionType.MinCount => DTO.PromotionType.MinCount,
-            _ => DTO.PromotionType.MinCount
-        };
-    }
-
     public SalesPromotionDTO ConvertTo(SalesPromotion promotion)
     {
         return new SalesPromotionDTO
         {
             PromoId = promotion.PromoId,
             Name = promotion.Name,
-            PromotionType = ConvertTo(promotion.PromotionType),
+            PromotionType = (DTO.PromotionType) promotion.PromotionType,
             DiscountAmount = promotion.DiscountAmount,
             MinOrderAmount = promotion.MinOrderAmount,
             ValidUntil = promotion.ValidUntil,
-            ProductRequired = promotion.ProductRequired?.Select(p => 
-                new Tuple<Guid, int>(p.ProductId, p.Quantity)).ToList()
-        };
-    }
-
-    private PromotionType ConvertFrom(DTO.PromotionType? type)
-    {
-        return type switch
-        {
-            DTO.PromotionType.Product => PromotionType.Product,
-            DTO.PromotionType.MinCount => PromotionType.MinCount,
-            _ => PromotionType.MinCount
+            ProductRequired = promotion.ProductRequired.Select(p => 
+                new Tuple<Guid, int>(p.ProductId, p.Quantity)).ToList(),
+            ProductRequiredInstance = promotion.ProductRequired.Select(p=> 
+                new Tuple<ProductDTO, int>(new ProductDTOMapper().ConvertTo(p.Product), p.Quantity)).ToList()
         };
     }
 
@@ -46,7 +28,7 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
             case DTO.PromotionType.Product:
                 dto.MinOrderAmount = 0;
                 break;
-            case DTO.PromotionType.MinCount:
+            default:
                 dto.ProductRequired = null;
                 break;
         }
@@ -55,7 +37,7 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
         {
             PromoId = dto.PromoId,
             Name = dto.Name ?? string.Empty,
-            PromotionType = ConvertFrom(dto.PromotionType),
+            PromotionType = dto.PromotionType.HasValue ? (PromotionType) (dto.PromotionType): PromotionType.MinCount,
             DiscountAmount = dto.DiscountAmount ?? 0,
             MinOrderAmount = dto.MinOrderAmount ?? 0,
             ValidUntil = dto.ValidUntil ?? DateTime.MaxValue,
@@ -64,19 +46,21 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
                 PromoId = dto.PromoId,
                 ProductId = p.Item1,
                 Quantity = p.Item2
-            }).ToList()
+            }).ToList() ?? []
         };
     }
 
     public void CopyTo(SalesPromotion from, SalesPromotionDTO to)
     {
         to.Name = from.Name;
-        to.PromotionType = ConvertTo(from.PromotionType);
+        to.PromotionType = (DTO.PromotionType) from.PromotionType;
         to.DiscountAmount = from.DiscountAmount;
         to.MinOrderAmount = from.MinOrderAmount;
         to.ValidUntil = from.ValidUntil;
-        to.ProductRequired = from.ProductRequired?.Select(p => 
+        to.ProductRequired = from.ProductRequired.Select(p => 
                         new Tuple<Guid, int>(p.ProductId, p.Quantity)).ToList();
+        to.ProductRequiredInstance = from.ProductRequired.Select(p =>
+            new Tuple<ProductDTO, int>(new ProductDTOMapper().ConvertTo(p.Product), p.Quantity)).ToList();
     }
 
     public void CopyFrom(SalesPromotion from, SalesPromotionDTO to)
@@ -85,7 +69,7 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
         if (to.Name != null)
             from.Name = to.Name;
         if (to.PromotionType != null)
-            from.PromotionType = ConvertFrom(to.PromotionType);
+            from.PromotionType = (PromotionType) to.PromotionType;
         if (to.DiscountAmount != null)
             from.DiscountAmount = (float)to.DiscountAmount;
         if (to.MinOrderAmount != null)
@@ -110,7 +94,7 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
                 from.MinOrderAmount = 0;
                 break;
             case PromotionType.MinCount:
-                from.ProductRequired = null;
+                from.ProductRequired = new List<SalesPromotion_Product>();
                 break;
         }
     }

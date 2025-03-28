@@ -18,7 +18,7 @@ public class SalesPromotion
     public float DiscountAmount { get; set; }
     public float MinOrderAmount { get; set; }
     public DateTime ValidUntil { get; set; }
-    public ICollection<SalesPromotion_Product>? ProductRequired { get; set; }
+    public ICollection<SalesPromotion_Product> ProductRequired { get; set; } = new List<SalesPromotion_Product>();
 }
 
 [PrimaryKey(nameof(PromoId), nameof(ProductId))]

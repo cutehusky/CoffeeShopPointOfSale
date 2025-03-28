@@ -1,7 +1,4 @@
 ﻿using DTO;
-using System.Linq;
-using System.Collections.Generic;
-using Backend.Models;
 
 namespace Backend.Models.DTOMapping;
 
@@ -16,15 +13,16 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
             DiscountApplied = order.DiscountApplied,
             Tax = order.Tax,
             ServiceCharge = order.ServiceCharge,
-            Status = (DTO.OrderStatus?)order.Status,
+            Status = (DTO.OrderStatus) order.Status,
             CreatedAt = order.CreatedAt,
             CustomerName = order.CustomerName,
             CustomerTable = order.CustomerTable,
-            OrderDetails = order.OrderDetails?.Select(od => new OrderDetailDTO
+            OrderDetails = order.OrderDetails.Select(od => new OrderDetailDTO
             {
                 Quantity = od.Quantity,
                 Price = od.Price,
-                ProductId = od.ProductId
+                ProductId = od.ProductId,
+                Product = new ProductDTOMapper().ConvertTo(od.Product)
             }).ToList()
         };
     }
@@ -38,8 +36,8 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
             DiscountApplied = orderDto.DiscountApplied ?? 0,
             Tax = orderDto.Tax ?? 0,
             ServiceCharge = orderDto.ServiceCharge ?? 0,
-            Status = orderDto.Status.HasValue ? (OrderStatus)orderDto.Status.Value : OrderStatus.Pending,
-            CreatedAt = orderDto.CreatedAt ?? System.DateTime.UtcNow,
+            Status = orderDto.Status.HasValue ? (OrderStatus)orderDto.Status : OrderStatus.Pending,
+            CreatedAt = orderDto.CreatedAt ?? DateTime.UtcNow,
             CustomerName = orderDto.CustomerName,
             CustomerTable = orderDto.CustomerTable,
             OrderDetails = orderDto.OrderDetails?.Select((od, index) => new OrderDetail
@@ -48,7 +46,7 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
                 Quantity = od.Quantity,
                 Price = od.Price,
                 ProductId = od.ProductId
-            }).ToList()
+            }).ToList()?? []
         };
     }
 
@@ -63,11 +61,12 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
         target.CreatedAt = source.CreatedAt;
         target.CustomerName = source.CustomerName;
         target.CustomerTable = source.CustomerTable;
-        target.OrderDetails = source.OrderDetails?.Select(od => new OrderDetailDTO
+        target.OrderDetails = source.OrderDetails.Select(od => new OrderDetailDTO
         {
             Quantity = od.Quantity,
             Price = od.Price,
-            ProductId = od.ProductId
+            ProductId = od.ProductId,
+            Product = new ProductDTOMapper().ConvertTo(od.Product)
         }).ToList();
     }
 
@@ -83,7 +82,7 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
         if (target.ServiceCharge != null)
             source.ServiceCharge = target.ServiceCharge.Value;
         if (target.Status != null)
-            source.Status = (OrderStatus)target.Status.Value;
+            source.Status = (OrderStatus)target.Status;
         if (target.CreatedAt != null)
             source.CreatedAt = target.CreatedAt.Value;
         if (target.CustomerName != null)

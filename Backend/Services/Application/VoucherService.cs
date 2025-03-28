@@ -1,5 +1,4 @@
-﻿using Backend.Models;
-using Backend.Models.DTOMapping;
+﻿using Backend.Models.DTOMapping;
 using DTO;
 using Microsoft.EntityFrameworkCore;
 

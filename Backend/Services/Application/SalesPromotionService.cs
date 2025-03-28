@@ -33,11 +33,17 @@ public class SalesPromotionService: EntityFrameworkService, IRepository<SalesPro
         if (limit <= 0)
             return await AppDbContext.SalesPromotions
                 .Include(promotion => promotion.ProductRequired)
+                .ThenInclude(product => product.Product)
                 .AsNoTracking()
                 .Select(salesPromotion =>
                 new SalesPromotionDTOMapper().ConvertTo(salesPromotion)).ToListAsync();
-        return await AppDbContext.SalesPromotions.AsNoTracking().Select(salesPromotion =>
-            new SalesPromotionDTOMapper().ConvertTo(salesPromotion)).Skip(offset).Take(limit).ToListAsync();
+        return await AppDbContext.SalesPromotions
+            .Include(promotion => promotion.ProductRequired)
+            .ThenInclude(product => product.Product)
+            .AsNoTracking()
+            .Select(salesPromotion =>
+            new SalesPromotionDTOMapper().ConvertTo(salesPromotion))
+            .Skip(offset).Take(limit).ToListAsync();
     }
 
     public async Task<SalesPromotionDTO?> GetById(Guid id)
@@ -45,6 +51,7 @@ public class SalesPromotionService: EntityFrameworkService, IRepository<SalesPro
         return await AppDbContext.SalesPromotions
             .Where(salesPromotion => salesPromotion.PromoId == id)
             .Include((promotion => promotion.ProductRequired))
+            .ThenInclude(product => product.Product)
             .Select(salesPromotion =>
             new SalesPromotionDTOMapper().ConvertTo(salesPromotion)).AsNoTracking().FirstOrDefaultAsync();
     }

@@ -1,14 +1,29 @@
-POST http://localhost:7160/api/Order/Add
+GET http://localhost:5057/api/Order/GetAll
+Accept: application/json
+
+###
+POST http://localhost:5057/api/Order/Add
 Content-Type: application/json
 
 {
-  "OrderId": "af855413-49cb-45e7-ba15-2ae64c7b6ca4",
-  "TotalPrice":"1000",
-  "DiscountApplied":300,
-  "Tax":100,
-  "ServiceCharge":50",
-  "Status":"Pending",
-  "CreatedAt":"2025-10-19T01:44:17Z",
-  "CustomerName":"John Doe",
-  "CustomerTable":"Table 1",
+  "TotalPrice": 25.99,
+  "DiscountApplied": 2.00,
+  "Tax": 1.50,
+  "ServiceCharge": 1.00,
+  "Status": 1,
+  "CreatedAt": "2025-03-28T14:30:00Z",
+  "CustomerName": "John Doe",
+  "CustomerTable": "Table 5",
+  "OrderDetails": [
+    {
+      "Quantity": 2,
+      "Price": 4.99,
+      "ProductId": "f08a0308-0560-4941-8b41-6ab55e3dd011"
+    },
+    {
+      "Quantity": 1,
+      "Price": 8.99,
+      "ProductId": "6b2614a6-e66a-4279-abb4-e49d54a2fa64"
+    }
+  ]
 }

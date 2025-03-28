@@ -1,7 +1,6 @@
 ﻿using DTO;
 using Backend.Models.DTOMapping;
 using Microsoft.EntityFrameworkCore;
-using Backend.Models;
 
 namespace Backend.Services.Application;
 

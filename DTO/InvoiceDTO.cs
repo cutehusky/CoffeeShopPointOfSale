@@ -15,6 +15,12 @@ public class InvoiceDetailDTO
     public string Name { get; set; } = "";
     
     public float ExpenseAmount { get; set; }
+    /// <summary>
+    /// Used to set
+    /// </summary>
     public Guid? IngredientId { get; set; }
+    
+    public IngredientDTO? Ingredient { get; set; }
+    
     public float Quantity { get; set; } = 0;
 }

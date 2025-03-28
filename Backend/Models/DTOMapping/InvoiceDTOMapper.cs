@@ -8,19 +8,19 @@ public class InvoiceDTOMapper : IDTOMapper<Invoice, InvoiceDTO>
     {
         return new Invoice()
         {
-            InvoiceId = obj.InvoiceId == Guid.Empty ? Guid.NewGuid() : obj.InvoiceId,
+            InvoiceId = obj.InvoiceId,
             ExpenseAmount = obj.ExpenseAmount ?? 0f,
             InvoiceDescription = obj.InvoiceDescription,
-            Timestamp = obj.Timestamp ?? new DateTime(),
-            InvoiceDetail = obj.InvoiceDetail?.Select(detail => new InvoiceDetail
+            Timestamp = obj.Timestamp ?? DateTime.UtcNow,
+            InvoiceDetail = obj.InvoiceDetail?.Select((detail, idx) => new InvoiceDetail
             {
                 InvoiceId = obj.InvoiceId,
-                No = detail.No,
+                No = idx + 1,
                 Name = detail.Name,
                 ExpenseAmount = detail.ExpenseAmount,
-                IngredientId = detail.IngredientId ?? Guid.NewGuid(),
+                IngredientId = detail.IngredientId,
                 Quantity = detail.Quantity
-            }).ToList()
+            }).ToList() ?? []
         };
     }
 
@@ -32,12 +32,14 @@ public class InvoiceDTOMapper : IDTOMapper<Invoice, InvoiceDTO>
             ExpenseAmount = obj.ExpenseAmount,
             InvoiceDescription = obj.InvoiceDescription,
             Timestamp = obj.Timestamp,
-            InvoiceDetail = obj.InvoiceDetail?.Select(detail => new InvoiceDetailDTO
+            InvoiceDetail = obj.InvoiceDetail.Select(detail => new InvoiceDetailDTO
             {
                 No = detail.No,
                 Name = detail.Name,
                 ExpenseAmount = detail.ExpenseAmount,
                 IngredientId = detail.IngredientId,
+                Ingredient = detail.Ingredient != null ?
+                    new IngredientDTOMapper().ConvertTo(detail.Ingredient) : null,
                 Quantity = detail.Quantity
             }).ToList()
         };
@@ -46,35 +48,42 @@ public class InvoiceDTOMapper : IDTOMapper<Invoice, InvoiceDTO>
     public void CopyFrom(Invoice from, InvoiceDTO to)
     {
         from.InvoiceId = to.InvoiceId;
-        from.ExpenseAmount = to.ExpenseAmount ?? 0f;
-        from.InvoiceDescription = to.InvoiceDescription ?? "";
-        from.Timestamp = to.Timestamp ?? new DateTime();
-        from.InvoiceDetail = to.InvoiceDetail?.Select(detail => new InvoiceDetail
-        {
-            InvoiceId = to.InvoiceId,
-            No = detail.No,
-            Name = detail.Name,
-            ExpenseAmount = detail.ExpenseAmount,
-            IngredientId = detail.IngredientId ?? Guid.NewGuid(),
-            Quantity = detail.Quantity
-        }).ToList();
-    }
-
-    public void CopyTo(Invoice to, InvoiceDTO from)
-    {
-        to.InvoiceId = from.InvoiceId;
-        to.ExpenseAmount = from.ExpenseAmount ?? 0f;
-        to.InvoiceDescription = from.InvoiceDescription ?? "";
-        to.Timestamp = from.Timestamp ?? new DateTime();
+        if (to.ExpenseAmount != null)
+            from.ExpenseAmount = (float)to.ExpenseAmount;
+        if (to.InvoiceDescription != null)
+            from.InvoiceDescription = to.InvoiceDescription;
+        if (to.Timestamp != null)
+            from.Timestamp = (DateTime)to.Timestamp;
         if (to.InvoiceDetail != null)
         {
-            to.InvoiceDetail = from.InvoiceDetail?.Select(detail => new InvoiceDetail
+            from.InvoiceDetail = to.InvoiceDetail.Select((detail, idx) => new InvoiceDetail
             {
-                InvoiceId = from.InvoiceId,
-                No = detail.No,
+                InvoiceId = to.InvoiceId,
+                No = idx + 1,
                 Name = detail.Name,
                 ExpenseAmount = detail.ExpenseAmount,
                 IngredientId = detail.IngredientId ?? Guid.NewGuid(),
+                Quantity = detail.Quantity
+            }).ToList();
+        }
+    }
+
+    public void CopyTo(Invoice from, InvoiceDTO to)
+    {
+        to.InvoiceId = from.InvoiceId;
+        to.ExpenseAmount = from.ExpenseAmount;
+        to.InvoiceDescription = from.InvoiceDescription;
+        to.Timestamp = from.Timestamp;
+        if (to.InvoiceDetail != null)
+        {
+            to.InvoiceDetail = from.InvoiceDetail.Select(detail => new InvoiceDetailDTO()
+            {
+                No = detail.No,
+                Name = detail.Name,
+                ExpenseAmount = detail.ExpenseAmount,
+                IngredientId = detail.IngredientId,
+                Ingredient = detail.Ingredient != null ?
+                    new IngredientDTOMapper().ConvertTo(detail.Ingredient) : null,
                 Quantity = detail.Quantity
             }).ToList();
         }

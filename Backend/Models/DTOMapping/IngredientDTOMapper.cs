@@ -21,8 +21,8 @@ public class IngredientDTOMapper : IDTOMapper<Ingredient, IngredientDTO>
         return new IngredientDTO()
         {
             IngredientId = obj.IngredientId,
-            Name = obj.Name ?? "",
-            Unit = obj.Unit ?? "Kg",
+            Name = obj.Name,
+            Unit = obj.Unit,
             Quantity = obj.Quantity,
             WarningThreshold = obj.WarningThreshold,
         };
@@ -31,17 +31,21 @@ public class IngredientDTOMapper : IDTOMapper<Ingredient, IngredientDTO>
     public void CopyFrom(Ingredient from, IngredientDTO to)
     {
         from.IngredientId = to.IngredientId;
-        from.Name = to.Name ?? "";
-        from.Unit = to.Unit ?? "Kg";
-        from.Quantity = to.Quantity ?? 0f;
-        from.WarningThreshold = to.WarningThreshold ?? 0f;
+        if (to.Name != null)
+            from.Name = to.Name;
+        if (to.Unit != null)
+            from.Unit = to.Unit;
+        if (to.Quantity != null)
+            from.Quantity = (float)to.Quantity;
+        if (to.WarningThreshold != null)
+            from.WarningThreshold = (float)to.WarningThreshold;
     }
 
     public void CopyTo(Ingredient from, IngredientDTO to)
     {
         to.IngredientId = from.IngredientId;
-        to.Name = from.Name ?? "";
-        to.Unit = from.Unit ?? "Kg";
+        to.Name = from.Name;
+        to.Unit = from.Unit;
         to.Quantity = from.Quantity;
         to.WarningThreshold = from.WarningThreshold;
     }

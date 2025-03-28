@@ -14,7 +14,7 @@ public class Product
     public string? ImageUrl { get; set; }
     public int EstimatedPrepTime { get; set; }
     public ICollection<Product_Ingredient> ProductIngredients { get; set; } = new List<Product_Ingredient>();
-    public ICollection<Product_Device>? ProductDevices { get; set; }
+    public ICollection<Product_Device> ProductDevices { get; set; } = new List<Product_Device>();
 }
 
 [PrimaryKey(nameof(ProductId), nameof(DeviceId))]

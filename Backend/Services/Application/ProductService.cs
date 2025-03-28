@@ -31,10 +31,12 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
         if (offset < 0)
             offset = 0;
         if (limit <= 0)
-            return await AppDbContext.Products.AsNoTracking()
+            return await AppDbContext.Products
+                .AsNoTracking()
                 .Include(p => p.ProductIngredients)
                 .ThenInclude(pi => pi.Ingredient)
                 .Include(p => p.ProductDevices)
+                .ThenInclude(pd => pd.Device)
                 .Select(p => new ProductDTOMapper().ConvertTo(p))
                 .ToListAsync();
 
@@ -43,6 +45,7 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             .Include(p => p.ProductIngredients)
             .ThenInclude(pi => pi.Ingredient)
             .Include(p => p.ProductDevices)
+            .ThenInclude(pd => pd.Device)
             .Select(p => new ProductDTOMapper().ConvertTo(p))
             .Skip(offset)
             .Take(limit)
@@ -56,6 +59,7 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             .Include(p => p.ProductIngredients)
             .ThenInclude(pi => pi.Ingredient)
             .Include(p => p.ProductDevices)
+            .ThenInclude(pd => pd.Device)
             .Select(p => new ProductDTOMapper().ConvertTo(p))
             .AsNoTracking()
             .FirstOrDefaultAsync();

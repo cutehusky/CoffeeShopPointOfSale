@@ -13,11 +13,24 @@ public class ProductDTO
     public string? ImageUrl { get; set; }
     public int? EstimatedPrepTime { get; set; }
     /// <summary>
+    /// Used to set
     /// key: IngredientId, value: quantity
     /// </summary>
     public ICollection<Tuple<Guid, float>>? ProductIngredients { get; set; }
+    
     /// <summary>
-    /// device id
+    /// Used to get
+    /// key: Ingredient object, value: quantity
+    /// </summary>
+    public ICollection<Tuple<IngredientDTO, float>>? ProductIngredientInstances { get; set; }
+
+    /// <summary>
+    /// device id (used to set)
     /// </summary>
     public ICollection<Guid>? ProductDevices { get; set; }
+    
+    /// <summary>
+    /// device object
+    /// </summary>
+    public ICollection<DeviceDTO>? ProductDeviceInstances { get; set; }
 }

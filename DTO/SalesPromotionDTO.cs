@@ -15,7 +15,14 @@ public class SalesPromotionDTO
     public float? MinOrderAmount { get; set; }
     public DateTime? ValidUntil { get; set; }
     /// <summary>
+    /// Used to set list of item
     /// key: product id, value: count
     /// </summary>
     public ICollection<Tuple<Guid, int>>? ProductRequired { get; set; }
+    
+    /// <summary>
+    /// Used to get product object list
+    /// Key: Product object, value: count
+    /// </summary>
+    public ICollection<Tuple<ProductDTO, int>>? ProductRequiredInstance { get; set; }
 }

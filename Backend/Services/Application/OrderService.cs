@@ -1,5 +1,4 @@
-﻿using Backend.Models;
-using Backend.Models.DTOMapping;
+﻿using Backend.Models.DTOMapping;
 using DTO;
 using Microsoft.EntityFrameworkCore;
 
@@ -32,10 +31,15 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
         if (offset < 0)
             offset = 0;
         if (limit <= 0)
-            return await AppDbContext.Orders.AsNoTracking().Include(order => order.OrderDetails).Select(order =>
+            return await AppDbContext.Orders.AsNoTracking()
+                .Include(order => order.OrderDetails)
+                .ThenInclude(detail => detail.Product)
+                .Select(order =>
                 new OrderDTOMapper().ConvertTo(order)).ToListAsync();
 
-        return await AppDbContext.Orders.AsNoTracking().Include(order => order.OrderDetails)
+        return await AppDbContext.Orders.AsNoTracking()
+            .Include(order => order.OrderDetails)
+            .ThenInclude(detail => detail.Product)
             .Select(order => new OrderDTOMapper().ConvertTo(order))
             .Skip(offset)
             .Take(limit)
@@ -46,6 +50,8 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
     {
         return await AppDbContext.Orders
             .Where(order => order.OrderId == id)
+            .Include(order => order.OrderDetails)
+            .ThenInclude(detail => detail.Product)
             .Select(order => new OrderDTOMapper().ConvertTo(order))
             .AsNoTracking()
             .FirstOrDefaultAsync();

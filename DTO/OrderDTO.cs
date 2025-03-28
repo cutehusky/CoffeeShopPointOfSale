@@ -26,5 +26,11 @@ public class OrderDetailDTO
 {
     public int Quantity { get; set; }
     public float Price { get; set; }
+    
+    /// <summary>
+    /// Used to set
+    /// </summary>
     public Guid ProductId { get; set; }
+    
+    public ProductDTO? Product { get; set; }
 }
