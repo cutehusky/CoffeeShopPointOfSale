@@ -75,12 +75,8 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
         to.DiscountAmount = from.DiscountAmount;
         to.MinOrderAmount = from.MinOrderAmount;
         to.ValidUntil = from.ValidUntil;
-
-        if (from.ProductRequired != null)
-        {
-            to.ProductRequired = from.ProductRequired.Select(p => 
-                new Tuple<Guid, int>(p.ProductId, p.Quantity)).ToList();
-        }
+        to.ProductRequired = from.ProductRequired?.Select(p => 
+                        new Tuple<Guid, int>(p.ProductId, p.Quantity)).ToList();
     }
 
     public void CopyFrom(SalesPromotion from, SalesPromotionDTO to)

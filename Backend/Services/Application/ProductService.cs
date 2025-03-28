@@ -1,5 +1,4 @@
-﻿using Backend.Models;
-using Backend.Models.DTOMapping;
+﻿using Backend.Models.DTOMapping;
 using DTO;
 using Microsoft.EntityFrameworkCore;
 
@@ -39,7 +38,8 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
                 .Select(p => new ProductDTOMapper().ConvertTo(p))
                 .ToListAsync();
 
-        return await AppDbContext.Products.AsNoTracking()
+        return await AppDbContext.Products
+            .AsNoTracking()
             .Include(p => p.ProductIngredients)
             .ThenInclude(pi => pi.Ingredient)
             .Include(p => p.ProductDevices)

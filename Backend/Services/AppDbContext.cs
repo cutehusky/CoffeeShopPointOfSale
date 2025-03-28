@@ -17,10 +17,10 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Product>()
-            .HasMany(p => p.ProductDevices)
+        modelBuilder.Entity<Product_Device>()
+            .HasOne(pd => pd.Device)
             .WithMany()
-            .UsingEntity(j => j.ToTable("Product_Device"));
+            .HasForeignKey(pd => pd.DeviceId);
         
         modelBuilder.Entity<Product_Ingredient>()
             .HasOne(pi => pi.Ingredient)
@@ -28,9 +28,9 @@ public class AppDbContext : DbContext
             .HasForeignKey(pi => pi.IngredientId);
         
         modelBuilder.Entity<SalesPromotion_Product>()
-            .HasOne(pi => pi.Product)
+            .HasOne(sp => sp.Product)
             .WithMany()
-            .HasForeignKey(pi => pi.ProductId);
+            .HasForeignKey(sp => sp.ProductId);
         
         base.OnModelCreating(modelBuilder);
     }

@@ -27,6 +27,5 @@ public class SalesPromotion_Product
     public Guid PromoId { get; set; }
     public Guid ProductId { get; set; }
     public int Quantity { get; set; }
-    public SalesPromotion? SalesPromotion { get; set; }
     public Product? Product { get; set; }
 }

@@ -1,0 +1,66 @@
+﻿POST http://localhost:5057/api/Product/DeleteById
+Content-Type: application/json
+
+{
+  "id": "3ff5ba2f-6455-45e3-9c3e-9b30ef2c149b"
+}
+
+###
+POST http://localhost:5057/api/Product/Update
+Content-Type: application/json
+
+
+{
+  "ProductId": "6afd7d94-2afb-4a2c-8216-5f80bea76ed7",
+  "ProductIngredients": [
+    {
+      "Item1": "85b70c30-a83b-46df-91c8-6cfbe747855f",
+      "Item2": 10.0
+    },
+    {
+      "Item1": "6744fa5a-ec03-4bc2-9a9e-574b2804b773",
+      "Item2": 5.0
+    }
+  ],
+  "ProductDevices": [
+    "d286b2b4-308f-462b-b7cc-8f70ea35a357",
+    "822d7ac1-e6d8-4d02-993b-71ebf1d331e0"
+  ]
+}
+
+###
+POST http://localhost:5057/api/Product/Add
+Content-Type: application/json
+
+{
+  "Category": "Coffee",
+  "Name": "Espresso",
+  "Price": 2.99,
+  "Description": "A strong black coffee made by forcing steam through ground coffee beans.",
+  "ImageUrl": "https://example.com/espresso.jpg",
+  "EstimatedPrepTime": 5,
+  "ProductIngredients": [
+    {
+      "Item1": "85b70c30-a83b-46df-91c8-6cfbe747855f",
+      "Item2": 10.0
+    },
+    {
+      "Item1": "57804844-93d6-4e08-952f-aab0d415041f",
+      "Item2": 5.0
+    }
+  ],
+  "ProductDevices": [
+    "d286b2b4-308f-462b-b7cc-8f70ea35a357",
+    "9b3eb12a-02ff-4d2c-80a2-8cf3f1606cc2"
+  ]
+}
+
+###
+### 
+GET http://localhost:5057/api/Product/GetAll
+
+###
+
+GET http://localhost:5057/api/Product/GetById?id=4fc413ea-94f5-4333-a1f8-6e301637208c
+
+###

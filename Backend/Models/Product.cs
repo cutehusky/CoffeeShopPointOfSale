@@ -13,8 +13,17 @@ public class Product
     public string? Description { get; set; }
     public string? ImageUrl { get; set; }
     public int EstimatedPrepTime { get; set; }
-    public ICollection<Product_Ingredient>? ProductIngredients { get; set; }
-    public ICollection<Device>? ProductDevices { get; set; }
+    public ICollection<Product_Ingredient> ProductIngredients { get; set; } = new List<Product_Ingredient>();
+    public ICollection<Product_Device>? ProductDevices { get; set; }
+}
+
+[PrimaryKey(nameof(ProductId), nameof(DeviceId))]
+public class Product_Device
+{
+    public Guid ProductId { get; set; }
+    public Product? Product { get; set; }
+    public Guid DeviceId { get; set; }
+    public Device? Device { get; set; }
 }
 
 [PrimaryKey(nameof(ProductId), nameof(IngredientId))]

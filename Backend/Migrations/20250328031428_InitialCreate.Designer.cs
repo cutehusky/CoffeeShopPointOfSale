@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Backend.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250327014326_InitialCreate")]
+    [Migration("20250328031428_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -208,6 +208,21 @@ namespace Backend.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("Backend.Models.Product_Device", b =>
+                {
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("DeviceId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("ProductId", "DeviceId");
+
+                    b.HasIndex("DeviceId");
+
+                    b.ToTable("Product_Device");
+                });
+
             modelBuilder.Entity("Backend.Models.Product_Ingredient", b =>
                 {
                     b.Property<Guid>("ProductId")
@@ -295,21 +310,6 @@ namespace Backend.Migrations
                     b.ToTable("Vouchers");
                 });
 
-            modelBuilder.Entity("DeviceProduct", b =>
-                {
-                    b.Property<Guid>("ProductDevicesDeviceId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("ProductId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("ProductDevicesDeviceId", "ProductId");
-
-                    b.HasIndex("ProductId");
-
-                    b.ToTable("Product_Device", (string)null);
-                });
-
             modelBuilder.Entity("Backend.Models.InvoiceDetail", b =>
                 {
                     b.HasOne("Backend.Models.Ingredient", "Ingredient")
@@ -342,6 +342,25 @@ namespace Backend.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("Backend.Models.Product_Device", b =>
+                {
+                    b.HasOne("Backend.Models.Device", "Device")
+                        .WithMany()
+                        .HasForeignKey("DeviceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Backend.Models.Product", "Product")
+                        .WithMany("ProductDevices")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Device");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("Backend.Models.Product_Ingredient", b =>
                 {
                     b.HasOne("Backend.Models.Ingredient", "Ingredient")
@@ -369,30 +388,13 @@ namespace Backend.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Backend.Models.SalesPromotion", "SalesPromotion")
+                    b.HasOne("Backend.Models.SalesPromotion", null)
                         .WithMany("ProductRequired")
                         .HasForeignKey("PromoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Product");
-
-                    b.Navigation("SalesPromotion");
-                });
-
-            modelBuilder.Entity("DeviceProduct", b =>
-                {
-                    b.HasOne("Backend.Models.Device", null)
-                        .WithMany()
-                        .HasForeignKey("ProductDevicesDeviceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Backend.Models.Product", null)
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("Backend.Models.Invoice", b =>
@@ -407,6 +409,8 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Backend.Models.Product", b =>
                 {
+                    b.Navigation("ProductDevices");
+
                     b.Navigation("ProductIngredients");
                 });
 

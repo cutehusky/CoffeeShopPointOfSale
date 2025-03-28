@@ -19,11 +19,8 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
             Description = product.Description,
             ImageUrl = product.ImageUrl,
             EstimatedPrepTime = product.EstimatedPrepTime,
-            ProductIngredients = (product.ProductIngredients?.Select(pi => new ProductIngredientDTO
-            {
-                IngredientId = pi.IngredientId,
-                Quantity = pi.Quantity
-            }).ToList()),
+            ProductIngredients = (product.ProductIngredients?.Select(pi => 
+                new Tuple<Guid, float>(pi.IngredientId, pi.Quantity)).ToList()),
             ProductDevices = product.ProductDevices?.Select(pd => pd.DeviceId).ToList()
         };
     }
@@ -41,11 +38,13 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
             EstimatedPrepTime = productDto.EstimatedPrepTime ?? 0,
             ProductIngredients = productDto.ProductIngredients?.Select(pi => new Product_Ingredient
             {
-                IngredientId = pi.IngredientId,
-                Quantity = pi.Quantity
-            }).ToList(),
-            ProductDevices = productDto.ProductDevices?.Select(deviceId => new Device
+                ProductId = productDto.ProductId,
+                IngredientId = pi.Item1,
+                Quantity = pi.Item2
+            }).ToList() ?? [],
+            ProductDevices = productDto.ProductDevices?.Select(deviceId => new Product_Device()
             {
+                ProductId = productDto.ProductId,
                 DeviceId = deviceId
             }).ToList()
         };
@@ -60,12 +59,8 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
         target.Description = source.Description;
         target.ImageUrl = source.ImageUrl;
         target.EstimatedPrepTime = source.EstimatedPrepTime;
-        target.ProductIngredients = (source.ProductIngredients?.Select(pi => new ProductIngredientDTO
-        {
-            IngredientId = pi.IngredientId,
-            Quantity = pi.Quantity
-        }).ToList());
-        target.ProductDevices = source.ProductDevices?.Select(pd => pd.DeviceId).ToList();
+        target.ProductIngredients = (source.ProductIngredients?.Select(pi => 
+            new Tuple<Guid, float>(pi.IngredientId, pi.Quantity)).ToList());
         target.ProductDevices = source.ProductDevices?.Select(pd => pd.DeviceId).ToList();
     }
 
@@ -88,10 +83,19 @@ public class ProductDTOMapper : IDTOMapper<Product, ProductDTO>
         {
             source.ProductIngredients = target.ProductIngredients.Select(pi => new Product_Ingredient
             {
-                IngredientId = pi.IngredientId,
-                Quantity = pi.Quantity
+                ProductId = source.ProductId,
+                IngredientId = pi.Item1,
+                Quantity = pi.Item2
             }).ToList();
         }
 
+        if (target.ProductDevices != null)
+        {
+            source.ProductDevices = target.ProductDevices?.Select(deviceId => new Product_Device()
+            {
+                ProductId = source.ProductId,
+                DeviceId = deviceId
+            }).ToList();
+        }
     }
 }
