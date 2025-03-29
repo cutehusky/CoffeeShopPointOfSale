@@ -61,6 +61,7 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
     {
         var target = await AppDbContext.Orders
             .Where(order => newValue.OrderId == order.OrderId)
+            .Include(order => order.OrderDetails)
             .FirstOrDefaultAsync();
 
         if (target == null)

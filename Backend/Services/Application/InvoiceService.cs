@@ -67,32 +67,6 @@ public class InvoiceService : EntityFrameworkService, IRepository<InvoiceDTO>
             return false;
 
         new InvoiceDTOMapper().CopyFrom(target, newValue);
-
-        if (target.InvoiceDetail == null)
-        {
-            target.InvoiceDetail = new List<InvoiceDetail>();
-        }
-        else
-        {
-            target.InvoiceDetail.Clear();
-        }
-
-        if (newValue.InvoiceDetail != null)
-        {
-            foreach (var detail in newValue.InvoiceDetail)
-            {
-                target.InvoiceDetail.Add(new InvoiceDetail
-                {
-                    InvoiceId = target.InvoiceId,
-                    No = detail.No,
-                    Name = detail.Name,
-                    ExpenseAmount = detail.ExpenseAmount,
-                    Quantity = detail.Quantity,
-                    IngredientId = detail.IngredientId
-                });
-            }
-        }
-
         var rowAffected = await AppDbContext.SaveChangesAsync();
         return rowAffected != 0;
     }
