@@ -44,9 +44,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.250228001" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Source\ViewModels\" />
+    <PackageReference Include="StrangeLoopGames.PropertyChanged.Fody" Version="3.4.2-slg.3" />
   </ItemGroup>
 
   <!--
@@ -69,14 +67,21 @@
     <PRIResource Remove="Source\View\**" />
   </ItemGroup>
   <ItemGroup>
+    <None Remove="Source\Views\Dashboard.xaml" />
     <None Remove="Source\Views\DashboardWindow.xaml" />
+    <None Remove="Source\Views\DeviceManagement.xaml" />
   </ItemGroup>
   <ItemGroup>
-    <Page Update="Source\Views\DashboardWindow.xaml">
+    <ProjectReference Include="..\DTO\DTO.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\Dashboard.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\DTO\DTO.csproj" />
+    <Page Update="Source\Views\DeviceManagement.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 </Project>

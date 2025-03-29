@@ -10,80 +10,131 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="50"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="50" />
+            <RowDefinition Height="2" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <!-- Header -->
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Padding="12" VerticalAlignment="Center">
-            <FontIcon x:Name="HeaderIcon" Glyph="&#xE700;" FontFamily="Segoe MDL2 Assets" Margin="0,0,8,0" FontSize="18"/>
-            <TextBlock x:Name="HeaderText" Text="Main Header" FontSize="18" FontWeight="Bold"/>
+
+        <Grid.Resources>
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF6D4C41" />
+            <SolidColorBrush x:Key="NavigationViewItemIconForeground" Color="Red" />
+            <SolidColorBrush x:Key="NavigationViewButtonForegroundPointerOver" Color="#FF6D4C41" />
+        </Grid.Resources>
+        <!--  Header  -->
+
+        <StackPanel
+            Grid.Row="0"
+            Width="300"
+            Padding="12"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Background="{StaticResource AppTitleBackgroundColor}"
+            Orientation="Horizontal">
+            <FontIcon
+                Margin="0,0,8,0"
+                FontSize="18"
+                Foreground="{StaticResource AppTitleForegroundColor}"
+                Glyph="{x:Bind HeaderViewModel.Glyph, Mode=OneWay}" />
+            <TextBlock
+                FontSize="18"
+                FontWeight="Bold"
+                Foreground="{StaticResource AppTitleForegroundColor}"
+                Text="{x:Bind HeaderViewModel.Text, Mode=OneWay}" />
         </StackPanel>
 
-        <NavigationView Grid.Row="1" x:Name="navigation" IsBackButtonVisible="Collapsed" ItemInvoked="navigation_ItemInvoked" SelectionChanged="navigation_SelectionChanged">
+        <Rectangle
+            Grid.Row="1"
+            Height="2"
+            Fill="{StaticResource AppTitleBackgroundColor}"
+            RadiusX="0"
+            RadiusY="0"
+            StrokeThickness="0" />
+
+        <NavigationView
+            x:Name="NavView"
+            Grid.Row="2"
+            IsBackButtonVisible="Collapsed"
+            ItemInvoked="Navigation_ItemInvoked"
+            SelectionChanged="Navigation_SelectionChanged">
             <NavigationView.MenuItems>
-                <!--Dashboard-->
-                <NavigationViewItem Content="Dashboard" IsExpanded="True">
+                <NavigationViewItem
+                    Content="Dashboard"
+                    IsSelected="True"
+                    Tag="Dashboard">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Home" />
+                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xE80F;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem Content="Bán Hàng" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xEADF;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Menu" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Bán hàng" Tag="ProductsPage" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--  Hoa Don  -->
+                <NavigationViewItem Content="Hóa đơn và Đơn hàng" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xEC5B;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Quản lý đơn hàng" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Quản lý hóa đơn" Tag="ProductsPage" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--  San pham  -->
+                <NavigationViewItem Content="Quản lý sản phẩm" Tag="Product">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xEC5B;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <!--  Thiet bi  -->
+                <NavigationViewItem Content="Thiết bị" Tag="DeviceManagement">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xEC7A;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <!--  Ton Kho  -->
+                <NavigationViewItem Content="Tồn kho" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xF133;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Thống kê nguyên liệu" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Quản lý nguyên liệu" Tag="ProductsPage" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--  Khuyen Mai  -->
+                <NavigationViewItem Content="Khuyến mãi" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xE728;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Chương trình khuyến mãi" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Voucher" Tag="ProductsPage" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--  Bao cao  -->
+                <NavigationViewItem Content="Báo cáo" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xE9F9;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
                         <NavigationViewItem Content="Báo cáo Doanh thu - Lợi nhuận" Tag="ProductsPage" />
                         <NavigationViewItem Content="Báo cáo sản phẩm" Tag="ProductsPage" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
-
-                <!--Hoa Don-->
-                <NavigationViewItem Content="Hóa đơn" IsExpanded="False">
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xEC5B;" />
-                    </NavigationViewItem.Icon>
-                    <NavigationViewItem.MenuItems>
-                        <NavigationViewItem Content="Quản lý đơn hàng" Tag="ProductsPage" />
-                        <NavigationViewItem Content="Quản lý chi tiêu và nhập hàng" Tag="ProductsPage" />
-                    </NavigationViewItem.MenuItems>
-                </NavigationViewItem>
-
-                <!--Ton Kho-->
-                <NavigationViewItem Content="Tồn kho" IsExpanded="False">
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xF133;" />
-                    </NavigationViewItem.Icon>
-                    <NavigationViewItem.MenuItems>
-                        <NavigationViewItem Content="Thống kê nguyên liệu trong tiệm" Tag="ProductsPage" />
-                    </NavigationViewItem.MenuItems>
-                </NavigationViewItem>
-
-                <!--Khuyen Mai-->
-                <NavigationViewItem Content="Khuyến mãi" IsExpanded="False">
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE728;" />
-                    </NavigationViewItem.Icon>
-                    <NavigationViewItem.MenuItems>
-                        <NavigationViewItem Content="Xem khuyến mãi" Tag="ProductsPage" />
-                    </NavigationViewItem.MenuItems>
-                </NavigationViewItem>
-
-                <!--Thiet bi-->
-                <NavigationViewItem Content="Thiết bị" IsExpanded="False">
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xEC7A;" />
-                    </NavigationViewItem.Icon>
-                    <NavigationViewItem.MenuItems>
-                        <NavigationViewItem Content="Xem thiết bị" Tag="ProductsPage" />
-                    </NavigationViewItem.MenuItems>
-                </NavigationViewItem>
-
-                <!--San pham-->
-                <NavigationViewItem Content="Sản phẩm" IsExpanded="False">
-                    <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xEC5B;" />
-                    </NavigationViewItem.Icon>
-                    <NavigationViewItem.MenuItems>
-                        <NavigationViewItem Content="Xem sản phẩm" Tag="ProductsPage" />
-                    </NavigationViewItem.MenuItems>
-                </NavigationViewItem>
             </NavigationView.MenuItems>
-            <Frame x:Name="container"/>
+            <Frame x:Name="Container" />
         </NavigationView>
     </Grid>
 </Window>
