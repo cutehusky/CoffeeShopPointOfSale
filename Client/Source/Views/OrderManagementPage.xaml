@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CoffeeShopPointOfSale.Views.OrderManagementPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:CoffeeShopPointOfSale.Views"
+    xmlns:vm="using:CoffeeShopPointOfSale.ViewModels" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{StaticResource AppBackgroundColor}">
+
+    <Page.Resources>
+        <DataTemplate x:Key="OrderListViewTemplate" x:DataType="vm:OrderViewModel">
+            <Grid Padding="5" ColumnDefinitions="*,*,*,*,*,*,*" HorizontalAlignment="Stretch">
+                <TextBlock Text="{x:Bind OrderId}" Grid.Column="0" HorizontalAlignment="Center" Padding="0,0,10,0" TextWrapping="Wrap"/>
+                <TextBlock Text="{x:Bind OrderCreatedAt}" Grid.Column="1" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                <TextBlock Text="{x:Bind OrderStatus}" Foreground="Gray" Grid.Column="2" HorizontalAlignment="Center"/>
+                <TextBlock Text="{x:Bind OrderPrice, Mode=OneWay}" Grid.Column="3" HorizontalAlignment="Center"/>
+                <Button Grid.Column="4" HorizontalAlignment="Center">
+                    <FontIcon Glyph="&#xE70F;" FontSize="16"/>
+                </Button>
+                <Button Grid.Column="5" HorizontalAlignment="Center">
+                    <FontIcon Glyph="&#xE74D;" FontSize="16"/>
+                </Button>
+                <Button Grid.Column="6" HorizontalAlignment="Center">
+                    <FontIcon Glyph="&#xE930;" FontSize="16"/>
+                </Button>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid Padding="10">
+        <!-- Table Header -->
+        <Grid RowDefinitions="Auto, Auto, *">
+            <Grid ColumnDefinitions="*,*" Padding="5" Grid.Row="0">
+                <!-- StackPanel to align elements to the right -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                    <ComboBox x:Name="OrderFilterComboBox" Width="150" PlaceholderText="Chọn trạng thái" SelectedIndex="0" SelectionChanged="OrderFilter_SelectionChanged">
+                        <ComboBoxItem Content="Pending" IsSelected="True"/>
+                        <ComboBoxItem Content="Processing"/>
+                        <ComboBoxItem Content="Confirmed"/>
+                        <ComboBoxItem Content="Completed"/>
+                        <ComboBoxItem Content="Canceled"/>
+                    </ComboBox>
+                    <Button BorderThickness="1" BorderBrush="{StaticResource AppTitleBackgroundColor}" Click="AddNewOrderButton_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <FontIcon Glyph="&#xF8AA;" FontSize="16" Foreground="{StaticResource AppTitleBackgroundColor}"/>
+                            <TextBlock Text="Thêm hóa đơn mới" Foreground="{StaticResource AppTitleBackgroundColor}"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*,*,*,*,*,*" Padding="5" Grid.Row="1">
+                <TextBlock Text="Mã hóa đơn" FontWeight="Bold" Grid.Column="0" HorizontalAlignment="Center"/>
+                <TextBlock Text="Trạng thái" FontWeight="Bold" Grid.Column="1" HorizontalAlignment="Center"/>
+                <TextBlock Text="Ngày lập hóa đơn" FontWeight="Bold" Grid.Column="2" HorizontalAlignment="Center"/>
+                <TextBlock Text="Giá (VNĐ)" FontWeight="Bold" Grid.Column="3" HorizontalAlignment="Center"/>
+                <TextBlock Text="Cập nhật" FontWeight="Bold" Grid.Column="4" HorizontalAlignment="Center"/>
+                <TextBlock Text="Hủy đơn" FontWeight="Bold" Grid.Column="5" HorizontalAlignment="Center"/>
+                <TextBlock Text="Hoàn thành" FontWeight="Bold" Grid.Column="6" HorizontalAlignment="Center"/>
+            </Grid>
+
+            <!-- ListView with Aligned Columns -->
+            <ListView
+                x:Name="ListViewOrders"
+                ItemsSource="{x:Bind Orders, Mode=OneWay}"
+                ItemTemplate="{StaticResource OrderListViewTemplate}"
+                BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                IsItemClickEnabled="True"
+                ItemClick="ListViewOrders_ItemClick"
+                Grid.Row="2"/>
+        </Grid>
+    </Grid>
+</Page>

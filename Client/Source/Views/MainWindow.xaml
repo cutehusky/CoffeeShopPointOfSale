@@ -77,13 +77,12 @@
                 </NavigationViewItem>
 
                 <!--  Hoa Don  -->
-                <NavigationViewItem Content="Hóa đơn và Đơn hàng" IsExpanded="False">
+                <NavigationViewItem Content="Hóa đơn và Đơn hàng" IsExpanded="False" Tag="OrderManagementPage">
                     <NavigationViewItem.Icon>
                         <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xEC5B;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
-                        <NavigationViewItem Content="Quản lý đơn hàng" Tag="ProductsPage" />
-                        <NavigationViewItem Content="Quản lý hóa đơn" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Quản lý chi tiêu và nhập hàng" Tag="ImportExportOrderManagementPage" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
 

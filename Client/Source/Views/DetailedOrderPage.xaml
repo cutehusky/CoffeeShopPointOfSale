@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CoffeeShopPointOfSale.Views.DetailedOrderPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:CoffeeShopPointOfSale.Views"
+    xmlns:vm="using:CoffeeShopPointOfSale.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{StaticResource AppBackgroundColor}">
+
+    <Grid Padding="20">
+        <StackPanel>
+
+            <!-- Invoice Details -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="1.5*" />
+                    <ColumnDefinition Width="1.5*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Hóa đơn bán hàng" FontWeight="Bold" FontSize="16"/>
+                    <TextBlock Text="INV/2025/0001" FontSize="14" Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="0,0,40,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Ngày lập hóa đơn" HorizontalAlignment="Left" FontWeight="Bold" Grid.Row="0" Grid.Column="0"/>
+                        <TextBlock Text="01/ 01/ 2025, 10:10:10" HorizontalAlignment="Right" Grid.Row="0" Grid.Column="1"/>
+                        <TextBlock Text="Phương thức thanh toán" HorizontalAlignment="Left" FontWeight="Bold" Grid.Row="1" Grid.Column="0"/>
+                        <TextBlock Text="Tiền mặt" Grid.Row="1" HorizontalAlignment="Right" Grid.Column="1"/>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Khách hàng" HorizontalAlignment="Left" FontWeight="Bold" Grid.Row="0" Grid.Column="0"/>
+                        <TextBlock Text="Nguyễn Văn A" HorizontalAlignment="Right" Grid.Row="0" Grid.Column="1"/>
+                        <TextBlock Text="Liên lạc" HorizontalAlignment="Left" FontWeight="Bold" Grid.Row="1" Grid.Column="0"/>
+                        <TextBlock Text="0123456789" HorizontalAlignment="Right" Grid.Row="1" Grid.Column="1"/>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+
+            <!-- Product List -->
+            <Button Content="Thêm sản phẩm mới" Margin="0,10,0,10" HorizontalAlignment="Right"/>
+
+            <ListView x:Name="ProductListView" ItemsSource="{x:Bind Products}"  Margin="0" Padding="0">
+                <ListView.Header>
+                    <Grid ColumnDefinitions="*,*,*,*,*,*,*" HorizontalAlignment="Stretch" Margin="15,0,15,0">
+                        <TextBlock Text="Sản phẩm" Grid.Column="0" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center"/>
+                        <TextBlock Text="Số lượng" Grid.Column="1" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center"/>
+                        <TextBlock Text="Giá (VND)" Grid.Column="2" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center"/>
+                        <TextBlock Text="Thuế" Grid.Column="3" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center"/>
+                        <TextBlock Text="Tổng tiền" Grid.Column="4" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center"/>
+                        <TextBlock Text="Sửa" Grid.Column="5" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center"/>
+                        <TextBlock Text="Xóa" Grid.Column="6" FontWeight="Bold" HorizontalAlignment="Center" TextAlignment="Center"/>
+                    </Grid>
+                </ListView.Header>
+
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ProductViewModel">
+                        <Grid ColumnDefinitions="*,*,*,*,*,*,*" HorizontalAlignment="Stretch">
+                            <TextBlock Text="{x:Bind Name}" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                            <TextBlock Text="{x:Bind Quantity}" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                            <TextBlock Text="{x:Bind Price}" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                            <TextBlock Text="10%" Grid.Column="3" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                            <TextBlock Text="{x:Bind TotalPrice}" Grid.Column="4" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                            <Button Grid.Column="5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <FontIcon Glyph="&#xE70F;" FontSize="16"/>
+                            </Button>
+                            <Button Grid.Column="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <FontIcon Glyph="&#xE74D;" FontSize="16"/>
+                            </Button>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <!-- Invoice Summary -->
+            <Grid Padding="0,10,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0" Margin="0,0,0,10">
+                    <Button Content="Áp dụng mã khuyến mãi" Foreground="{StaticResource TableHeaderBackground}"/>
+                    <Button Content="Ra đơn" Foreground="{StaticResource TableHeaderBackground}" Margin="10,0,0,0"/>
+                </StackPanel>
+
+                <TextBlock Text="Mã khuyến mãi hiện tại:" Grid.Row="1" Grid.Column="0" Margin="0,0,0,10"/>
+                <TextBlock Text="#1234" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10"/>
+                <TextBlock Text="Số tiền trước thuế (VND) " Grid.Row="1" Grid.Column="2" Margin="0,0,0,10"/>
+                <TextBlock Text="62.000" Grid.Row="1" Grid.Column="3" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Thiết bị pha chế yêu cầu" Grid.Row="2" Grid.Column="0" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <TextBlock Text="Coffee Mixture Machine" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <TextBlock Text="Thuế GTGT 10% (VND)" Grid.Row="2" Grid.Column="2" Margin="0,0,0,10"/>
+                <TextBlock Text="6.200" Grid.Row="2" Grid.Column="3" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Thời gian hoàn thành" Grid.Row="3" Grid.Column="0" Margin="0,0,0,10"/>
+                <TextBlock Text="None" Grid.Row="3" Grid.Column="1" Margin="0,0,0,10"/>
+                <TextBlock Text="Khuyến mãi (VND)" Grid.Row="3" Grid.Column="2" Margin="0,0,0,10"/>
+                <TextBlock Text="-200" Grid.Row="3" Grid.Column="3" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Trạng thái hóa đơn" FontWeight="Bold" Grid.Row="4" Grid.Column="0" Margin="0,0,0,10"/> 
+                <TextBlock Text="Pending" FontWeight="Bold" Grid.Row="4" Grid.Column="1" Margin="0,0,0,10"/> 
+                <TextBlock Text="Tổng hóa đơn (VND)" FontWeight="Bold" Grid.Row="4" Grid.Column="2" Margin="0,0,0,10"/>
+                <TextBlock Text="68.000" FontWeight="Bold" Grid.Row="4" Grid.Column="3" Margin="0,0,0,10"/>
+            </Grid>
+
+        </StackPanel>
+    </Grid>
+</Page>
