@@ -15,11 +15,6 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid.Resources>
-            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF6D4C41" />
-            <SolidColorBrush x:Key="NavigationViewItemIconForeground" Color="Red" />
-            <SolidColorBrush x:Key="NavigationViewButtonForegroundPointerOver" Color="#FF6D4C41" />
-        </Grid.Resources>
         <!--  Header  -->
 
         <StackPanel
@@ -28,24 +23,24 @@
             Padding="12"
             HorizontalAlignment="Left"
             VerticalAlignment="Center"
-            Background="{StaticResource AppTitleBackgroundColor}"
+            Background="{StaticResource Brown200}"
             Orientation="Horizontal">
             <FontIcon
                 Margin="0,0,8,0"
                 FontSize="18"
-                Foreground="{StaticResource AppTitleForegroundColor}"
+                Foreground="{StaticResource White}"
                 Glyph="{x:Bind HeaderViewModel.Glyph, Mode=OneWay}" />
             <TextBlock
                 FontSize="18"
                 FontWeight="Bold"
-                Foreground="{StaticResource AppTitleForegroundColor}"
+                Foreground="{StaticResource White}"
                 Text="{x:Bind HeaderViewModel.Text, Mode=OneWay}" />
         </StackPanel>
 
         <Rectangle
             Grid.Row="1"
             Height="2"
-            Fill="{StaticResource AppTitleBackgroundColor}"
+            Fill="{StaticResource Brown200}"
             RadiusX="0"
             RadiusY="0"
             StrokeThickness="0" />
@@ -62,13 +57,13 @@
                     IsSelected="True"
                     Tag="Dashboard">
                     <NavigationViewItem.Icon>
-                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xE80F;" />
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xE80F;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
                 <NavigationViewItem Content="Bán Hàng" IsExpanded="False">
                     <NavigationViewItem.Icon>
-                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xEADF;" />
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEADF;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
                         <NavigationViewItem Content="Menu" Tag="ProductsPage" />
@@ -79,7 +74,7 @@
                 <!--  Hoa Don  -->
                 <NavigationViewItem Content="Hóa đơn và Đơn hàng" IsExpanded="False" Tag="OrderManagementPage">
                     <NavigationViewItem.Icon>
-                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xEC5B;" />
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEC5B;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
                         <NavigationViewItem Content="Quản lý chi tiêu và nhập hàng" Tag="ImportExportOrderManagementPage" />
@@ -89,21 +84,21 @@
                 <!--  San pham  -->
                 <NavigationViewItem Content="Quản lý sản phẩm" Tag="Product">
                     <NavigationViewItem.Icon>
-                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xEC5B;" />
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEC5B;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
                 <!--  Thiet bi  -->
                 <NavigationViewItem Content="Thiết bị" Tag="DeviceManagement">
                     <NavigationViewItem.Icon>
-                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xEC7A;" />
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEC7A;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
                 <!--  Ton Kho  -->
                 <NavigationViewItem Content="Tồn kho" IsExpanded="False">
                     <NavigationViewItem.Icon>
-                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xF133;" />
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xF133;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
                         <NavigationViewItem Content="Thống kê nguyên liệu" Tag="ProductsPage" />
@@ -114,7 +109,7 @@
                 <!--  Khuyen Mai  -->
                 <NavigationViewItem Content="Khuyến mãi" IsExpanded="False">
                     <NavigationViewItem.Icon>
-                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xE728;" />
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xE728;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
                         <NavigationViewItem Content="Chương trình khuyến mãi" Tag="ProductsPage" />
@@ -125,7 +120,7 @@
                 <!--  Bao cao  -->
                 <NavigationViewItem Content="Báo cáo" IsExpanded="False">
                     <NavigationViewItem.Icon>
-                        <FontIcon Foreground="{StaticResource AppTitleBackgroundColor}" Glyph="&#xE9F9;" />
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xE9F9;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
                         <NavigationViewItem Content="Báo cáo Doanh thu - Lợi nhuận" Tag="ProductsPage" />

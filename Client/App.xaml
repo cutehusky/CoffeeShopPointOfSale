@@ -11,10 +11,65 @@
                 <!--  Other merged dictionaries here  -->
             </ResourceDictionary.MergedDictionaries>
             <!--  Other app resources here  -->
-            <Color x:Key="AppTitleBackgroundColor">#C6A989</Color>
-            <Color x:Key="TableHeaderBackground">#6D4C41</Color>
-            <Color x:Key="AppTitleForegroundColor">#FFFF</Color>
-            <Color x:Key="AppBackgroundColor">#FAF9F6</Color>
+            <Color x:Key="Brown200">#C6A989</Color>
+            <Color x:Key="Brown300">#a78863</Color>
+            <Color x:Key="Brown400">#906f46</Color>
+            <Color x:Key="Brown500">#78562a</Color>
+            <Color x:Key="Brown700">#5f401b</Color>
+
+            <Color x:Key="White">#FFFFFF</Color>
+
+
+            <Color x:Key="ToggleSwitchFillOn">#78562a</Color>
+            <Color x:Key="ToggleSwitchFillOnPointerOver">#78562a</Color>
+            <Color x:Key="ToggleSwitchFillOnPressed">#5f401b</Color>
+            <Color x:Key="ToggleSwitchStrokeOn">#5f401b</Color>
+
+
+            <Style TargetType="TextBox">
+                <Setter Property="Background" Value="{StaticResource Brown200}" />
+                <Setter Property="Foreground" Value="{StaticResource White}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Brown500}" />
+                <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource TextBoxFocusVisualPrimaryBrush}" />
+                <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource TextBoxFocusVisualPrimaryBrush}" />
+            </Style>
+
+            <Style TargetType="ContentDialog">
+                <Setter Property="Background" Value="{StaticResource Brown200}" />
+                <Setter Property="Foreground" Value="{StaticResource White}" />
+            </Style>
+
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="NavigationViewButtonForegroundPointerOver" Color="{StaticResource Brown300}" />
+            <SolidColorBrush x:Key="NavigationViewItemForeground" Color="{StaticResource Brown200}" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelectedPressed" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundPressed" Color="{StaticResource Brown400}" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundPointerOver" Color="{StaticResource Brown300}" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelectedPointerOver" Color="{StaticResource Brown500}" />
+
+            <Style TargetType="ListViewItem">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListViewItem">
+                            <ListViewItemPresenter
+                                SelectionIndicatorBrush="{StaticResource ListViewItemSelectionIndicator}"
+                                SelectionIndicatorMode="Inline"
+                                SelectionIndicatorPointerOverBrush="{StaticResource ListViewItemSelectionIndicatorPointerOver}"
+                                SelectionIndicatorPressedBrush="{StaticResource ListViewSelectionIndicatorPressed}" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="{StaticResource Brown500}" />
+
+            <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
+            <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
+
+            <SolidColorBrush x:Key="ListViewItemSelectionIndicator" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOver" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="ListViewSelectionIndicatorPressed" Color="{StaticResource Brown200}" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
