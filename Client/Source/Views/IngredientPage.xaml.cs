@@ -71,6 +71,10 @@ namespace CoffeeShopPointOfSale.Views
                     {
                         Ingredients.Add(dialog.Ingredient);
                     }
+                    else
+                    {
+                        // TODO: Show error
+                    }
                 }
                 else
                 {
@@ -82,6 +86,10 @@ namespace CoffeeShopPointOfSale.Views
                             Ingredients.RemoveAt(index);
                             Ingredients.Insert(index, dialog.Ingredient);
                         }
+                    }
+                    else
+                    {
+                        // TODO: Show error
                     }
                 }
             }
@@ -137,6 +145,10 @@ namespace CoffeeShopPointOfSale.Views
                 if (await _ingredientService.DeleteById(selectedIngredient.IngredientId))
                 {
                     Ingredients.Remove(selectedIngredient);
+                }
+                else
+                {
+                    // TODO: Show error
                 }
             }
 
