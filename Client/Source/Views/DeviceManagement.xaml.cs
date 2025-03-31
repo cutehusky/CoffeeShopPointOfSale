@@ -6,6 +6,7 @@ using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using CoffeeShopPointOfSale.ViewModels;
 using System.Threading.Tasks;
+using CommunityToolkit.WinUI.UI.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Navigation;
 
@@ -104,9 +105,9 @@ namespace CoffeeShopPointOfSale.Views
         }
         
         
-        private void Selector_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void DevicesListView_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (sender is ListView listView)
+            if (sender is DataGrid listView)
             {
                 var selectedItem = listView.SelectedItem;
                 if (selectedItem != null)
