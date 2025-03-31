@@ -11,53 +11,86 @@
   >
 
     <Grid Padding="20">
-        <StackPanel>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.Resources>
+            <Style x:Key="DataGridCellStyle" TargetType="controls:DataGridCell">
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="CenteredHeaderStyle" TargetType="ContentControl">
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+
+        </Grid.Resources>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0"  >
             <TextBlock Text="Tồn kho - Quản lý nguyên liệu" FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
-            <controls:DataGrid x:Name="IngredientDataGrid"
+            <Button Content="Thêm nguyên liệu" Click="AddButton_Click" Margin="10,0,0,0"/>
+        </StackPanel>
+        <controls:DataGrid 
+                   Grid.Row="1"
+                   x:Name="IngredientDataGrid"
                    AutoGenerateColumns="False"
                    HeadersVisibility="Column"
-                   Height="300">
-                <controls:DataGrid.Columns>
-                    <controls:DataGridTextColumn Header="Nguyên liệu" Binding="{Binding Name}" Width="*" />
+                   VerticalAlignment="Stretch"
+                   GridLinesVisibility="All"
+                   ColumnHeaderStyle="{StaticResource CenteredHeaderStyle}"
+                   CellStyle="{StaticResource DataGridCellStyle}"
+                   HorizontalAlignment="Stretch">
 
-                    <controls:DataGridTemplateColumn Header="Số lượng còn lại">
-                        <controls:DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Converter={StaticResource QuantityUnitConverter}}" />
-                            </DataTemplate>
-                        </controls:DataGridTemplateColumn.CellTemplate>
-                    </controls:DataGridTemplateColumn>
+            <controls:DataGrid.Columns>
+                <controls:DataGridTemplateColumn Header="Nguyên liệu" Width="*">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
 
-                    <controls:DataGridTemplateColumn Header="Trạng thái">
-                        <controls:DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding State}" Foreground="{Binding State, Converter={StaticResource StateColorConverter}}"/>
-                            </DataTemplate>
-                        </controls:DataGridTemplateColumn.CellTemplate>
-                    </controls:DataGridTemplateColumn>
+                <controls:DataGridTemplateColumn Header="Số lượng còn lại">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource QuantityUnitConverter}}" />
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
 
-                    <controls:DataGridTemplateColumn Header="Cập nhật">
-                        <controls:DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <Button Width="40" Height="30" Click="UpdateButton_Click">
-                                    <FontIcon Glyph="&#xE104;" FontSize="14"/>
-                                </Button>
-                            </DataTemplate>
-                        </controls:DataGridTemplateColumn.CellTemplate>
-                    </controls:DataGridTemplateColumn>
+                <controls:DataGridTemplateColumn Header="Trạng thái">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding State}" Foreground="{Binding State, Converter={StaticResource StateColorConverter}}"/>
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
 
-                    <controls:DataGridTemplateColumn Header="Xóa">
-                        <controls:DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <Button Width="40" Height="30" Click="DeleteButton_Click">
-                                    <FontIcon Glyph="&#xE107;" FontSize="14"/>
-                                </Button>
-                            </DataTemplate>
-                        </controls:DataGridTemplateColumn.CellTemplate>
-                    </controls:DataGridTemplateColumn>
-                </controls:DataGrid.Columns>
-            </controls:DataGrid>
+                <controls:DataGridTemplateColumn Header="Cập nhật">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Width="40" Height="30" Click="UpdateButton_Click" DataContext="{Binding}">
+                                <FontIcon Glyph="&#xE104;" FontSize="14"/>
+                            </Button>
 
-        </StackPanel>
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+
+                <controls:DataGridTemplateColumn Header="Xóa">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Width="40" Height="30" Click="DeleteButton_Click" DataContext="{Binding}">
+                                <FontIcon Glyph="&#xE107;" FontSize="14"/>
+                            </Button>
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+            </controls:DataGrid.Columns>
+        </controls:DataGrid>
     </Grid>
 </Page>

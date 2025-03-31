@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="CoffeeShopPointOfSale.Source.Views.Components.IngredientDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="{Binding DialogTitle, Mode=OneWay}"
+    PrimaryButtonText="Lưu"
+    SecondaryButtonText="Hủy"
+    DefaultButton="Primary"
+    PrimaryButtonClick="ContentDialog_PrimaryButtonClick"
+>
+    <StackPanel Spacing="10">
+        <TextBox Header="Tên nguyên liệu" Text="{Binding Ingredient.Name, Mode=TwoWay}" />
+
+        <ComboBox Header="Đơn vị"
+                  ItemsSource="{Binding AvailableUnits}"
+                  SelectedItem="{Binding Ingredient.Unit, Mode=TwoWay}"
+                  PlaceholderText="Chọn đơn vị"/>
+
+        <NumberBox Header="Số lượng"
+           Value="{Binding Ingredient.Quantity, Mode=TwoWay}"
+           SpinButtonPlacementMode="Inline"
+           Minimum="0"
+           PlaceholderText="Nhập số lượng"
+           ValueChanged="QuantityBox_ValueChanged"/>
+
+        <NumberBox Header="Ngưỡng cảnh báo"
+           Value="{Binding Ingredient.WarningThreshold, Mode=TwoWay}"
+           SpinButtonPlacementMode="Inline"
+           Minimum="0"
+           PlaceholderText="Nhập ngưỡng cảnh báo"
+           ValueChanged="WarningThresholdBox_ValueChanged"/>
+
+    </StackPanel>
+
+</ContentDialog>

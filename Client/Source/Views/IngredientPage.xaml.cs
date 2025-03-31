@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -12,44 +13,115 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
-using System.Collections.ObjectModel;
 using DTO;
+using CoffeeShopPointOfSale.Source.Views.Components;
+using CoffeeShopPointOfSale.Services.Interfaces;
+using CoffeeShopPointOfSale.Services.RestServices;
+using System.Net.Http;
+using CoffeeShopPointOfSale.Services;
+using System.Reflection;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+// To learn more about WinUI, see: http://aka.ms/winui-project-info.
 
 namespace CoffeeShopPointOfSale.Views
 {
     /// <summary>
-    /// An empty window that can be used on its own or navigated to within a Frame.
+    /// Page for managing ingredients.
     /// </summary>
     public sealed partial class IngredientPage : Page
     {
-        public ObservableCollection<IngredientDTO> Ingredients { get; set; }
+        public ObservableCollection<IngredientDTO> Ingredients { get; set; } = new();
 
+        private readonly IIngredientService _ingredientService;
 
         public IngredientPage()
         {
             this.InitializeComponent();
-            Ingredients = new ObservableCollection<IngredientDTO>
+
+            // Get service provider from App.xaml.cs
+            _ingredientService = ServicesProvider.GetService<IIngredientService>() ?? throw new NullReferenceException("IIngredientService is not registered.");
+
+            LoadIngredients();
+        }
+
+        private async void LoadIngredients()
         {
-            new IngredientDTO { Name = "Cà phê", Quantity = 20.52f, WarningThreshold = 20 , Unit = "ml" },
-            new IngredientDTO { Name = "Hoa Oải Hương", Quantity = 1.5f, WarningThreshold = 10, Unit = "g" },
-            new IngredientDTO { Name = "Bạch đậu khấu", Quantity = 0f, WarningThreshold = 5, Unit = "g" },
-        };
+            var ingredients = await _ingredientService.GetAll(0, 100);
+            Console.WriteLine(ingredients.Count);
+            Ingredients.Clear();
+            foreach (var ingredient in ingredients)
+            {
+                Ingredients.Add(ingredient);
+            }
             IngredientDataGrid.ItemsSource = Ingredients;
         }
 
+        private async void OpenIngredientDialog(IngredientDTO? ingredient = null)
+        {
+            var dialog = new IngredientDialog(ingredient ?? new IngredientDTO());
+            dialog.XamlRoot = this.XamlRoot;
+
+            var result = await dialog.ShowAsync();
+
+            if (result == ContentDialogResult.Primary)
+            {
+                if (ingredient == null)
+                {
+                    if (await _ingredientService.Add(dialog.Ingredient))
+                    {
+                        Ingredients.Add(dialog.Ingredient);
+                    }
+                }
+                else
+                {
+                    if (await _ingredientService.Update(dialog.Ingredient))
+                    {
+                        var index = Ingredients.IndexOf(ingredient);
+                        if (index >= 0)
+                        {
+                            Ingredients.RemoveAt(index);
+                            Ingredients.Insert(index, dialog.Ingredient);
+                        }
+                    }
+                }
+            }
+        }
+
+        private async void DeleteButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && button.DataContext is IngredientDTO selectedIngredient)
+            {
+                var deleteDialog = new ContentDialog
+                {
+                    Title = "Xác nhận xóa",
+                    Content = $"Bạn có chắc chắn muốn xóa nguyên liệu \"{selectedIngredient.Name}\"?",
+                    PrimaryButtonText = "Xóa",
+                    CloseButtonText = "Hủy",
+                    DefaultButton = ContentDialogButton.Close,
+                    XamlRoot = this.XamlRoot
+                };
+
+                if (await deleteDialog.ShowAsync() == ContentDialogResult.Primary)
+                {
+                    if (await _ingredientService.DeleteById(selectedIngredient.IngredientId))
+                    {
+                        Ingredients.Remove(selectedIngredient);
+                    }
+                }
+            }
+        }
+
+
+        private void AddButton_Click(object sender, RoutedEventArgs e) => OpenIngredientDialog();
+
         private void UpdateButton_Click(object sender, RoutedEventArgs e)
         {
-
+            if (sender is Button button && button.DataContext is IngredientDTO ingredient)
+            {
+                OpenIngredientDialog(ingredient);
+            }
         }
 
-        private void DeleteButton_Click(object sender, RoutedEventArgs e)
-        {
 
-        }
     }
-
-
 }
