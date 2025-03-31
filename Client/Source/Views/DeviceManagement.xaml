@@ -29,10 +29,10 @@
         <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
         <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
         <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
-        <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Brown300" />
-        <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Brown400" />
-        <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Brown500" />
-        <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="" />
+        <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="Transparent" />
         <StaticResource x:Key="TextControlButtonBorderBrushPointerOver" ResourceKey="Transparent" />
         <StaticResource x:Key="TextControlButtonBorderBrushPressed" ResourceKey="Transparent" />
         <StaticResource x:Key="TextControlButtonForeground" ResourceKey="White" />
