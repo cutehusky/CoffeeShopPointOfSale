@@ -10,16 +10,12 @@ using CommunityToolkit.WinUI.UI.Controls;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Navigation;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace CoffeeShopPointOfSale.Views
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
     public sealed partial class DeviceManagement : Page
     {
+        // TODO: Add Pagination and filtering
         public DeviceCollectionViewModel DevicesViewModel { get; set; } = new();
 
         public DeviceManagement()
@@ -33,7 +29,7 @@ namespace CoffeeShopPointOfSale.Views
             Load();
         }
 
-        public async Task Load()
+        private async Task Load()
         {
             DevicesViewModel.Clear();
             var deviceService = ServicesProvider.GetService<IDeviceService>()!;
@@ -73,18 +69,7 @@ namespace CoffeeShopPointOfSale.Views
         {
             AddDialog.Hide();
         }
-
-        private void ButtonEditDialog_OnClick(object sender, RoutedEventArgs e)
-        {
-            if (DevicesListView.SelectedItem == null)
-                return;
-            var device = (DeviceViewModel)DevicesListView.SelectedItem;
-            Edit_DeviceName.Text = device.Name;
-            Edit_DeviceDescription.Text = device.Description;
-            Edit_StatusSwitch.IsOn = device.DeviceStatus == "active";
-            EditDialog.ShowAsync();
-        }
-
+        
         private async void ButtonDelete_OnClick(object sender, RoutedEventArgs e)
         {
             if (DevicesListView.SelectedItem == null)
@@ -104,7 +89,6 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
         
-        
         private void DevicesListView_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (sender is DataGrid listView)
@@ -121,6 +105,17 @@ namespace CoffeeShopPointOfSale.Views
                     DelButton.IsEnabled = false;
                 }
             }
+        }
+        
+        private void ButtonEditDialog_OnClick(object sender, RoutedEventArgs e)
+        {
+            if (DevicesListView.SelectedItem == null)
+                return;
+            var device = (DeviceViewModel)DevicesListView.SelectedItem;
+            Edit_DeviceName.Text = device.Name;
+            Edit_DeviceDescription.Text = device.Description;
+            Edit_StatusSwitch.IsOn = device.DeviceStatus == "active";
+            EditDialog.ShowAsync();
         }
 
         private async void ButtonEdit_OnClick(object sender, RoutedEventArgs e)

@@ -28,7 +28,16 @@
         <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
         <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
         <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
-        <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="White" />
+        <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Brown300" />
+        <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Brown400" />
+        <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Brown500" />
+        <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="" />
+        <StaticResource x:Key="TextControlButtonBorderBrushPointerOver" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBorderBrushPressed" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="LightGray" />
+        <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="Gray" />
 
         <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
         <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
@@ -39,6 +48,8 @@
         <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
+        <StaticResource x:Key="DataGridRowSelectedUnfocusedBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundColor" ResourceKey="Brown300" />
 
         <StaticResource x:Key="DataGridColumnHeaderForegroundBrush" ResourceKey="White" />
         <StaticResource x:Key="DataGridColumnHeaderBackgroundColor" ResourceKey="Brown500" />
@@ -69,6 +80,7 @@
             <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
         </Grid.Resources>
 
+        <!--  TODO: refactor this to separate file  -->
         <ContentDialog
             x:Name="AddDialog"
             Title="Thêm thiết bị"
@@ -108,14 +120,19 @@
                     OffContent="Inactive"
                     OnContent="Active" />
 
-                <StackPanel Orientation="Horizontal">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
                     <Button
-                        Width="125"
                         Margin="4,8"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
                         Click="ButtonAdd_OnClick"
                         Content="Thêm">
                         <Button.Resources>
-                            <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown400}" />
+                            <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown700}" />
                             <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
 
                             <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown700}" />
@@ -125,14 +142,17 @@
                         </Button.Resources>
                     </Button>
                     <Button
-                        Width="125"
+                        Grid.Column="1"
                         Margin="4,8"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
                         Click="ButtonAddDialogCancel_OnClick"
-                        Content="Cancel" />
-                </StackPanel>
+                        Content="Hũy" />
+                </Grid>
             </StackPanel>
         </ContentDialog>
 
+        <!--  TODO: refactor this to separate file  -->
         <ContentDialog
             x:Name="EditDialog"
             Title="Thêm thiết bị"
@@ -172,14 +192,19 @@
                     OffContent="Inactive"
                     OnContent="Active" />
 
-                <StackPanel Orientation="Horizontal">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
                     <Button
-                        Width="125"
                         Margin="4,8"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
                         Click="ButtonEdit_OnClick"
                         Content="Lưu">
                         <Button.Resources>
-                            <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown400}" />
+                            <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown700}" />
                             <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
 
                             <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown700}" />
@@ -189,11 +214,13 @@
                         </Button.Resources>
                     </Button>
                     <Button
-                        Width="125"
+                        Grid.Column="1"
                         Margin="4,8"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
                         Click="ButtonEditDialogCancel_OnClick"
-                        Content="Cancel" />
-                </StackPanel>
+                        Content="Hũy" />
+                </Grid>
             </StackPanel>
         </ContentDialog>
 

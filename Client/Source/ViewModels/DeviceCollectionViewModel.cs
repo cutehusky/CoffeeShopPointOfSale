@@ -1,11 +1,12 @@
 ﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using DTO;
 
 namespace CoffeeShopPointOfSale.ViewModels;
 
 public class DeviceCollectionViewModel
 {
-    public FullObservableCollection<DeviceViewModel> Devices { get; set; } = new();
+    public ObservableCollection<DeviceViewModel> Devices { get; set; } = new();
     
     public void Add(DeviceDTO deviceDto)
     {
