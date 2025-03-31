@@ -7,8 +7,60 @@
     xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="using:CoffeeShopPointOfSale.Converters"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
     mc:Ignorable="d"
   >
+    <Page.Resources>
+        <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="TextBoxFocusVisualSecondaryBrush" Color="Transparent" />
+
+        <StaticResource x:Key="TextControlForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="White" />
+        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="White" />
+        <StaticResource x:Key="TextControlBackground" ResourceKey="Brown200" />
+        <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Brown200" />
+        <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Brown200" />
+        <StaticResource x:Key="TextControlBorderBrush" ResourceKey="Brown100" />
+        <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="White" />
+        <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="White" />
+        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="White" />
+        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
+        <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
+        <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="White" />
+
+        <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
+        <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
+
+        <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color=" Transparent" />
+
+        <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
+
+        <StaticResource x:Key="DataGridColumnHeaderForegroundBrush" ResourceKey="White" />
+        <StaticResource x:Key="DataGridColumnHeaderBackgroundColor" ResourceKey="Brown500" />
+        <StaticResource x:Key="DataGridColumnHeaderHoveredBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridColumnHeaderPressedBackgroundColor" ResourceKey="Brown700" />
+        <StaticResource x:Key="DataGridColumnHeaderDraggedBackgroundBrush" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridColumnHeaderPointerOverBrush" ResourceKey="DataGridColumnHeaderHoveredBackgroundColor" />
+        <StaticResource x:Key="DataGridColumnHeaderPressedBrush" ResourceKey="DataGridColumnHeaderPressedBackgroundColor" />
+
+        <StaticResource x:Key="DataGridDetailsPresenterBackgroundBrush" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridFillerColumnGridLinesBrush" ResourceKey="Brown300" />
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Brown400}" />
+            <Setter Property="Foreground" Value="{StaticResource White}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Brown400}" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="4,8" />
+        </Style>
+
+    </Page.Resources>
 
     <Grid Padding="20">
         <Grid.RowDefinitions>
@@ -16,40 +68,110 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
         <Grid.Resources>
-            <Style x:Key="DataGridCellStyle" TargetType="controls:DataGridCell">
-                <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                <Setter Property="VerticalContentAlignment" Value="Center"/>
-            </Style>
+            <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown400}" />
+            <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
 
-            <Style x:Key="CenteredHeaderStyle" TargetType="ContentControl">
-                <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                <Setter Property="VerticalContentAlignment" Value="Center"/>
-                <Setter Property="FontWeight" Value="Bold"/>
-            </Style>
-
+            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown200}" />
+            <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{StaticResource White}" />
+            <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
         </Grid.Resources>
 
-        <StackPanel Orientation="Horizontal" Grid.Row="0"  >
-            <TextBlock Text="Tồn kho - Quản lý nguyên liệu" FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
-            <Button Content="Thêm nguyên liệu" Click="AddButton_Click" Margin="10,0,0,0"/>
+        <TextBlock Grid.Row="0" Grid.Column="0"
+               Text="Quản lý nguyên liệu"
+               FontSize="24"
+               FontWeight="Bold"
+               Foreground="Black"
+               VerticalAlignment="Center"/>
+
+
+        <!-- Buttons for Adding, Editing, and Deleting Ingredients -->
+        <StackPanel Grid.Row="0" Grid.Column="1"
+                Margin="0,0,10,10"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+            <!--  Add Button  -->
+            <Button x:Name="AddButton"
+                Width="150"
+                Height="40"
+                Click="AddButton_Click"
+                Margin="10,10,0,10">
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                    <FontIcon Margin="0,2,0,0"
+                          VerticalAlignment="Center"
+                          FontSize="16"
+                          Glyph="&#xE710;" />
+                    <TextBlock Margin="4,0,0,0"
+                           VerticalAlignment="Center"
+                           FontSize="16"
+                           Text="Thêm" />
+                </StackPanel>
+            </Button>
+
+            <!--  Edit Button  -->
+            <Button x:Name="UpdateButton"
+                Width="150"
+                Height="40"
+                Margin="10,10,0,10"
+                Click="UpdateButton_Click"
+                IsEnabled="False">
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                    <FontIcon Margin="0,2,0,0"
+                          VerticalAlignment="Center"
+                          FontSize="16"
+                          Glyph="&#xE70F;" />
+                    <TextBlock Margin="4,0,0,0"
+                           VerticalAlignment="Center"
+                           FontSize="16"
+                           Text="Cập nhật" />
+                </StackPanel>
+            </Button>
+
+            <!--  Delete Button  -->
+            <Button x:Name="DelButton"
+                Click="DeleteButton_Click"
+                Width="150"
+                Height="40"
+                Margin="10,10,0,10"
+                IsEnabled="False">
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                    <FontIcon Margin="0,2,0,0"
+                          VerticalAlignment="Center"
+                          FontSize="16"
+                          Glyph="&#xE74D;" />
+                    <TextBlock Margin="4,0,0,0"
+                           VerticalAlignment="Center"
+                           FontSize="16"
+                           Text="Xóa" />
+                </StackPanel>
+            </Button>
         </StackPanel>
+
+        <!-- Ingredient List -->
         <controls:DataGrid 
-                   Grid.Row="1"
-                   x:Name="IngredientDataGrid"
-                   AutoGenerateColumns="False"
-                   HeadersVisibility="Column"
-                   VerticalAlignment="Stretch"
-                   GridLinesVisibility="All"
-                   ColumnHeaderStyle="{StaticResource CenteredHeaderStyle}"
-                   CellStyle="{StaticResource DataGridCellStyle}"
-                   HorizontalAlignment="Stretch">
+               Grid.Row="1"
+               Grid.ColumnSpan="2"
+               x:Name="IngredientDataGrid"
+               AutoGenerateColumns="False"
+               HeadersVisibility="Column"
+               VerticalAlignment="Stretch"
+               GridLinesVisibility="All"
+               RowStyle="{StaticResource CustomDataGridRowStyle}"
+               ColumnHeaderStyle="{StaticResource CustomHeaderStyle}"
+               SelectionChanged="IngredientDataGrid_OnSelectionChanged"
+               SelectionMode="Single">
 
             <controls:DataGrid.Columns>
                 <controls:DataGridTemplateColumn Header="Nguyên liệu" Width="*">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Name}"/>
+                            <TextBlock Text="{Binding Name}" Style="{StaticResource CellTextBlockStyle}"/>
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
@@ -57,7 +179,7 @@
                 <controls:DataGridTemplateColumn Header="Số lượng còn lại">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource QuantityUnitConverter}}" />
+                            <TextBlock Text="{Binding Converter={StaticResource QuantityUnitConverter}}" Style="{StaticResource CellTextBlockStyle}" />
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
@@ -65,28 +187,7 @@
                 <controls:DataGridTemplateColumn Header="Trạng thái">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding State}" Foreground="{Binding State, Converter={StaticResource StateColorConverter}}"/>
-                        </DataTemplate>
-                    </controls:DataGridTemplateColumn.CellTemplate>
-                </controls:DataGridTemplateColumn>
-
-                <controls:DataGridTemplateColumn Header="Cập nhật">
-                    <controls:DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Width="40" Height="30" Click="UpdateButton_Click" DataContext="{Binding}">
-                                <FontIcon Glyph="&#xE104;" FontSize="14"/>
-                            </Button>
-
-                        </DataTemplate>
-                    </controls:DataGridTemplateColumn.CellTemplate>
-                </controls:DataGridTemplateColumn>
-
-                <controls:DataGridTemplateColumn Header="Xóa">
-                    <controls:DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Width="40" Height="30" Click="DeleteButton_Click" DataContext="{Binding}">
-                                <FontIcon Glyph="&#xE107;" FontSize="14"/>
-                            </Button>
+                            <TextBlock Text="{Binding State}" Foreground="{Binding State, Converter={StaticResource StateColorConverter}}" Style="{StaticResource CellTextBlockStyle}"/>
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>

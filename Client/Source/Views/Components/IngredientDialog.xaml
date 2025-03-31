@@ -1,36 +1,72 @@
-<?xml version="1.0" encoding="utf-8"?>
 <ContentDialog
     x:Class="CoffeeShopPointOfSale.Source.Views.Components.IngredientDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource Brown200}"
     Title="{Binding DialogTitle, Mode=OneWay}"
     PrimaryButtonText="Lưu"
     SecondaryButtonText="Hủy"
-    DefaultButton="Primary"
     PrimaryButtonClick="ContentDialog_PrimaryButtonClick"
->
+    >
+
+    <ContentDialog.Resources>
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Brown400}" />
+            <Setter Property="Foreground" Value="{StaticResource White}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Brown400}" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="4,8" />
+
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="4,8" />
+        </Style>
+    </ContentDialog.Resources>
+
+    <ContentDialog.PrimaryButtonStyle>
+        <Style TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}" />
+    </ContentDialog.PrimaryButtonStyle>
+
+    <ContentDialog.SecondaryButtonStyle>
+        <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}" />
+    </ContentDialog.SecondaryButtonStyle>
+
     <StackPanel Spacing="10">
-        <TextBox Header="Tên nguyên liệu" Text="{Binding Ingredient.Name, Mode=TwoWay}" />
+        <TextBlock Margin="0,8" Text="Tên nguyên liệu:" Foreground="White"/>
+        <TextBox
+            Width="400"
+            Text="{Binding Ingredient.Name, Mode=TwoWay}"
+            PlaceholderForeground="White"
+            BorderBrush="White"
+            PlaceholderText="Nhập tên nguyên liệu"/>
 
-        <ComboBox Header="Đơn vị"
-                  ItemsSource="{Binding AvailableUnits}"
-                  SelectedItem="{Binding Ingredient.Unit, Mode=TwoWay}"
-                  PlaceholderText="Chọn đơn vị"/>
+        <TextBlock Margin="0,8" Text="Đơn vị:" Foreground="White"/>
+        <ComboBox
+            Width="400"
+            ItemsSource="{Binding AvailableUnits}"
+            SelectedItem="{Binding Ingredient.Unit, Mode=TwoWay}"
+            PlaceholderText="Chọn đơn vị"/>
 
-        <NumberBox Header="Số lượng"
-           Value="{Binding Ingredient.Quantity, Mode=TwoWay}"
-           SpinButtonPlacementMode="Inline"
-           Minimum="0"
-           PlaceholderText="Nhập số lượng"
-           ValueChanged="QuantityBox_ValueChanged"/>
+        <TextBlock Margin="0,8" Text="Số lượng:" Foreground="White"/>
+        <NumberBox
+            Width="400"
+            Value="{Binding Ingredient.Quantity, Mode=TwoWay}"
+            SpinButtonPlacementMode="Inline"
+            Minimum="0"
+            PlaceholderText="Nhập số lượng"
+            ValueChanged="QuantityBox_ValueChanged"/>
 
-        <NumberBox Header="Ngưỡng cảnh báo"
-           Value="{Binding Ingredient.WarningThreshold, Mode=TwoWay}"
-           SpinButtonPlacementMode="Inline"
-           Minimum="0"
-           PlaceholderText="Nhập ngưỡng cảnh báo"
-           ValueChanged="WarningThresholdBox_ValueChanged"/>
-
+        <TextBlock Margin="0,8" Text="Ngưỡng cảnh báo:" Foreground="White"/>
+        <NumberBox
+            Width="400"
+            Value="{Binding Ingredient.WarningThreshold, Mode=TwoWay}"
+            SpinButtonPlacementMode="Inline"
+            Minimum="0"
+            PlaceholderText="Nhập ngưỡng cảnh báo"
+            ValueChanged="WarningThresholdBox_ValueChanged"/>
     </StackPanel>
-
 </ContentDialog>

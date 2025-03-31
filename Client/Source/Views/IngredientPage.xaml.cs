@@ -87,40 +87,68 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-        private async void DeleteButton_Click(object sender, RoutedEventArgs e)
+        private void IngredientDataGrid_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (sender is Button button && button.DataContext is IngredientDTO selectedIngredient)
+            if (IngredientDataGrid.SelectedItem != null)
             {
-                var deleteDialog = new ContentDialog
-                {
-                    Title = "Xác nhận xóa",
-                    Content = $"Bạn có chắc chắn muốn xóa nguyên liệu \"{selectedIngredient.Name}\"?",
-                    PrimaryButtonText = "Xóa",
-                    CloseButtonText = "Hủy",
-                    DefaultButton = ContentDialogButton.Close,
-                    XamlRoot = this.XamlRoot
-                };
-
-                if (await deleteDialog.ShowAsync() == ContentDialogResult.Primary)
-                {
-                    if (await _ingredientService.DeleteById(selectedIngredient.IngredientId))
-                    {
-                        Ingredients.Remove(selectedIngredient);
-                    }
-                }
+                UpdateButton.IsEnabled = true;
+                DelButton.IsEnabled = true;
+            }
+            else
+            {
+                UpdateButton.IsEnabled = false;
+                DelButton.IsEnabled = false;
             }
         }
 
-
-        private void AddButton_Click(object sender, RoutedEventArgs e) => OpenIngredientDialog();
 
         private void UpdateButton_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button button && button.DataContext is IngredientDTO ingredient)
+            if (IngredientDataGrid.SelectedItem is IngredientDTO ingredient)
             {
                 OpenIngredientDialog(ingredient);
             }
+            else
+            {
+                UpdateButton.IsEnabled = false; // Ensure button is disabled if no selection
+            }
         }
+
+        private async void DeleteButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (IngredientDataGrid.SelectedItem is not IngredientDTO selectedIngredient)
+            {
+                DelButton.IsEnabled = false; // Disable if nothing is selected
+                return;
+            }
+
+            var deleteDialog = new ContentDialog
+            {
+                Title = "Xác nhận xóa",
+                Content = $"Bạn có chắc chắn muốn xóa nguyên liệu \"{selectedIngredient.Name}\"?",
+                PrimaryButtonText = "Xóa",
+                CloseButtonText = "Hủy",
+                DefaultButton = ContentDialogButton.Close,
+                XamlRoot = this.XamlRoot
+            };
+
+            if (await deleteDialog.ShowAsync() == ContentDialogResult.Primary)
+            {
+                if (await _ingredientService.DeleteById(selectedIngredient.IngredientId))
+                {
+                    Ingredients.Remove(selectedIngredient);
+                }
+            }
+
+            // Refresh selection state
+            IngredientDataGrid.SelectedItem = null;
+            UpdateButton.IsEnabled = false;
+            DelButton.IsEnabled = false;
+        }
+
+
+
+        private void AddButton_Click(object sender, RoutedEventArgs e) => OpenIngredientDialog();
 
 
     }
