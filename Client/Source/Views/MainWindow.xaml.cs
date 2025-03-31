@@ -32,13 +32,13 @@ namespace CoffeeShopPointOfSale.Views
             WindowId myWndId = Win32Interop.GetWindowIdFromWindow(hWnd);
             AppWindow appWindow = AppWindow.GetFromWindowId(myWndId);
             appWindow.TitleBar.ExtendsContentIntoTitleBar = true;
-            
+
             HeaderViewModel = new HeaderViewModel()
             {
                 Text = "Dashboard",
                 Glyph = "\uE80F"
             };
-            
+
             Container.Navigate(typeof(Dashboard));
         }
 

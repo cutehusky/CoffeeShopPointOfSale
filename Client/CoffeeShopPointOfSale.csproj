@@ -67,6 +67,7 @@
     <PRIResource Remove="Source\View\**" />
   </ItemGroup>
   <ItemGroup>
+    <None Remove="Source\Views\Components\IngredientDialog.xaml" />
     <None Remove="Source\Views\Dashboard.xaml" />
     <None Remove="Source\Views\DashboardWindow.xaml" />
     <None Remove="Source\Views\DeviceManagement.xaml" />
@@ -81,6 +82,11 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="Source\Views\DeviceManagement.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\Components\IngredientDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

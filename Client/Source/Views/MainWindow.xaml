@@ -102,8 +102,8 @@
                         <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xF133;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
-                        <NavigationViewItem Content="Thống kê nguyên liệu" Tag="ProductsPage" />
-                        <NavigationViewItem Content="Quản lý nguyên liệu" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Thống kê nguyên liệu" Tag="IngredientPage" />
+                        <NavigationViewItem Content="Quản lý nguyên liệu" Tag="IngredientPage" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
 
