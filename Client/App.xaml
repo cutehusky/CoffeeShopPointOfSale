@@ -18,7 +18,7 @@
             <Color x:Key="Brown700">#5f401b</Color>
 
             <Color x:Key="White">#FFFFFF</Color>
-
+            <Color x:Key="AppBackgroundColor">#FAF9F6</Color>
 
             <Color x:Key="ToggleSwitchFillOn">#78562a</Color>
             <Color x:Key="ToggleSwitchFillOnPointerOver">#78562a</Color>

@@ -32,19 +32,19 @@
                         <ComboBoxItem Content="12 months"/>
                         <ComboBoxItem Content="All"/>
                     </ComboBox>
-                    <Button BorderThickness="1" BorderBrush="{StaticResource AppTitleBackgroundColor}" Click="AddNewOrderButton_Click">
+                    <Button BorderThickness="1" BorderBrush="{StaticResource Brown200}" Click="AddNewOrderButton_Click">
                         <StackPanel Orientation="Horizontal" Spacing="5">
-                            <FontIcon Glyph="&#xF8AA;" FontSize="16" Foreground="{StaticResource AppTitleBackgroundColor}"/>
-                            <TextBlock Text="Thêm hóa đơn mới" Foreground="{StaticResource AppTitleBackgroundColor}"/>
+                            <FontIcon Glyph="&#xF8AA;" FontSize="16" Foreground="{StaticResource Brown200}"/>
+                            <TextBlock Text="Thêm hóa đơn mới" Foreground="{StaticResource Brown200}"/>
                         </StackPanel>
                     </Button>
                 </StackPanel>
             </Grid>
 
-            <Grid ColumnDefinitions="*,*,*" Padding="5" Grid.Row="1">
-                <TextBlock Text="Mã hóa đơn" FontWeight="Bold" Grid.Column="0" HorizontalAlignment="Center"/>
-                <TextBlock Text="Ngày lập hóa đơn" FontWeight="Bold" Grid.Column="1" HorizontalAlignment="Center"/>
-                <TextBlock Text="Giá (VNĐ)" FontWeight="Bold" Grid.Column="2" HorizontalAlignment="Center"/>
+            <Grid ColumnDefinitions="*,*,*" Padding="5" Grid.Row="1" Background="{StaticResource Brown500}">
+                <TextBlock Text="Mã hóa đơn" Foreground="{StaticResource White}" FontWeight="Bold" Grid.Column="0" HorizontalAlignment="Center"/>
+                <TextBlock Text="Ngày lập hóa đơn" Foreground="{StaticResource White}" FontWeight="Bold" Grid.Column="1" HorizontalAlignment="Center"/>
+                <TextBlock Text="Giá (VNĐ)" Foreground="{StaticResource White}" FontWeight="Bold" Grid.Column="2" HorizontalAlignment="Center"/>
             </Grid>
 
             <!-- ListView with Aligned Columns -->
