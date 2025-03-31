@@ -21,6 +21,9 @@
             <Color x:Key="Brown500">#78562a</Color>
             <Color x:Key="Brown700">#5f401b</Color>
             <Color x:Key="White">#FFFFFF</Color>
+            <Color x:Key="Gray">Gray</Color>
+            <Color x:Key="LightGray">LightGray</Color>
+            <Color x:Key="Transparent">Transparent</Color>
             <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
             <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
 
@@ -64,8 +67,18 @@
             <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
             <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
             <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
-            <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="White" />
+            <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
             <SolidColorBrush x:Key="TextBoxSelectionHighlightColor" Color="{StaticResource Brown300}" />
+
+            <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Brown300" />
+            <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Brown400" />
+            <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Brown500" />
+            <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="" />
+            <StaticResource x:Key="TextControlButtonBorderBrushPointerOver" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrushPressed" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="LightGray" />
+            <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="Gray" />
 
             <!--  Define the colors for the Content dialog  -->
             <Style TargetType="ContentDialog">
@@ -130,6 +143,8 @@
             <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
             <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
             <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
+            <StaticResource x:Key="DataGridRowSelectedUnfocusedBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundColor" ResourceKey="Brown300" />
 
             <StaticResource x:Key="DataGridColumnHeaderForegroundBrush" ResourceKey="White" />
             <StaticResource x:Key="DataGridColumnHeaderBackgroundColor" ResourceKey="Brown500" />
