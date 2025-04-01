@@ -1,0 +1,9 @@
+@startuml
+class VoucherDTOMapper {
+    + ConvertTo(voucher:Voucher) : VoucherDTO
+    + ConvertFrom(voucher:VoucherDTO) : Voucher
+    + CopyTo(from:Voucher, to:VoucherDTO) : void
+    + CopyFrom(from:Voucher, to:VoucherDTO) : void
+}
+"IDTOMapper`2" "<Voucher,VoucherDTO>" <|-- VoucherDTOMapper
+@enduml

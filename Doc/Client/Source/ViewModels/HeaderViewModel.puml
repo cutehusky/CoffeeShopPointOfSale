@@ -1,0 +1,9 @@
+@startuml
+class HeaderViewModel {
+    - _glyph : string = ""
+    - _text : string = ""
+    + Glyph : string <<get>> <<set>>
+    + Text : string <<get>> <<set>>
+}
+ViewModelBase <|-- HeaderViewModel
+@enduml

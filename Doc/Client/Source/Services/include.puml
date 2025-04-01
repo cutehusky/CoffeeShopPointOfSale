@@ -1,0 +1,26 @@
+﻿@startuml
+!include .\IRepository.puml
+!include .\ServicesProvider.puml
+!include .\Interfaces\IDeviceService.puml
+!include .\Interfaces\IIngredientService.puml
+!include .\Interfaces\IInvoiceService.puml
+!include .\Interfaces\IOrderService.puml
+!include .\Interfaces\IProductService.puml
+!include .\Interfaces\ISalesPromotionService.puml
+!include .\Interfaces\IVoucherService.puml
+!include .\MockServices\MockDeviceService.puml
+!include .\MockServices\MockIngredientService.puml
+!include .\MockServices\MockInvoiceService.puml
+!include .\MockServices\MockOrderService.puml
+!include .\MockServices\MockProductService.puml
+!include .\MockServices\MockSalesPromotionService.puml
+!include .\MockServices\MockVoucherService.puml
+!include .\RestServices\RestDeviceService.puml
+!include .\RestServices\RestIngredientService.puml
+!include .\RestServices\RestInvoiceService.puml
+!include .\RestServices\RestOrderService.puml
+!include .\RestServices\RestProductService.puml
+!include .\RestServices\RestSalesPromotionService.puml
+!include .\RestServices\RestService.puml
+!include .\RestServices\RestVoucherService.puml
+@enduml

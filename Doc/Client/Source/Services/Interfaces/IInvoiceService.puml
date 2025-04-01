@@ -1,0 +1,5 @@
+@startuml
+interface IInvoiceService {
+}
+"IRepository`1" "<InvoiceDTO>" <|-- IInvoiceService
+@enduml

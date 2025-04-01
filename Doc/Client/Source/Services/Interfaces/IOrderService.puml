@@ -1,0 +1,5 @@
+@startuml
+interface IOrderService {
+}
+"IRepository`1" "<OrderDTO>" <|-- IOrderService
+@enduml

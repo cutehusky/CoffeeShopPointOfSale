@@ -1,0 +1,28 @@
+@startuml
+enum OrderStatus {
+    Pending,
+    Processing,
+    Completed,
+    Canceled,
+}
+class Order {
+    + OrderId : Guid <<get>> <<set>>
+    + TotalPrice : float <<get>> <<set>> = 0
+    + DiscountApplied : float <<get>> <<set>> = 0
+    + Tax : float <<get>> <<set>> = 0
+    + ServiceCharge : float <<get>> <<set>> = 0
+    + Status : OrderStatus <<get>> <<set>>
+    + CreatedAt : DateTime <<get>> <<set>>
+    + CustomerName : string? <<get>> <<set>>
+    + CustomerTable : string? <<get>> <<set>>
+    + OrderDetails : ICollection<OrderDetail> <<get>> <<set>>
+}
+class OrderDetail {
+    + OrderId : Guid <<get>> <<set>>
+    + No : int <<get>> <<set>>
+    + Quantity : int <<get>> <<set>>
+    + Price : float <<get>> <<set>>
+    + ProductId : Guid <<get>> <<set>>
+    + Product : Product? <<get>> <<set>>
+}
+@enduml

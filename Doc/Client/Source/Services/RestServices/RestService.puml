@@ -1,0 +1,6 @@
+@startuml
+class RestService {
+    # HttpClient : HttpClient
+    + RestService(httpClient:HttpClient)
+}
+@enduml

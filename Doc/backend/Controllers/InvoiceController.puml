@@ -1,0 +1,13 @@
+@startuml
+class VoucherController {
+    - <<readonly>> _logger : ILogger<VoucherController>
+    - _voucherService : VoucherService
+    + VoucherController(logger:ILogger<VoucherController>, voucherService:VoucherService)
+    + <<async>> GetAll(limit:int, offset:int) : Task<IActionResult>
+    + <<async>> Add(data:VoucherDTO) : Task<IActionResult>
+    + <<async>> Update(data:VoucherDTO) : Task<IActionResult>
+    + <<async>> DeleteById(request:IdRequest) : Task<IActionResult>
+    + <<async>> GetById(id:string) : Task<IActionResult>
+}
+Controller <|-- VoucherController
+@enduml

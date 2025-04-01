@@ -1,0 +1,6 @@
+@startuml
+class EntityFrameworkService {
+    # AppDbContext : AppDbContext
+    + EntityFrameworkService(appDbContext:AppDbContext)
+}
+@enduml

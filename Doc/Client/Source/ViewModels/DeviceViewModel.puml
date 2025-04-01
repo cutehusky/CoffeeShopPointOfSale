@@ -1,0 +1,13 @@
+@startuml
+class DeviceViewModel {
+    - _deviceId : string
+    - _name : string
+    - _deviceStatus : string
+    - _description : string
+    + DeviceId : string <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + DeviceStatus : string <<get>> <<set>>
+    + Description : string <<get>> <<set>>
+}
+ViewModelBase <|-- DeviceViewModel
+@enduml

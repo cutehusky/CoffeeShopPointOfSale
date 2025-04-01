@@ -1,0 +1,10 @@
+﻿@startuml C4_Elements
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(personAlias, "Master", "Owner or Manager of the Coffee Shop, responsible for operations and transactions.")
+System(systemAlias, "Coffee Shop Point of Sale", "A system used to manage orders, invoice, ingredient, device, and sales reports.")
+System_Ext(geminiAlias, "Google Gemini", "Provides AI-powered language and data processing services.")
+
+Rel(personAlias, systemAlias, "Uses to manage sales and orders")
+Rel_Right(systemAlias, geminiAlias, "Utilizes for AI-based assistance", "HTTP/REST")
+@enduml

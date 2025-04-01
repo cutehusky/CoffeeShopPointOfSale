@@ -1,0 +1,9 @@
+@startuml
+class SalesPromotionDTOMapper {
+    + ConvertTo(promotion:SalesPromotion) : SalesPromotionDTO
+    + ConvertFrom(dto:SalesPromotionDTO) : SalesPromotion
+    + CopyTo(from:SalesPromotion, to:SalesPromotionDTO) : void
+    + CopyFrom(from:SalesPromotion, to:SalesPromotionDTO) : void
+}
+"IDTOMapper`2" "<SalesPromotion,SalesPromotionDTO>" <|-- SalesPromotionDTOMapper
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+class IngredientDialog <<sealed>> <<partial>> {
+    + Ingredient : IngredientDTO <<get>>
+    + DialogTitle : string <<get>>
+    + AvailableUnits : List<string> <<get>>
+    + IngredientDialog(ingredient:IngredientDTO?)
+    - QuantityBox_ValueChanged(sender:NumberBox, args:NumberBoxValueChangedEventArgs) : void
+    - WarningThresholdBox_ValueChanged(sender:NumberBox, args:NumberBoxValueChangedEventArgs) : void
+    - ContentDialog_PrimaryButtonClick(sender:ContentDialog, args:ContentDialogButtonClickEventArgs) : void
+}
+ContentDialog <|-- IngredientDialog
+@enduml

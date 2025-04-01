@@ -1,0 +1,5 @@
+@startuml
+interface IVoucherService {
+}
+"IRepository`1" "<VoucherDTO>" <|-- IVoucherService
+@enduml

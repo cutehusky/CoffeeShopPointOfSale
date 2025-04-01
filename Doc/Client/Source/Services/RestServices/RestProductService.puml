@@ -1,0 +1,12 @@
+@startuml
+class RestProductService {
+    + RestProductService(httpClient:HttpClient)
+    + <<async>> Add(value:ProductDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int) : Task<List<ProductDTO>>
+    + <<async>> GetById(id:Guid) : Task<ProductDTO?>
+    + <<async>> Update(newValue:ProductDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+}
+RestService <|-- RestProductService
+IProductService <|-- RestProductService
+@enduml
