@@ -42,6 +42,7 @@
     <ProjectCapability Include="Msix" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="CommunityToolkit.WinUI.UI.Controls.DataGrid" Version="7.1.2" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.250228001" />
   </ItemGroup>
@@ -66,6 +67,7 @@
     <PRIResource Remove="Source\View\**" />
   </ItemGroup>
   <ItemGroup>
+    <None Remove="Source\Views\Components\IngredientDialog.xaml" />
     <None Remove="Source\Views\Dashboard.xaml" />
     <None Remove="Source\Views\DashboardWindow.xaml" />
     <None Remove="Source\Views\DetailedOrderPage.xaml" />
@@ -98,6 +100,11 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="Source\Views\DeviceManagement.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\Components\IngredientDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
