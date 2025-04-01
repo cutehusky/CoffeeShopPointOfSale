@@ -1,9 +1,7 @@
 using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.MockServices;
-using CoffeeShopPointOfSale.Views;
 using CoffeeShopPointOfSale.ViewModels;
 using Microsoft.UI.Xaml.Controls;
-using System;
 using System.Threading.Tasks;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -13,7 +11,7 @@ namespace CoffeeShopPointOfSale.Views
 {
     public sealed partial class ImportExportOrderManagementPage : Page
     {
-        public FullObservableCollection<OrderViewModel> Orders { get; } = new FullObservableCollection<OrderViewModel>();
+        public OrderCollectionViewModel OrdersViewModel { get; set; } = new();
         public ImportExportOrderManagementPage()
         {
             this.InitializeComponent();
@@ -24,16 +22,17 @@ namespace CoffeeShopPointOfSale.Views
         {
             ServicesProvider.AddSingletonService<MockOrderService>();
             var orderService = ServicesProvider.GetService<MockOrderService>()!;
-            var result = await orderService.GetAll(0, 0);
-            foreach (var orderDto in result)
-            {
-                Orders.Add(new OrderViewModel()
-                {
-                    OrderId = orderDto.OrderId,
-                    OrderCreatedAt = orderDto.CreatedAt ?? DateTime.Now,
-                    OrderPrice = orderDto.TotalPrice.ToString() ?? "0",
-                });
-            }
+            var orders = await orderService.GetAll(0, 0);
+            //foreach (var orderDto in result)
+            //{
+            //    Orders.Add(new OrderViewModel()
+            //    {
+            //        OrderId = orderDto.OrderId,
+            //        OrderCreatedAt = orderDto.CreatedAt ?? DateTime.Now,
+            //        OrderPrice = orderDto.TotalPrice.ToString() ?? "0",
+            //    });
+            //}
+            OrdersViewModel.Add(orders);
         }
         private void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -56,6 +55,21 @@ namespace CoffeeShopPointOfSale.Views
             {
                 Frame.Navigate(typeof(DetailedOrderPage), order.OrderId);
             }
+        }
+
+        private void EditOrder_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        {
+
+        }
+
+        private void DeleteOrder_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        {
+
+        }
+
+        private void CompleteOrder_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        {
+
         }
     }
 }

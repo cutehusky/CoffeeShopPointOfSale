@@ -18,7 +18,7 @@ namespace CoffeeShopPointOfSale
         {
             InitializeComponent();
             SetupRestService();
-            // SetupMockService();
+            SetupMockService();
         }
 
         private void SetupMockService()

@@ -8,9 +8,6 @@ namespace CoffeeShopPointOfSale.ViewModels
         private string _orderStatus = "";
         private DateTime _orderCreatedAt = DateTime.Now;
         private string _orderPrice = "";
-        private string _orderEditIcon = "";
-        private string _orderDeleteIcon = "";
-        private string _orderCompleteIcon = "";
 
         public Guid OrderId
         {
@@ -34,24 +31,6 @@ namespace CoffeeShopPointOfSale.ViewModels
         {
             get => _orderPrice;
             set => SetProperty(ref _orderPrice, value);
-        }
-
-        public string OrderEditIcon
-        {
-            get => _orderEditIcon;
-            set => SetProperty(ref _orderEditIcon, value);
-        }
-
-        public string OrderDeleteIcon
-        {
-            get => _orderDeleteIcon;
-            set => SetProperty(ref _orderDeleteIcon, value);
-        }
-
-        public string OrderCompleteIcon
-        {
-            get => _orderCompleteIcon;
-            set => SetProperty(ref _orderCompleteIcon, value);
         }
     }
 }

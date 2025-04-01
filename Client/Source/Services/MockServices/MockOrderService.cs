@@ -11,7 +11,7 @@ public class MockOrderService: IOrderService
 {
     public Task<bool> Add(OrderDTO value)
     {
-        throw new NotImplementedException();
+        return Task.FromResult(true);
     }
 
     public Task<List<OrderDTO>> GetAll(int offset, int limit)
@@ -198,11 +198,11 @@ public class MockOrderService: IOrderService
 
     public Task<bool> Update(OrderDTO newValue)
     {
-        throw new System.NotImplementedException();
+        return Task.FromResult(true);
     }
 
     public Task<bool> DeleteById(Guid id)
     {
-        throw new System.NotImplementedException();
+        return Task.FromResult(true);
     }
 }
