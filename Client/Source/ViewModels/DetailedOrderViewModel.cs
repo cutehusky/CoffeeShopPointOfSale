@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
-    public class ProductViewModel
+    public class DetailedOrderViewModel
     {
         private string _name = "";
         private int quantity = 0;

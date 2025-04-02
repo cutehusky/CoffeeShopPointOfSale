@@ -44,6 +44,8 @@ namespace CoffeeShopPointOfSale.ViewModels
             Orders[idx].OrderStatus = orderDto.Status?.ToString() ?? "Pending";
             Orders[idx].OrderCreatedAt = orderDto.CreatedAt ?? DateTime.Now;
             Orders[idx].OrderPrice = orderDto.TotalPrice?.ToString() ?? "0";
+            Orders[idx].CustomerName = orderDto.CustomerName ?? "";
+            Orders[idx].CustomerTable = orderDto.CustomerTable?.ToString() ?? "";
         }
 
         public void RemoveAt(int idx)
