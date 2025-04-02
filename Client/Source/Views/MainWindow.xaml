@@ -83,7 +83,7 @@
                 </NavigationViewItem>
 
                 <!--  San pham  -->
-                <NavigationViewItem Content="Quản lý sản phẩm" Tag="Product">
+                <NavigationViewItem Content="Quản lý sản phẩm" Tag="ProductPage">
                     <NavigationViewItem.Icon>
                         <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEC5B;" />
                     </NavigationViewItem.Icon>
