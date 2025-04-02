@@ -1,0 +1,13 @@
+@startuml
+class IngredientController {
+    - <<readonly>> _logger : ILogger<IngredientController>
+    - _ingredientService : IngredientService
+    + IngredientController(logger:ILogger<IngredientController>, ingredientService:IngredientService)
+    + <<async>> GetAll(limit:int, offset:int) : Task<IActionResult>
+    + <<async>> Add(data:IngredientDTO) : Task<IActionResult>
+    + <<async>> Update(data:IngredientDTO) : Task<IActionResult>
+    + <<async>> DeleteById(request:IdRequest) : Task<IActionResult>
+    + <<async>> GetById(id:string) : Task<IActionResult>
+}
+Controller <|-- IngredientController
+@enduml

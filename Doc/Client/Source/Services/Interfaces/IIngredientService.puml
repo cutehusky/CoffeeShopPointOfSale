@@ -1,0 +1,5 @@
+@startuml
+interface IIngredientService {
+}
+"IRepository`1" "<IngredientDTO>" <|-- IIngredientService
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+class VoucherDTO {
+    + VoucherId : Guid <<get>> <<set>>
+    + Code : string? <<get>> <<set>>
+    + DiscountAmount : float? <<get>> <<set>>
+    + IsSingleUse : bool? <<get>> <<set>>
+    + ExpirationDate : DateTime? <<get>> <<set>>
+}
+@enduml

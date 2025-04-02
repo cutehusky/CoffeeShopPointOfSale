@@ -1,0 +1,12 @@
+@startuml
+class RestIngredientService {
+    + RestIngredientService(httpClient:HttpClient)
+    + <<async>> Add(value:IngredientDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int) : Task<List<IngredientDTO>>
+    + <<async>> GetById(id:Guid) : Task<IngredientDTO?>
+    + <<async>> Update(newValue:IngredientDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+}
+RestService <|-- RestIngredientService
+IIngredientService <|-- RestIngredientService
+@enduml

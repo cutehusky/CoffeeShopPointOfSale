@@ -1,0 +1,11 @@
+﻿@startuml
+!include ./Application/DeviceService.puml
+!include ./Application/IngredientService.puml
+!include ./Application/InvoiceService.puml
+!include ./Application/OrderService.puml
+!include ./Application/ProductService.puml
+!include ./Application/SalesPromotionService.puml
+!include ./Application/VoucherService.puml
+!include ./EntityFrameworkService.puml
+!include ./IRepository.puml
+@enduml

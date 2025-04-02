@@ -1,0 +1,12 @@
+@startuml
+class InvoiceService {
+    + InvoiceService(appDbContext:AppDbContext)
+    + <<async>> Add(value:InvoiceDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int) : Task<List<InvoiceDTO>>
+    + <<async>> GetById(id:Guid) : Task<InvoiceDTO?>
+    + <<async>> Update(newValue:InvoiceDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+}
+EntityFrameworkService <|-- InvoiceService
+"IRepository`1" "<InvoiceDTO>" <|-- InvoiceService
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+class InvoiceController {
+    - <<readonly>> _logger : ILogger<InvoiceController>
+    - _invoiceService : InvoiceService
+    + InvoiceController(logger:ILogger<InvoiceController>, invoiceService:InvoiceService)
+    + <<async>> GetAll(limit:int, offset:int) : Task<IActionResult>
+    + <<async>> Add(data:InvoiceDTO) : Task<IActionResult>
+    + <<async>> Update(data:InvoiceDTO) : Task<IActionResult>
+    + <<async>> DeleteById(request:IdRequest) : Task<IActionResult>
+    + <<async>> GetById(id:string) : Task<IActionResult>
+}
+Controller <|-- InvoiceController
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+class MockProductService {
+    + Add(value:ProductDTO) : Task<bool>
+    + GetAll(offset:int, limit:int) : Task<List<ProductDTO>>
+    + GetById(id:Guid) : Task<ProductDTO?>
+    + Update(newValue:ProductDTO) : Task<bool>
+    + DeleteById(id:Guid) : Task<bool>
+}
+IProductService <|-- MockProductService
+@enduml

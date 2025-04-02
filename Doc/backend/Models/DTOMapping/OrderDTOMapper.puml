@@ -1,0 +1,9 @@
+@startuml
+class OrderDTOMapper {
+    + ConvertTo(order:Order) : OrderDTO
+    + ConvertFrom(orderDto:OrderDTO) : Order
+    + CopyTo(source:Order, target:OrderDTO) : void
+    + CopyFrom(source:Order, target:OrderDTO) : void
+}
+"IDTOMapper`2" "<Order,OrderDTO>" <|-- OrderDTOMapper
+@enduml

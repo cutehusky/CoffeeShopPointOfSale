@@ -1,0 +1,10 @@
+@startuml
+class DeviceCollectionViewModel {
+    + Devices : ObservableCollection<DeviceViewModel> <<get>> <<set>>
+    + Add(deviceDto:DeviceDTO) : void
+    + Add(deviceDtos:List<DeviceDTO>) : void
+    + Clear() : void
+    + Update(idx:int, deviceDto:DeviceDTO) : void
+    + RemoveAt(idx:int) : void
+}
+@enduml

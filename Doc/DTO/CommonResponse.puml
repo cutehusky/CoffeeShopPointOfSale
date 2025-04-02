@@ -1,0 +1,5 @@
+@startuml
+class "ActionResponse`1"<T> {
+    + Result : T <<get>> <<set>>
+}
+@enduml

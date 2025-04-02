@@ -1,0 +1,5 @@
+@startuml
+interface IProductService {
+}
+"IRepository`1" "<ProductDTO>" <|-- IProductService
+@enduml

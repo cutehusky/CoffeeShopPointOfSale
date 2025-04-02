@@ -1,0 +1,19 @@
+﻿@startuml C4_Elements
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(personAlias, "Master", "Owner or Manager of the Coffee Shop, responsible for overseeing operations and processing transactions.")
+System_Ext(geminiAlias, "Google Gemini", "Provides AI-powered language and data processing services.")
+
+System_Boundary(c1, "Coffee Shop Point of Sale") {
+    Container(desktopApp, "Desktop Application", "C#, WinUI3", "User-facing application for managing manage orders, invoice, ingredient, device, and viewing sales reports")
+    Container(asp_server, "API Server", "C#, ASP.NET Core 9 MVC", "Backend server that handles business logic and communication with the database.")
+    ContainerDb(db, "Database", "PostgreSQL", "Stores product details, orders, invoices, and customer transactions securely.")
+}
+
+Rel(personAlias, desktopApp, "Uses to manage sales and orders")
+Rel_Right(asp_server, geminiAlias, "Utilizes for AI-based assistance (e.g., order recommendations, chatbots)", "HTTP/REST")
+Rel_Left(asp_server, db, "Reads from and writes to", "Entity Framework")
+Rel(desktopApp, asp_server, "Make API call to", "HTTP/REST")
+
+@enduml

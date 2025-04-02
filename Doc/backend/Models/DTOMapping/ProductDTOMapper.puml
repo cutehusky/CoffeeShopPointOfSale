@@ -1,0 +1,9 @@
+@startuml
+class ProductDTOMapper {
+    + ConvertTo(product:Product) : ProductDTO
+    + ConvertFrom(productDto:ProductDTO) : Product
+    + CopyTo(source:Product, target:ProductDTO) : void
+    + CopyFrom(source:Product, target:ProductDTO) : void
+}
+"IDTOMapper`2" "<Product,ProductDTO>" <|-- ProductDTOMapper
+@enduml
