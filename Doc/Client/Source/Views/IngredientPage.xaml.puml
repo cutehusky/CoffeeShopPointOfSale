@@ -1,0 +1,14 @@
+@startuml
+class IngredientPage <<sealed>> <<partial>> {
+    + Ingredients : ObservableCollection<IngredientDTO> <<get>> <<set>>
+    - <<readonly>> _ingredientService : IIngredientService
+    + IngredientPage()
+    - <<async>> LoadIngredients() : void
+    - <<async>> OpenIngredientDialog(ingredient:IngredientDTO?) : void
+    - IngredientDataGrid_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - UpdateButton_Click(sender:object, e:RoutedEventArgs) : void
+    - <<async>> DeleteButton_Click(sender:object, e:RoutedEventArgs) : void
+    - AddButton_Click(sender:object, e:RoutedEventArgs) : void
+}
+Page <|-- IngredientPage
+@enduml

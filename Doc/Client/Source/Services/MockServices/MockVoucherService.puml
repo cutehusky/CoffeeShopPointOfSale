@@ -1,0 +1,10 @@
+@startuml
+class MockVoucherService {
+    + Add(value:VoucherDTO) : Task<bool>
+    + GetAll(offset:int, limit:int) : Task<List<VoucherDTO>>
+    + GetById(id:Guid) : Task<VoucherDTO?>
+    + Update(newValue:VoucherDTO) : Task<bool>
+    + DeleteById(id:Guid) : Task<bool>
+}
+IVoucherService <|-- MockVoucherService
+@enduml

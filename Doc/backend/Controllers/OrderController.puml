@@ -1,0 +1,13 @@
+@startuml
+class OrderController {
+    - <<readonly>> _logger : ILogger<OrderController>
+    - <<readonly>> _orderService : OrderService
+    + OrderController(logger:ILogger<OrderController>, orderService:OrderService)
+    + <<async>> Add(order:OrderDTO) : Task<IActionResult>
+    + <<async>> GetAll(limit:int, offset:int) : Task<IActionResult>
+    + <<async>> GetById(id:string) : Task<IActionResult>
+    + <<async>> Update(order:OrderDTO) : Task<IActionResult>
+    + <<async>> DeleteById(request:IdRequest) : Task<IActionResult>
+}
+Controller <|-- OrderController
+@enduml

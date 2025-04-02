@@ -1,0 +1,21 @@
+@startuml
+enum PromotionType {
+    MinCount,
+    Product,
+}
+class SalesPromotion {
+    + PromoId : Guid <<get>> <<set>>
+    + Name : string <<get>> <<set>> = ""
+    + PromotionType : PromotionType <<get>> <<set>>
+    + DiscountAmount : float <<get>> <<set>>
+    + MinOrderAmount : float <<get>> <<set>>
+    + ValidUntil : DateTime <<get>> <<set>>
+    + ProductRequired : ICollection<SalesPromotion_Product> <<get>> <<set>>
+}
+class SalesPromotion_Product {
+    + PromoId : Guid <<get>> <<set>>
+    + ProductId : Guid <<get>> <<set>>
+    + Quantity : int <<get>> <<set>>
+    + Product : Product? <<get>> <<set>>
+}
+@enduml

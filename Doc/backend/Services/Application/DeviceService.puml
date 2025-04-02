@@ -1,0 +1,12 @@
+@startuml
+class DeviceService {
+    + DeviceService(appDbContext:AppDbContext)
+    + <<async>> Add(value:DeviceDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int) : Task<List<DeviceDTO>>
+    + <<async>> GetById(id:Guid) : Task<DeviceDTO?>
+    + <<async>> Update(newValue:DeviceDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+}
+EntityFrameworkService <|-- DeviceService
+"IRepository`1" "<DeviceDTO>" <|-- DeviceService
+@enduml

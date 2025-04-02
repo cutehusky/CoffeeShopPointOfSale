@@ -1,0 +1,7 @@
+@startuml
+class StateColorConverter {
+    + Convert(value:object, targetType:Type, parameter:object, language:string) : object
+    + ConvertBack(value:object, targetType:Type, parameter:object, language:string) : object
+}
+IValueConverter <|-- StateColorConverter
+@enduml

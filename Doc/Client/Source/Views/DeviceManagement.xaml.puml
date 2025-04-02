@@ -1,0 +1,17 @@
+@startuml
+class DeviceManagement <<sealed>> <<partial>> {
+    + DevicesViewModel : DeviceCollectionViewModel <<get>> <<set>>
+    + DeviceManagement()
+    # <<override>> OnNavigatedTo(e:NavigationEventArgs) : void
+    - <<async>> Load() : Task
+    - <<async>> ButtonAddDialog_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonAdd_OnClick(sender:object, e:RoutedEventArgs) : void
+    - ButtonAddDialogCancel_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonDelete_OnClick(sender:object, e:RoutedEventArgs) : void
+    - DevicesListView_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - ButtonEditDialog_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonEdit_OnClick(sender:object, e:RoutedEventArgs) : void
+    - ButtonEditDialogCancel_OnClick(sender:object, e:RoutedEventArgs) : void
+}
+Page <|-- DeviceManagement
+@enduml

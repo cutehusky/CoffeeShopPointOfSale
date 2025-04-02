@@ -1,0 +1,10 @@
+﻿@startuml
+!include ./DeviceDTOMapper.puml
+!include ./IngredientDTOMapper.puml
+!include ./InvoiceDTOMapper.puml
+!include ./OrderDTOMapper.puml
+!include ./ProductDTOMapper.puml
+!include ./SalesPromotionDTOMapper.puml
+!include ./VoucherDTOMapper.puml
+!include ./IDTOMapper.puml
+@enduml

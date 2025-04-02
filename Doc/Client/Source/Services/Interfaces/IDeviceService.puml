@@ -1,0 +1,5 @@
+@startuml
+interface IDeviceService {
+}
+"IRepository`1" "<DeviceDTO>" <|-- IDeviceService
+@enduml

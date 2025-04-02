@@ -1,0 +1,12 @@
+@startuml
+class RestVoucherService {
+    + RestVoucherService(httpClient:HttpClient)
+    + <<async>> Add(value:VoucherDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int) : Task<List<VoucherDTO>>
+    + <<async>> GetById(id:Guid) : Task<VoucherDTO?>
+    + <<async>> Update(newValue:VoucherDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+}
+RestService <|-- RestVoucherService
+IVoucherService <|-- RestVoucherService
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+class SalesPromotionService {
+    + SalesPromotionService(appDbContext:AppDbContext)
+    + <<async>> Add(value:SalesPromotionDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int) : Task<List<SalesPromotionDTO>>
+    + <<async>> GetById(id:Guid) : Task<SalesPromotionDTO?>
+    + <<async>> Update(newValue:SalesPromotionDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+}
+EntityFrameworkService <|-- SalesPromotionService
+"IRepository`1" "<SalesPromotionDTO>" <|-- SalesPromotionService
+@enduml

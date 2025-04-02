@@ -1,0 +1,75 @@
+﻿@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container(asp_server, "API Server", "C#, ASP.NET Core 9 MVC", "Backend server that handles business logic and communication with the database.")
+
+Container_Boundary(desktopApp, "Desktop Application", "C#, WinUI3") {
+
+    Component(devicesVM, "DeviceViewModel","ObservableCollection", "Handles individual device operations")
+    Component(ingredientVM, "IngredientViewModel","ObservableCollection", "Handles ingredient operations")
+    Component(invoiceVM, "InvoiceViewModel","ObservableCollection", "Handles invoice operations")
+    Component(orderVM, "OrderViewModel","ObservableCollection", "Handles order operations")
+    Component(productVM, "ProductViewModel","ObservableCollection", "Handles product operations")
+    Component(salesPromotionVM, "SalesPromotionViewModel","ObservableCollection", "Handles sales promotion operations")
+    Component(voucherVM, "VoucherViewModel","ObservableCollection", "Handles voucher operations")
+    Component(saleReportVm, "SaleReportViewModel","ObservableCollection", "Handles sale report data presentation")
+    Component(productReportVm, "ProductReportViewModel","ObservableCollection", "Handles product report data presentation")
+        
+    Component(deviceService, "DeviceService","Interface", "Service provides device-related operations")
+    Component(ingredientService, "IngredientService","Interface", "Service provides ingredient management")
+    Component(invoiceService, "InvoiceService","Interface", "Service provides invoice handling")
+    Component(orderService, "OrderService", "Interface","Service provides order processing")
+    Component(productService, "ProductService","Interface", "Service provides product management")
+    Component(salesPromotionService, "SalesPromotionService","Interface", "Service provides sales promotions")
+    Component(voucherService, "VoucherService","Interface", "Service provides voucher handling")
+    Component(saleReportService, "SaleReportService","Interface", "Service provides sale report")
+    Component(productReportService, "ProductReportService","Interface", "Service provides product report")
+     
+    Component(saleView, "SaleView", "WinUI3 Page", "Sale and Menu UI")
+    Component(deviceMgmt, "DeviceManagementView", "WinUI3 Page" ,"Device management UI")
+    Component(ingredientMgmt, "IngredientManagementView", "WinUI3 Page" , "Ingredient management UI")
+    Component(invoiceMgmt, "InvoiceManagementView", "WinUI3 Page" , "Invoice management UI")
+    Component(orderMgmt, "OrderManagementView", "WinUI3 Page" , "Order management UI")
+    Component(productMgmt, "ProductManagementView", "WinUI3 Page" , "Product management UI")
+    Component(salesPromotionMgmt, "SalesPromotionManagementView", "WinUI3 Page" , "Sales promotion management UI")
+    Component(voucherMgmt, "VoucherManagementView", "WinUI3 Page" , "Voucher management UI")
+    Component(saleReportView, "SaleReportView", "WinUI3 Page" , "Sale Report UI")
+    Component(productReportView, "ProductReportView", "WinUI3 Page" , "Product Report UI")
+}
+
+
+Rel(deviceMgmt, devicesVM, "Uses")
+Rel(ingredientMgmt, ingredientVM, "Uses")
+Rel(invoiceMgmt, invoiceVM, "Uses")
+Rel(orderMgmt, orderVM, "Uses")
+Rel(productMgmt, productVM, "Uses")
+Rel(salesPromotionMgmt, salesPromotionVM, "Uses")
+Rel(voucherMgmt, voucherVM, "Uses")
+Rel(saleReportView, saleReportVm, "Uses")
+Rel(productReportView, productReportVm, "Uses")
+Rel(saleView, productVM, "Uses")
+Rel(saleView, orderVM, "Uses")
+
+Rel(deviceService, asp_server, "Uses")
+Rel(ingredientService, asp_server, "Uses")
+Rel(invoiceService, asp_server, "Uses")
+Rel(orderService, asp_server, "Uses")
+Rel(productService, asp_server, "Uses")
+Rel(salesPromotionService, asp_server, "Uses")
+Rel(voucherService, asp_server, "Uses")
+Rel(saleReportService, asp_server, "Uses")
+Rel(productReportService, asp_server, "Uses")
+
+Rel(devicesVM, deviceService, "Uses")
+Rel(ingredientVM, ingredientService, "Uses")
+Rel(invoiceVM, invoiceService, "Uses")
+Rel(orderVM, orderService, "Uses")
+Rel(productVM, productService, "Uses")
+Rel(salesPromotionVM, salesPromotionService, "Uses")
+Rel(voucherVM, voucherService, "Uses")
+Rel(saleReportVm, saleReportService, "Uses")
+Rel(productReportVm, productReportService, "Uses")
+
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+class ProductController {
+    - <<readonly>> _logger : ILogger<ProductController>
+    - <<readonly>> _productService : ProductService
+    + ProductController(logger:ILogger<ProductController>, productService:ProductService)
+    + <<async>> Add(product:ProductDTO) : Task<IActionResult>
+    + <<async>> GetAll(limit:int, offset:int) : Task<IActionResult>
+    + <<async>> GetById(id:string) : Task<IActionResult>
+    + <<async>> Update(product:ProductDTO) : Task<IActionResult>
+    + <<async>> DeleteById(request:IdRequest) : Task<IActionResult>
+}
+Controller <|-- ProductController
+@enduml

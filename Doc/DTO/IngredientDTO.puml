@@ -1,0 +1,10 @@
+@startuml
+class IngredientDTO {
+    + IngredientId : Guid <<get>> <<set>>
+    + Name : string? <<get>> <<set>>
+    + Unit : string? <<get>> <<set>>
+    + Quantity : float? <<get>> <<set>>
+    + WarningThreshold : float? <<get>> <<set>>
+    + State : string <<get>>
+}
+@enduml

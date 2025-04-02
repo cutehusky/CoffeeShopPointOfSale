@@ -181,6 +181,7 @@
         <controls:DataGrid
             x:Name="IngredientDataGrid"
             Grid.Row="1"
+            Grid.Column="0"
             Grid.ColumnSpan="2"
             VerticalAlignment="Stretch"
             AutoGenerateColumns="False"
@@ -200,7 +201,7 @@
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
 
-                <controls:DataGridTemplateColumn Header="Số lượng còn lại">
+                <controls:DataGridTemplateColumn Width="*" Header="Số lượng còn lại">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Converter={StaticResource QuantityUnitConverter}}" />
@@ -208,7 +209,7 @@
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
 
-                <controls:DataGridTemplateColumn Header="Trạng thái">
+                <controls:DataGridTemplateColumn Width="*" Header="Trạng thái">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock

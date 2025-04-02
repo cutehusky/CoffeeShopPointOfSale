@@ -1,0 +1,9 @@
+@startuml
+class InvoiceDTOMapper {
+    + ConvertFrom(obj:InvoiceDTO) : Invoice
+    + ConvertTo(obj:Invoice) : InvoiceDTO
+    + CopyFrom(from:Invoice, to:InvoiceDTO) : void
+    + CopyTo(from:Invoice, to:InvoiceDTO) : void
+}
+"IDTOMapper`2" "<Invoice,InvoiceDTO>" <|-- InvoiceDTOMapper
+@enduml

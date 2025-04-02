@@ -1,0 +1,9 @@
+@startuml
+class "FullObservableCollection`1"<T> <<sealed>> {
+    + FullObservableCollection()
+    + FullObservableCollection(pItems:IEnumerable<T>)
+    - FullObservableCollectionCollectionChanged(sender:object?, e:NotifyCollectionChangedEventArgs) : void
+    - ItemPropertyChanged(sender:object?, e:PropertyChangedEventArgs) : void
+}
+"ObservableCollection`1" "<T>" <|-- "FullObservableCollection`1"
+@enduml
