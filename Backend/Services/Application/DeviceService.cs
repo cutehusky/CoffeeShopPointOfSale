@@ -33,9 +33,10 @@ public class DeviceService: EntityFrameworkService, IRepository<DeviceDTO>
         if (limit <= 0)
             return await AppDbContext.Devices
                 .AsNoTracking()
+                .OrderByDescending(d => d.UpdatedAt)
                 .Select(device =>
                 new DeviceDTOMapper().ConvertTo(device)).ToListAsync();
-        return await AppDbContext.Devices.AsNoTracking().Select(device =>
+        return await AppDbContext.Devices.AsNoTracking().OrderByDescending(d=> d.UpdatedAt).Select(device =>
             new DeviceDTOMapper().ConvertTo(device)).Skip(offset).Take(limit).ToListAsync();
     }
 
@@ -68,5 +69,10 @@ public class DeviceService: EntityFrameworkService, IRepository<DeviceDTO>
             .Where(v => v.DeviceId == id)
             .ExecuteDeleteAsync();
         return rowAffected != 0;
+    }
+
+    public Task<int> Count()
+    {
+        return AppDbContext.Devices.CountAsync();
     }
 }

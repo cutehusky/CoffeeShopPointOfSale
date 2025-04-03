@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Models;
 
-public class Product
+public class Product: ITimestampedEntity
 {
     [Key]
     public Guid ProductId { get; set; } = Guid.NewGuid();
@@ -15,6 +15,8 @@ public class Product
     public int EstimatedPrepTime { get; set; }
     public ICollection<Product_Ingredient> ProductIngredients { get; set; } = new List<Product_Ingredient>();
     public ICollection<Product_Device> ProductDevices { get; set; } = new List<Product_Device>();
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 }
 
 [PrimaryKey(nameof(ProductId), nameof(DeviceId))]

@@ -73,4 +73,9 @@ public class IngredientService: EntityFrameworkService, IRepository<IngredientDT
                             .ExecuteDeleteAsync();
         return rowAffected != 0;
     }
+
+    public Task<int> Count()
+    {
+        return AppDbContext.Ingredients.CountAsync();
+    }
 }

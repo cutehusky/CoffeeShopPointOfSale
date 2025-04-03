@@ -26,15 +26,15 @@ namespace CoffeeShopPointOfSale.Services.RestServices
             return false;
         }
 
-        public async Task<List<ProductDTO>> GetAll(int offset, int limit)
+        public async Task<Tuple<List<ProductDTO>, int>> GetAll(int offset, int limit)
         {
             var response = await HttpClient.GetAsync($"api/Product/GetAll?limit={limit}&offset={offset}");
             if (response.StatusCode == HttpStatusCode.OK)
             {
-                var result = await response.Content.ReadFromJsonAsync<List<ProductDTO>>();
-                return result ?? new List<ProductDTO>();
+                var result = await response.Content.ReadFromJsonAsync<GetAllResponse<ProductDTO>>();
+                return new Tuple<List<ProductDTO>, int>(result?.Result ?? [], result?.Total ?? 0);
             }
-            return [];
+            return new Tuple<List<ProductDTO>, int>([], 0);
         }
 
         public async Task<ProductDTO?> GetById(Guid id)

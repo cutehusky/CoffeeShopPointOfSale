@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Models;
 
-public class Invoice
+public class Invoice: ITimestampedEntity
 {
     [Key]
     public Guid InvoiceId { get; set; } = Guid.NewGuid();
@@ -11,6 +11,8 @@ public class Invoice
     public string? InvoiceDescription { get; set; }
     public DateTime Timestamp { get; set; } = DateTime.UtcNow;
     public ICollection<InvoiceDetail> InvoiceDetail { get; set; } = new List<InvoiceDetail>();
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 }
 
 [PrimaryKey(nameof(InvoiceId), nameof(No))]

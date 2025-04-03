@@ -11,7 +11,6 @@
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
     <Nullable>enable</Nullable>
-    
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Source\View\**" />
@@ -68,7 +67,9 @@
     <PRIResource Remove="Source\View\**" />
   </ItemGroup>
   <ItemGroup>
+    <None Remove="Source\Views\Components\DeviceDialog.xaml" />
     <None Remove="Source\Views\Components\IngredientDialog.xaml" />
+    <None Remove="Source\Views\Components\PagingBar.xaml" />
     <None Remove="Source\Views\Dashboard.xaml" />
     <None Remove="Source\Views\DashboardWindow.xaml" />
     <None Remove="Source\Views\DetailedOrderPage.xaml" />
@@ -81,6 +82,7 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="Source\Views\ImportExportOrderManagementPage.xaml">
+    <Page Update="Source\Views\Components\DeviceDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
@@ -91,6 +93,7 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="Source\Views\OrderManagementPage.xaml">
+    <Page Update="Source\Views\Components\PagingBar.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

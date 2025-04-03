@@ -9,7 +9,14 @@ public class ViewModelBase: INotifyPropertyChanged
 
     protected void SetProperty<T>(ref T field, T value, [CallerMemberName] string propertyName = null)
     {
+        if (field?.Equals(value) ?? false)
+            return;
         field = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+    
+    protected void OnPropertyChanged(string propertyName)
+    {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

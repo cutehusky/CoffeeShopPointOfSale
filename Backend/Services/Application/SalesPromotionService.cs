@@ -79,4 +79,9 @@ public class SalesPromotionService: EntityFrameworkService, IRepository<SalesPro
             .ExecuteDeleteAsync();
         return rowAffected != 0;
     }
+
+    public Task<int> Count()
+    {
+        return AppDbContext.SalesPromotions.CountAsync();
+    }
 }

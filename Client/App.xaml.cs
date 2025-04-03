@@ -45,10 +45,10 @@ namespace CoffeeShopPointOfSale
 
         protected override void OnLaunched(LaunchActivatedEventArgs args)
         {
-            m_window = new MainWindow();
-            m_window.Activate();
+            MWindow = new MainWindow();
+            MWindow.Activate();
         }
 
-        private Window? m_window;
+        public MainWindow? MWindow { get; set; }
     }
 }

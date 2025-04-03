@@ -13,7 +13,7 @@ public class MockSalesPromotionService: ISalesPromotionService
         throw new NotImplementedException();
     }
 
-    public Task<List<SalesPromotionDTO>> GetAll(int offset, int limit)
+    public Task<Tuple<List<SalesPromotionDTO>, int>> GetAll(int offset, int limit)
     {
         throw new System.NotImplementedException();
     }

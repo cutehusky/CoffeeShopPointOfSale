@@ -27,16 +27,16 @@ public class RestDeviceService: RestService, IDeviceService
         return false;
     }
 
-    public async Task<List<DeviceDTO>> GetAll(int offset, int limit)
+    public async Task<Tuple<List<DeviceDTO>, int>> GetAll(int offset, int limit)
     {
         var response = await HttpClient.GetAsync($"api/Device/GetAll?limit={limit}&offset={offset}");
         if (response.StatusCode == HttpStatusCode.OK)
         {
-            var result = await response.Content.ReadFromJsonAsync<List<DeviceDTO>>();
-            return result ?? new List<DeviceDTO>();
+            var result = await response.Content.ReadFromJsonAsync<GetAllResponse<DeviceDTO>>();
+            return new Tuple<List<DeviceDTO>, int>(result?.Result ?? [], result?.Total ?? 0);
         }
         // Debug.WriteLine(response.StatusCode);
-        return [];
+        return new Tuple<List<DeviceDTO>, int>([], 0);
     }
 
     public async Task<DeviceDTO?> GetById(Guid id)

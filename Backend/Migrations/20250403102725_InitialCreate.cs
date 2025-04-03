@@ -18,7 +18,9 @@ namespace Backend.Migrations
                     DeviceId = table.Column<Guid>(type: "uuid", nullable: false),
                     Name = table.Column<string>(type: "text", nullable: false),
                     DeviceStatus = table.Column<int>(type: "integer", nullable: false),
-                    Description = table.Column<string>(type: "text", nullable: true)
+                    Description = table.Column<string>(type: "text", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -33,7 +35,9 @@ namespace Backend.Migrations
                     Name = table.Column<string>(type: "text", nullable: false),
                     Unit = table.Column<string>(type: "text", nullable: false),
                     Quantity = table.Column<float>(type: "real", nullable: false),
-                    WarningThreshold = table.Column<float>(type: "real", nullable: false)
+                    WarningThreshold = table.Column<float>(type: "real", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -47,7 +51,9 @@ namespace Backend.Migrations
                     InvoiceId = table.Column<Guid>(type: "uuid", nullable: false),
                     ExpenseAmount = table.Column<float>(type: "real", nullable: false),
                     InvoiceDescription = table.Column<string>(type: "text", nullable: true),
-                    Timestamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                    Timestamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -65,6 +71,7 @@ namespace Backend.Migrations
                     ServiceCharge = table.Column<float>(type: "real", nullable: false),
                     Status = table.Column<int>(type: "integer", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     CustomerName = table.Column<string>(type: "text", nullable: true),
                     CustomerTable = table.Column<string>(type: "text", nullable: true)
                 },
@@ -83,7 +90,9 @@ namespace Backend.Migrations
                     Price = table.Column<float>(type: "real", nullable: false),
                     Description = table.Column<string>(type: "text", nullable: true),
                     ImageUrl = table.Column<string>(type: "text", nullable: true),
-                    EstimatedPrepTime = table.Column<int>(type: "integer", nullable: false)
+                    EstimatedPrepTime = table.Column<int>(type: "integer", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -99,7 +108,9 @@ namespace Backend.Migrations
                     PromotionType = table.Column<int>(type: "integer", nullable: false),
                     DiscountAmount = table.Column<float>(type: "real", nullable: false),
                     MinOrderAmount = table.Column<float>(type: "real", nullable: false),
-                    ValidUntil = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                    ValidUntil = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -114,7 +125,9 @@ namespace Backend.Migrations
                     Code = table.Column<string>(type: "text", nullable: false),
                     DiscountAmount = table.Column<float>(type: "real", nullable: false),
                     IsSingleUse = table.Column<bool>(type: "boolean", nullable: false),
-                    ExpirationDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                    ExpirationDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
                 {

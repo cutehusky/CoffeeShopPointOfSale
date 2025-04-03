@@ -14,7 +14,7 @@ public class MockOrderService: IOrderService
         return Task.FromResult(true);
     }
 
-    public Task<List<OrderDTO>> GetAll(int offset, int limit)
+    public Task<Tuple<List<OrderDTO>, int>> GetAll(int offset, int limit)
     {
         // return an array of 10 items of OrderViewModel type
         return Task.FromResult(new List<OrderDTO> {
