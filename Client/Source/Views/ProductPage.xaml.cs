@@ -11,6 +11,8 @@ using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using CoffeeShopPointOfSale.Source.ViewModels;
 using CommunityToolkit.WinUI.UI.Controls;
+using CoffeeShopPointOfSale.ViewModels;
+using CoffeeShopPointOfSale.Views.Components;
 
 namespace CoffeeShopPointOfSale.Views
 {
@@ -28,6 +30,7 @@ namespace CoffeeShopPointOfSale.Views
         public ProductPage()
         {
             this.InitializeComponent();
+            PagingBar.PagingInfo.PageSize = 20;
             // Bind the selected ingredients ListView to our ObservableCollection.
             Add_SelectedIngredientsList.ItemsSource = SelectedIngredients;
         }
@@ -35,18 +38,21 @@ namespace CoffeeShopPointOfSale.Views
         protected override async void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
-            await LoadProducts();
+            await LoadProducts(0, 20);
             await LoadIngredients();
         }
 
         // Loads products from the product service.
-        private async Task LoadProducts()
+        private async Task LoadProducts(int offset, int limit)
         {
             ProductViewModel.Clear();
             var productService = ServicesProvider.GetService<IProductService>()!;
             // Assuming GetAll returns a collection of ProductDTO.
             var res = await productService.GetAll(0, 0);
-            ProductViewModel.Add(res);
+            ProductViewModel.Clear();
+            ProductViewModel.Add(res.Item1);
+            PagingBar.PagingInfo.TotalItems = res.Item2;
+
         }
 
         // Loads available ingredients from the ingredient service and binds them to the ComboBox.
@@ -54,7 +60,7 @@ namespace CoffeeShopPointOfSale.Views
         {
             var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
             var ingredients = await ingredientService.GetAll(0, 0);
-            _availableIngredients = new ObservableCollection<IngredientDTO>(ingredients);
+            _availableIngredients = new ObservableCollection<IngredientDTO>(ingredients.Item1);
             Add_IngredientComboBox.ItemsSource = _availableIngredients;
         }
 
@@ -233,6 +239,12 @@ namespace CoffeeShopPointOfSale.Views
         private void ButtonEditProductDialogCancel_OnClick(object sender, RoutedEventArgs e)
         {
             EditProductDialog.Hide();
+        }
+
+        private Task PagingBar_OnPageChanged(int offset, int limit)
+        {
+            return LoadProducts((PagingBar.PagingInfo.CurrentPage - 1) *
+                       PagingBar.PagingInfo.PageSize, PagingBar.PagingInfo.PageSize);
         }
     }
 

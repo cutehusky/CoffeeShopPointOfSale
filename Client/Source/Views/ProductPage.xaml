@@ -6,21 +6,70 @@
     xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:viewModel="using:CoffeeShopPointOfSale.ViewModels" xmlns:local="using:CoffeeShopPointOfSale.Views"
+    xmlns:viewModel="using:CoffeeShopPointOfSale.ViewModels" xmlns:local="using:CoffeeShopPointOfSale.Views" xmlns:userControls="using:CoffeeShopPointOfSale.Views.Components"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
     mc:Ignorable="d">
 
     <Page.Resources>
-        <!-- Resource definitions as before -->
         <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="Transparent" />
         <SolidColorBrush x:Key="TextBoxFocusVisualSecondaryBrush" Color="Transparent" />
-        <!-- ... other resources ... -->
+
+        <StaticResource x:Key="TextControlForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="White" />
+        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="White" />
+        <StaticResource x:Key="TextControlBackground" ResourceKey="Brown200" />
+        <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Brown200" />
+        <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Brown200" />
+        <StaticResource x:Key="TextControlBorderBrush" ResourceKey="Brown100" />
+        <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="White" />
+        <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="White" />
+        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="White" />
+        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
+        <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
+        <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBorderBrushPointerOver" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBorderBrushPressed" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="LightGray" />
+        <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="Gray" />
+
+        <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
+        <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
+
+        <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color=" Transparent" />
+
+        <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
+        <StaticResource x:Key="DataGridRowSelectedUnfocusedBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundColor" ResourceKey="Brown300" />
+
+        <StaticResource x:Key="DataGridColumnHeaderForegroundBrush" ResourceKey="White" />
+        <StaticResource x:Key="DataGridColumnHeaderBackgroundColor" ResourceKey="Brown500" />
+        <StaticResource x:Key="DataGridColumnHeaderHoveredBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridColumnHeaderPressedBackgroundColor" ResourceKey="Brown700" />
+        <StaticResource x:Key="DataGridColumnHeaderDraggedBackgroundBrush" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridColumnHeaderPointerOverBrush" ResourceKey="DataGridColumnHeaderHoveredBackgroundColor" />
+        <StaticResource x:Key="DataGridColumnHeaderPressedBrush" ResourceKey="DataGridColumnHeaderPressedBackgroundColor" />
+
+        <StaticResource x:Key="DataGridDetailsPresenterBackgroundBrush" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridFillerColumnGridLinesBrush" ResourceKey="Brown300" />
+
+
     </Page.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Grid.Resources>
@@ -395,5 +444,9 @@
 
             </controls:DataGrid.Columns>
         </controls:DataGrid>
+        <userControls:PagingBar
+            x:Name="PagingBar"
+            Grid.Row="2"
+            PageChanged="PagingBar_OnPageChanged" />
     </Grid>
 </Page>
