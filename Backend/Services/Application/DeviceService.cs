@@ -33,10 +33,10 @@ public class DeviceService: EntityFrameworkService, IRepository<DeviceDTO>
         if (limit <= 0)
             return await AppDbContext.Devices
                 .AsNoTracking()
-                .OrderBy(d => d.Name)
+                .OrderByDescending(d => d.UpdatedAt)
                 .Select(device =>
                 new DeviceDTOMapper().ConvertTo(device)).ToListAsync();
-        return await AppDbContext.Devices.AsNoTracking().OrderBy(d=> d.Name).Select(device =>
+        return await AppDbContext.Devices.AsNoTracking().OrderByDescending(d=> d.UpdatedAt).Select(device =>
             new DeviceDTOMapper().ConvertTo(device)).Skip(offset).Take(limit).ToListAsync();
     }
 

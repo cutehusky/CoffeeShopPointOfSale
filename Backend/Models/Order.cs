@@ -11,7 +11,7 @@ public enum OrderStatus
     Canceled
 }
 
-public class Order
+public class Order: ITimestampedEntity
 {
     [Key]
     public Guid OrderId { get; set; } = Guid.NewGuid();
@@ -20,7 +20,8 @@ public class Order
     public float Tax { get; set; } = 0;
     public float ServiceCharge { get; set; } = 0;
     public OrderStatus Status { get; set; } = OrderStatus.Pending;
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
     public string? CustomerName { get; set; }
     public string? CustomerTable { get; set; }
     public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();

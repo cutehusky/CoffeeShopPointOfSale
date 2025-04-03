@@ -1,8 +1,8 @@
-﻿using DTO;
+﻿using System.Collections.Generic;
+using DTO;
 using Microsoft.UI.Xaml.Controls;
-using System.Collections.Generic;
 
-namespace CoffeeShopPointOfSale.Source.Views.Components
+namespace CoffeeShopPointOfSale.Views.Components
 {
     public sealed partial class IngredientDialog : ContentDialog
     {
@@ -29,7 +29,11 @@ namespace CoffeeShopPointOfSale.Source.Views.Components
             }
             else
             {
-                Ingredient = new IngredientDTO();
+                Ingredient = new IngredientDTO()
+                {
+                    Quantity = 0,
+                    WarningThreshold = 0,
+                };
                 DialogTitle = "Thêm nguyên liệu";
             }
 

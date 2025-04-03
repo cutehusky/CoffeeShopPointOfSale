@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:CoffeeShopPointOfSale.Views.Components"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="using:CoffeeShopPointOfSale.ViewModels"
     mc:Ignorable="d">
 
 
@@ -16,13 +17,8 @@
         Spacing="8">
 
         <Button
-            Click="FirstPage_Click"
-            Content="First"
-            IsEnabled="{x:Bind PagingInfo.CanGoToFirst, Mode=OneWay}" />
-
-        <Button
             Click="PreviousPage_Click"
-            Content="Previous"
+            Content="&lt;"
             IsEnabled="{x:Bind PagingInfo.CanGoBack, Mode=OneWay}" />
 
         <ItemsRepeater ItemsSource="{x:Bind PagingInfo.PageNumbers, Mode=OneWay}">
@@ -30,24 +26,20 @@
                 <StackLayout Orientation="Horizontal" />
             </ItemsRepeater.Layout>
             <ItemsRepeater.ItemTemplate>
-                <DataTemplate x:DataType="x:Int32">
+                <DataTemplate x:DataType="viewModels:PageItem">
                     <Button
-                        Background="{x:Bind Mode=OneWay, Converter={StaticResource PageHighlightConverter}}"
+                        Background="{x:Bind Number, Mode=OneWay, Converter={StaticResource PageHighlightConverter}}"
                         Click="PageNumber_Click"
-                        Content="{x:Bind Mode=OneWay}" />
+                        Content="{x:Bind Name, Mode=OneWay}"
+                        IsEnabled="{x:Bind Number, Mode=OneWay, Converter={StaticResource PageItemActiveConverter}}" />
                 </DataTemplate>
             </ItemsRepeater.ItemTemplate>
         </ItemsRepeater>
 
         <Button
             Click="NextPage_Click"
-            Content="Next"
+            Content="&gt;"
             IsEnabled="{x:Bind PagingInfo.CanGoNext, Mode=OneWay}" />
-
-        <Button
-            Click="LastPage_Click"
-            Content="Last"
-            IsEnabled="{x:Bind PagingInfo.CanGoToLast, Mode=OneWay}" />
 
         <NumberBox
             Maximum="{x:Bind PagingInfo.TotalPages, Mode=OneWay}"
@@ -56,9 +48,6 @@
             SpinButtonPlacementMode="Inline"
             ValueChanged="PageNumberBox_OnValueChanged"
             Value="{x:Bind PagingInfo.CurrentPage, Mode=OneWay}" />
-
-        <TextBlock VerticalAlignment="Center" Text="{x:Bind PagingInfo.TotalPages, Mode=OneWay, Converter={StaticResource TotalPageFormater}}" />
-
 
         <StackPanel.Resources>
             <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="Transparent" />
@@ -92,6 +81,14 @@
 
             <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="Brown200" />
             <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="Brown200" />
+
+            <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
+
+            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown400}" />
+            <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{StaticResource White}" />
+            <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource Brown400}" />
+            <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
         </StackPanel.Resources>
     </StackPanel>
 </UserControl>
