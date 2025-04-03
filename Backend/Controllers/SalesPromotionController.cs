@@ -22,8 +22,12 @@ public class SalesPromotionController: Controller
     [HttpGet("[action]")]
     public async Task<IActionResult> GetAll([FromQuery] int limit,[FromQuery] int offset)
     {
-        var vouchers = await _salesPromotionService.GetAll(offset, limit);
-        return Ok(vouchers);
+        var salesPromotion = await _salesPromotionService.GetAll(offset, limit);
+        return Ok(new GetAllResponse<SalesPromotionDTO>
+        {
+            Result = salesPromotion,
+            Total = await _salesPromotionService.Count()
+        });
     }
 
     [HttpPost("[action]")]

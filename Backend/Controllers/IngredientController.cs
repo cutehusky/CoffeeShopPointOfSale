@@ -23,7 +23,11 @@ public class IngredientController : Controller
     public async Task<IActionResult> GetAll([FromQuery] int limit, [FromQuery] int offset)
     {
         var ingredients = await _ingredientService.GetAll(offset, limit);
-        return Ok(ingredients);
+        return Ok(new GetAllResponse<IngredientDTO>
+        {
+            Result = ingredients,
+            Total = await _ingredientService.Count()
+        });
     }
 
     [HttpPost("[action]")]

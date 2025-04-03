@@ -27,16 +27,16 @@ public class RestVoucherService: RestService, IVoucherService
         return false;
     }
 
-    public async Task<List<VoucherDTO>> GetAll(int offset, int limit)
+    public async Task<Tuple<List<VoucherDTO>, int>> GetAll(int offset, int limit)
     {
         var response = await HttpClient.GetAsync($"api/Voucher/GetAll?limit={limit}&offset={offset}");
         if (response.StatusCode == HttpStatusCode.OK)
         {
-            var result = await response.Content.ReadFromJsonAsync<List<VoucherDTO>>();
-            return result ?? new List<VoucherDTO>();
+            var result = await response.Content.ReadFromJsonAsync<GetAllResponse<VoucherDTO>>();
+            return new Tuple<List<VoucherDTO>, int>(result?.Result ?? [], result?.Total ?? 0);
         }
         // Debug.WriteLine(response.StatusCode);
-        return [];
+        return new Tuple<List<VoucherDTO>, int>([], 0);
     }
 
     public async Task<VoucherDTO?> GetById(Guid id)

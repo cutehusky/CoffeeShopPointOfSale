@@ -1,4 +1,5 @@
 using System;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using DTO;
 using Microsoft.UI.Xaml.Controls;
@@ -13,7 +14,7 @@ using Microsoft.UI.Xaml.Navigation;
 
 namespace CoffeeShopPointOfSale.Views
 {
-    public sealed partial class DeviceManagement : Page
+    public sealed partial class DeviceManagement : Page, IPaginationPage
     {
         // TODO: Add Pagination and filtering
         public DeviceCollectionViewModel DevicesViewModel { get; set; } = new();
@@ -26,15 +27,16 @@ namespace CoffeeShopPointOfSale.Views
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
-            Load();
+            PagingBar.PagingInfo.PageSize = 20;
         }
 
-        private async Task Load()
+        private async Task Load(int offset , int limit)
         {
-            DevicesViewModel.Clear();
             var deviceService = ServicesProvider.GetService<IDeviceService>()!;
-            var res = await deviceService.GetAll(0, 0);
-            DevicesViewModel.Add(res);
+            var res = await deviceService.GetAll(offset, limit);
+            DevicesViewModel.Clear();
+            DevicesViewModel.Add(res.Item1);
+            PagingBar.PagingInfo.TotalItems = res.Item2;
         }
 
         private async void ButtonAddDialog_OnClick(object sender, RoutedEventArgs e)
@@ -150,6 +152,16 @@ namespace CoffeeShopPointOfSale.Views
         {
             EditDialog.Hide();
         }
+
+        public int GetPageNumber()
+        {
+            return  PagingBar.PagingInfo.CurrentPage;
+        }
+
+        private Task PagingBar_OnPageChanged(int offset, int limit)
+        {
+            return Load((PagingBar.PagingInfo.CurrentPage - 1) * 
+                       PagingBar.PagingInfo.PageSize, PagingBar.PagingInfo.PageSize);
+        }
     }
-    
 }

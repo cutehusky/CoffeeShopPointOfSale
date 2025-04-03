@@ -11,8 +11,6 @@
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
     <Nullable>enable</Nullable>
-    <WindowsPackageType>None</WindowsPackageType>
-    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Source\View\**" />
@@ -70,12 +68,18 @@
   </ItemGroup>
   <ItemGroup>
     <None Remove="Source\Views\Components\IngredientDialog.xaml" />
+    <None Remove="Source\Views\Components\PagingBar.xaml" />
     <None Remove="Source\Views\Dashboard.xaml" />
     <None Remove="Source\Views\DashboardWindow.xaml" />
     <None Remove="Source\Views\DeviceManagement.xaml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DTO\DTO.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\Components\PagingBar.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Source\Views\Dashboard.xaml">

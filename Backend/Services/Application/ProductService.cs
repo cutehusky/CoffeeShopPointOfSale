@@ -90,4 +90,9 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             .ExecuteDeleteAsync();
         return rowAffected != 0;
     }
+
+    public Task<int> Count()
+    {
+        return AppDbContext.Products.CountAsync();
+    }
 }

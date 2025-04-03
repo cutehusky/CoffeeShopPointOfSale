@@ -7,4 +7,5 @@ public interface IRepository<T>
     Task<T?> GetById(Guid id);
     Task<bool> Update(T newValue);
     Task<bool> DeleteById(Guid id);
+    Task<int> Count();
 }

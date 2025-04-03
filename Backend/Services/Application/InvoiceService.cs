@@ -78,4 +78,9 @@ public class InvoiceService : EntityFrameworkService, IRepository<InvoiceDTO>
                             .ExecuteDeleteAsync();
         return rowAffected != 0;
     }
+
+    public Task<int> Count()
+    {
+        return AppDbContext.Invoices.CountAsync();
+    }
 }

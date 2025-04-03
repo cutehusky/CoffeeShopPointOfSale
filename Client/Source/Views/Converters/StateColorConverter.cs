@@ -2,7 +2,7 @@
 using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Media;
 
-namespace CoffeeShopPointOfSale.Converters
+namespace CoffeeShopPointOfSale.Views.Converters
 {
     public class StateColorConverter : IValueConverter
     {

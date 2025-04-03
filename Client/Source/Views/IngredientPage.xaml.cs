@@ -20,15 +20,18 @@ namespace CoffeeShopPointOfSale.Views
         public IngredientPage()
         {
             this.InitializeComponent();
+
+            // Get service provider from App.xaml.cs
             _ingredientService = ServicesProvider.GetService<IIngredientService>() ?? throw new NullReferenceException("IIngredientService is not registered.");
+
             LoadIngredients();
         }
 
         private async void LoadIngredients()
         {
-            IngredientsViewModel.Clear();
             var ingredients = await _ingredientService.GetAll(0, 100);
-            IngredientsViewModel.Add(ingredients);
+            IngredientsViewModel.Clear();
+            IngredientsViewModel.Add(ingredients.Item1);
         }
 
         private async void OpenIngredientDialog(IngredientViewModel? ingredient = null)

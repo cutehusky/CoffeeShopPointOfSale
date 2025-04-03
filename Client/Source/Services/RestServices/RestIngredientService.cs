@@ -27,16 +27,16 @@ public class RestIngredientService: RestService, IIngredientService
         return false;
     }
 
-    public async Task<List<IngredientDTO>> GetAll(int offset, int limit)
+    public async Task<Tuple<List<IngredientDTO>, int>> GetAll(int offset, int limit)
     {
         var response = await HttpClient.GetAsync($"api/Ingredient/GetAll?limit={limit}&offset={offset}");
         if (response.StatusCode == HttpStatusCode.OK)
         {
-            var result = await response.Content.ReadFromJsonAsync<List<IngredientDTO>>();
-            return result ?? new List<IngredientDTO>();
+            var result = await response.Content.ReadFromJsonAsync<GetAllResponse<IngredientDTO>>();
+            return new Tuple<List<IngredientDTO>, int>(result?.Result ?? [], result?.Total ?? 0);
         }
         // Debug.WriteLine(response.StatusCode);
-        return [];
+        return new Tuple<List<IngredientDTO>, int>([], 0);
     }
 
     public async Task<IngredientDTO?> GetById(Guid id)

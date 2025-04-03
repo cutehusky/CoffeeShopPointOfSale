@@ -63,4 +63,9 @@ public class VoucherService: EntityFrameworkService, IRepository<VoucherDTO>
             .ExecuteDeleteAsync();
         return rowAffected != 0;
     }
+
+    public Task<int> Count()
+    {
+        return AppDbContext.Vouchers.CountAsync();
+    }
 }
