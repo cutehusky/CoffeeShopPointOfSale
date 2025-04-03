@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CoffeeShopPointOfSale.Views.ImportExportOrderManagementPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:CoffeeShopPointOfSale.Views"
+    xmlns:vm="using:CoffeeShopPointOfSale.ViewModels"
+    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{StaticResource White}">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="TextBoxFocusVisualSecondaryBrush" Color="Transparent" />
+
+        <StaticResource x:Key="TextControlForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="White" />
+        <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="White" />
+        <StaticResource x:Key="TextControlBackground" ResourceKey="Brown200" />
+        <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Brown200" />
+        <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Brown200" />
+        <StaticResource x:Key="TextControlBorderBrush" ResourceKey="Brown100" />
+        <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="White" />
+        <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="White" />
+        <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="White" />
+        <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
+        <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
+        <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="White" />
+
+        <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
+        <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
+
+        <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color=" Transparent" />
+
+        <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
+
+        <StaticResource x:Key="DataGridColumnHeaderForegroundBrush" ResourceKey="White" />
+        <StaticResource x:Key="DataGridColumnHeaderBackgroundColor" ResourceKey="Brown500" />
+        <StaticResource x:Key="DataGridColumnHeaderHoveredBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridColumnHeaderPressedBackgroundColor" ResourceKey="Brown700" />
+        <StaticResource x:Key="DataGridColumnHeaderDraggedBackgroundBrush" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridColumnHeaderPointerOverBrush" ResourceKey="DataGridColumnHeaderHoveredBackgroundColor" />
+        <StaticResource x:Key="DataGridColumnHeaderPressedBrush" ResourceKey="DataGridColumnHeaderPressedBackgroundColor" />
+
+        <StaticResource x:Key="DataGridDetailsPresenterBackgroundBrush" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridFillerColumnGridLinesBrush" ResourceKey="Brown300" />
+    </Page.Resources>
+
+    <Grid Padding="10">
+        <!-- Table Header -->
+        <Grid RowDefinitions="Auto, Auto, *">
+            <Grid ColumnDefinitions="*,*" Padding="5" Grid.Row="0">
+                <!-- StackPanel to align elements to the right -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                    <ComboBox x:Name="OrderFilterComboBox" Width="150" PlaceholderText="Chọn trạng thái" SelectedIndex="0" SelectionChanged="OrderFilter_SelectionChanged">
+                        <ComboBoxItem Content="1 month" IsSelected="True"/>
+                        <ComboBoxItem Content="6 months"/>
+                        <ComboBoxItem Content="12 months"/>
+                        <ComboBoxItem Content="All"/>
+                    </ComboBox>
+                    <Button BorderThickness="1" BorderBrush="{StaticResource Brown200}" Click="AddNewOrderButton_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <FontIcon Glyph="&#xF8AA;" FontSize="16" Foreground="{StaticResource Brown200}"/>
+                            <TextBlock Text="Thêm hóa đơn mới" Foreground="{StaticResource Brown200}"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- DataGrid Implementation -->
+            <controls:DataGrid x:Name="DataGridOrders" Grid.Row="2"
+                ItemsSource="{x:Bind OrdersViewModel.Orders, Mode=OneWay}"
+                AutoGenerateColumns="False"
+                HeadersVisibility="Column"
+                GridLinesVisibility="All"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                SelectionMode="Single">
+                <controls:DataGrid.Resources />
+
+                <controls:DataGrid.Columns>
+                    <controls:DataGridTemplateColumn Width="3*" Header="Mã hoá đơn">
+                        <controls:DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding OrderId}" HorizontalAlignment="Left"/>
+                            </DataTemplate>
+                        </controls:DataGridTemplateColumn.CellTemplate>
+                    </controls:DataGridTemplateColumn>
+
+                    <controls:DataGridTemplateColumn Width="2*" Header="Ngày lập đơn">
+                        <controls:DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding OrderCreatedAt}" HorizontalAlignment="Left"/>
+                            </DataTemplate>
+                        </controls:DataGridTemplateColumn.CellTemplate>
+                    </controls:DataGridTemplateColumn>
+                    
+                    <controls:DataGridTemplateColumn Width="2*" Header="Giá (VNĐ)">
+                        <controls:DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding OrderPrice}" HorizontalAlignment="Left"/>
+                            </DataTemplate>
+                        </controls:DataGridTemplateColumn.CellTemplate>
+                    </controls:DataGridTemplateColumn>
+                </controls:DataGrid.Columns>
+
+            </controls:DataGrid>
+        </Grid>
+    </Grid>
+</Page>

@@ -72,17 +72,27 @@
     <None Remove="Source\Views\Components\PagingBar.xaml" />
     <None Remove="Source\Views\Dashboard.xaml" />
     <None Remove="Source\Views\DashboardWindow.xaml" />
+    <None Remove="Source\Views\DetailedOrderPage.xaml" />
     <None Remove="Source\Views\DeviceManagement.xaml" />
+    <None Remove="Source\Views\ImportExportOrderManagementPage.xaml" />
+    <None Remove="Source\Views\OrderManagementPage.xaml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DTO\DTO.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Source\Views\ImportExportOrderManagementPage.xaml">
     <Page Update="Source\Views\Components\DeviceDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Source\Views\DetailedOrderPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\OrderManagementPage.xaml">
     <Page Update="Source\Views\Components\PagingBar.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
