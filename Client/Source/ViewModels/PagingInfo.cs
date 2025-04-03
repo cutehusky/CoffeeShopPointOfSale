@@ -1,7 +1,15 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using ABI.System.ComponentModel;
 
 namespace CoffeeShopPointOfSale.ViewModels;
+
+public class PageItem
+{
+    public string Name { get; set; }
+    public int? Number { get; set; }
+}
 
 public class PagingInfo: ViewModelBase
 {
@@ -53,7 +61,7 @@ public class PagingInfo: ViewModelBase
         };
     }
 
-    public ObservableCollection<int> PageNumbers { get; } = new();
+    public ObservableCollection<PageItem> PageNumbers { get; } = new();
     
     public void SetPage(int page)
     {
@@ -73,6 +81,17 @@ public class PagingInfo: ViewModelBase
         get => _currentPage;
         set => SetProperty(ref _currentPage, value);
     }
+    
+    public void ForceSetPage(int page)
+    {
+        _currentPage = page;
+        OnPropertyChanged(nameof(CurrentPage));
+    }
+    
+    public void ForceRefresh()
+    {
+        OnPropertyChanged(nameof(CurrentPage));
+    }
 
     public bool CanGoBack
     {
@@ -84,18 +103,6 @@ public class PagingInfo: ViewModelBase
     {
         get => _canGoNext;
         private set => SetProperty(ref _canGoNext, value);
-    }
-    
-    public bool CanGoToLast
-    {
-        private set => SetProperty(ref _canGoToLast, value);
-        get => _canGoToLast;
-    }
-
-    public bool CanGoToFirst
-    {
-        get => _canGoToFirst;
-        private set => SetProperty(ref _canGoToFirst, value);
     }
 
     public void GoToNextPage()
@@ -111,50 +118,55 @@ public class PagingInfo: ViewModelBase
     public void UpdatePagingState()
     {
         PageNumbers.Clear();
-        
-        var delta = _visiblePageCount / 2 - (TotalPages - CurrentPage);
-        if (delta > 0)
-            for (int i = CurrentPage - _visiblePageCount / 2 - delta; i < CurrentPage; i++)
-            {
-                if (i >= 1)
-                    PageNumbers.Add(i);
-            }
-        else
-            for (int i = CurrentPage - _visiblePageCount / 2; i < CurrentPage; i++)
-            {
-                if (i >= 1)
-                    PageNumbers.Add(i);
-            } 
-        
-        PageNumbers.Add(CurrentPage);
 
-        delta = _visiblePageCount / 2 - CurrentPage + 1;
-        if (delta > 0)
-            for (int i = CurrentPage + 1; i <= CurrentPage + _visiblePageCount / 2 + delta;
-                 i++)
-            {
-                if (i <= TotalPages)
-                    PageNumbers.Add(i);
-            }
-        else 
-            for (int i = CurrentPage + 1; i <= CurrentPage + _visiblePageCount / 2; i++)
-            {
-                if (i <= TotalPages)
-                    PageNumbers.Add(i);
-            }
-        
-        if (PageNumbers.Count < 5)
+        int range = _visiblePageCount / 2;
+
+        int start = Math.Max(1, CurrentPage - range);
+        int end = Math.Min(TotalPages, CurrentPage + range);
+
+        if (start > 1)
         {
-            for (int i = 1; i <= TotalPages; i++)
+            PageNumbers.Add(new PageItem()
             {
-                if (!PageNumbers.Contains(i))
-                    PageNumbers.Add(i);
+                Name = "1",
+                Number = 1
+            });
+            if (start > 2)
+            {
+                PageNumbers.Add(new PageItem()
+                {
+                    Name = "...",
+                    Number = null
+                });
             }
         }
-        
+
+        for (int i = start; i <= end; i++)
+        {
+            PageNumbers.Add(new PageItem()
+            {
+                Name = i.ToString(),
+                Number = i
+            });
+        }
+
+        if (end < TotalPages)
+        {
+            if (end < TotalPages - 1)
+            {
+                PageNumbers.Add(new PageItem()
+                {
+                    Name = "...",
+                    Number = null
+                });
+            }
+            PageNumbers.Add(new PageItem()
+            {
+                Name = TotalPages.ToString(),
+                Number = TotalPages
+            });
+        }
         CanGoNext = CurrentPage < TotalPages;
         CanGoBack = CurrentPage > 1;
-        CanGoToFirst = CurrentPage > 1;
-        CanGoToLast = CurrentPage < TotalPages;
     }
 }

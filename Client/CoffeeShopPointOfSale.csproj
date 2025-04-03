@@ -67,6 +67,7 @@
     <PRIResource Remove="Source\View\**" />
   </ItemGroup>
   <ItemGroup>
+    <None Remove="Source\Views\Components\DeviceDialog.xaml" />
     <None Remove="Source\Views\Components\IngredientDialog.xaml" />
     <None Remove="Source\Views\Components\PagingBar.xaml" />
     <None Remove="Source\Views\Dashboard.xaml" />
@@ -75,6 +76,11 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DTO\DTO.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\Components\DeviceDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Source\Views\Components\PagingBar.xaml">

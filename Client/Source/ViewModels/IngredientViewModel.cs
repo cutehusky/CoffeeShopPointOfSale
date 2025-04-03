@@ -4,7 +4,7 @@ using DTO;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
-    public class IngredientViewModel : ViewModelBase, INotifyPropertyChanged
+    public class IngredientViewModel : ViewModelBase
     {
         private Guid _ingredientId;
         private string _name;
@@ -33,21 +33,13 @@ namespace CoffeeShopPointOfSale.ViewModels
         public float Quantity
         {
             get => _quantity;
-            set
-            {
-                SetProperty(ref _quantity, value);
-                OnPropertyChanged(nameof(State));
-            }
+            set => SetProperty(ref _quantity, value);
         }
 
         public float? WarningThreshold
         {
             get => _warningThreshold;
-            set
-            {
-                SetProperty(ref _warningThreshold, value);
-                OnPropertyChanged(nameof(State));
-            }
+            set => SetProperty(ref _warningThreshold, value);
         }
 
         // Computed property based on Quantity and WarningThreshold.
@@ -80,14 +72,5 @@ namespace CoffeeShopPointOfSale.ViewModels
             Quantity = Quantity,
             WarningThreshold = WarningThreshold
         };
-
-        // If your ViewModelBase doesn't already provide this, add it here.
-        protected void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        // INotifyPropertyChanged implementation.
-        public event PropertyChangedEventHandler PropertyChanged;
     }
 }

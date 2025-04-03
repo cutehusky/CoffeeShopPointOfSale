@@ -170,10 +170,13 @@
             <Color x:Key="AppTitleForegroundColor">#FFFF</Color>
 
 
+            <converters:PageItemActiveConverter x:Key="PageItemActiveConverter" />
             <converters:PageHighlightConverter x:Key="PageHighlightConverter" />
             <converters:QuantityUnitConverter x:Key="QuantityUnitConverter" />
             <converters:StateColorConverter x:Key="StateColorConverter" />
-            <converters:TotalPageFormater x:Key="TotalPageFormater" />
+            <converters:DeviceStateConverter x:Key="DeviceStateConverter" />
+            <converters:DeviceStateViewConverter x:Key="DeviceStateViewConverter" />
+            <converters:DeviceStateColorConverter x:Key="DeviceStateColorConverter" />
         </ResourceDictionary>
 
     </Application.Resources>

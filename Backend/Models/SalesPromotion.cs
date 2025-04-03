@@ -9,7 +9,7 @@ public enum PromotionType
     Product
 }
 
-public class SalesPromotion
+public class SalesPromotion: ITimestampedEntity
 {
     [Key]
     public Guid PromoId { get; set; } = Guid.NewGuid();
@@ -19,6 +19,8 @@ public class SalesPromotion
     public float MinOrderAmount { get; set; }
     public DateTime ValidUntil { get; set; }
     public ICollection<SalesPromotion_Product> ProductRequired { get; set; } = new List<SalesPromotion_Product>();
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 }
 
 [PrimaryKey(nameof(PromoId), nameof(ProductId))]

@@ -1,13 +1,11 @@
 ﻿using System;
-using System.Collections.ObjectModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Navigation;
 using DTO;
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
-using CoffeeShopPointOfSale.Source.Views.Components;
+using IngredientDialog = CoffeeShopPointOfSale.Views.Components.IngredientDialog;
 
 namespace CoffeeShopPointOfSale.Views
 {

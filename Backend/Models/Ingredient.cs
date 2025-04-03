@@ -2,7 +2,7 @@
 
 namespace Backend.Models;
 
-public class Ingredient
+public class Ingredient: ITimestampedEntity
 {
     [Key]
     public Guid IngredientId { get; set; } = Guid.NewGuid();
@@ -10,4 +10,6 @@ public class Ingredient
     public string Unit { get; set; } = "";
     public float Quantity { get; set; }
     public float WarningThreshold { get; set; } = 0;
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 }

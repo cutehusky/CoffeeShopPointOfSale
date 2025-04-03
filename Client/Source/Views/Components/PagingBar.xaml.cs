@@ -32,22 +32,6 @@ namespace CoffeeShopPointOfSale.Views.Components
             };
         }
 
-        public void UpdatePage()
-        {
-            PageChanged?.Invoke((PagingInfo.CurrentPage - 1) * 
-                                      PagingInfo.PageSize, PagingInfo.PageSize);
-        }
-        
-        private void FirstPage_Click(object sender, RoutedEventArgs e)
-        {
-            PagingInfo.SetPage(1);
-        }
-
-        private void LastPage_Click(object sender, RoutedEventArgs e)
-        {
-            PagingInfo.SetPage(PagingInfo.TotalPages);
-        }
-
         private void PageNumberBox_OnValueChanged(NumberBox sender, NumberBoxValueChangedEventArgs args)
         {
             if (sender.Value != null)

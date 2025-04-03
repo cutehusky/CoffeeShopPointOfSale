@@ -3,7 +3,7 @@
 namespace Backend.Models;
 
 
-public class Voucher
+public class Voucher: ITimestampedEntity
 {
     [Key]
     public Guid VoucherId { get; set; } = Guid.NewGuid();
@@ -11,4 +11,6 @@ public class Voucher
     public float DiscountAmount { get; set; }
     public bool IsSingleUse { get; set; }
     public DateTime ExpirationDate { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 }
