@@ -161,23 +161,38 @@
                 </StackPanel>
 
                 <!-- List of Selected Ingredients -->
-                <ListView
-                    x:Name="Add_SelectedIngredientsList"
-                    Margin="0,8,0,0"
-                    SelectionMode="None">
-                    <ListView.ItemTemplate>
-                        <DataTemplate x:DataType="local:IngredientSelectionViewModel">
-                            <StackPanel Orientation="Horizontal" Spacing="4">
-                                <TextBlock Text="{x:Bind Name}" />
-                                <TextBlock Text=":" />
-                                <TextBlock Text="{x:Bind Amount}" />
-                                <Button Content="Xóa"
-                                    Click="ButtonRemoveIngredient_OnClick"
-                                    Tag="{x:Bind}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListView.ItemTemplate>
-                </ListView>
+                <ScrollViewer HorizontalScrollMode="Enabled"
+                              VerticalScrollMode="Disabled"
+                              HorizontalScrollBarVisibility="Auto"
+                              Margin="0,8"
+                              MaxWidth="400"
+                              Height="40">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <ItemsControl x:Name="Add_SelectedIngredientsList">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="local:IngredientSelectionViewModel">
+                                    <Border Background="LightGray" CornerRadius="12" Padding="8,4" Margin="4,0">
+                                        <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                            <TextBlock Text="{x:Bind Name}" FontSize="12" FontWeight="Bold" />
+                                            <TextBlock Text=":" FontSize="12" />
+                                            <TextBlock Text="{x:Bind Amount}" FontSize="12" />
+                                            <Button Content="✖" Click="ButtonRemoveIngredient_OnClick" Tag="{x:Bind}"
+                                    FontSize="10" Width="20" Height="20"
+                                    Padding="0" Background="Transparent" BorderThickness="0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+
+
 
 
                 <!-- Add/Cancel Buttons-->

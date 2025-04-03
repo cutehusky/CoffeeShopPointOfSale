@@ -76,17 +76,24 @@ namespace CoffeeShopPointOfSale.Source.ViewModels
             EstimatedPrepTime = dto.EstimatedPrepTime;
             Description = dto.Description ?? string.Empty;
 
-            // Compute the ingredients summary from ProductIngredientInstances, if available.
+            // Compute the ingredients summary.
             if (dto.ProductIngredientInstances != null && dto.ProductIngredientInstances.Any())
             {
-                // Each tuple contains an Ingredient (Item1) and its quantity (Item2).
+                // Use detailed ingredient info if available.
                 IngredientsSummary = string.Join(", ",
                     dto.ProductIngredientInstances.Select(t => $"{t.Item1.Name} {t.Item2}{t.Item1.Unit}"));
+            }
+            else if (dto.ProductIngredients != null && dto.ProductIngredients.Any())
+            {
+                // Fall back to using only the tuple list.
+                IngredientsSummary = string.Join(", ",
+                    dto.ProductIngredients.Select(t => $"Ingredient({t.Item1}) {t.Item2}"));
             }
             else
             {
                 IngredientsSummary = string.Empty;
             }
         }
+
     }
 }

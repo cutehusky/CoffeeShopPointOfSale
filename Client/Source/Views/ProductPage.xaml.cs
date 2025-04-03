@@ -132,18 +132,26 @@ namespace CoffeeShopPointOfSale.Views
                 // Map the selected ingredients to a list of Tuple<Guid, float>.
                 ProductIngredients = new List<Tuple<Guid, float>>(
                     SelectedIngredients.Select(si => Tuple.Create(si.IngredientId, si.Amount))
+                ),
+                ProductIngredientInstances = new List<Tuple<IngredientDTO, float>>(
+                    SelectedIngredients.Select(si =>
+                        Tuple.Create(
+                            _availableIngredients.First(ing => ing.IngredientId == si.IngredientId),
+                            si.Amount
+                        )
+                    )
                 )
             };
 
             if (await productService.Add(productDto))
             {
                 ProductViewModel.Add(productDto);
+                AddProductDialog.Hide();
             }
             else
             {
                 // TODO: Display error message.
             }
-            AddProductDialog.Hide();
         }
 
         private void ButtonAddProductDialogCancel_OnClick(object sender, RoutedEventArgs e)
