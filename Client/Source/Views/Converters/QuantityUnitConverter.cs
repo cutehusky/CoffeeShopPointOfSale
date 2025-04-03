@@ -3,7 +3,7 @@ using Microsoft.UI.Xaml.Data;
 using DTO;
 using CoffeeShopPointOfSale.ViewModels;
 
-namespace CoffeeShopPointOfSale.Converters
+namespace CoffeeShopPointOfSale.Views.Converters
 {
     public class QuantityUnitConverter : IValueConverter
     {

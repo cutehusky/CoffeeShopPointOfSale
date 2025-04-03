@@ -29,7 +29,11 @@ public class OrderController : Controller
     public async Task<IActionResult> GetAll([FromQuery] int limit, [FromQuery] int offset)
     {
         var orders = await _orderService.GetAll(offset, limit);
-        return Ok(orders);
+        return Ok(new GetAllResponse<OrderDTO>
+        {
+            Result = orders,
+            Total = await _orderService.Count()
+        });
     }
 
     [HttpGet("[action]")]

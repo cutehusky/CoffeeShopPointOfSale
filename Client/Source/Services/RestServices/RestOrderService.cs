@@ -26,15 +26,15 @@ public class RestOrderService : RestService, IOrderService
         return false;
     }
 
-    public async Task<List<OrderDTO>> GetAll(int offset, int limit)
+    public async Task<Tuple<List<OrderDTO>, int>> GetAll(int offset, int limit)
     {
         var response = await HttpClient.GetAsync($"api/Order/GetAll?limit={limit}&offset={offset}");
         if (response.StatusCode == HttpStatusCode.OK)
         {
-            var result = await response.Content.ReadFromJsonAsync<List<OrderDTO>>();
-            return result ?? new List<OrderDTO>();
+            var result = await response.Content.ReadFromJsonAsync<GetAllResponse<OrderDTO>>();
+            return new Tuple<List<OrderDTO>, int>(result?.Result ?? [], result?.Total ?? 0);
         }
-        return [];
+        return new Tuple<List<OrderDTO>, int>([], 0);
     }
 
     public async Task<OrderDTO?> GetById(Guid id)

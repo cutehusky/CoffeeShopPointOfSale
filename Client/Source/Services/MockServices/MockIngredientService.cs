@@ -13,7 +13,7 @@ public class MockIngredientService: IIngredientService
         throw new NotImplementedException();
     }
 
-    public Task<List<IngredientDTO>> GetAll(int offset, int limit)
+    public Task<Tuple<List<IngredientDTO>, int>> GetAll(int offset, int limit)
     {
         throw new System.NotImplementedException();
     }

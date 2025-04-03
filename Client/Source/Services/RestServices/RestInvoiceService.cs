@@ -26,14 +26,15 @@ public class RestInvoiceService: RestService, IInvoiceService
         return false;
     }
 
-    public async Task<List<InvoiceDTO>> GetAll(int offset, int limit)
+    public async Task<Tuple<List<InvoiceDTO>, int>> GetAll(int offset, int limit)
     {
         var response = await HttpClient.GetAsync($"api/Invoice/GetAll?limit={limit}&offset={offset}");
-        if (response.StatusCode == HttpStatusCode.OK) { 
-            var result = await response.Content.ReadFromJsonAsync<List<InvoiceDTO>>();
-            return result ?? new List<InvoiceDTO>();
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<GetAllResponse<InvoiceDTO>>();
+            return new Tuple<List<InvoiceDTO>, int>(result?.Result ?? [], result?.Total ?? 0);
         }
-        return [];
+        return new Tuple<List<InvoiceDTO>, int>([], 0);
     }
 
     public async Task<InvoiceDTO?> GetById(Guid id)

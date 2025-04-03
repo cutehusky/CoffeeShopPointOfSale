@@ -13,7 +13,7 @@ public class MockOrderService: IOrderService
         throw new NotImplementedException();
     }
 
-    public Task<List<OrderDTO>> GetAll(int offset, int limit)
+    public Task<Tuple<List<OrderDTO>, int>> GetAll(int offset, int limit)
     {
         throw new System.NotImplementedException();
     }

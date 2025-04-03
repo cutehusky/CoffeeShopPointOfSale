@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="CoffeeShopPointOfSale.Views.Components.PagingBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CoffeeShopPointOfSale.Views.Components"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+
+    <StackPanel
+        Margin="0,10,0,20"
+        HorizontalAlignment="Center"
+        Orientation="Horizontal"
+        Spacing="8">
+
+        <Button
+            Click="FirstPage_Click"
+            Content="First"
+            IsEnabled="{x:Bind PagingInfo.CanGoToFirst, Mode=OneWay}" />
+
+        <Button
+            Click="PreviousPage_Click"
+            Content="Previous"
+            IsEnabled="{x:Bind PagingInfo.CanGoBack, Mode=OneWay}" />
+
+        <ItemsRepeater ItemsSource="{x:Bind PagingInfo.PageNumbers, Mode=OneWay}">
+            <ItemsRepeater.Layout>
+                <StackLayout Orientation="Horizontal" />
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+                <DataTemplate x:DataType="x:Int32">
+                    <Button
+                        Background="{x:Bind Mode=OneWay, Converter={StaticResource PageHighlightConverter}}"
+                        Click="PageNumber_Click"
+                        Content="{x:Bind Mode=OneWay}" />
+                </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+
+        <Button
+            Click="NextPage_Click"
+            Content="Next"
+            IsEnabled="{x:Bind PagingInfo.CanGoNext, Mode=OneWay}" />
+
+        <Button
+            Click="LastPage_Click"
+            Content="Last"
+            IsEnabled="{x:Bind PagingInfo.CanGoToLast, Mode=OneWay}" />
+
+        <NumberBox
+            Maximum="{x:Bind PagingInfo.TotalPages, Mode=OneWay}"
+            Minimum="1"
+            SmallChange="1"
+            SpinButtonPlacementMode="Inline"
+            ValueChanged="PageNumberBox_OnValueChanged"
+            Value="{x:Bind PagingInfo.CurrentPage, Mode=OneWay}" />
+
+        <TextBlock VerticalAlignment="Center" Text="{x:Bind PagingInfo.TotalPages, Mode=OneWay, Converter={StaticResource TotalPageFormater}}" />
+
+
+        <StackPanel.Resources>
+            <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="TextBoxFocusVisualSecondaryBrush" Color="Transparent" />
+
+            <StaticResource x:Key="TextControlForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="White" />
+            <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="White" />
+            <StaticResource x:Key="TextControlBackground" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBorderBrush" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="White" />
+            <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
+            <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
+            <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrushPointerOver" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrushPressed" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="LightGray" />
+            <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="Gray" />
+
+            <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
+            <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
+
+            <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="Brown200" />
+        </StackPanel.Resources>
+    </StackPanel>
+</UserControl>

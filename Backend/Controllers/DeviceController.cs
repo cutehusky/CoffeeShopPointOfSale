@@ -24,7 +24,11 @@ public class DeviceController: Controller
     public async Task<IActionResult> GetAll([FromQuery] int limit,[FromQuery] int offset)
     {
         var vouchers = await _deviceService.GetAll(offset, limit);
-        return Ok(vouchers);
+        return Ok(new GetAllResponse<DeviceDTO>
+        {
+            Result = vouchers,
+            Total = await _deviceService.Count()
+        });
     }
 
     [HttpPost("[action]")]

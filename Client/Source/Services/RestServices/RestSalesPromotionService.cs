@@ -28,16 +28,16 @@ public class RestSalesPromotionService: RestService, ISalesPromotionService
         return false;
     }
 
-    public async Task<List<SalesPromotionDTO>> GetAll(int offset, int limit)
+    public async Task<Tuple<List<SalesPromotionDTO>, int>> GetAll(int offset, int limit)
     {
         var response = await HttpClient.GetAsync($"api/SalesPromotion/GetAll?limit={limit}&offset={offset}");
         if (response.StatusCode == HttpStatusCode.OK)
         {
-            var result = await response.Content.ReadFromJsonAsync<List<SalesPromotionDTO>>();
-            return result ?? [];
+            var result = await response.Content.ReadFromJsonAsync<GetAllResponse<SalesPromotionDTO>>();
+            return new Tuple<List<SalesPromotionDTO>, int>(result?.Result ?? [], result?.Total ?? 0);
         }
         Debug.WriteLine(response.StatusCode);
-        return [];
+        return new Tuple<List<SalesPromotionDTO>, int>([], 0);
     }
 
     public async Task<SalesPromotionDTO?> GetById(Guid id)
