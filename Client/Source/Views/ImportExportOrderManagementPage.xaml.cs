@@ -32,7 +32,7 @@ namespace CoffeeShopPointOfSale.Views
             //        OrderPrice = orderDto.TotalPrice.ToString() ?? "0",
             //    });
             //}
-            OrdersViewModel.Add(orders);
+            OrdersViewModel.Add(orders.Item1);
         }
         private void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {

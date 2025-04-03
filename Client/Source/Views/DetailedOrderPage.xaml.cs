@@ -75,7 +75,7 @@ namespace CoffeeShopPointOfSale.Views
             }
 
             var productService = ServicesProvider.GetService<IProductService>()!;
-            this._products = await productService.GetAll(0, 0);
+            this._products = (await productService.GetAll(0, 0)).Item1;
         }
 
         private void ProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

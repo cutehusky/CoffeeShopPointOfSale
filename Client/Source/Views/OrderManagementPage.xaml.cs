@@ -29,7 +29,7 @@ namespace CoffeeShopPointOfSale.Views
             OrdersViewModel.Clear();
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var orders = await orderService.GetAll(0, 0);
-            OrdersViewModel.Add(orders);
+            OrdersViewModel.Add(orders.Item1);
         }
 
         private void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)

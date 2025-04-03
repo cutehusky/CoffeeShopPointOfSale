@@ -16,6 +16,8 @@ public class MockOrderService: IOrderService
 
     public Task<Tuple<List<OrderDTO>, int>> GetAll(int offset, int limit)
     {
+        throw new NotImplementedException();
+        /*
         // return an array of 10 items of OrderViewModel type
         return Task.FromResult(new List<OrderDTO> {
             new OrderDTO
@@ -148,7 +150,7 @@ public class MockOrderService: IOrderService
                 CustomerTable = "Table 10",
                 OrderDetails = new List<OrderDetailDTO>()
             }
-        });
+        });*/
     }
 
     public Task<OrderDTO?> GetById(Guid id)

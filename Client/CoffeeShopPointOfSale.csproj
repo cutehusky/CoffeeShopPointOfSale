@@ -82,17 +82,24 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="Source\Views\ImportExportOrderManagementPage.xaml">
-    <Page Update="Source\Views\Components\DeviceDialog.xaml">
-      <Generator>MSBuild:Compile</Generator>
+        <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Source\Views\Components\DeviceDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+
     <Page Update="Source\Views\DetailedOrderPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Source\Views\OrderManagementPage.xaml">
+        <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
     <Page Update="Source\Views\Components\PagingBar.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
