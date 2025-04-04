@@ -11,7 +11,7 @@ namespace CoffeeShopPointOfSale.Views
 {
     public sealed partial class ImportExportOrderManagementPage : Page
     {
-        public OrderCollectionViewModel OrdersViewModel { get; set; } = new();
+        public InvoiceCollectionViewModel InvoicesViewModel { get; set; } = new();
         public ImportExportOrderManagementPage()
         {
             this.InitializeComponent();
@@ -20,9 +20,9 @@ namespace CoffeeShopPointOfSale.Views
 
         public async Task Load()
         {
-            var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var orders = await orderService.GetAll(0, 0);
-            OrdersViewModel.Add(orders);
+            var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
+            (var invoices, _) = await invoiceService.GetAll(0, 0);
+            InvoicesViewModel.Add(invoices);
         }
         private void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -37,18 +37,36 @@ namespace CoffeeShopPointOfSale.Views
         private async void AddButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
             IEOrderCreatedAtTextBlock.Text = DateTime.UtcNow.ToString("dd/MM/yyyy HH:mm:ss");
-            IEOrderStatusTextBlock.Text = "Completed";
+            IEOrderDescriptionTextBox.Text = "";
             await AddDialog.ShowAsync();
         }
 
-        private void DeleteButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private async void DeleteButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
+            if (IEOrdersDataGrid.SelectedItem == null)
+                return;
+            var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
+            var invoice = (InvoiceViewModel) IEOrdersDataGrid.SelectedItem;
+            var idx = IEOrdersDataGrid.SelectedIndex;
+            var invoiceId = invoice.InvoiceId;
+            var res = await invoiceService.DeleteById(invoiceId);
 
+            if (res)
+            {
+                InvoicesViewModel.RemoveAt(idx);
+            }
+            else
+            {
+                // Handle error
+            }
         }
 
         private void ViewDetailButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
-
+            if (IEOrdersDataGrid.SelectedItem is InvoiceViewModel invoice)
+            {
+                Frame.Navigate(typeof(DetailedInvoicePage), invoice.InvoiceId);
+            }
         }
 
         private void OrderDataGrid_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -67,18 +85,19 @@ namespace CoffeeShopPointOfSale.Views
 
         private async void ButtonAddDialogOK_OnClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
-            var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var orderDto = new OrderDTO()
+            var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
+            var invoiceDto = new InvoiceDTO()
             {
-                CreatedAt = DateTime.SpecifyKind(DateTime.ParseExact(IEOrderCreatedAtTextBlock.Text, "dd/MM/yyyy HH:mm:ss", null), DateTimeKind.Utc),
-                Status = IEOrderStatusTextBlock.Text == "Completed" ? OrderStatus.Completed : throw new Exception("Invalid order status"),
+                InvoiceDescription = IEOrderDescriptionTextBox.Text,
+                Timestamp = DateTime.SpecifyKind(DateTime.ParseExact(IEOrderCreatedAtTextBlock.Text, "dd/MM/yyyy HH:mm:ss", null), DateTimeKind.Utc),
+                ExpenseAmount = 0f
             };
 
-            if (await orderService.Add(orderDto))
+            if (await invoiceService.Add(invoiceDto))
             {
-                OrdersViewModel.Add(orderDto);
+                InvoicesViewModel.Add(invoiceDto);
                 AddDialog.Hide();
-                Frame.Navigate(typeof(DetailedOrderPage), orderDto.OrderId);
+                //Frame.Navigate(typeof(DetailedOrderPage), invoiceDto.InvoiceId);
             }
         }
 

@@ -87,7 +87,7 @@
 
                     <TextBlock Margin="0,8" Text="Mô tả hóa đơn"/>
                     <TextBox 
-                        x:Name="IEOrderCreatedAtTextBox" 
+                        x:Name="IEOrderDescriptionTextBox" 
                         Width="400"
                         Margin="0,8"
                         TextWrapping="Wrap" Height="200"/>
@@ -194,7 +194,7 @@
 
             <!-- DataGrid Implementation -->
             <controls:DataGrid x:Name="IEOrdersDataGrid" Grid.Row="2"
-                ItemsSource="{x:Bind OrdersViewModel.Orders, Mode=OneWay}"
+                ItemsSource="{x:Bind InvoicesViewModel.Invoices, Mode=OneWay}"
                 AutoGenerateColumns="False"
                 HeadersVisibility="Column"
                 GridLinesVisibility="All"
@@ -205,26 +205,34 @@
                 <controls:DataGrid.Resources />
 
                 <controls:DataGrid.Columns>
-                    <controls:DataGridTemplateColumn Width="3*" Header="Mã hoá đơn">
+                    <controls:DataGridTemplateColumn Width="2*" Header="Mã hoá đơn">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding OrderId}" HorizontalAlignment="Left"/>
+                                <TextBlock Text="{Binding InvoiceId}" HorizontalAlignment="Left"/>
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
 
-                    <controls:DataGridTemplateColumn Width="2*" Header="Ngày lập đơn">
+                    <controls:DataGridTemplateColumn Width="3*" Header="Mô tả hóa đơn">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding OrderCreatedAt}" HorizontalAlignment="Left"/>
+                                <TextBlock Text="{Binding InvoiceDescription}" HorizontalAlignment="Left" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </controls:DataGridTemplateColumn.CellTemplate>
+                    </controls:DataGridTemplateColumn>
+
+                    <controls:DataGridTemplateColumn Width="1*" Header="Ngày lập đơn">
+                        <controls:DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Timestamp}" HorizontalAlignment="Left"/>
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
                     
-                    <controls:DataGridTemplateColumn Width="2*" Header="Giá (VNĐ)">
+                    <controls:DataGridTemplateColumn Width="1*" Header="Giá (VNĐ)">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding OrderPrice}" HorizontalAlignment="Left"/>
+                                <TextBlock Text="{Binding ExpenseAmount}" HorizontalAlignment="Left"/>
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>

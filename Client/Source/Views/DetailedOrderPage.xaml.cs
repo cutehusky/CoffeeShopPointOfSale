@@ -2,7 +2,6 @@ using Microsoft.UI.Xaml.Controls;
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
-using CoffeeShopPointOfSale.Services.MockServices;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System;
@@ -75,7 +74,7 @@ namespace CoffeeShopPointOfSale.Views
             }
 
             var productService = ServicesProvider.GetService<IProductService>()!;
-            this._products = await productService.GetAll(0, 0);
+            (this._products, _) = await productService.GetAll(0, 0);
         }
 
         private void ProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -185,9 +184,7 @@ namespace CoffeeShopPointOfSale.Views
         private async void DeleteButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
             if (ProductsDataGrid.SelectedItem == null)
-            {
                 return;
-            }
 
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var idx = ProductsDataGrid.SelectedIndex;

@@ -28,7 +28,7 @@ namespace CoffeeShopPointOfSale.Views
         {
             OrdersViewModel.Clear();
             var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var orders = await orderService.GetAll(0, 0);
+            (var orders, _) = await orderService.GetAll(0, 0);
             OrdersViewModel.Add(orders);
         }
 
@@ -65,7 +65,7 @@ namespace CoffeeShopPointOfSale.Views
             {
                 OrdersViewModel.Add(orderDto);
                 AddDialog.Hide();
-                Frame.Navigate(typeof(DetailedOrderPage), orderDto.OrderId);
+                //Frame.Navigate(typeof(DetailedOrderPage), orderDto.OrderId);
             }
         }
 
