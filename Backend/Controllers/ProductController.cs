@@ -28,7 +28,11 @@ public class ProductController : Controller
     public async Task<IActionResult> GetAll([FromQuery] int limit, [FromQuery] int offset)
     {
         var products = await _productService.GetAll(offset, limit);
-        return Ok(products);
+        return Ok(new GetAllResponse<ProductDTO>
+        {
+            Result = products,
+            Total = await _productService.Count()
+        });
     }
 
     [HttpGet("[action]")]

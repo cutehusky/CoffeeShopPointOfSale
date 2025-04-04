@@ -4,9 +4,8 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
-    xmlns:local="using:CoffeeShopPointOfSale"
-    xmlns:converters="using:CoffeeShopPointOfSale.Converters"
-    >
+    xmlns:converters="using:CoffeeShopPointOfSale.Views.Converters"
+    xmlns:local="using:CoffeeShopPointOfSale">
 
     <Application.Resources>
         <ResourceDictionary>
@@ -51,6 +50,13 @@
                 <Setter Property="SelectionHighlightColor" Value="{StaticResource TextBoxSelectionHighlightColor}" />
                 <Setter Property="SelectionHighlightColorWhenNotFocused" Value="{StaticResource TextBoxSelectionHighlightColor}" />
                 <Setter Property="PlaceholderForeground" Value="{StaticResource White}" />
+            </Style>
+
+            <Style TargetType="NumberBox">
+                <Setter Property="Background" Value="{StaticResource Brown200}" />
+                <Setter Property="Foreground" Value="{StaticResource White}" />
+                <Setter Property="BorderBrush" Value="{StaticResource White}" />
+                <Setter Property="SelectionHighlightColor" Value="{StaticResource TextBoxSelectionHighlightColor}" />
             </Style>
 
             <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="Transparent" />
@@ -164,8 +170,13 @@
             <Color x:Key="AppTitleForegroundColor">#FFFF</Color>
 
 
-            <converters:QuantityUnitConverter x:Key="QuantityUnitConverter"/>
-            <converters:StateColorConverter x:Key="StateColorConverter"/>
+            <converters:PageItemActiveConverter x:Key="PageItemActiveConverter" />
+            <converters:PageHighlightConverter x:Key="PageHighlightConverter" />
+            <converters:QuantityUnitConverter x:Key="QuantityUnitConverter" />
+            <converters:StateColorConverter x:Key="StateColorConverter" />
+            <converters:DeviceStateConverter x:Key="DeviceStateConverter" />
+            <converters:DeviceStateViewConverter x:Key="DeviceStateViewConverter" />
+            <converters:DeviceStateColorConverter x:Key="DeviceStateColorConverter" />
         </ResourceDictionary>
 
     </Application.Resources>

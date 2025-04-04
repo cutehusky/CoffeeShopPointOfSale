@@ -81,4 +81,9 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
             .ExecuteDeleteAsync();
         return rowAffected != 0;
     }
+
+    public Task<int> Count()
+    {
+        return AppDbContext.Orders.CountAsync();
+    }
 }

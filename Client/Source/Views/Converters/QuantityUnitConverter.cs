@@ -1,20 +1,21 @@
 ﻿using System;
-using DTO;
 using Microsoft.UI.Xaml.Data;
+using DTO;
+using CoffeeShopPointOfSale.ViewModels;
 
-namespace CoffeeShopPointOfSale.Converters
+namespace CoffeeShopPointOfSale.Views.Converters
 {
     public class QuantityUnitConverter : IValueConverter
     {
-        public static QuantityUnitConverter Instance { get; } = new QuantityUnitConverter();
-
         public object Convert(object value, Type targetType, object parameter, string language)
         {
-            if (value is IngredientDTO ingredient && ingredient.Quantity.HasValue)
+            if (value is IngredientViewModel ingredient)
                 return $"{ingredient.Quantity} {ingredient.Unit}";
+
             return "N/A";
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, string language) => throw new NotImplementedException();
+        public object ConvertBack(object value, Type targetType, object parameter, string language)
+            => throw new NotImplementedException();
     }
 }

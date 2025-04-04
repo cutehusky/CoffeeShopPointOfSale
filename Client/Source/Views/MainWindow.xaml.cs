@@ -41,6 +41,11 @@ namespace CoffeeShopPointOfSale.Views
 
             Container.Navigate(typeof(Dashboard));
         }
+        
+        public Frame GetFrame()
+        {
+            return Container;
+        }
 
         private void Navigation_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
         {

@@ -5,8 +5,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="using:CoffeeShopPointOfSale.Converters"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModel="using:CoffeeShopPointOfSale.ViewModels"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
     mc:Ignorable="d">
     <Page.Resources>
@@ -176,7 +176,7 @@
             </Button>
         </StackPanel>
 
-        <!--  Ingredient List  -->
+        <!-- Ingredient Data Grid -->
         <controls:DataGrid
             x:Name="IngredientDataGrid"
             Grid.Row="1"
@@ -189,8 +189,8 @@
             HeadersVisibility="Column"
             RowStyle="{StaticResource CustomDataGridRowStyle}"
             SelectionChanged="IngredientDataGrid_OnSelectionChanged"
-            SelectionMode="Single">
-
+            SelectionMode="Single"
+            ItemsSource="{x:Bind IngredientsViewModel.Ingredients, Mode=OneWay}">
             <controls:DataGrid.Columns>
                 <controls:DataGridTemplateColumn Width="*" Header="Nguyên liệu">
                     <controls:DataGridTemplateColumn.CellTemplate>
