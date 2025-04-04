@@ -80,7 +80,7 @@
             <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
         </Grid.Resources>
 
-        <!--  TODO: refactor this to separate file  -->
+
         <ContentDialog
             x:Name="AddDialog"
             Title="Thêm thiết bị"

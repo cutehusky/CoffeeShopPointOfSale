@@ -1,0 +1,154 @@
+<components:CustomContentDialog
+    x:Class="CoffeeShopPointOfSale.Views.Components.ProductDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:components="using:CoffeeShopPointOfSale.Views.Components"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="{StaticResource Brown200}"
+    Foreground="White"
+    PrimaryButtonText=""
+    SecondaryButtonText=""
+    mc:Ignorable="d">
+
+    <StackPanel>
+        <TextBlock Margin="0,4" Text="Tên sản phẩm:" />
+        <TextBox x:Name="ProductNameTextBox" Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="New Product" />
+
+        <TextBlock Margin="0,8" Text="Danh mục:" />
+        <TextBox x:Name="ProductCategoryTextBox" Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Category" />
+
+        <TextBlock Margin="0,4" Text="Giá:" />
+        <TextBox x:Name="ProductPriceTextBox" Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Price" />
+
+        <TextBlock Margin="0,4" Text="Thời gian chuẩn bị:" />
+        <TextBox x:Name="EstimatedPrepTimeTextBox" Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Prep Time (minutes)" />
+
+        <TextBlock Margin="0,4" Text="Mô tả:" />
+        <TextBox x:Name="ProductDescriptionTextBox" Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Description" TextWrapping="Wrap" />
+
+        <TextBlock Margin="0,4" Text="Thành phần:" />
+        <StackPanel Orientation="Horizontal">
+            <ComboBox x:Name="IngredientComboBox" Width="250" PlaceholderText="Chọn thành phần" DisplayMemberPath="Name" ItemsSource="{x:Bind AvailableIngredients, Mode=OneWay}"/>
+            <TextBox x:Name="IngredientAmountTextBox" Width="100" Margin="8,0,0,0" PlaceholderText="Số lượng" />
+            <Button Content="Thêm" Margin="8,0,0,0" Click="ButtonAddIngredient_OnClick" />
+        </StackPanel>
+
+        <ScrollViewer HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" Height="40" Margin="0,4">
+            <ItemsControl x:Name="SelectedIngredientsList">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="LightGray" CornerRadius="12" Padding="8,4" Margin="4,0">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="Bold" />
+                                <TextBlock Text=":" FontSize="12" />
+                                <TextBlock Text="{Binding Amount}" FontSize="12" />
+                                <Button Content="✖" Click="ButtonRemoveIngredient_OnClick" Tag="{Binding}" FontSize="10" Width="20" Height="20" Padding="0" Background="Transparent" BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock Margin="0,4" Text="Thiết bị:" />
+        <StackPanel Orientation="Horizontal">
+            <ComboBox x:Name="DeviceComboBox" Width="250" PlaceholderText="Chọn thiết bị" DisplayMemberPath="Name" ItemsSource="{x:Bind AvailableDevices, Mode=OneWay}"/>
+            <Button Content="Thêm" Margin="8,0,0,0" Click="ButtonAddDevice_OnClick" />
+        </StackPanel>
+
+        <ScrollViewer HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" Height="40" Margin="0,4">
+            <ItemsControl x:Name="SelectedDevicesList">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="LightGray" CornerRadius="12" Padding="8,4" Margin="4,0">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="Bold" />
+                                <Button Content="✖" Click="ButtonRemoveDevice_OnClick" Tag="{Binding}" FontSize="10" Width="20" Height="20" Padding="0" Background="Transparent" BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button
+        Margin="4,8"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        Click="ButtonOK_OnClick"
+        Content="{x:Bind CustomPrimaryButtonText, Mode=OneWay}">
+                <Button.Resources>
+                    <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown700}" />
+                    <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
+
+                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown700}" />
+                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{StaticResource White}" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource Brown500}" />
+                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
+                </Button.Resources>
+            </Button>
+            <Button
+        Grid.Column="1"
+        Margin="4,8"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        Click="ButtonCancel_OnClick"
+        Content="{x:Bind CustomCloseButtonText, Mode=OneWay}" />
+        </Grid>
+
+        <StackPanel.Resources>
+            <Color x:Key="ToggleSwitchFillOn">#78562a</Color>
+            <Color x:Key="ToggleSwitchFillOnPointerOver">#78562a</Color>
+            <Color x:Key="ToggleSwitchFillOnPressed">#5f401b</Color>
+            <Color x:Key="ToggleSwitchStrokeOn">#5f401b</Color>
+
+            <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="TextBoxFocusVisualSecondaryBrush" Color="Transparent" />
+
+            <StaticResource x:Key="TextControlForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="White" />
+            <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="White" />
+            <StaticResource x:Key="TextControlBackground" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBorderBrush" ResourceKey="Brown100" />
+            <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="White" />
+            <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="White" />
+            <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="White" />
+            <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
+            <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
+            <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrushPointerOver" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrushPressed" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="LightGray" />
+            <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="Gray" />
+
+            <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
+            <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
+
+        </StackPanel.Resources>
+    </StackPanel>
+</components:CustomContentDialog>

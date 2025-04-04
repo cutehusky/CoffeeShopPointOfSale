@@ -1,9 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
-using CoffeeShopPointOfSale.ViewModels;
 using DTO;
 
-namespace CoffeeShopPointOfSale.Source.ViewModels
+namespace CoffeeShopPointOfSale.ViewModels
 {
     public class ProductViewModel : ViewModelBase
     {
@@ -14,60 +15,152 @@ namespace CoffeeShopPointOfSale.Source.ViewModels
         private int? _estimatedPrepTime;
         private string _description;
         private string _ingredientsSummary;
+        private string _devicesSummary;
+        // add ProductIngredients, and ProductDevices
+        private ICollection<Tuple<Guid, float>> _productIngredients;
+        private ICollection<Tuple<IngredientDTO, float>> _productIngredientInstances;
 
-        public Guid ProductId
+        private ICollection<Guid> _productDevices;
+        private ICollection<DeviceDTO> _productDeviceInstances;
+
+        private readonly ObservableCollection<IngredientDTO> _availableIngredients;
+        private readonly ObservableCollection<DeviceDTO> _availableDevices;
+
+        public Guid ProductId { get => _productId; set => SetProperty(ref _productId, value); }
+        public string Name { get => _name; set => SetProperty(ref _name, value); }
+        public float? Price { get => _price; set => SetProperty(ref _price, value); }
+        public string Category { get => _category; set => SetProperty(ref _category, value); }
+        public int? EstimatedPrepTime { get => _estimatedPrepTime; set => SetProperty(ref _estimatedPrepTime, value); }
+        public string Description { get => _description; set => SetProperty(ref _description, value); }
+
+        public ICollection<Tuple<Guid, float>>? ProductIngredients
         {
-            get => _productId;
-            set => SetProperty(ref _productId, value);
+            get => _productIngredients;
+            set
+            {
+                _productIngredients = value;
+                OnPropertyChanged(nameof(ProductIngredients));
+                ComputeSummaries(new ProductDTO
+                {
+                    ProductIngredients = value,
+                    ProductIngredientInstances = _productIngredientInstances
+                });
+            }
         }
 
-        public string Name
+        public ICollection<Tuple<IngredientDTO, float>>? ProductIngredientInstances
         {
-            get => _name;
-            set => SetProperty(ref _name, value);
+            get => _productIngredientInstances;
+            set
+            {
+                _productIngredientInstances = value;
+                OnPropertyChanged(nameof(ProductIngredientInstances));
+                ComputeSummaries(new ProductDTO
+                {
+                    ProductIngredients = _productIngredients,
+                    ProductIngredientInstances = value
+                });
+            }
         }
 
-        public float? Price
+        public ICollection<Guid>? ProductDevices
         {
-            get => _price;
-            set => SetProperty(ref _price, value);
+            get => _productDevices;
+            set
+            {
+                _productDevices = value;
+                OnPropertyChanged(nameof(ProductDevices));
+                ComputeSummaries(new ProductDTO
+                {
+                    ProductDevices = value,
+                    ProductDeviceInstances = _productDeviceInstances
+                });
+            }
         }
 
-        public string Category
+        public ICollection<DeviceDTO>? ProductDeviceInstances
         {
-            get => _category;
-            set => SetProperty(ref _category, value);
-        }
-
-        public int? EstimatedPrepTime
-        {
-            get => _estimatedPrepTime;
-            set => SetProperty(ref _estimatedPrepTime, value);
-        }
-
-        public string Description
-        {
-            get => _description;
-            set => SetProperty(ref _description, value);
+            get => _productDeviceInstances;
+            set
+            {
+                _productDeviceInstances = value;
+                OnPropertyChanged(nameof(ProductDeviceInstances));
+                ComputeSummaries(new ProductDTO
+                {
+                    ProductDevices = _productDevices,
+                    ProductDeviceInstances = value
+                });
+            }
         }
 
         /// <summary>
         /// A computed summary of the product's ingredients, e.g. "Sugar 10g, water 20ml".
         /// </summary>
-        public string IngredientsSummary
-        {
-            get => _ingredientsSummary;
-            set => SetProperty(ref _ingredientsSummary, value);
-        }
+        public string IngredientsSummary { get => _ingredientsSummary; set => SetProperty(ref _ingredientsSummary, value); }
 
-        // Parameterless constructor
+        /// <summary>
+        /// A computed summary of the product's devices, e.g. "POS Terminal 1, Printer A".
+        /// </summary>
+        public string DevicesSummary { get => _devicesSummary; set => SetProperty(ref _devicesSummary, value); }
+
         public ProductViewModel() { }
 
-        // Constructor to initialize from a ProductDTO instance
-        public ProductViewModel(ProductDTO dto)
+        private void ComputeSummaries(ProductDTO dto)
+        {
+            // Enhanced ingredients summary calculation
+            if (dto.ProductIngredientInstances?.Any() == true)
+            {
+                IngredientsSummary = string.Join(", ",
+                    dto.ProductIngredientInstances.Select(t => $"{t.Item1.Name} {t.Item2}{t.Item1.Unit}"));
+            }
+            else if (dto.ProductIngredients?.Any() == true)
+            {
+                // Resolve ingredients from local cache
+                IngredientsSummary = string.Join(", ",
+                    dto.ProductIngredients.Select(t =>
+                    {
+                        var ingredient = _availableIngredients.FirstOrDefault(i => i.IngredientId == t.Item1);
+                        return ingredient != null
+                            ? $"{ingredient.Name} {t.Item2}{ingredient.Unit}"
+                            : $"Unknown Ingredient {t.Item2}";
+                    }));
+            }
+            else
+            {
+                IngredientsSummary = string.Empty;
+            }
+
+            // Enhanced devices summary calculation
+            if (dto.ProductDeviceInstances?.Any() == true)
+            {
+                DevicesSummary = string.Join(", ",
+                    dto.ProductDeviceInstances.Select(d => d.Name));
+            }
+            else if (dto.ProductDevices?.Any() == true)
+            {
+                // Resolve devices from local cache
+                DevicesSummary = string.Join(", ",
+                    dto.ProductDevices.Select(g =>
+                    {
+                        var device = _availableDevices.FirstOrDefault(d => d.DeviceId == g);
+                        return device?.Name ?? $"Unknown Device ({g})";
+                    }));
+            }
+            else
+            {
+                DevicesSummary = string.Empty;
+            }
+        }
+
+        public ProductViewModel(ProductDTO dto,
+                          ObservableCollection<IngredientDTO> availableIngredients,
+                          ObservableCollection<DeviceDTO> availableDevices)
         {
             if (dto == null)
                 throw new ArgumentNullException(nameof(dto));
+
+            _availableIngredients = availableIngredients;
+            _availableDevices = availableDevices;
 
             ProductId = dto.ProductId;
             Name = dto.Name ?? string.Empty;
@@ -75,25 +168,10 @@ namespace CoffeeShopPointOfSale.Source.ViewModels
             Category = dto.Category ?? string.Empty;
             EstimatedPrepTime = dto.EstimatedPrepTime;
             Description = dto.Description ?? string.Empty;
+            _productIngredients = dto.ProductIngredients;
+            _productIngredientInstances = dto.ProductIngredientInstances;
 
-            // Compute the ingredients summary.
-            if (dto.ProductIngredientInstances != null && dto.ProductIngredientInstances.Any())
-            {
-                // Use detailed ingredient info if available.
-                IngredientsSummary = string.Join(", ",
-                    dto.ProductIngredientInstances.Select(t => $"{t.Item1.Name} {t.Item2}{t.Item1.Unit}"));
-            }
-            else if (dto.ProductIngredients != null && dto.ProductIngredients.Any())
-            {
-                // Fall back to using only the tuple list.
-                IngredientsSummary = string.Join(", ",
-                    dto.ProductIngredients.Select(t => $"Ingredient({t.Item1}) {t.Item2}"));
-            }
-            else
-            {
-                IngredientsSummary = string.Empty;
-            }
+            ComputeSummaries(dto);
         }
-
     }
 }

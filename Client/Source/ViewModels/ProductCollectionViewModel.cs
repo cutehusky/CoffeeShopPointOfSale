@@ -2,54 +2,47 @@
 using System.Collections.ObjectModel;
 using DTO;
 
-namespace CoffeeShopPointOfSale.Source.ViewModels
+namespace CoffeeShopPointOfSale.ViewModels
 {
     public class ProductCollectionViewModel
     {
+        private readonly ObservableCollection<IngredientDTO> _availableIngredients;
+        private readonly ObservableCollection<DeviceDTO> _availableDevices;
+
+        public ProductCollectionViewModel(
+            ObservableCollection<IngredientDTO> availableIngredients,
+            ObservableCollection<DeviceDTO> availableDevices)
+        {
+            _availableIngredients = availableIngredients;
+            _availableDevices = availableDevices;
+        }
+
         public ObservableCollection<ProductViewModel> Products { get; set; } = new();
 
-        // Adds a single ProductDTO as a ProductViewModel to the collection.
+        // Add this overload to handle ProductViewModel directly
+        public void Add(ProductViewModel productVm)
+        {
+            Products.Add(productVm);
+        }
+
+        // Keep the existing DTO-based Add method
         public void Add(ProductDTO productDto)
         {
-            Products.Add(new ProductViewModel(productDto));
+            Products.Add(new ProductViewModel(productDto, _availableIngredients, _availableDevices));
         }
 
-        // Adds a list of ProductDTOs to the collection.
-        public void Add(List<ProductDTO> productDtos)
-        {
-            foreach (var productDto in productDtos)
-            {
-                Products.Add(new ProductViewModel(productDto));
-            }
-        }
-
-        // Clears all products from the collection.
-        public void Clear()
-        {
-            Products.Clear();
-        }
-
-        // Updates the product at the given index using the provided ProductDTO.
+        // Updates the product at the given index using the provided ProductDTO
         public void Update(int idx, ProductDTO productDto)
         {
             if (idx < 0 || idx >= Products.Count)
                 return;
 
-            var product = Products[idx];
-            product.Name = productDto.Name ?? "";
-            product.Category = productDto.Category ?? "";
-            product.Price = productDto.Price;
-            product.EstimatedPrepTime = productDto.EstimatedPrepTime;
-            product.Description = productDto.Description ?? "";
+            // Create new instance to ensure summaries are regenerated
+            Products[idx] = new ProductViewModel(productDto, _availableIngredients, _availableDevices);
         }
 
-        // Removes the product at the given index from the collection.
-        public void RemoveAt(int idx)
-        {
-            if (idx < 0 || idx >= Products.Count)
-                return;
-
-            Products.RemoveAt(idx);
-        }
+        // Existing methods remain the same
+        public void Clear() => Products.Clear();
+        public void RemoveAt(int idx) => Products.RemoveAt(idx);
     }
 }

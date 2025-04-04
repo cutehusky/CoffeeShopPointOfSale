@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:components="using:CoffeeShopPointOfSale.Views.Components"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="using:CoffeeShopPointOfSale.Source.Views.Components"
+    xmlns:local="using:CoffeeShopPointOfSale.Views.Components"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Background="{StaticResource Brown200}"
     Foreground="White"
