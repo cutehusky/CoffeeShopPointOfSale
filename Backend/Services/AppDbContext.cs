@@ -37,6 +37,7 @@ public class AppDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {
+        options.AddInterceptors(new TimestampInterceptor());
         options.UseNpgsql("Host=localhost;Database=coffeeshop_pos;Username=postgres;Password=1234");
     }
 }

@@ -9,7 +9,7 @@ public enum DeviceStatus
     Inactive = 1
 }
 
-public class Device
+public class Device: ITimestampedEntity
 {
     [Key]
     public Guid DeviceId { get; set; } = Guid.NewGuid();
@@ -18,4 +18,6 @@ public class Device
     public DeviceStatus DeviceStatus { get; set; } = DeviceStatus.Active;
 
     public string? Description { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 }

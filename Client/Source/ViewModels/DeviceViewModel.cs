@@ -5,12 +5,12 @@ namespace CoffeeShopPointOfSale.ViewModels;
 
 public class DeviceViewModel: ViewModelBase
 {
-    private string _deviceId;
-    private string _name;
-    private string _deviceStatus; // TODO: Change to enum and use converter in ui
-    private string _description;
+    private Guid _deviceId = Guid.NewGuid();
+    private string _name = "";
+    private DeviceStatus _deviceStatus = DeviceStatus.Active;
+    private string _description = "";
 
-    public string DeviceId
+    public Guid DeviceId
     {
         get => _deviceId;
         set => SetProperty(ref _deviceId, value);
@@ -22,7 +22,7 @@ public class DeviceViewModel: ViewModelBase
         set => SetProperty(ref _name, value);
     }
 
-    public string DeviceStatus
+    public DeviceStatus DeviceStatus
     {
         get => _deviceStatus;
         set => SetProperty(ref _deviceStatus, value);
@@ -32,5 +32,27 @@ public class DeviceViewModel: ViewModelBase
     {
         get => _description;
         set => SetProperty(ref _description, value);
+    }
+
+    public static DeviceViewModel FromDTO(DeviceDTO deviceDto)
+    {
+        return new DeviceViewModel()
+        {
+            DeviceId = deviceDto.DeviceId,
+            Name = deviceDto.Name ?? "",
+            Description = deviceDto.Description ?? "",
+            DeviceStatus = deviceDto.DeviceStatus ?? DeviceStatus.Active,
+        };
+    }
+
+    public DeviceDTO ToDTO()
+    {
+        return new DeviceDTO()
+        {
+            DeviceId = DeviceId,
+            Name = Name,
+            Description = Description,
+            DeviceStatus = DeviceStatus
+        };
     }
 }
