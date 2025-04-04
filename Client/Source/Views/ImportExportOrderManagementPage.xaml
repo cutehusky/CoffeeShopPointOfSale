@@ -58,30 +58,149 @@
         <Grid RowDefinitions="Auto, Auto, *">
             <Grid ColumnDefinitions="*,*" Padding="5" Grid.Row="0">
                 <!-- StackPanel to align elements to the right -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Spacing="10">
                     <ComboBox x:Name="OrderFilterComboBox" Width="150" PlaceholderText="Chọn trạng thái" SelectedIndex="0" SelectionChanged="OrderFilter_SelectionChanged">
-                        <ComboBoxItem Content="1 month" IsSelected="True"/>
+                        <ComboBoxItem Content="All" IsSelected="True"/>
+                        <ComboBoxItem Content="1 month"/>
                         <ComboBoxItem Content="6 months"/>
                         <ComboBoxItem Content="12 months"/>
-                        <ComboBoxItem Content="All"/>
                     </ComboBox>
-                    <Button BorderThickness="1" BorderBrush="{StaticResource Brown200}" Click="AddNewOrderButton_Click">
-                        <StackPanel Orientation="Horizontal" Spacing="5">
-                            <FontIcon Glyph="&#xF8AA;" FontSize="16" Foreground="{StaticResource Brown200}"/>
-                            <TextBlock Text="Thêm hóa đơn mới" Foreground="{StaticResource Brown200}"/>
-                        </StackPanel>
-                    </Button>
                 </StackPanel>
             </Grid>
 
+            <!-- Add Dialog -->
+            <ContentDialog
+                x:Name="AddDialog"
+                Title="Thêm hóa đơn chi tiêu/ nhập hàng"
+                Grid.Row="0"
+                Background="{StaticResource Brown200}"
+                PrimaryButtonText=""
+                SecondaryButtonText="">
+
+                <StackPanel>
+                    <!--<ComboBox x:Name="DetailedOrderComboBox" SelectionChanged="DetailedOrderComboBox_SelectionChanged" Header="Các loại hóa đơn thanh toán" PlaceholderText="Chọn 1 loại hóa đơn" Width="400">
+                        <x:String>Hóa đơn nhập hàng</x:String>
+                        <x:String>Hóa đơn điện nước</x:String>
+                        <x:String>Tiền thuê mặt bằng</x:String>
+                        <x:String>Thuế</x:String>
+                    </ComboBox>-->
+
+                    <TextBlock Margin="0,8" Text="Mô tả hóa đơn"/>
+                    <TextBox 
+                        x:Name="IEOrderCreatedAtTextBox" 
+                        Width="400"
+                        Margin="0,8"
+                        TextWrapping="Wrap" Height="200"/>
+
+                    <TextBlock Margin="0,8" Text="Ngày lập hóa đơn"/>
+                    <TextBlock 
+                        x:Name="IEOrderCreatedAtTextBlock" 
+                        Width="400"
+                        Margin="0,8"/>
+
+                    <TextBlock Margin="0,8" Text="Trạng thái"/>
+                    <TextBlock 
+                        x:Name="IEOrderStatusTextBlock" 
+                        Width="400"
+                        Margin="0,8"/>  
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button
+                            Width="125"
+                            Margin="4,8"
+                            Click="ButtonAddDialogOK_OnClick"
+                            Content="Thêm"> 
+                            <Button.Resources>
+                                <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown400}" />
+                                <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
+
+                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown700}" />
+                                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{StaticResource White}" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource Brown500}" />
+                                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
+                            </Button.Resources>
+                        </Button>
+                        <Button
+                            Width="125"
+                            Margin="4,8"
+                            Click="ButtonAddDialogCancel_OnClick"
+                            Content="Cancel" />
+                    </StackPanel>
+                </StackPanel>
+
+            </ContentDialog>
+
+            <!-- Buttons for Adding, Viewing, and Deleting Orders -->
+            <StackPanel Grid.Row="0" Grid.Column="1"
+                Margin="0,0,10,10"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+                <!--  Add Button  -->
+                <Button x:Name="AddButton"
+                        Width="150"
+                        Height="40"
+                        Click="AddButton_Click"
+                        Margin="10,10,0,10">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <FontIcon Margin="0,2,0,0"
+                                  VerticalAlignment="Center"
+                                  FontSize="16"
+                                  Glyph="&#xE710;" />
+                        <TextBlock Margin="4,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="16"
+                                   Text="Thêm" />
+                    </StackPanel>
+                </Button>
+
+                 <!--  Delete Button  -->
+                <Button x:Name="DelButton"
+                        Click="DeleteButton_Click"
+                        Width="150"
+                        Height="40"
+                        Margin="10,10,0,10"
+                        IsEnabled="False">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <FontIcon Margin="0,2,0,0"
+                                  VerticalAlignment="Center"
+                                  FontSize="16"
+                                  Glyph="&#xE74D;" />
+                        <TextBlock Margin="4,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="16"
+                                   Text="Xóa" />
+                    </StackPanel>
+                </Button>
+
+                <!--  ViewDetail Button  -->
+                <Button x:Name="ViewDetailButton"
+                        Width="150"
+                        Height="40"
+                        Click="ViewDetailButton_Click"
+                        Margin="10,10,0,10"
+                        IsEnabled="False">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <FontIcon Margin="0,2,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="16"
+                                Glyph="&#xE7B3;" />
+                        <TextBlock Margin="4,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="16"
+                                Text="Xem chi tiết" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
             <!-- DataGrid Implementation -->
-            <controls:DataGrid x:Name="DataGridOrders" Grid.Row="2"
+            <controls:DataGrid x:Name="IEOrdersDataGrid" Grid.Row="2"
                 ItemsSource="{x:Bind OrdersViewModel.Orders, Mode=OneWay}"
                 AutoGenerateColumns="False"
                 HeadersVisibility="Column"
                 GridLinesVisibility="All"
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch"
+                SelectionChanged="OrderDataGrid_OnSelectionChanged"
                 SelectionMode="Single">
                 <controls:DataGrid.Resources />
 

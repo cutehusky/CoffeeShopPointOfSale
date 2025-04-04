@@ -1,11 +1,11 @@
 using CoffeeShopPointOfSale.Services;
+using CoffeeShopPointOfSale.Services.Interfaces;
 using CoffeeShopPointOfSale.Services.MockServices;
 using CoffeeShopPointOfSale.ViewModels;
+using DTO;
 using Microsoft.UI.Xaml.Controls;
+using System;
 using System.Threading.Tasks;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace CoffeeShopPointOfSale.Views
 {
@@ -20,18 +20,8 @@ namespace CoffeeShopPointOfSale.Views
 
         public async Task Load()
         {
-            ServicesProvider.AddSingletonService<MockOrderService>();
-            var orderService = ServicesProvider.GetService<MockOrderService>()!;
+            var orderService = ServicesProvider.GetService<IOrderService>()!;
             var orders = await orderService.GetAll(0, 0);
-            //foreach (var orderDto in result)
-            //{
-            //    Orders.Add(new OrderViewModel()
-            //    {
-            //        OrderId = orderDto.OrderId,
-            //        OrderCreatedAt = orderDto.CreatedAt ?? DateTime.Now,
-            //        OrderPrice = orderDto.TotalPrice.ToString() ?? "0",
-            //    });
-            //}
             OrdersViewModel.Add(orders);
         }
         private void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -44,30 +34,60 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-        private void AddNewOrderButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private async void AddButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
-            Frame.Navigate(typeof(DetailedOrderPage));
+            IEOrderCreatedAtTextBlock.Text = DateTime.UtcNow.ToString("dd/MM/yyyy HH:mm:ss");
+            IEOrderStatusTextBlock.Text = "Completed";
+            await AddDialog.ShowAsync();
         }
 
-        private void ListViewOrders_ItemClick(object sender, ItemClickEventArgs e)
+        private void DeleteButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
-            if (e.ClickedItem is OrderViewModel order)
+
+        }
+
+        private void ViewDetailButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        {
+
+        }
+
+        private void OrderDataGrid_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (IEOrdersDataGrid.SelectedItem != null)
             {
-                Frame.Navigate(typeof(DetailedOrderPage), order.OrderId);
+                DelButton.IsEnabled = true;
+                ViewDetailButton.IsEnabled = true;
+            }
+            else
+            {
+                DelButton.IsEnabled = false;
+                ViewDetailButton.IsEnabled = false;
             }
         }
 
-        private void EditOrder_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private async void ButtonAddDialogOK_OnClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
+            var orderService = ServicesProvider.GetService<IOrderService>()!;
+            var orderDto = new OrderDTO()
+            {
+                CreatedAt = DateTime.SpecifyKind(DateTime.ParseExact(IEOrderCreatedAtTextBlock.Text, "dd/MM/yyyy HH:mm:ss", null), DateTimeKind.Utc),
+                Status = IEOrderStatusTextBlock.Text == "Completed" ? OrderStatus.Completed : throw new Exception("Invalid order status"),
+            };
 
+            if (await orderService.Add(orderDto))
+            {
+                OrdersViewModel.Add(orderDto);
+                AddDialog.Hide();
+                Frame.Navigate(typeof(DetailedOrderPage), orderDto.OrderId);
+            }
         }
 
-        private void DeleteOrder_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private void ButtonAddDialogCancel_OnClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
-
+            AddDialog.Hide();
         }
 
-        private void CompleteOrder_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private void DetailedOrderComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
 
         }
