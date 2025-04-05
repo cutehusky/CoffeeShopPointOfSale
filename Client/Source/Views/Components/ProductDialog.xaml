@@ -1,31 +1,41 @@
 <components:CustomContentDialog
-    x:Class="CoffeeShopPointOfSale.Views.Components.ProductDialog"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:components="using:CoffeeShopPointOfSale.Views.Components"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Background="{StaticResource Brown200}"
-    Foreground="White"
-    PrimaryButtonText=""
-    SecondaryButtonText=""
-    mc:Ignorable="d">
+        x:Class="CoffeeShopPointOfSale.Views.Components.ProductDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:components="using:CoffeeShopPointOfSale.Views.Components"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        Background="{StaticResource Brown200}"
+        Foreground="White"
+        PrimaryButtonText=""
+        SecondaryButtonText=""
+        mc:Ignorable="d">
 
     <StackPanel>
         <TextBlock Margin="0,4" Text="Tên sản phẩm:" />
-        <TextBox x:Name="ProductNameTextBox" Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="New Product" />
+        <TextBox x:Name="ProductNameTextBox" 
+                 Text="{x:Bind Product.Name, Mode=OneWay}"
+                 Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="New Product" />
 
         <TextBlock Margin="0,8" Text="Danh mục:" />
-        <TextBox x:Name="ProductCategoryTextBox" Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Category" />
+        <TextBox x:Name="ProductCategoryTextBox" 
+                 Text="{x:Bind Product.Category, Mode=OneWay}"
+                 Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Category" />
 
         <TextBlock Margin="0,4" Text="Giá:" />
-        <TextBox x:Name="ProductPriceTextBox" Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Price" />
+        <TextBox x:Name="ProductPriceTextBox" 
+                 Text="{x:Bind Product.Price, Mode=OneWay}"
+                 Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Price" />
 
         <TextBlock Margin="0,4" Text="Thời gian chuẩn bị:" />
-        <TextBox x:Name="EstimatedPrepTimeTextBox" Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Prep Time (minutes)" />
+        <TextBox x:Name="EstimatedPrepTimeTextBox" 
+                 Text="{x:Bind Product.EstimatedPrepTime, Mode=OneWay}"
+                 Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Prep Time (minutes)" />
 
         <TextBlock Margin="0,4" Text="Mô tả:" />
-        <TextBox x:Name="ProductDescriptionTextBox" Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Description" TextWrapping="Wrap" />
+        <TextBox x:Name="ProductDescriptionTextBox" 
+                 Text="{x:Bind Product.Description, Mode=OneWay}"
+                 Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Description" TextWrapping="Wrap" />
 
         <TextBlock Margin="0,4" Text="Thành phần:" />
         <StackPanel Orientation="Horizontal">
@@ -35,7 +45,7 @@
         </StackPanel>
 
         <ScrollViewer HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" Height="40" Margin="0,4">
-            <ItemsControl x:Name="SelectedIngredientsList">
+            <ItemsControl x:Name="SelectedIngredientsList" ItemsSource="{x:Bind SelectedIngredients, Mode=OneWay}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <StackPanel Orientation="Horizontal" />
@@ -63,7 +73,7 @@
         </StackPanel>
 
         <ScrollViewer HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" Height="40" Margin="0,4">
-            <ItemsControl x:Name="SelectedDevicesList">
+            <ItemsControl x:Name="SelectedDevicesList" ItemsSource="{x:Bind SelectedDevices, Mode=OneWay}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <StackPanel Orientation="Horizontal" />
@@ -88,11 +98,11 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <Button
-        Margin="4,8"
-        HorizontalAlignment="Stretch"
-        VerticalAlignment="Stretch"
-        Click="ButtonOK_OnClick"
-        Content="{x:Bind CustomPrimaryButtonText, Mode=OneWay}">
+            Margin="4,8"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Click="ButtonOK_OnClick"
+            Content="{x:Bind CustomPrimaryButtonText, Mode=OneWay}">
                 <Button.Resources>
                     <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown700}" />
                     <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
@@ -104,12 +114,12 @@
                 </Button.Resources>
             </Button>
             <Button
-        Grid.Column="1"
-        Margin="4,8"
-        HorizontalAlignment="Stretch"
-        VerticalAlignment="Stretch"
-        Click="ButtonCancel_OnClick"
-        Content="{x:Bind CustomCloseButtonText, Mode=OneWay}" />
+            Grid.Column="1"
+            Margin="4,8"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Click="ButtonCancel_OnClick"
+            Content="{x:Bind CustomCloseButtonText, Mode=OneWay}" />
         </Grid>
 
         <StackPanel.Resources>

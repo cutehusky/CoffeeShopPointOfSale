@@ -36,9 +36,15 @@ namespace CoffeeShopPointOfSale.ViewModels
         {
             if (idx < 0 || idx >= Products.Count)
                 return;
-
-            // Create new instance to ensure summaries are regenerated
-            Products[idx] = new ProductViewModel(productDto, _availableIngredients, _availableDevices);
+            Products[idx].Name = productDto.Name!;
+            Products[idx].Category = productDto.Category!;
+            Products[idx].Price = productDto.Price;
+            Products[idx].EstimatedPrepTime = productDto.EstimatedPrepTime;
+            Products[idx].Description = productDto.Description!;
+            Products[idx].ProductIngredients = productDto.ProductIngredients;
+            Products[idx].ProductIngredientInstances = productDto.ProductIngredientInstances;
+            Products[idx].ProductDevices = productDto.ProductDevices;
+            Products[idx].ProductDeviceInstances = productDto.ProductDeviceInstances;
         }
 
         // Existing methods remain the same

@@ -16,17 +16,62 @@ namespace CoffeeShopPointOfSale.Views.Components
         public ObservableCollection<IngredientSelectionViewModel> SelectedIngredients { get; set; } = new();
         public ObservableCollection<DeviceSelectionViewModel> SelectedDevices { get; set; } = new();
 
-        public ProductDTO Product
+        public ProductViewModel Product
         {
-            get => (ProductDTO)FormValue;
-            set => FormValue = value;
+            get => (ProductViewModel)FormValue;
+            set
+            {
+                FormValue = value;
+                InitializeSelections();
+            }
+
         }
+
+        private void InitializeSelections()
+        {
+            SelectedIngredients.Clear();
+            SelectedDevices.Clear();
+
+            // Populate ingredients from product
+            if (Product?.ProductIngredients != null)
+            {
+                foreach (var (ingredientId, amount) in Product.ProductIngredients)
+                {
+                    var ingredient = AvailableIngredients.FirstOrDefault(i => i.IngredientId == ingredientId);
+                    if (ingredient != null)
+                    {
+                        SelectedIngredients.Add(new IngredientSelectionViewModel
+                        {
+                            IngredientId = ingredientId,
+                            Name = ingredient.Name,
+                            Amount = amount
+                        });
+                    }
+                }
+            }
+
+            // Populate devices from product
+            if (Product?.ProductDevices != null)
+            {
+                foreach (var deviceId in Product.ProductDevices)
+                {
+                    var device = AvailableDevices.FirstOrDefault(d => d.DeviceId == deviceId);
+                    if (device != null)
+                    {
+                        SelectedDevices.Add(new DeviceSelectionViewModel
+                        {
+                            DeviceId = deviceId,
+                            Name = device.Name
+                        });
+                    }
+                }
+            }
+        }
+
 
         public ProductDialog()
         {
             InitializeComponent();
-            SelectedIngredientsList.ItemsSource = SelectedIngredients;
-            SelectedDevicesList.ItemsSource = SelectedDevices;
         }
 
         private void ButtonAddIngredient_OnClick(object sender, RoutedEventArgs e)

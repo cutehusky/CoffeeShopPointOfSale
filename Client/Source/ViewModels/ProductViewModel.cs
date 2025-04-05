@@ -16,7 +16,6 @@ namespace CoffeeShopPointOfSale.ViewModels
         private string _description;
         private string _ingredientsSummary;
         private string _devicesSummary;
-        // add ProductIngredients, and ProductDevices
         private ICollection<Tuple<Guid, float>> _productIngredients;
         private ICollection<Tuple<IngredientDTO, float>> _productIngredientInstances;
 
@@ -103,11 +102,9 @@ namespace CoffeeShopPointOfSale.ViewModels
         /// </summary>
         public string DevicesSummary { get => _devicesSummary; set => SetProperty(ref _devicesSummary, value); }
 
-        public ProductViewModel() { }
 
         private void ComputeSummaries(ProductDTO dto)
         {
-            // Enhanced ingredients summary calculation
             if (dto.ProductIngredientInstances?.Any() == true)
             {
                 IngredientsSummary = string.Join(", ",
@@ -115,7 +112,6 @@ namespace CoffeeShopPointOfSale.ViewModels
             }
             else if (dto.ProductIngredients?.Any() == true)
             {
-                // Resolve ingredients from local cache
                 IngredientsSummary = string.Join(", ",
                     dto.ProductIngredients.Select(t =>
                     {
@@ -130,7 +126,6 @@ namespace CoffeeShopPointOfSale.ViewModels
                 IngredientsSummary = string.Empty;
             }
 
-            // Enhanced devices summary calculation
             if (dto.ProductDeviceInstances?.Any() == true)
             {
                 DevicesSummary = string.Join(", ",
@@ -138,7 +133,6 @@ namespace CoffeeShopPointOfSale.ViewModels
             }
             else if (dto.ProductDevices?.Any() == true)
             {
-                // Resolve devices from local cache
                 DevicesSummary = string.Join(", ",
                     dto.ProductDevices.Select(g =>
                     {
@@ -168,10 +162,51 @@ namespace CoffeeShopPointOfSale.ViewModels
             Category = dto.Category ?? string.Empty;
             EstimatedPrepTime = dto.EstimatedPrepTime;
             Description = dto.Description ?? string.Empty;
-            _productIngredients = dto.ProductIngredients;
-            _productIngredientInstances = dto.ProductIngredientInstances;
+            ProductDevices = dto.ProductDevices;
+            if (dto.ProductDeviceInstances == null)
+            {
+                dto.ProductDeviceInstances = availableDevices
+                    .Where(d => dto.ProductDevices?.Contains(d.DeviceId) == true)
+                    .ToList();
+                ProductDeviceInstances = dto.ProductDeviceInstances;
+            }
+
+
+            ProductIngredients = dto.ProductIngredients;
+            if (dto.ProductIngredientInstances == null)
+            {
+                dto.ProductIngredientInstances = availableIngredients
+                    .Where(i => dto.ProductIngredients?.Any(t => t.Item1 == i.IngredientId) == true)
+                    .Select(i => Tuple.Create(i, dto.ProductIngredients
+                        .First(t => t.Item1 == i.IngredientId).Item2))
+                    .ToList();
+                ProductIngredientInstances = dto.ProductIngredientInstances;
+            }
+            else
+            {
+                ProductIngredientInstances = dto.ProductIngredientInstances;
+            }
 
             ComputeSummaries(dto);
+        }
+
+
+
+        public ProductDTO ToDTO()
+        {
+            return new ProductDTO
+            {
+                ProductId = ProductId,
+                Name = Name,
+                Price = Price,
+                Category = Category,
+                EstimatedPrepTime = EstimatedPrepTime,
+                Description = Description,
+                ProductIngredients = ProductIngredients,
+                ProductDevices = ProductDevices,
+                ProductIngredientInstances = ProductIngredientInstances,
+                ProductDeviceInstances = ProductDeviceInstances
+            };
         }
     }
 }

@@ -36,44 +36,27 @@ namespace CoffeeShopPointOfSale.Views
         {
             this.InitializeComponent();
             PagingBar.PagingInfo.PageSize = 20;
-            // Bind the selected ingredients and devices list controls to our ObservableCollections.
             ProductViewModel = new ProductCollectionViewModel(_availableIngredients, _availableDevices);
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
-
-
-            // Load dependencies first
             await LoadIngredients();
             await LoadDevices();
-
-
-            // Now load products
             await LoadProducts(0, 20);
         }
 
-        // Loads products from the product service.
         private async Task LoadProducts(int offset, int limit)
         {
-            //ProductViewModel.Clear();
             var productService = ServicesProvider.GetService<IProductService>()!;
-
-            // Get products from service
             var res = await productService.GetAll(offset, limit);
-
-            // Add null check for service response
             if (res == null || res.Item1 == null)
             {
-                // Handle error (log/show message)
                 return;
             }
-
-            // Clear existing products
             ProductViewModel.Clear();
 
-            // Add new products
             foreach (var productDto in res.Item1)
             {
                 ProductViewModel.Add(new ProductViewModel(
@@ -83,11 +66,9 @@ namespace CoffeeShopPointOfSale.Views
                 ));
             }
 
-            // Update pagination
             PagingBar.PagingInfo.TotalItems = res.Item2;
         }
 
-        // Loads available ingredients from the ingredient service and binds them to the ComboBox.
         private async Task LoadIngredients()
         {
             var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
@@ -95,7 +76,6 @@ namespace CoffeeShopPointOfSale.Views
             _availableIngredients = new ObservableCollection<IngredientDTO>(ingredients.Item1);
         }
 
-        // Loads available devices from the device service and binds them to the ComboBox.
         private async Task LoadDevices()
         {
             var deviceService = ServicesProvider.GetService<IDeviceService>()!;
@@ -135,10 +115,7 @@ namespace CoffeeShopPointOfSale.Views
                 var productService = ServicesProvider.GetService<IProductService>()!;
                 if (await productService.Add(dto))
                 {
-                    // Create the ViewModel with required dependencies
                     var vm = new ProductViewModel(dto, _availableIngredients, _availableDevices);
-
-                    // Add the ViewModel directly using the new overload
                     ProductViewModel.Add(vm);
                 }
             };
@@ -153,27 +130,16 @@ namespace CoffeeShopPointOfSale.Views
             if (ProductsListView.SelectedItem == null)
                 return;
 
-            var product = (ProductViewModel)ProductsListView.SelectedItem;
-
+            var productVM = (ProductViewModel)ProductsListView.SelectedItem;
             var dialog = new ProductDialog
             {
                 Title = "Cập nhật sản phẩm",
-                XamlRoot = this.XamlRoot,
-                Product = new ProductDTO
-                {
-                    ProductId = product.ProductId,
-                    Name = product.Name,
-                    Category = product.Category,
-                    Price = product.Price,
-                    EstimatedPrepTime = product.EstimatedPrepTime,
-                    Description = product.Description,
-                    ProductIngredients = product.ProductIngredients,
-                    ProductDevices = product.ProductDevices
-                },
+                XamlRoot = XamlRoot,
                 AvailableIngredients = new ObservableCollection<IngredientDTO>(_availableIngredients),
                 AvailableDevices = new ObservableCollection<DeviceDTO>(_availableDevices),
                 CustomCloseButtonText = "Hủy",
-                CustomPrimaryButtonText = "Cập nhật"
+                CustomPrimaryButtonText = "Cập nhật",
+                Product = productVM
             };
 
             dialog.Closed += async (s, args) =>
@@ -182,7 +148,7 @@ namespace CoffeeShopPointOfSale.Views
 
                 var dto = new ProductDTO
                 {
-                    ProductId = product.ProductId,
+                    ProductId = productVM.ProductId,
                     Name = dialog.Result.Name,
                     Category = dialog.Result.Category,
                     Price = dialog.Result.Price,
@@ -196,8 +162,14 @@ namespace CoffeeShopPointOfSale.Views
                 var productService = ServicesProvider.GetService<IProductService>()!;
                 if (await productService.Update(dto))
                 {
-                    int idx = ProductViewModel.Products.IndexOf(product);
-                    ProductViewModel.Update(idx, dto);
+                    var vm = new ProductViewModel(dto, _availableIngredients, _availableDevices);
+                    int idx = ProductViewModel.Products.IndexOf(productVM);
+                    ProductViewModel.Update(idx, vm.ToDTO());
+                    PagingBar.PagingInfo.ForceRefresh();
+                }
+                else
+                {
+                    // TODO: show error
                 }
             };
 
@@ -205,7 +177,7 @@ namespace CoffeeShopPointOfSale.Views
         }
 
 
-        // Deletes the selected product.
+
         private async void ButtonDeleteProduct_OnClick(object sender, RoutedEventArgs e)
         {
             if (ProductsListView.SelectedItem == null)
@@ -224,8 +196,6 @@ namespace CoffeeShopPointOfSale.Views
                 // TODO: Display error message.
             }
         }
-
-        // Enables or disables Edit and Delete buttons based on selection.
         private void ProductsListView_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (sender is DataGrid listView)
