@@ -67,7 +67,7 @@ namespace CoffeeShopPointOfSale.Views
                 var productViewModel = new DetailedOrderViewModel
                 {
                     Name = product.Product.Name,
-                    Price = product.Price.ToString(),
+                    Price = product.Price,
                     Quantity = product.Quantity,
                     TotalPrice = (product.Price * product.Quantity * 1.1).ToString()
                 };
@@ -132,7 +132,7 @@ namespace CoffeeShopPointOfSale.Views
                 var detailedOrder = new DetailedOrderViewModel
                 {
                     Name = product.Product.Name,
-                    Price = product.Price.ToString(),
+                    Price = product.Price,
                     Quantity = product.Quantity,
                     TotalPrice = (product.Price * product.Quantity * 1.1).ToString()
                 };

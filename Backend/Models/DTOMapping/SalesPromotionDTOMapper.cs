@@ -12,7 +12,9 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
             Name = promotion.Name,
             PromotionType = (DTO.PromotionType) promotion.PromotionType,
             DiscountAmount = promotion.DiscountAmount,
+            DiscountPercent = promotion.DiscountPercent,
             MinOrderAmount = promotion.MinOrderAmount,
+            StartDate = promotion.StartDate,
             ValidUntil = promotion.ValidUntil,
             ProductRequired = promotion.ProductRequired.Select(p => 
                 new Tuple<Guid, int>(p.ProductId, p.Quantity)).ToList(),
@@ -39,7 +41,9 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
             Name = dto.Name ?? string.Empty,
             PromotionType = dto.PromotionType.HasValue ? (PromotionType) (dto.PromotionType): PromotionType.MinCount,
             DiscountAmount = dto.DiscountAmount ?? 0,
+            DiscountPercent = dto.DiscountPercent ?? 0,
             MinOrderAmount = dto.MinOrderAmount ?? 0,
+            StartDate = dto.StartDate ?? DateTime.Today.ToUniversalTime(),
             ValidUntil = dto.ValidUntil ?? DateTime.MaxValue,
             ProductRequired = dto.ProductRequired?.Select(p => new SalesPromotion_Product
             {
@@ -55,7 +59,9 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
         to.Name = from.Name;
         to.PromotionType = (DTO.PromotionType) from.PromotionType;
         to.DiscountAmount = from.DiscountAmount;
+        to.DiscountPercent = from.DiscountPercent;
         to.MinOrderAmount = from.MinOrderAmount;
+        to.StartDate = from.StartDate;
         to.ValidUntil = from.ValidUntil;
         to.ProductRequired = from.ProductRequired.Select(p => 
                         new Tuple<Guid, int>(p.ProductId, p.Quantity)).ToList();
@@ -72,10 +78,14 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
             from.PromotionType = (PromotionType) to.PromotionType;
         if (to.DiscountAmount != null)
             from.DiscountAmount = (float)to.DiscountAmount;
+        if (to.DiscountPercent != null)
+            from.DiscountPercent = (float)to.DiscountPercent;
         if (to.MinOrderAmount != null)
             from.MinOrderAmount = (float)to.MinOrderAmount;
         if (to.ValidUntil != null)
             from.ValidUntil = (DateTime)to.ValidUntil;
+        if (to.StartDate != null)
+            from.StartDate = (DateTime)to.StartDate;
 
         if (to.ProductRequired != null)
         {
