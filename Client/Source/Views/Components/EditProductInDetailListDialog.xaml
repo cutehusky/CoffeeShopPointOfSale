@@ -8,14 +8,18 @@
     xmlns:dto="using:DTO"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Background="{StaticResource Brown200}"
+    Foreground="{StaticResource White}"
     PrimaryButtonText=""
     SecondaryButtonText=""
     mc:Ignorable="d">
     <StackPanel>
+        <TextBlock
+            Margin="0,8"
+            Foreground="White"
+            Text="Sản phẩm" />
         <ComboBox
             x:Name="ProductComboBox"
             Width="400"
-            Header="Các sản phẩm"
             ItemsSource="{x:Bind Products, Mode=OneWay}"
             PlaceholderText="Chọn 1 sản phẩm"
             SelectionChanged="ProductComboBox_SelectionChanged">
@@ -26,27 +30,37 @@
             </ComboBox.ItemTemplate>
         </ComboBox>
 
-        <TextBlock Margin="0,8" Text="Sản phẩm" />
+        <TextBlock
+            Margin="0,8"
+            Foreground="White"
+            Text="Tên sản phẩm" />
         <TextBox
             Width="400"
             Margin="0,8"
             IsReadOnly="True"
             Text="{x:Bind CurrentProduct.Name, Mode=OneWay}" />
 
-        <TextBlock Margin="0,8" Text="Số lượng" />
-        <NumberBox
-            Width="400"
+        <TextBlock
             Margin="0,8"
-            BorderBrush="{StaticResource White}"
-            Minimum="1"
-            Value="{x:Bind CurrentProduct.Quantity, Mode=TwoWay}" />
-
-        <TextBlock Margin="0,8" Text="Giá của 1 sản phẩm" />
+            Foreground="White"
+            Text="Đơn giá" />
         <TextBox
             Width="400"
             Margin="0,8"
             IsReadOnly="True"
             Text="{x:Bind CurrentProduct.Price, Mode=OneWay}" />
+
+        <TextBlock
+            Margin="0,8"
+            Foreground="White"
+            Text="Số lượng" />
+        <NumberBox
+            Width="400"
+            Margin="0,8"
+            BorderBrush="{StaticResource White}"
+            Minimum="1"
+            SpinButtonPlacementMode="Inline"
+            Value="{x:Bind CurrentProduct.Quantity, Mode=TwoWay}" />
 
         <Grid>
             <Grid.ColumnDefinitions>

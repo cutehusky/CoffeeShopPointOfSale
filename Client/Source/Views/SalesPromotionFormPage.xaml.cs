@@ -152,7 +152,7 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-        private void AddButton_OnClick(object sender, RoutedEventArgs e)
+        private async void AddButton_OnClick(object sender, RoutedEventArgs e)
         {
             var addProductDialog = new EditProductInDetailListDialog()
             {
@@ -171,7 +171,7 @@ namespace CoffeeShopPointOfSale.Views
                 }
                 SalesPromotion.ProductRequiredInstance.Add(addProduct);
             };
-            addProductDialog.ShowAsync();
+            await addProductDialog.ShowAsync();
         }
 
         private void ProductsDataGrid_OnSelectionChanged(object sender, SelectionChangedEventArgs e)

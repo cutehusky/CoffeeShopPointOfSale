@@ -116,7 +116,7 @@
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
                         <NavigationViewItem Content="Chương trình khuyến mãi" Tag="SalesPromotionManagement" />
-                        <NavigationViewItem Content="Voucher" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Voucher" Tag="VoucherManagement" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
 

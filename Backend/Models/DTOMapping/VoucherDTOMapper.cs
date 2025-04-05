@@ -11,7 +11,9 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
             VoucherId = voucher.VoucherId,
             Code = voucher.Code,
             DiscountAmount = voucher.DiscountAmount,
-            IsSingleUse = voucher.IsSingleUse,
+            DiscountPercent = voucher.DiscountPercent,
+            MaxUseCount = voucher.MaxUseCount,
+            UsedCount = voucher.UsedCount,
             StartDate = voucher.StartDate,
             ExpirationDate = voucher.ExpirationDate
         };
@@ -24,7 +26,9 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
             VoucherId = voucher.VoucherId,
             Code = voucher.Code ?? "",
             DiscountAmount = voucher.DiscountAmount ?? 0,
-            IsSingleUse = voucher.IsSingleUse ?? false,
+            DiscountPercent = voucher.DiscountPercent ?? 0,
+            MaxUseCount = voucher.MaxUseCount ?? 0,
+            UsedCount = voucher.UsedCount ?? 0,
             StartDate = voucher.StartDate ?? DateTime.Today.ToUniversalTime(),
             ExpirationDate = voucher.ExpirationDate ?? DateTime.MaxValue
         };
@@ -35,7 +39,9 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
         to.VoucherId = from.VoucherId;
         to.Code = from.Code;
         to.DiscountAmount = from.DiscountAmount;
-        to.IsSingleUse = from.IsSingleUse;
+        to.DiscountPercent = from.DiscountPercent;
+        to.MaxUseCount = from.MaxUseCount;
+        to.UsedCount = from.UsedCount;
         to.ExpirationDate = from.ExpirationDate;
         to.StartDate = from.StartDate;
     }
@@ -47,8 +53,12 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
             from.Code = to.Code;
         if (to.DiscountAmount != null)
             from.DiscountAmount = (float)to.DiscountAmount;
-        if (to.IsSingleUse != null)
-            from.IsSingleUse = (bool)to.IsSingleUse;
+        if (to.DiscountPercent != null)
+            from.DiscountPercent = (float)to.DiscountPercent;
+        if (to.MaxUseCount != null)
+            from.MaxUseCount = (int)to.MaxUseCount;
+        if (to.UsedCount != null)
+            from.UsedCount = (int)to.UsedCount;
         if (to.ExpirationDate != null)
             from.ExpirationDate = (DateTime)to.ExpirationDate;
         if (to.StartDate != null)

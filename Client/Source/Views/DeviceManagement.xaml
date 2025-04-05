@@ -80,15 +80,6 @@
             <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
         </Grid.Resources>
 
-        <!--  TODO: refactor this to separate file  -->
-        <ContentDialog
-            x:Name="AddDialog"
-            Title="Thêm thiết bị"
-            Grid.Row="0"
-            Background="{StaticResource Brown200}"
-            PrimaryButtonText=""
-            SecondaryButtonText="" />
-
         <StackPanel
             Grid.Row="0"
             Margin="0,0,10,10"
