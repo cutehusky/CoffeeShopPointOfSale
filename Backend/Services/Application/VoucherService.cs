@@ -30,10 +30,18 @@ public class VoucherService: EntityFrameworkService, IRepository<VoucherDTO>
         if (offset < 0)
             offset = 0;
         if (limit <= 0)
-            return await AppDbContext.Vouchers.AsNoTracking().Select(voucher =>
+            return await AppDbContext.Vouchers
+                .OrderByDescending((voucher => voucher.UpdatedAt))
+                .AsNoTracking()
+                .Select(voucher =>
                 new VoucherDTOMapper().ConvertTo(voucher)).ToListAsync();
-        return await AppDbContext.Vouchers.AsNoTracking().Select(voucher =>
-            new VoucherDTOMapper().ConvertTo(voucher)).Skip(offset).Take(limit).ToListAsync();
+        return await AppDbContext.Vouchers
+            .OrderByDescending(voucher => voucher.UpdatedAt)
+            .AsNoTracking()
+            .Select(voucher =>
+            new VoucherDTOMapper().ConvertTo(voucher))
+            .Skip(offset)
+            .Take(limit).ToListAsync();
     }
 
     public async Task<VoucherDTO?> GetById(Guid id)

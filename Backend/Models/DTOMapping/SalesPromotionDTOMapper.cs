@@ -34,6 +34,13 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
                 dto.ProductRequired = null;
                 break;
         }
+        
+        dto.StartDate ??= DateTime.Today.ToUniversalTime();
+        dto.ValidUntil ??= DateTime.MaxValue;
+        if (dto.StartDate > dto.ValidUntil)
+        {
+            dto.ValidUntil = dto.StartDate?.AddDays(1);
+        }
 
         return new SalesPromotion
         {
@@ -96,6 +103,11 @@ public class SalesPromotionDTOMapper: IDTOMapper<SalesPromotion, SalesPromotionD
                     ProductId = p.Item1,
                     Quantity = p.Item2
                 }).ToList();
+        }
+        
+        if (from.StartDate > from.ValidUntil)
+        {
+            from.ValidUntil = from.StartDate.AddDays(1);
         }
 
         switch (from.PromotionType)

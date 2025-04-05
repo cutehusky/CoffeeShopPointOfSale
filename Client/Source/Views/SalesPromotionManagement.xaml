@@ -78,15 +78,6 @@
             <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
         </Grid.Resources>
 
-        <!--  TODO: refactor this to separate file  -->
-        <ContentDialog
-            x:Name="AddDialog"
-            Title="Thêm thiết bị"
-            Grid.Row="0"
-            Background="{StaticResource Brown200}"
-            PrimaryButtonText=""
-            SecondaryButtonText="" />
-
         <StackPanel
             Grid.Row="0"
             Margin="0,0,10,10"
@@ -173,7 +164,7 @@
             <controls:DataGrid.Resources />
 
             <controls:DataGrid.Columns>
-                <controls:DataGridTemplateColumn Width="*" Header="Tên chương trình ">
+                <controls:DataGridTemplateColumn Width="*" Header="Tên">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Name}" />
@@ -201,17 +192,23 @@
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
-                <controls:DataGridTemplateColumn Width="*" Header="Ngày bắt đầu">
+                <controls:DataGridTemplateColumn Width="*" Header="Bắt đầu">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding StartDateLocalTime}" />
+                            <TextBlock
+                                Foreground="{Binding Converter={StaticResource DateExpirationColorConverter}}"
+                                Style="{StaticResource CellTextBlockStyle}"
+                                Text="{Binding StartDateLocalTime, Converter={StaticResource DateTimeConverter}}" />
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
-                <controls:DataGridTemplateColumn Width="*" Header="Ngày kết thúc">
+                <controls:DataGridTemplateColumn Width="*" Header="kết thúc">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding ValidUntilLocalTime}" />
+                            <TextBlock
+                                Foreground="{Binding Converter={StaticResource DateExpirationColorConverter}}"
+                                Style="{StaticResource CellTextBlockStyle}"
+                                Text="{Binding ValidUntilLocalTime, Converter={StaticResource DateTimeConverter}}" />
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>

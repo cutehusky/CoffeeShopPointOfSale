@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Backend.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250405033818_InitialCreate")]
+    [Migration("20250405095428_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -341,11 +341,17 @@ namespace Backend.Migrations
                     b.Property<float>("DiscountAmount")
                         .HasColumnType("real");
 
+                    b.Property<float>("DiscountPercent")
+                        .HasColumnType("real");
+
                     b.Property<DateTime>("ExpirationDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<bool>("IsSingleUse")
+                    b.Property<bool>("IsUnlimited")
                         .HasColumnType("boolean");
+
+                    b.Property<int>("MaxUseCount")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("timestamp with time zone");
@@ -353,7 +359,13 @@ namespace Backend.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int>("UsedCount")
+                        .HasColumnType("integer");
+
                     b.HasKey("VoucherId");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
 
                     b.ToTable("Vouchers");
                 });

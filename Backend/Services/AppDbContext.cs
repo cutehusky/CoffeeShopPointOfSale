@@ -31,6 +31,10 @@ public class AppDbContext : DbContext
             .HasOne(sp => sp.Product)
             .WithMany()
             .HasForeignKey(sp => sp.ProductId);
+
+        modelBuilder.Entity<Voucher>()
+            .HasIndex((voucher => voucher.Code))
+            .IsUnique();
         
         base.OnModelCreating(modelBuilder);
     }
