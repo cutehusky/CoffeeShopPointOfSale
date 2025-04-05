@@ -193,13 +193,14 @@
             </StackPanel>
 
             <!-- DataGrid Implementation -->
-            <controls:DataGrid x:Name="IEOrdersDataGrid" Grid.Row="2"
-                ItemsSource="{x:Bind InvoicesViewModel.Invoices, Mode=OneWay}"
+            <controls:DataGrid 
+                x:Name="IEOrdersDataGrid" 
+                Grid.Row="2"
                 AutoGenerateColumns="False"
-                HeadersVisibility="Column"
+                ColumnHeaderStyle="{StaticResource CustomHeaderStyle}"
                 GridLinesVisibility="All"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
+                ItemsSource="{x:Bind InvoicesViewModel.Invoices, Mode=OneWay}"
+                RowStyle="{StaticResource CustomDataGridRowStyle}"
                 SelectionChanged="OrderDataGrid_OnSelectionChanged"
                 SelectionMode="Single">
                 <controls:DataGrid.Resources />
@@ -208,7 +209,7 @@
                     <controls:DataGridTemplateColumn Width="2*" Header="Mã hoá đơn">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding InvoiceId}" HorizontalAlignment="Left"/>
+                                <TextBlock Text="{Binding InvoiceId}" Style="{StaticResource CellTextBlockStyle}"/>
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
@@ -216,23 +217,23 @@
                     <controls:DataGridTemplateColumn Width="3*" Header="Mô tả hóa đơn">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding InvoiceDescription}" HorizontalAlignment="Left" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding InvoiceDescription}" Style="{StaticResource CellTextBlockStyle}" TextWrapping="Wrap"/>
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
 
-                    <controls:DataGridTemplateColumn Width="1*" Header="Ngày lập đơn">
+                    <controls:DataGridTemplateColumn Width="2*" Header="Ngày lập đơn">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding Timestamp}" HorizontalAlignment="Left"/>
+                                <TextBlock Text="{Binding Timestamp}" Style="{StaticResource CellTextBlockStyle}"/>
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
                     
-                    <controls:DataGridTemplateColumn Width="1*" Header="Giá (VNĐ)">
+                    <controls:DataGridTemplateColumn Width="2*" Header="Giá (VNĐ)">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding ExpenseAmount}" HorizontalAlignment="Left"/>
+                                <TextBlock Text="{Binding ExpenseAmount}" Style="{StaticResource CellTextBlockStyle}"/>
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>

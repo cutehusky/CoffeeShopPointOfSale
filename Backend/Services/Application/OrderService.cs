@@ -32,12 +32,14 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
             offset = 0;
         if (limit <= 0)
             return await AppDbContext.Orders.AsNoTracking()
+                .OrderByDescending(o => o.CreatedAt)
                 .Include(order => order.OrderDetails)
                 .ThenInclude(detail => detail.Product)
                 .Select(order =>
                 new OrderDTOMapper().ConvertTo(order)).ToListAsync();
 
         return await AppDbContext.Orders.AsNoTracking()
+            .OrderByDescending(o => o.CreatedAt)
             .Include(order => order.OrderDetails)
             .ThenInclude(detail => detail.Product)
             .Select(order => new OrderDTOMapper().ConvertTo(order))

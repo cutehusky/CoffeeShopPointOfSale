@@ -53,7 +53,7 @@ namespace CoffeeShopPointOfSale.Views
             if (order != null)
             {
                 CurrentOrder.OrderId = order.OrderId;
-                CurrentOrder.OrderStatus = order.Status.ToString() ?? OrderStatus.Pending.ToString();
+                CurrentOrder.Status = order.Status.ToString() ?? OrderStatus.Pending.ToString();
                 CurrentOrder.OrderCreatedAt = order.CreatedAt ?? new DateTime();
                 CurrentOrder.OrderPrice = order.TotalPrice.ToString() ?? "0";
                 CurrentOrder.CustomerName = order.CustomerName ?? "";
@@ -101,7 +101,7 @@ namespace CoffeeShopPointOfSale.Views
                 CustomerName = CurrentOrder.CustomerName,
                 CustomerTable = CurrentOrder.CustomerTable,
                 CreatedAt = CurrentOrder.OrderCreatedAt,
-                Status = Enum.Parse<OrderStatus>(CurrentOrder.OrderStatus),
+                Status = Enum.Parse<OrderStatus>(CurrentOrder.Status),
                 TotalPrice = (oldOrder.TotalPrice + float.Parse(CurrentOrder.OrderPrice)) ?? 0f,
                 OrderDetails = new List<OrderDetailDTO>()
                 {

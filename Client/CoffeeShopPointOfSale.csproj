@@ -70,6 +70,7 @@
     <None Remove="Source\Views\Components\AddProductToDetailListDialog.xaml" />
     <None Remove="Source\Views\Components\DeviceDialog.xaml" />
     <None Remove="Source\Views\Components\IngredientDialog.xaml" />
+    <None Remove="Source\Views\Components\OrderDialog.xaml" />
     <None Remove="Source\Views\Components\PagingBar.xaml" />
     <None Remove="Source\Views\Dashboard.xaml" />
     <None Remove="Source\Views\DashboardWindow.xaml" />
@@ -84,13 +85,18 @@
     <ProjectReference Include="..\DTO\DTO.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Source\Views\Components\OrderDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
     <Page Update="Source\Views\DetailedInvoicePage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Source\Views\ImportExportOrderManagementPage.xaml" />
-    <Page Update="Source\Views\Components\DeviceDialog.xaml">
+    <Page Update="Source\Views\Components\DeviceDialog.xaml" />
     <Page Update="Source\Views\Components\EditProductInDetailListDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
