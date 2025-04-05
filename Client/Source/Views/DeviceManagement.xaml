@@ -175,14 +175,6 @@
             <controls:DataGrid.Resources />
 
             <controls:DataGrid.Columns>
-                <controls:DataGridTemplateColumn Width="2*" Header="Mã thiết bị">
-                    <controls:DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding DeviceId}" />
-                        </DataTemplate>
-                    </controls:DataGridTemplateColumn.CellTemplate>
-                </controls:DataGridTemplateColumn>
-
                 <controls:DataGridTemplateColumn Width="2*" Header="Tên thiết bị">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

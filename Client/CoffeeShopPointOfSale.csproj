@@ -67,6 +67,7 @@
     <PRIResource Remove="Source\View\**" />
   </ItemGroup>
   <ItemGroup>
+    <None Remove="Source\Views\Components\AddProductToDetailListDialog.xaml" />
     <None Remove="Source\Views\Components\DeviceDialog.xaml" />
     <None Remove="Source\Views\Components\IngredientDialog.xaml" />
     <None Remove="Source\Views\Components\PagingBar.xaml" />
@@ -77,6 +78,7 @@
     <None Remove="Source\Views\DeviceManagement.xaml" />
     <None Remove="Source\Views\ImportExportOrderManagementPage.xaml" />
     <None Remove="Source\Views\OrderManagementPage.xaml" />
+    <None Remove="Source\Views\SalesPromotionFormPage.xaml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DTO\DTO.csproj" />
@@ -89,16 +91,36 @@
   <ItemGroup>
     <Page Update="Source\Views\ImportExportOrderManagementPage.xaml" />
     <Page Update="Source\Views\Components\DeviceDialog.xaml">
+    <Page Update="Source\Views\Components\EditProductInDetailListDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Source\Views\SalesPromotionFormPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\ImportExportOrderManagementPage.xaml">
+        <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\Components\DeviceDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+
     <Page Update="Source\Views\DetailedOrderPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Source\Views\OrderManagementPage.xaml" />
+    <Page Update="Source\Views\OrderManagementPage.xaml">
+        <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
     <Page Update="Source\Views\Components\PagingBar.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>

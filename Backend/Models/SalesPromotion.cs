@@ -16,7 +16,9 @@ public class SalesPromotion: ITimestampedEntity
     public string Name { get; set; } = "";
     public PromotionType PromotionType { get; set; } = PromotionType.MinCount;
     public float DiscountAmount { get; set; }
+    public float DiscountPercent { get; set; }
     public float MinOrderAmount { get; set; }
+    public DateTime StartDate { get; set; }
     public DateTime ValidUntil { get; set; }
     public ICollection<SalesPromotion_Product> ProductRequired { get; set; } = new List<SalesPromotion_Product>();
     public DateTime CreatedAt { get; set; }

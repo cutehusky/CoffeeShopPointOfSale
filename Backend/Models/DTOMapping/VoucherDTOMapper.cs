@@ -12,6 +12,7 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
             Code = voucher.Code,
             DiscountAmount = voucher.DiscountAmount,
             IsSingleUse = voucher.IsSingleUse,
+            StartDate = voucher.StartDate,
             ExpirationDate = voucher.ExpirationDate
         };
     }
@@ -24,7 +25,8 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
             Code = voucher.Code ?? "",
             DiscountAmount = voucher.DiscountAmount ?? 0,
             IsSingleUse = voucher.IsSingleUse ?? false,
-            ExpirationDate = voucher.ExpirationDate ?? DateTime.Today.ToUniversalTime()
+            StartDate = voucher.StartDate ?? DateTime.Today.ToUniversalTime(),
+            ExpirationDate = voucher.ExpirationDate ?? DateTime.MaxValue
         };
     }
 
@@ -35,6 +37,7 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
         to.DiscountAmount = from.DiscountAmount;
         to.IsSingleUse = from.IsSingleUse;
         to.ExpirationDate = from.ExpirationDate;
+        to.StartDate = from.StartDate;
     }
 
     public void CopyFrom(Voucher from, VoucherDTO to)
@@ -48,5 +51,7 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
             from.IsSingleUse = (bool)to.IsSingleUse;
         if (to.ExpirationDate != null)
             from.ExpirationDate = (DateTime)to.ExpirationDate;
+        if (to.StartDate != null)
+            from.StartDate = (DateTime)to.StartDate;
     }
 }
