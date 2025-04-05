@@ -1,5 +1,7 @@
+using System;
 using System.Diagnostics;
 using CoffeeShopPointOfSale.ViewModels;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -99,6 +101,27 @@ namespace CoffeeShopPointOfSale.Views.Components
                 return;
             }
             Voucher.ValidUntilTime = args.NewTime.Value;
+        }
+
+        private void ToggleSwitch_OnToggled(object sender, RoutedEventArgs e)
+        {
+            if (sender is ToggleSwitch toggleSwitch)
+            {
+                if (toggleSwitch.IsOn)
+                {
+                    MaxUseCountBox.Visibility = Visibility.Collapsed;
+                    MaxUseCountTextBlock.Visibility = Visibility.Collapsed;
+                }
+                else
+                {
+                    MaxUseCountBox.Visibility = Visibility.Visible;
+                    MaxUseCountTextBlock.Visibility = Visibility.Visible;
+                    if (Voucher.MaxUseCount < Voucher.UsedCount)
+                    {
+                        Voucher.MaxUseCount = Voucher.UsedCount;
+                    }
+                }
+            }
         }
     }
 }

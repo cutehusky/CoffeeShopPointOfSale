@@ -56,7 +56,7 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <ScrollView Padding="10">
+        <ScrollView Padding="8">
             <StackPanel>
                 <TextBlock Margin="0,8" Text="Code:" />
                 <TextBox
@@ -92,22 +92,33 @@
                     SpinButtonPlacementMode="Inline"
                     Value="{x:Bind Voucher.DiscountPercent, Mode=TwoWay}" />
 
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Margin="0,12,0,0" Text="Không giới hạn:" />
+                    <ToggleSwitch
+                        Margin="8,2,0,0"
+                        Foreground="{StaticResource White}"
+                        IsOn="{x:Bind Voucher.IsUnlimited, Mode=TwoWay}"
+                        Toggled="ToggleSwitch_OnToggled" />
+                </StackPanel>
+
                 <TextBlock
+                    x:Name="MaxUseCountTextBlock"
                     Margin="0,8"
                     Foreground="White"
                     Text="Số lượt sử dụng" />
                 <NumberBox
+                    x:Name="MaxUseCountBox"
                     Width="400"
                     Margin="0,8"
                     BorderBrush="{StaticResource White}"
-                    Minimum="{x:Bind Voucher.MinAvailableCount, Mode=OneWay}"
+                    Minimum="{x:Bind Voucher.UsedCount, Mode=OneWay}"
                     SpinButtonPlacementMode="Inline"
                     Value="{x:Bind Voucher.MaxUseCount, Mode=TwoWay}" />
 
                 <TextBlock
-                    Margin="0,8"
+                    Margin="0,12"
                     Foreground="White"
-                    Text="Ngày bắt đầu:" />
+                    Text="Ngày bắt đầu" />
 
                 <DatePicker
                     x:Name="StartDatePicker"
@@ -121,9 +132,9 @@
                     Time="{x:Bind Voucher.StartTime, Mode=OneWay}" />
 
                 <TextBlock
-                    Margin="0,8"
+                    Margin="0,12"
                     Foreground="White"
-                    Text="Ngày kết thúc:" />
+                    Text="Ngày kết thúc" />
                 <DatePicker
                     x:Name="UntilDatePicker"
                     Date="{x:Bind Voucher.ValidUntil, Mode=OneWay}"

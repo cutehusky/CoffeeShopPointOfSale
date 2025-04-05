@@ -178,6 +178,9 @@
             <converters:DeviceStateViewConverter x:Key="DeviceStateViewConverter" />
             <converters:DeviceStateColorConverter x:Key="DeviceStateColorConverter" />
             <converters:PromotionTypeConverter x:Key="PromotionTypeConverter" />
+            <converters:DateTimeConverter x:Key="DateTimeConverter" />
+            <converters:DateExpirationColorConverter x:Key="DateExpirationColorConverter" />
+            <converters:VoucherUseCountConverter x:Key="VoucherUseCountConverter" />
         </ResourceDictionary>
 
     </Application.Resources>

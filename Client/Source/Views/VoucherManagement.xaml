@@ -179,7 +179,7 @@
                 <controls:DataGridTemplateColumn Width="*" Header="Tổng số lần">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding MaxUseCount}" />
+                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Converter={StaticResource VoucherUseCountConverter}}" />
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
@@ -200,14 +200,20 @@
                 <controls:DataGridTemplateColumn Width="*" Header="Bắt đầu">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding StartDateLocalTime}" />
+                            <TextBlock
+                                Foreground="{Binding Converter={StaticResource DateExpirationColorConverter}}"
+                                Style="{StaticResource CellTextBlockStyle}"
+                                Text="{Binding StartDateLocalTime, Converter={StaticResource DateTimeConverter}}" />
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
                 <controls:DataGridTemplateColumn Width="*" Header="Kết thúc">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding ValidUntilLocalTime}" />
+                            <TextBlock
+                                Foreground="{Binding Converter={StaticResource DateExpirationColorConverter}}"
+                                Style="{StaticResource CellTextBlockStyle}"
+                                Text="{Binding ValidUntilLocalTime, Converter={StaticResource DateTimeConverter}}" />
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>

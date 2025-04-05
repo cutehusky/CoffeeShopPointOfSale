@@ -74,6 +74,14 @@ namespace CoffeeShopPointOfSale.Views
             var voucher = (VoucherViewModel) value;
             var voucherService = ServicesProvider.GetService<IVoucherService>()!;
             var voucherDto = voucher.ToDTO();
+            
+            if ((bool)voucherDto.IsUnlimited!)
+                voucherDto.MaxUseCount = 0;
+            else
+                voucherDto.MaxUseCount = voucherDto.MaxUseCount < voucher.UsedCount
+                    ? voucher.UsedCount
+                    : voucherDto.MaxUseCount;
+            
             var res = await voucherService.Add(voucherDto);
             if (!res)
             {
@@ -141,7 +149,8 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                if (VoucherListView.SelectedIndex == 0)
+                if (VoucherListView.SelectedIndex == 0
+                    && PagingBar.PagingInfo.CurrentPage > 1)
                     _lastSelectedIndex = -1;
                 else
                     _lastSelectedIndex = VoucherListView.SelectedIndex;

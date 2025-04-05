@@ -20,12 +20,18 @@ public class VoucherViewModel: ViewModelBase
     
     private int _usedCount;
     private int _maxUseCount;
-    
+    private bool _isUnlimited;
+
     public DateTimeOffset ValidUntilLocalTime => ValidUntil + ValidUntilTime;
     public DateTimeOffset StartDateLocalTime => StartDate + StartTime;
     
     public int RemainingCount => MaxUseCount - UsedCount;
-    public int MinAvailableCount => UsedCount + 1;
+
+    public bool IsUnlimited
+    {
+        set => SetProperty(ref _isUnlimited, value);
+        get => _isUnlimited;
+    }
 
     public Guid VoucherId
     {
@@ -99,8 +105,9 @@ public class VoucherViewModel: ViewModelBase
             ValidUntil = dto.ExpirationDate?.ToLocalTime().Date ?? DateTime.MaxValue,
             StartTime = dto.StartDate?.ToLocalTime().TimeOfDay ?? TimeSpan.FromHours(0).Add(TimeSpan.FromMinutes(0)),
             ValidUntilTime = dto.ExpirationDate?.ToLocalTime().TimeOfDay ?? TimeSpan.FromHours(23).Add(TimeSpan.FromMinutes(59)),
-            MaxUseCount = dto.MaxUseCount ?? 0,
-            UsedCount = dto.UsedCount ?? 0
+            MaxUseCount = dto.MaxUseCount ?? 1,
+            UsedCount = dto.UsedCount ?? 0,
+            IsUnlimited = dto.IsUnlimited ?? true
         };
     }
     
@@ -115,7 +122,8 @@ public class VoucherViewModel: ViewModelBase
             StartDate = (StartDate.Date + StartTime).ToUniversalTime(),
             ExpirationDate = (ValidUntil.Date + ValidUntilTime).ToUniversalTime(),
             MaxUseCount = MaxUseCount,
-            UsedCount = UsedCount
+            UsedCount = UsedCount,
+            IsUnlimited = IsUnlimited
         };
     }
 }

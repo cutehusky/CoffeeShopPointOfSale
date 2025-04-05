@@ -195,14 +195,20 @@
                 <controls:DataGridTemplateColumn Width="*" Header="Bắt đầu">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding StartDateLocalTime}" />
+                            <TextBlock
+                                Foreground="{Binding Converter={StaticResource DateExpirationColorConverter}}"
+                                Style="{StaticResource CellTextBlockStyle}"
+                                Text="{Binding StartDateLocalTime, Converter={StaticResource DateTimeConverter}}" />
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
                 <controls:DataGridTemplateColumn Width="*" Header="kết thúc">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding ValidUntilLocalTime}" />
+                            <TextBlock
+                                Foreground="{Binding Converter={StaticResource DateExpirationColorConverter}}"
+                                Style="{StaticResource CellTextBlockStyle}"
+                                Text="{Binding ValidUntilLocalTime, Converter={StaticResource DateTimeConverter}}" />
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>

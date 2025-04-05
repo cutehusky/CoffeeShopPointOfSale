@@ -129,6 +129,7 @@ namespace Backend.Migrations
                     DiscountPercent = table.Column<float>(type: "real", nullable: false),
                     MaxUseCount = table.Column<int>(type: "integer", nullable: false),
                     UsedCount = table.Column<int>(type: "integer", nullable: false),
+                    IsUnlimited = table.Column<bool>(type: "boolean", nullable: false),
                     StartDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     ExpirationDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),

@@ -1,8 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using CoffeeShopPointOfSale.Services;
-using CoffeeShopPointOfSale.Services.Interfaces;
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Views.Components;
 using DTO;
@@ -156,6 +154,7 @@ namespace CoffeeShopPointOfSale.Views
         {
             var addProductDialog = new EditProductInDetailListDialog()
             {
+                Title = "Thêm sản phẩm",
                 XamlRoot = XamlRoot,
                 CurrentProduct = new DetailedOrderViewModel(),
             };

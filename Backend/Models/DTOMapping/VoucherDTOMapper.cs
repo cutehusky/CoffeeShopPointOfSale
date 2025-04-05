@@ -15,12 +15,31 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
             MaxUseCount = voucher.MaxUseCount,
             UsedCount = voucher.UsedCount,
             StartDate = voucher.StartDate,
-            ExpirationDate = voucher.ExpirationDate
+            ExpirationDate = voucher.ExpirationDate,
+            IsUnlimited = voucher.IsUnlimited
         };
     }
 
     public Voucher ConvertFrom(VoucherDTO voucher)
     {
+        if (voucher.IsUnlimited ?? true)
+        {
+            voucher.MaxUseCount = 0;
+        }
+        else
+        {
+            voucher.MaxUseCount = (voucher.MaxUseCount ?? 0) < (voucher.UsedCount ?? 0)
+                ? voucher.UsedCount
+                : voucher.MaxUseCount;
+        }
+        
+        voucher.StartDate ??= DateTime.Today.ToUniversalTime();
+        voucher.ExpirationDate ??= DateTime.MaxValue;
+        if (voucher.StartDate > voucher.ExpirationDate)
+        {
+            voucher.ExpirationDate = voucher.StartDate?.AddDays(1);
+        }
+        
         return new Voucher()
         {
             VoucherId = voucher.VoucherId,
@@ -30,7 +49,8 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
             MaxUseCount = voucher.MaxUseCount ?? 0,
             UsedCount = voucher.UsedCount ?? 0,
             StartDate = voucher.StartDate ?? DateTime.Today.ToUniversalTime(),
-            ExpirationDate = voucher.ExpirationDate ?? DateTime.MaxValue
+            ExpirationDate = voucher.ExpirationDate ?? DateTime.MaxValue,
+            IsUnlimited = voucher.IsUnlimited ?? true
         };
     }
 
@@ -44,6 +64,7 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
         to.UsedCount = from.UsedCount;
         to.ExpirationDate = from.ExpirationDate;
         to.StartDate = from.StartDate;
+        to.IsUnlimited = from.IsUnlimited;
     }
 
     public void CopyFrom(Voucher from, VoucherDTO to)
@@ -63,5 +84,24 @@ public class VoucherDTOMapper: IDTOMapper<Voucher, VoucherDTO>
             from.ExpirationDate = (DateTime)to.ExpirationDate;
         if (to.StartDate != null)
             from.StartDate = (DateTime)to.StartDate;
+        if (to.IsUnlimited != null)
+            from.IsUnlimited = (bool)to.IsUnlimited;
+        
+        if (from.StartDate > from.ExpirationDate)
+        {
+            from.ExpirationDate = from.StartDate.AddDays(1); 
+        }
+        
+        if (from.IsUnlimited)
+        {
+            from.MaxUseCount = 0;
+        }
+        else
+        {
+            from.MaxUseCount = from.MaxUseCount < from.UsedCount
+                ? from.UsedCount
+                : from.MaxUseCount;
+        }
+
     }
 }

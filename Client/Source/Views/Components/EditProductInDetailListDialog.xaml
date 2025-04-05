@@ -13,54 +13,57 @@
     SecondaryButtonText=""
     mc:Ignorable="d">
     <StackPanel>
-        <TextBlock
-            Margin="0,8"
-            Foreground="White"
-            Text="Sản phẩm" />
-        <ComboBox
-            x:Name="ProductComboBox"
-            Width="400"
-            ItemsSource="{x:Bind Products, Mode=OneWay}"
-            PlaceholderText="Chọn 1 sản phẩm"
-            SelectionChanged="ProductComboBox_SelectionChanged">
-            <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="dto:ProductDTO">
-                    <TextBlock Text="{x:Bind Name}" />
-                </DataTemplate>
-            </ComboBox.ItemTemplate>
-        </ComboBox>
+        <StackPanel Margin="0,8" Padding="8">
 
-        <TextBlock
-            Margin="0,8"
-            Foreground="White"
-            Text="Tên sản phẩm" />
-        <TextBox
-            Width="400"
-            Margin="0,8"
-            IsReadOnly="True"
-            Text="{x:Bind CurrentProduct.Name, Mode=OneWay}" />
+            <TextBlock
+                Margin="0,8"
+                Foreground="White"
+                Text="Sản phẩm" />
+            <ComboBox
+                x:Name="ProductComboBox"
+                Width="400"
+                ItemsSource="{x:Bind Products, Mode=OneWay}"
+                PlaceholderText="Chọn 1 sản phẩm"
+                SelectionChanged="ProductComboBox_SelectionChanged">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="dto:ProductDTO">
+                        <TextBlock Text="{x:Bind Name}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
 
-        <TextBlock
-            Margin="0,8"
-            Foreground="White"
-            Text="Đơn giá" />
-        <TextBox
-            Width="400"
-            Margin="0,8"
-            IsReadOnly="True"
-            Text="{x:Bind CurrentProduct.Price, Mode=OneWay}" />
+            <TextBlock
+                Margin="0,8"
+                Foreground="White"
+                Text="Tên sản phẩm" />
+            <TextBox
+                Width="400"
+                Margin="0,8"
+                IsReadOnly="True"
+                Text="{x:Bind CurrentProduct.Name, Mode=OneWay}" />
 
-        <TextBlock
-            Margin="0,8"
-            Foreground="White"
-            Text="Số lượng" />
-        <NumberBox
-            Width="400"
-            Margin="0,8"
-            BorderBrush="{StaticResource White}"
-            Minimum="1"
-            SpinButtonPlacementMode="Inline"
-            Value="{x:Bind CurrentProduct.Quantity, Mode=TwoWay}" />
+            <TextBlock
+                Margin="0,8"
+                Foreground="White"
+                Text="Đơn giá" />
+            <TextBox
+                Width="400"
+                Margin="0,8"
+                IsReadOnly="True"
+                Text="{x:Bind CurrentProduct.Price, Mode=OneWay}" />
+
+            <TextBlock
+                Margin="0,8"
+                Foreground="White"
+                Text="Số lượng" />
+            <NumberBox
+                Width="400"
+                Margin="0,8"
+                BorderBrush="{StaticResource White}"
+                Minimum="1"
+                SpinButtonPlacementMode="Inline"
+                Value="{x:Bind CurrentProduct.Quantity, Mode=TwoWay}" />
+        </StackPanel>
 
         <Grid>
             <Grid.ColumnDefinitions>

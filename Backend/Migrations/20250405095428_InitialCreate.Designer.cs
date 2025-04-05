@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Backend.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250405060208_InitialCreate")]
+    [Migration("20250405095428_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -346,6 +346,9 @@ namespace Backend.Migrations
 
                     b.Property<DateTime>("ExpirationDate")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsUnlimited")
+                        .HasColumnType("boolean");
 
                     b.Property<int>("MaxUseCount")
                         .HasColumnType("integer");

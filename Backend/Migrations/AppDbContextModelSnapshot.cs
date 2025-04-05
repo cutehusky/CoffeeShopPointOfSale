@@ -344,6 +344,9 @@ namespace Backend.Migrations
                     b.Property<DateTime>("ExpirationDate")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("IsUnlimited")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("MaxUseCount")
                         .HasColumnType("integer");
 
