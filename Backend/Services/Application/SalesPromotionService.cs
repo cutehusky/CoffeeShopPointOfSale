@@ -34,12 +34,14 @@ public class SalesPromotionService: EntityFrameworkService, IRepository<SalesPro
             return await AppDbContext.SalesPromotions
                 .Include(promotion => promotion.ProductRequired)
                 .ThenInclude(product => product.Product)
+                .OrderByDescending(sp=> sp.UpdatedAt)
                 .AsNoTracking()
                 .Select(salesPromotion =>
                 new SalesPromotionDTOMapper().ConvertTo(salesPromotion)).ToListAsync();
         return await AppDbContext.SalesPromotions
             .Include(promotion => promotion.ProductRequired)
             .ThenInclude(product => product.Product)
+            .OrderByDescending(sp => sp.UpdatedAt)
             .AsNoTracking()
             .Select(salesPromotion =>
             new SalesPromotionDTOMapper().ConvertTo(salesPromotion))

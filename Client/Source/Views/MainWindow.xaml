@@ -72,7 +72,10 @@
                 </NavigationViewItem>
 
                 <!--  Hoa Don  -->
-                <NavigationViewItem Content="Hóa đơn và Đơn hàng" IsExpanded="False" Tag="OrderManagementPage">
+                <NavigationViewItem
+                    Content="Hóa đơn và Đơn hàng"
+                    IsExpanded="False"
+                    Tag="OrderManagementPage">
                     <NavigationViewItem.Icon>
                         <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEC5B;" />
                     </NavigationViewItem.Icon>
@@ -112,7 +115,7 @@
                         <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xE728;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
-                        <NavigationViewItem Content="Chương trình khuyến mãi" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Chương trình khuyến mãi" Tag="SalesPromotionManagement" />
                         <NavigationViewItem Content="Voucher" Tag="ProductsPage" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>

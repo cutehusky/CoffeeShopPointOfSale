@@ -177,6 +177,7 @@
             <converters:DeviceStateConverter x:Key="DeviceStateConverter" />
             <converters:DeviceStateViewConverter x:Key="DeviceStateViewConverter" />
             <converters:DeviceStateColorConverter x:Key="DeviceStateColorConverter" />
+            <converters:PromotionTypeConverter x:Key="PromotionTypeConverter" />
         </ResourceDictionary>
 
     </Application.Resources>

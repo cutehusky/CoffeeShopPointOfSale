@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Backend.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250403102725_InitialCreate")]
+    [Migration("20250405033818_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -280,6 +280,9 @@ namespace Backend.Migrations
                     b.Property<float>("DiscountAmount")
                         .HasColumnType("real");
 
+                    b.Property<float>("DiscountPercent")
+                        .HasColumnType("real");
+
                     b.Property<float>("MinOrderAmount")
                         .HasColumnType("real");
 
@@ -289,6 +292,9 @@ namespace Backend.Migrations
 
                     b.Property<int>("PromotionType")
                         .HasColumnType("integer");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -340,6 +346,9 @@ namespace Backend.Migrations
 
                     b.Property<bool>("IsSingleUse")
                         .HasColumnType("boolean");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");

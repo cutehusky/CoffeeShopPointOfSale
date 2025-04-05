@@ -4,7 +4,7 @@ using DTO;
 
 namespace CoffeeShopPointOfSale.ViewModels;
 
-public class DeviceCollectionViewModel
+public class DeviceCollectionViewModel: ICollectionViewModel<DeviceDTO>
 {
     public ObservableCollection<DeviceViewModel> Devices { get; set; } = new();
     
@@ -12,8 +12,8 @@ public class DeviceCollectionViewModel
     {
         Devices.Add(DeviceViewModel.FromDTO(deviceDto));
     }
-    
-    public void Add(List<DeviceDTO> deviceDtos)
+
+    public void Add(IEnumerable<DeviceDTO> deviceDtos)
     {
         foreach (var deviceDto in deviceDtos)
         {

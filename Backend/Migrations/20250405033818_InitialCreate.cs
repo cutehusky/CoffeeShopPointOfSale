@@ -107,7 +107,9 @@ namespace Backend.Migrations
                     Name = table.Column<string>(type: "text", nullable: false),
                     PromotionType = table.Column<int>(type: "integer", nullable: false),
                     DiscountAmount = table.Column<float>(type: "real", nullable: false),
+                    DiscountPercent = table.Column<float>(type: "real", nullable: false),
                     MinOrderAmount = table.Column<float>(type: "real", nullable: false),
+                    StartDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     ValidUntil = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
@@ -125,6 +127,7 @@ namespace Backend.Migrations
                     Code = table.Column<string>(type: "text", nullable: false),
                     DiscountAmount = table.Column<float>(type: "real", nullable: false),
                     IsSingleUse = table.Column<bool>(type: "boolean", nullable: false),
+                    StartDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     ExpirationDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
