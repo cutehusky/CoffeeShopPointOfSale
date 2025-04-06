@@ -54,51 +54,6 @@
 
     <Grid Padding="20">
         <StackPanel>
-            <ContentDialog
-            x:Name="AddDialog"
-            Title="Thêm hóa đơn"
-            Grid.Row="0"
-            Background="{StaticResource Brown200}"
-            PrimaryButtonText=""
-            SecondaryButtonText="">
-                <StackPanel>
-                    <TextBlock Margin="0,8" Text="Hóa đơn chi tiêu/ nhập hàng"/>
-                    <TextBox 
-                    x:Name="InvoiceTextBox" 
-                    Width="400"
-                    Margin="0,8"/>
-
-                    <TextBlock Margin="0,8" Text="Giá hóa đơn"/>
-                    <TextBox
-                    x:Name="InvoicePriceTextBox" 
-                    Width="400"
-                    Margin="0,8"/>
-
-                    <StackPanel Orientation="Horizontal">
-                        <Button
-                        Width="125"
-                        Margin="4,8"
-                        Click="ButtonAddDialog_OnClick"
-                        Content="Thêm">
-                            <Button.Resources>
-                                <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown400}" />
-                                <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
-
-                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown700}" />
-                                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{StaticResource White}" />
-                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource Brown500}" />
-                                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
-                            </Button.Resources>
-                        </Button>
-                        <Button
-                        Width="125"
-                        Margin="4,8"
-                        Click="ButtonAddDialogCancel_OnClick"
-                        Content="Cancel" />
-                    </StackPanel>
-                </StackPanel>
-            </ContentDialog>
-
             <!-- Invoice Details -->
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -146,17 +101,17 @@
                 </StackPanel>
             </Grid>
 
-            <!-- Buttons for Adding, and Deleting Products of an Order -->
+            <!-- Buttons for Adding, Editting and Deleting Products of an Order -->
             <StackPanel Grid.Row="0" Grid.Column="1"
-            Margin="0,0,10,10"
-            HorizontalAlignment="Right"
-            Orientation="Horizontal">
+                Margin="0,0,10,10"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
                 <!--  Add Button  -->
                 <Button x:Name="AddButton"
-                Width="150"
-                Height="40"
-                Click="AddButton_Click"
-                Margin="10,10,0,10">
+                    Width="150"
+                    Height="40"
+                    Click="AddButton_Click"
+                    Margin="10,10,0,10">
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                         <FontIcon Margin="0,2,0,0"
                       VerticalAlignment="Center"
@@ -169,22 +124,41 @@
                     </StackPanel>
                 </Button>
 
-                <!--  Delete Button  -->
-                <Button x:Name="DelButton"
-                Click="DeleteButton_Click"
-                Width="150"
-                Height="40"
-                Margin="10,10,0,10"
-                IsEnabled="False">
+                <!--  Editting Button  -->
+                <Button x:Name="EditButton"
+                    Click="EditButton_Click"
+                    Width="150"
+                    Height="40"
+                    Margin="10,10,0,10"
+                    IsEnabled="False">
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                         <FontIcon Margin="0,2,0,0"
-                      VerticalAlignment="Center"
-                      FontSize="16"
-                      Glyph="&#xE74D;" />
+                          VerticalAlignment="Center"
+                          FontSize="16"
+                          Glyph="&#xE70F;" />
                         <TextBlock Margin="4,0,0,0"
-                       VerticalAlignment="Center"
-                       FontSize="16"
-                       Text="Xóa" />
+                           VerticalAlignment="Center"
+                           FontSize="16"
+                           Text="Sửa" />    
+                    </StackPanel>
+                </Button>
+
+                <!--  Delete Button  -->
+                <Button x:Name="DelButton"
+                    Click="DeleteButton_Click"
+                    Width="150"
+                    Height="40"
+                    Margin="10,10,0,10"
+                    IsEnabled="False">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <FontIcon Margin="0,2,0,0"
+                          VerticalAlignment="Center"
+                          FontSize="16"
+                          Glyph="&#xE74D;" />
+                        <TextBlock Margin="4,0,0,0"
+                           VerticalAlignment="Center"
+                           FontSize="16"
+                           Text="Xóa" />
                     </StackPanel>
                 </Button>
             </StackPanel>

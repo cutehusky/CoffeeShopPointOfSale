@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DTO;
+using System;
 using System.Collections.Generic;
 
 namespace CoffeeShopPointOfSale.ViewModels
@@ -41,6 +42,28 @@ namespace CoffeeShopPointOfSale.ViewModels
         {
             get => _taxPrice;
             set => SetProperty(ref _taxPrice, value);
+        }
+        public static InvoiceViewModel FromDTO(InvoiceDTO invoiceDto)
+        {
+            return new InvoiceViewModel()
+            {
+                InvoiceId = invoiceDto.InvoiceId,
+                ExpenseAmount = invoiceDto.ExpenseAmount.ToString(),
+                InvoiceDescription = invoiceDto.InvoiceDescription,
+                Timestamp = invoiceDto.Timestamp,
+                InvoicePriceBeforeTax = "0",
+                TaxPrice = "0",
+            };
+        }
+        public InvoiceDTO ToDTO()
+        {
+            return new InvoiceDTO()
+            {
+                InvoiceId = InvoiceId,
+                ExpenseAmount = float.TryParse(ExpenseAmount, out var expenseAmount) ? expenseAmount : 0,
+                InvoiceDescription = InvoiceDescription,
+                Timestamp = Timestamp,
+            };
         }
     }
 }

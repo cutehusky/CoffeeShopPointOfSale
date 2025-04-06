@@ -11,26 +11,14 @@ namespace CoffeeShopPointOfSale.ViewModels
 
         public void Add(InvoiceDTO invoiceDto)
         {
-            Invoices.Add(new InvoiceViewModel()
-            {
-                InvoiceId = invoiceDto.InvoiceId,
-                ExpenseAmount = invoiceDto.ExpenseAmount.ToString(),
-                InvoiceDescription = invoiceDto.InvoiceDescription,
-                Timestamp = invoiceDto.Timestamp,
-            });
+            Invoices.Add(InvoiceViewModel.FromDTO(invoiceDto));
         }
 
         public void Add(List<InvoiceDTO> invoiceDtos)
         {
             foreach (var invoiceDto in invoiceDtos)
             {
-                Invoices.Add(new InvoiceViewModel()
-                {
-                    InvoiceId = invoiceDto.InvoiceId,
-                    ExpenseAmount = invoiceDto.ExpenseAmount.ToString(),
-                    InvoiceDescription = invoiceDto.InvoiceDescription,
-                    Timestamp = invoiceDto.Timestamp,
-                });
+                Invoices.Add(InvoiceViewModel.FromDTO(invoiceDto));
             }
         }
 

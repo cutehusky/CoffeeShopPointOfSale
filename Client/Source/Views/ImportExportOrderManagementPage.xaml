@@ -8,6 +8,7 @@
     xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:userControls="using:CoffeeShopPointOfSale.Views.Components"
     mc:Ignorable="d"
     Background="{StaticResource White}">
 
@@ -22,14 +23,21 @@
         <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Brown200" />
         <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Brown200" />
         <StaticResource x:Key="TextControlBorderBrush" ResourceKey="Brown100" />
-        <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="White" />
-        <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="White" />
         <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="White" />
         <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="White" />
         <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
         <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
         <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
-        <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="White" />
+        <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBorderBrushPointerOver" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBorderBrushPressed" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="LightGray" />
+        <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="Gray" />
 
         <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
         <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
@@ -40,6 +48,8 @@
         <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
+        <StaticResource x:Key="DataGridRowSelectedUnfocusedBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundColor" ResourceKey="Brown300" />
 
         <StaticResource x:Key="DataGridColumnHeaderForegroundBrush" ResourceKey="White" />
         <StaticResource x:Key="DataGridColumnHeaderBackgroundColor" ResourceKey="Brown500" />
@@ -51,11 +61,13 @@
 
         <StaticResource x:Key="DataGridDetailsPresenterBackgroundBrush" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridFillerColumnGridLinesBrush" ResourceKey="Brown300" />
+
+
     </Page.Resources>
 
     <Grid Padding="10">
         <!-- Table Header -->
-        <Grid RowDefinitions="Auto, Auto, *">
+        <Grid RowDefinitions="Auto, Auto, *, Auto">
             <Grid ColumnDefinitions="*,*" Padding="5" Grid.Row="0">
                 <!-- StackPanel to align elements to the right -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Spacing="10">
@@ -67,68 +79,6 @@
                     </ComboBox>
                 </StackPanel>
             </Grid>
-
-            <!-- Add Dialog -->
-            <ContentDialog
-                x:Name="AddDialog"
-                Title="Thêm hóa đơn chi tiêu/ nhập hàng"
-                Grid.Row="0"
-                Background="{StaticResource Brown200}"
-                PrimaryButtonText=""
-                SecondaryButtonText="">
-
-                <StackPanel>
-                    <!--<ComboBox x:Name="DetailedOrderComboBox" SelectionChanged="DetailedOrderComboBox_SelectionChanged" Header="Các loại hóa đơn thanh toán" PlaceholderText="Chọn 1 loại hóa đơn" Width="400">
-                        <x:String>Hóa đơn nhập hàng</x:String>
-                        <x:String>Hóa đơn điện nước</x:String>
-                        <x:String>Tiền thuê mặt bằng</x:String>
-                        <x:String>Thuế</x:String>
-                    </ComboBox>-->
-
-                    <TextBlock Margin="0,8" Text="Mô tả hóa đơn"/>
-                    <TextBox 
-                        x:Name="IEOrderDescriptionTextBox" 
-                        Width="400"
-                        Margin="0,8"
-                        TextWrapping="Wrap" Height="200"/>
-
-                    <TextBlock Margin="0,8" Text="Ngày lập hóa đơn"/>
-                    <TextBlock 
-                        x:Name="IEOrderCreatedAtTextBlock" 
-                        Width="400"
-                        Margin="0,8"/>
-
-                    <TextBlock Margin="0,8" Text="Trạng thái"/>
-                    <TextBlock 
-                        x:Name="IEOrderStatusTextBlock" 
-                        Width="400"
-                        Margin="0,8"/>  
-
-                    <StackPanel Orientation="Horizontal">
-                        <Button
-                            Width="125"
-                            Margin="4,8"
-                            Click="ButtonAddDialogOK_OnClick"
-                            Content="Thêm"> 
-                            <Button.Resources>
-                                <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown400}" />
-                                <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
-
-                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown700}" />
-                                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{StaticResource White}" />
-                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource Brown500}" />
-                                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
-                            </Button.Resources>
-                        </Button>
-                        <Button
-                            Width="125"
-                            Margin="4,8"
-                            Click="ButtonAddDialogCancel_OnClick"
-                            Content="Cancel" />
-                    </StackPanel>
-                </StackPanel>
-
-            </ContentDialog>
 
             <!-- Buttons for Adding, Viewing, and Deleting Orders -->
             <StackPanel Grid.Row="0" Grid.Column="1"
@@ -240,6 +190,10 @@
                 </controls:DataGrid.Columns>
 
             </controls:DataGrid>
+            <userControls:PagingBar
+                x:Name="PagingBar"
+                Grid.Row="3"
+                PageChanged="PagingBar_OnPageChanged" />
         </Grid>
     </Grid>
 </Page>
