@@ -15,61 +15,13 @@ namespace CoffeeShopPointOfSale.Views.Components
     {
         public ObservableCollection<IngredientDTO> AvailableIngredients { get; set; }
         public ObservableCollection<DeviceDTO> AvailableDevices { get; set; }
-        public ObservableCollection<IngredientSelectionViewModel> SelectedIngredients { get; set; } = new();
-        public ObservableCollection<DeviceSelectionViewModel> SelectedDevices { get; set; } = new();
-
+    
         public ProductViewModel Product
         {
             get => (ProductViewModel)FormValue;
-            set
-            {
-                FormValue = value;
-                InitializeSelections();
-            }
-
+            set => FormValue = value;
         }
-
-        private void InitializeSelections()
-        {
-            SelectedIngredients.Clear();
-            SelectedDevices.Clear();
-
-            // Populate ingredients from product
-            if (Product?.ProductIngredients != null)
-            {
-                foreach (var (ingredientId, amount) in Product.ProductIngredients)
-                {
-                    var ingredient = AvailableIngredients.FirstOrDefault(i => i.IngredientId == ingredientId);
-                    if (ingredient != null)
-                    {
-                        SelectedIngredients.Add(new IngredientSelectionViewModel
-                        {
-                            IngredientId = ingredientId,
-                            Name = ingredient.Name,
-                            Amount = amount
-                        });
-                    }
-                }
-            }
-
-            // Populate devices from product
-            if (Product?.ProductDevices != null)
-            {
-                foreach (var deviceId in Product.ProductDevices)
-                {
-                    var device = AvailableDevices.FirstOrDefault(d => d.DeviceId == deviceId);
-                    if (device != null)
-                    {
-                        SelectedDevices.Add(new DeviceSelectionViewModel
-                        {
-                            DeviceId = deviceId,
-                            Name = device.Name
-                        });
-                    }
-                }
-            }
-        }
-
+        
 
         public ProductDialog()
         {
@@ -81,12 +33,13 @@ namespace CoffeeShopPointOfSale.Views.Components
             if (IngredientComboBox.SelectedItem is IngredientDTO ingredient &&
                 float.TryParse(IngredientAmountTextBox.Text, out float amount))
             {
-                SelectedIngredients.Add(new IngredientSelectionViewModel
-                {
-                    IngredientId = ingredient.IngredientId,
-                    Name = ingredient.Name,
-                    Amount = amount
-                });
+                Product.ProductIngredientInstances
+                    .Add(new ProductIngredientViewModel
+                    {
+                        IngredientId = ingredient.IngredientId,
+                        Name = ingredient.Name,
+                        Amount = amount
+                    });
                 IngredientComboBox.SelectedItem = null;
                 IngredientAmountTextBox.Text = "";
             }
@@ -95,18 +48,18 @@ namespace CoffeeShopPointOfSale.Views.Components
 
         private void ButtonRemoveIngredient_OnClick(object sender, RoutedEventArgs e)
         {
-            if (((FrameworkElement)sender).DataContext is IngredientSelectionViewModel ingredient)
-                SelectedIngredients.Remove(ingredient);
+            if (((FrameworkElement)sender).DataContext is ProductIngredientViewModel ingredient)
+                Product.ProductIngredientInstances.Remove(ingredient);
         }
 
         private void ButtonAddDevice_OnClick(object sender, RoutedEventArgs e)
         {
             if (DeviceComboBox.SelectedItem is DeviceDTO device)
             {
-                SelectedDevices.Add(new DeviceSelectionViewModel
+                Product.ProductDeviceInstances.Add(new ProductDeviceViewModel
                 {
                     DeviceId = device.DeviceId,
-                    Name = device.Name
+                    Name = device.Name ?? ""
                 });
                 DeviceComboBox.SelectedItem = null;
             }
@@ -114,25 +67,8 @@ namespace CoffeeShopPointOfSale.Views.Components
 
         private void ButtonRemoveDevice_OnClick(object sender, RoutedEventArgs e)
         {
-            if (((FrameworkElement)sender).DataContext is DeviceSelectionViewModel device)
-                SelectedDevices.Remove(device);
-        }
-
-        public ProductDialogResult Result { get; private set; }
-
-        private void ButtonOK_OnClick(object sender, RoutedEventArgs e)
-        {
-            Result = new ProductDialogResult
-            {
-                Name = ProductNameTextBox.Text,
-                Category = ProductCategoryTextBox.Text,
-                Price = float.TryParse(ProductPriceTextBox.Text, out float p) ? p : (float?)null,
-                EstimatedPrepTime = int.TryParse(EstimatedPrepTimeTextBox.Text, out int t) ? t : (int?)null,
-                Description = ProductDescriptionTextBox.Text,
-                SelectedIngredients = SelectedIngredients.Select(i => (i.IngredientId, i.Amount)).ToList(),
-                SelectedDevices = SelectedDevices.Select(d => d.DeviceId).ToList()
-            };
-            Hide();
+            if (((FrameworkElement)sender).DataContext is ProductDeviceViewModel device)
+                Product.ProductDeviceInstances.Remove(device);
         }
 
         private async void UploadImageButton_Click(object sender, RoutedEventArgs e)
@@ -187,16 +123,4 @@ namespace CoffeeShopPointOfSale.Views.Components
         public List<Guid> SelectedDevices { get; set; }
     }
 
-    public class IngredientSelectionViewModel
-    {
-        public Guid IngredientId { get; set; }
-        public string Name { get; set; }
-        public float Amount { get; set; }
-    }
-
-    public class DeviceSelectionViewModel
-    {
-        public Guid DeviceId { get; set; }
-        public string Name { get; set; }
-    }
 }
