@@ -6,59 +6,47 @@ using System.Threading.Tasks;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
-    public class DetailedOrderViewModel
+    public class DetailedOrderViewModel: ViewModelBase
     {
+        
         private string _name = "";
-        private int quantity = 0;
-        private string price = "0";
-        private string totalPrice = "0";
+        private int _quantity;
+        private float _price;
+        private string _totalPrice = "";
+        private Guid _productId;
+
+        public Guid ProductId
+        {
+            get => _productId;
+            set => SetProperty(ref _productId, value);
+        }
 
         public string Name
         {
-            get => this._name;
-            set
-            {
-                if (this._name != value)
-                {
-                    this._name = value;
-                }
-            }
+            get => _name;
+            set => SetProperty(ref _name, value);
         }
 
         public int Quantity
         {
-            get => this.quantity;
+            get => _quantity;
             set
             {
-                if (this.quantity != value)
-                {
-                    this.quantity = value;
-                }
+                if (value != null && value > 0)
+                    SetProperty(ref _quantity, value);
             }
         }
 
-        public string Price
+        public float Price
         {
-            get => this.price;
-            set
-            {
-                if (this.price != value)
-                {
-                    this.price = value;
-                }
-            }
+            get => _price;
+            set => SetProperty(ref _price, value);
         }
 
         public string TotalPrice
         {
-            get => this.totalPrice;
-            set
-            {
-                if (this.totalPrice != value)
-                {
-                    this.totalPrice = value;
-                }
-            }
+            get => _totalPrice;
+            set => SetProperty(ref _totalPrice, value);
         }
     }
 }

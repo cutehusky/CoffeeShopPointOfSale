@@ -12,7 +12,9 @@ public class SalesPromotionDTO
     public string? Name { get; set; }
     public PromotionType? PromotionType { get; set; }
     public float? DiscountAmount { get; set; }
+    public float? DiscountPercent { get; set; }
     public float? MinOrderAmount { get; set; }
+    public DateTime? StartDate { get; set; }
     public DateTime? ValidUntil { get; set; }
     /// <summary>
     /// Used to set list of item

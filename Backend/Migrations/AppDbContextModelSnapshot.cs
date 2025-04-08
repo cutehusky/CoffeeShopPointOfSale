@@ -277,6 +277,9 @@ namespace Backend.Migrations
                     b.Property<float>("DiscountAmount")
                         .HasColumnType("real");
 
+                    b.Property<float>("DiscountPercent")
+                        .HasColumnType("real");
+
                     b.Property<float>("MinOrderAmount")
                         .HasColumnType("real");
 
@@ -286,6 +289,9 @@ namespace Backend.Migrations
 
                     b.Property<int>("PromotionType")
                         .HasColumnType("integer");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -332,16 +338,31 @@ namespace Backend.Migrations
                     b.Property<float>("DiscountAmount")
                         .HasColumnType("real");
 
+                    b.Property<float>("DiscountPercent")
+                        .HasColumnType("real");
+
                     b.Property<DateTime>("ExpirationDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<bool>("IsSingleUse")
+                    b.Property<bool>("IsUnlimited")
                         .HasColumnType("boolean");
+
+                    b.Property<int>("MaxUseCount")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int>("UsedCount")
+                        .HasColumnType("integer");
+
                     b.HasKey("VoucherId");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
 
                     b.ToTable("Vouchers");
                 });
