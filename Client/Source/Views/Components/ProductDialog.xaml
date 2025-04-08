@@ -67,7 +67,6 @@
                 Margin="0,0,8,8"
                 BorderBrush="White"
                 Minimum="1"
-                PlaceholderText="Price"
                 SpinButtonPlacementMode="Inline"
                 Text="{x:Bind Product.Price, Mode=TwoWay}" />
 
@@ -75,14 +74,14 @@
                 Grid.Row="2"
                 Grid.Column="1"
                 Margin="0,4"
-                Text="Thời gian chuẩn bị:" />
+                Text="Thời gian chuẩn bị (phút):" />
             <NumberBox
                 x:Name="EstimatedPrepTimeTextBox"
                 Grid.Row="3"
                 Grid.Column="1"
                 Margin="8,0,0,8"
                 BorderBrush="White"
-                PlaceholderText="Prep Time (minutes)"
+                Minimum="0"
                 SpinButtonPlacementMode="Inline"
                 Text="{x:Bind Product.EstimatedPrepTime, Mode=TwoWay}" />
 
@@ -151,11 +150,13 @@
                 DisplayMemberPath="Name"
                 ItemsSource="{x:Bind AvailableIngredients, Mode=OneWay}"
                 PlaceholderText="Chọn thành phần" />
-            <TextBox
+            <NumberBox
                 x:Name="IngredientAmountTextBox"
-                Width="100"
                 Margin="8,0,0,0"
-                PlaceholderText="Số lượng" />
+                Minimum="1"
+                PlaceholderText="Số lượng"
+                SpinButtonPlacementMode="Inline"
+                Value="1" />
             <Button
                 Margin="8,0,0,0"
                 Click="ButtonAddIngredient_OnClick"

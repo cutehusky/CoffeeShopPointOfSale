@@ -41,7 +41,7 @@ namespace CoffeeShopPointOfSale.Views.Components
                         Amount = amount
                     });
                 IngredientComboBox.SelectedItem = null;
-                IngredientAmountTextBox.Text = "";
+                IngredientAmountTextBox.Value = 1;
             }
         }
 
