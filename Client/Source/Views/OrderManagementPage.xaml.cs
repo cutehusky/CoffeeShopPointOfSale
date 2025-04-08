@@ -1,24 +1,24 @@
-using CoffeeShopPointOfSale.Services;
-using CoffeeShopPointOfSale.Services.MockServices;
-using CoffeeShopPointOfSale.ViewModels;
-using Microsoft.UI.Xaml.Controls;
-using System.Threading.Tasks;
-using Microsoft.UI.Xaml.Navigation;
+﻿using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
-using DTO;
+using CoffeeShopPointOfSale.ViewModels;
+using CoffeeShopPointOfSale.Views.Components;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using System;
+using System.Threading.Tasks;
 
 namespace CoffeeShopPointOfSale.Views
 {
     public sealed partial class OrderManagementPage : Page
     {
         public OrderCollectionViewModel OrdersViewModel { get; set; } = new();
+
         public OrderManagementPage()
         {
             this.InitializeComponent();
         }
 
-        protected override void OnNavigatedTo(NavigationEventArgs e)
+        protected override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
             _ = Load();
@@ -38,48 +38,64 @@ namespace CoffeeShopPointOfSale.Views
 
             if (selectedStatus != "All")
             {
-                
+                // TODO: implement filtering logic
             }
         }
 
-        private async void AddButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private async void AddButton_Click(object sender, RoutedEventArgs e)
         {
-            CustomerNameTextBox.Text = "";
-            CustomerTableTextBox.Text = "";
-            OrderCreatedAtTextBlock.Text = DateTime.UtcNow.ToString("dd/MM/yyyy HH:mm:ss");
-            OrderStatusTextBlock.Text = "Pending";
-            await AddDialog.ShowAsync();
-        }
-        private async void ButtonAdd_OnClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
-        {
-            var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var orderDto = new OrderDTO()
+            var dialog = new OrderDialog
             {
-                CustomerName = CustomerNameTextBox.Text,
-                CustomerTable = CustomerTableTextBox.Text,
-                CreatedAt = DateTime.SpecifyKind(DateTime.ParseExact(OrderCreatedAtTextBlock.Text, "dd/MM/yyyy HH:mm:ss", null), DateTimeKind.Utc),
-                Status = OrderStatusTextBlock.Text == "Pending" ? OrderStatus.Pending : throw new Exception("Invalid order status"),
+                Title = "Thêm hóa đơn",
+                XamlRoot = this.XamlRoot,
+                // Create a new OrderViewModel and initialize fields:
+                Order = new OrderViewModel
+                {
+                    CustomerName = string.Empty,
+                    CustomerTable = string.Empty,
+                    // Pre-populate created at and status
+                    OrderCreatedAt = DateTime.UtcNow,
+                    OrderStatus = "Pending"
+                },
+                CustomCloseButtonText = "Cancel",
+                CustomPrimaryButtonText = "Thêm"
             };
 
-            if (await orderService.Add(orderDto))
+            // Subscribe to the OK click event.
+            dialog.ButtonOkClick += async (value) =>
             {
-                OrdersViewModel.Add(orderDto);
-                AddDialog.Hide();
-                Frame.Navigate(typeof(DetailedOrderPage), orderDto.OrderId);
-            }
+                var orderService = ServicesProvider.GetService<IOrderService>()!;
+                var orderVm = (OrderViewModel)value;
+
+                // Create an OrderDTO from the view model values.
+                var orderDto = new DTO.OrderDTO()
+                {
+                    CustomerName = orderVm.CustomerName,
+                    CustomerTable = orderVm.CustomerTable,
+                    CreatedAt = orderVm.OrderCreatedAt, // Fix: Use DateTime directly
+                    Status = orderVm.OrderStatus == "Pending" ? DTO.OrderStatus.Pending : throw new Exception("Invalid order status"),
+                };
+
+                if (await orderService.Add(orderDto))
+                {
+                    // Add the new order to the list.
+                    OrdersViewModel.Add(orderDto);
+                    // Navigate to details page if desired.
+                    Frame.Navigate(typeof(DetailedOrderPage), orderDto.OrderId);
+                }
+                else
+                {
+                    // TODO: show an error message in case of failure.
+                }
+            };
+
+            await dialog.ShowAsync();
         }
 
-        private void ButtonAddDialogCancel_OnClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
-        {
-            AddDialog.Hide();
-        }
-
-        private async void DeleteButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private async void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
             if (OrdersDataGrid.SelectedItem == null)
-            {
                 return;
-            }
 
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var order = (OrderViewModel)OrdersDataGrid.SelectedItem;
@@ -97,7 +113,7 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-        private void ViewDetailButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private void ViewDetailButton_Click(object sender, RoutedEventArgs e)
         {
             if (OrdersDataGrid.SelectedItem is OrderViewModel order)
             {

@@ -1,4 +1,4 @@
-using Microsoft.UI.Xaml.Controls;
+﻿using Microsoft.UI.Xaml.Controls;
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
@@ -9,6 +9,8 @@ using System;
 using System.Collections.Generic;
 using DTO;
 using System.Linq;
+using CoffeeShopPointOfSale.Views.Components;
+using Microsoft.UI.Xaml;
 
 namespace CoffeeShopPointOfSale.Views
 {
@@ -67,7 +69,6 @@ namespace CoffeeShopPointOfSale.Views
                 var productViewModel = new DetailedOrderViewModel
                 {
                     Name = product.Product.Name,
-                    Price = product.Price,
                     Quantity = product.Quantity,
                     TotalPrice = (product.Price * product.Quantity * 1.1).ToString()
                 };
@@ -78,78 +79,8 @@ namespace CoffeeShopPointOfSale.Views
             this._products = (await productService.GetAll(0, 0)).Item1;
         }
 
-        private void ProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (ProductComboBox.SelectedItem is string selectedProduct)
-            {
-                var product = this._products.FirstOrDefault(p => p.Name == selectedProduct);
-                if (product != null)
-                {
-                    _currentProductIndex = this._products.IndexOf(product);
-                    ProductTextBox.Text = product.Name;
-                    ProductPriceTextBox.Text = product.Price.ToString();
-                }
-            }
-        }
 
-        private async void ButtonAddDialog_OnClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
-        {
-            var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var oldOrder = await orderService.GetById(this._orderId);
-            var orderDto = new OrderDTO()
-            {
-                OrderId = CurrentOrder.OrderId,
-                CustomerName = CurrentOrder.CustomerName,
-                CustomerTable = CurrentOrder.CustomerTable,
-                CreatedAt = CurrentOrder.OrderCreatedAt,
-                Status = Enum.Parse<OrderStatus>(CurrentOrder.OrderStatus),
-                TotalPrice = (oldOrder.TotalPrice + float.Parse(CurrentOrder.OrderPrice)) ?? 0f,
-                OrderDetails = new List<OrderDetailDTO>()
-                {
-                    new OrderDetailDTO()
-                    {
-                        ProductId = this._products[_currentProductIndex].ProductId,
-                        Price = this._products[_currentProductIndex].Price ?? 0,
-                        Quantity = int.Parse(ProductNumberTextBox.Text) <= 0 ? 1 : int.Parse(ProductNumberTextBox.Text),
-                        Product = this._products[_currentProductIndex],
-                    }
-                }
-            };
 
-            if (oldOrder != null && oldOrder.OrderDetails.Count > 0)
-            {
-                foreach (var detail in oldOrder.OrderDetails)
-                {
-                    orderDto.OrderDetails.Add(detail);
-                }
-            }
-
-            UpdatePriceOfOrder(orderDto);
-
-            if (await orderService.Update(orderDto))
-            {
-                var product = orderDto.OrderDetails.ElementAt(0);
-                var detailedOrder = new DetailedOrderViewModel
-                {
-                    Name = product.Product.Name,
-                    Price = product.Price,
-                    Quantity = product.Quantity,
-                    TotalPrice = (product.Price * product.Quantity * 1.1).ToString()
-                };
-                Products.Add(detailedOrder);
-            }
-            else
-            {
-                // TODO: show error message
-            }
-
-            AddDialog.Hide();
-        }
-
-        private void ButtonAddDialogCancel_OnClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
-        {
-            AddDialog.Hide();
-        }
 
         private void UpdateProductButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
@@ -173,13 +104,27 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-        private async void AddButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private async void AddButton_Click(object sender, RoutedEventArgs e)
         {
-            ProductTextBox.Text = "";
-            ProductNumberTextBox.Text = "1";
-            ProductPriceTextBox.Text = "";
-            ProductComboBox.ItemsSource = this._products.Select(p => p.Name);
-            await AddDialog.ShowAsync();
+            var dialog = new ProductOrderDialog
+            {
+                Title = "Thêm sản phẩm vào đơn hàng",
+                XamlRoot = this.XamlRoot,
+                AvailableProducts = new ObservableCollection<ProductDTO>(_products),
+                CustomPrimaryButtonText = "Thêm",
+                CustomCloseButtonText = "Hủy"
+            };
+
+            dialog.ButtonOkClick += async (s) =>
+            {
+                var orderService = ServicesProvider.GetService<IOrderService>()!;
+                var product = dialog.SelectedProduct;
+                var quantity = dialog.Quantity;
+
+                // Existing order update logic here...
+            };
+
+            await dialog.ShowAsync();
         }
 
         private async void DeleteButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)

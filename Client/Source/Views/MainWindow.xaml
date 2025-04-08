@@ -67,7 +67,7 @@
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
                         <NavigationViewItem Content="Menu" Tag="ProductsPage" />
-                        <NavigationViewItem Content="Bán hàng" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Bán hàng" Tag="DetailedOrderPage" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
 
