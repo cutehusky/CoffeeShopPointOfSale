@@ -72,7 +72,6 @@
 
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-            <TextBlock Margin="0,16,0,8" Text="Hình ảnh sản phẩm:" VerticalAlignment="Center"/>
             <Button x:Name="UploadImageButton" 
                     Click="UploadImageButton_Click"
                     HorizontalAlignment="Left"
