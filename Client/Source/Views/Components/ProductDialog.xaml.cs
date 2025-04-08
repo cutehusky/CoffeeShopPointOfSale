@@ -2,10 +2,12 @@ using CoffeeShopPointOfSale.ViewModels;
 using DTO;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media.Imaging;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using WinRT.Interop;
 
 namespace CoffeeShopPointOfSale.Views.Components
 {
@@ -131,6 +133,46 @@ namespace CoffeeShopPointOfSale.Views.Components
                 SelectedDevices = SelectedDevices.Select(d => d.DeviceId).ToList()
             };
             Hide();
+        }
+
+        private async void UploadImageButton_Click(object sender, RoutedEventArgs e)
+        {
+            var app = Application.Current as App;
+            if (app?.MWindow != null)
+            {
+                var hwnd = WindowNative.GetWindowHandle(app.MWindow);
+
+                var picker = new Windows.Storage.Pickers.FileOpenPicker();
+                InitializeWithWindow.Initialize(picker, hwnd);
+
+                picker.ViewMode = Windows.Storage.Pickers.PickerViewMode.Thumbnail;
+                picker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.PicturesLibrary;
+                picker.FileTypeFilter.Add(".jpg");
+                picker.FileTypeFilter.Add(".jpeg");
+                picker.FileTypeFilter.Add(".png");
+
+                var file = await picker.PickSingleFileAsync();
+
+                if (file != null)
+                {
+                    ProductImagePreview.Visibility = Visibility.Visible;
+                    NoImageText.Visibility = Visibility.Collapsed;
+
+                    var stream = await file.OpenAsync(Windows.Storage.FileAccessMode.Read);
+                    var bitmapImage = new BitmapImage();
+                    await bitmapImage.SetSourceAsync(stream);
+                    ProductImagePreview.Source = bitmapImage;
+                }
+                else
+                {
+                    ProductImagePreview.Visibility = Visibility.Collapsed;
+                    NoImageText.Visibility = Visibility.Visible;
+                }
+            }
+            else
+            {
+                throw new InvalidOperationException("MainWindow is not initialized or accessible.");
+            }
         }
     }
 

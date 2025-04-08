@@ -12,30 +12,99 @@
         mc:Ignorable="d">
 
     <StackPanel>
-        <TextBlock Margin="0,4" Text="Tên sản phẩm:" />
-        <TextBox x:Name="ProductNameTextBox" 
-                 Text="{x:Bind Product.Name, Mode=OneWay}"
-                 Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="New Product" />
+        <Grid Margin="0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-        <TextBlock Margin="0,8" Text="Danh mục:" />
-        <TextBox x:Name="ProductCategoryTextBox" 
-                 Text="{x:Bind Product.Category, Mode=OneWay}"
-                 Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Category" />
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Tên sản phẩm:" Margin="0,4"/>
+            <TextBox Grid.Row="1" Grid.Column="0" x:Name="ProductNameTextBox" 
+                     Text="{x:Bind Product.Name, Mode=OneWay}"
+                     Margin="0,0,8,8" 
+                     BorderBrush="White"
+                     PlaceholderText="New Product"/>
 
-        <TextBlock Margin="0,4" Text="Giá:" />
-        <TextBox x:Name="ProductPriceTextBox" 
-                 Text="{x:Bind Product.Price, Mode=OneWay}"
-                 Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Price" />
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Danh mục:" Margin="0,4"/>
+            <TextBox Grid.Row="1" Grid.Column="1" 
+                     x:Name="ProductCategoryTextBox"
+                     Text="{x:Bind Product.Category, Mode=OneWay}"
+                     Margin="8,0,0,8"
+                     BorderBrush="White"
+                     PlaceholderText="Category"/>
 
-        <TextBlock Margin="0,4" Text="Thời gian chuẩn bị:" />
-        <TextBox x:Name="EstimatedPrepTimeTextBox" 
-                 Text="{x:Bind Product.EstimatedPrepTime, Mode=OneWay}"
-                 Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Prep Time (minutes)" />
+            <!-- Row 1 -->
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Giá:" Margin="0,4"/>
+            <TextBox Grid.Row="3" Grid.Column="0"
+                     x:Name="ProductPriceTextBox"
+                     Text="{x:Bind Product.Price, Mode=OneWay}"
+                     Margin="0,0,8,8"
+                     BorderBrush="White"
+                     PlaceholderText="Price"/>
 
-        <TextBlock Margin="0,4" Text="Mô tả:" />
-        <TextBox x:Name="ProductDescriptionTextBox" 
-                 Text="{x:Bind Product.Description, Mode=OneWay}"
-                 Width="400" Margin="0,4" BorderBrush="White" PlaceholderText="Description" TextWrapping="Wrap" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="Thời gian chuẩn bị:" Margin="0,4"/>
+            <TextBox Grid.Row="3" Grid.Column="1"
+                     x:Name="EstimatedPrepTimeTextBox"
+                     Text="{x:Bind Product.EstimatedPrepTime, Mode=OneWay}"
+                     Margin="8,0,0,8"
+                     BorderBrush="White"
+                     PlaceholderText="Prep Time (minutes)"/>
+
+            <!-- Row 2 - Full width description -->
+            <TextBlock Grid.Row="4" Grid.ColumnSpan="2" Text="Mô tả:" Margin="0,4"/>
+            <TextBox Grid.Row="5" Grid.ColumnSpan="2"
+                    x:Name="ProductDescriptionTextBox"
+                    Text="{x:Bind Product.Description, Mode=OneWay}"
+                    Margin="0,0,0,8"
+                    BorderBrush="White"
+                    PlaceholderText="Description"
+                    TextWrapping="Wrap"
+                    AcceptsReturn="True"/>
+        </Grid>
+
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <TextBlock Margin="0,16,0,8" Text="Hình ảnh sản phẩm:" VerticalAlignment="Center"/>
+            <Button x:Name="UploadImageButton" 
+                    Click="UploadImageButton_Click"
+                    HorizontalAlignment="Left"
+                    Margin="4, 0"
+                    Padding="12,8">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <SymbolIcon Symbol="Upload" />
+                    <TextBlock Text="Chọn hình ảnh"/>
+                </StackPanel>
+            </Button>
+
+            <Border x:Name="ImagePreviewBorder" 
+                    Width="50" 
+                    Height="50" 
+                    Margin="4, 0"
+                    Background="{StaticResource Brown100}"
+                    CornerRadius="8"
+                    BorderBrush="{StaticResource Brown300}"
+                    BorderThickness="1">
+                <Grid>
+                    <Image x:Name="ProductImagePreview" 
+                           Stretch="UniformToFill"
+                           Visibility="Collapsed"/>
+                    <TextBlock x:Name="NoImageText"
+                                Text="Chưa có hình ảnh"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Foreground="{StaticResource Brown300}"/>
+                </Grid>
+            </Border>
+
+        </StackPanel>
 
         <TextBlock Margin="0,4" Text="Thành phần:" />
         <StackPanel Orientation="Horizontal">
