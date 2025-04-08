@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Json;
@@ -68,6 +69,45 @@ namespace CoffeeShopPointOfSale.Services.RestServices
                 return result is { Result: true };
             }
             return false;
+        }
+
+        public async Task<bool> UploadFileAsync(Guid id, string path, string fileName, Stream stream)
+        {
+            var multipartContent = new MultipartFormDataContent();
+            multipartContent.Add(GetStreamContent(stream), "File", fileName);
+            multipartContent.Add(new StringContent(id.ToString()), "Id");
+            multipartContent.Add(new StringContent(path), "Path");
+            var response = await HttpClient.PostAsync("api/Product/AddImage", multipartContent);
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();
+                return result is { Result: true };
+            }
+            return false;
+        }
+
+        public Task<bool> DeleteFileAsync(string fileName)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<Stream?> GetFileAsync(string filePath)
+        {
+            var response = await HttpClient.GetAsync($"api/Product/GetImage?filePath={Uri.EscapeDataString(filePath)}");
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                await using var result = await response.Content.ReadAsStreamAsync();
+                var res = new MemoryStream();
+                await result.CopyToAsync(res);
+                res.Position = 0;
+                return res;
+            }
+            return null;
+        }
+
+        public Task<bool> FileExistsAsync(string fileName)
+        {
+            throw new NotImplementedException();
         }
     }
 }

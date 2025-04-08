@@ -1,4 +1,6 @@
-﻿using Backend.Models.DTOMapping;
+﻿using Backend.Models;
+using Backend.Models.DTOMapping;
+using Backend.Models.DTOs;
 using DTO;
 using Microsoft.EntityFrameworkCore;
 
@@ -6,8 +8,10 @@ namespace Backend.Services.Application;
 
 public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
 {
-    public ProductService(AppDbContext appDbContext) : base(appDbContext)
+    private readonly IFileStorage _fileStorage;
+    public ProductService(AppDbContext appDbContext, IFileStorage fileStorage) : base(appDbContext)
     {
+        _fileStorage = fileStorage;
     }
 
     public async Task<bool> Add(ProductDTO value)
@@ -33,6 +37,7 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
         if (limit <= 0)
             return await AppDbContext.Products
                 .AsNoTracking()
+                .OrderByDescending(product => product.UpdatedAt)
                 .Include(p => p.ProductIngredients)
                 .ThenInclude(pi => pi.Ingredient)
                 .Include(p => p.ProductDevices)
@@ -42,6 +47,7 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
 
         return await AppDbContext.Products
             .AsNoTracking()
+            .OrderByDescending(product => product.UpdatedAt)
             .Include(p => p.ProductIngredients)
             .ThenInclude(pi => pi.Ingredient)
             .Include(p => p.ProductDevices)
@@ -94,5 +100,38 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
     public Task<int> Count()
     {
         return AppDbContext.Products.CountAsync();
+    }
+    
+    public async Task<Stream?> GetImage(string fileName)
+    {
+        if (!(await _fileStorage.FileExistsAsync(fileName)))
+        {
+            return null;
+        }
+        var stream = await _fileStorage.GetFileAsync(fileName);
+        return stream;
+    }
+
+    public async Task<bool> AddImage(FileUpload fileUpload)
+    {
+        var product = await AppDbContext.Products
+            .Where(p => p.ProductId == fileUpload.Id)
+            .FirstOrDefaultAsync();
+
+        if (product == null)
+        {
+            Console.WriteLine("Product not found");
+            return false;
+        }
+        Console.WriteLine(fileUpload.File.Length);
+        var filePath = await _fileStorage.SaveFileAsync(fileUpload.File.FileName, 
+            fileUpload.Path, fileUpload.File.OpenReadStream(), fileUpload.File.ContentType);
+        if (filePath == "")
+        {
+            return false;
+        }
+        product.ImageUrl = filePath;
+        var rowAffected = await AppDbContext.SaveChangesAsync();
+        return rowAffected != 0;
     }
 }

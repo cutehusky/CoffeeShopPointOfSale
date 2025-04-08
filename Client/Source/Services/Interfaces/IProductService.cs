@@ -2,7 +2,7 @@
 
 namespace CoffeeShopPointOfSale.Services.Interfaces;
 
-public interface IProductService: IRepository<ProductDTO>
+public interface IProductService: IRepository<ProductDTO>, IFileStorage
 {
     
 }

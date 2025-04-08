@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
+using Windows.Storage.Streams;
 using DTO;
 
 namespace CoffeeShopPointOfSale.ViewModels
@@ -70,6 +72,7 @@ namespace CoffeeShopPointOfSale.ViewModels
         private ObservableCollection<ProductIngredientViewModel> _productIngredientInstances = new();
 
         private ObservableCollection<ProductDeviceViewModel> _productDeviceInstances = new();
+        private Stream? _previewImage;
 
         public Guid ProductId { get => _productId; set => SetProperty(ref _productId, value); }
         public string Name { get => _name; set => SetProperty(ref _name, value); }
@@ -102,6 +105,12 @@ namespace CoffeeShopPointOfSale.ViewModels
             }
         }
 
+        public Stream? PreviewImage
+        {
+            get => _previewImage;
+            set => SetProperty(ref _previewImage, value);
+        }
+        
         /// <summary>
         /// A computed summary of the product's ingredients, e.g. "Sugar 10g, water 20ml".
         /// </summary>
