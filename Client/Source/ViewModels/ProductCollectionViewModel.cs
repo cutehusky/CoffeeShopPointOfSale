@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using DTO;
 
 namespace CoffeeShopPointOfSale.ViewModels
@@ -13,9 +14,11 @@ namespace CoffeeShopPointOfSale.ViewModels
         public ObservableCollection<ProductViewModel> Products { get; set; } = new();
 
         // Keep the existing DTO-based Add method
-        public void Add(ProductDTO productDto)
+        public void Add(ProductDTO productDto, Stream? preview)
         {
-            Products.Add(ProductViewModel.FromDTO(productDto));
+            var vm = ProductViewModel.FromDTO(productDto);
+            vm.PreviewImage = preview;
+            Products.Add(vm);
         }
 
         // Updates the product at the given index using the provided ProductDTO

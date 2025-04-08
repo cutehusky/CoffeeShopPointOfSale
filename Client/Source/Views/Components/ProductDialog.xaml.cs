@@ -1,12 +1,13 @@
 using CoffeeShopPointOfSale.ViewModels;
 using DTO;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
+using System.Diagnostics;
+using System.IO;
+using System.Threading.Tasks;
+using Windows.Storage.Streams;
 using WinRT.Interop;
 
 namespace CoffeeShopPointOfSale.Views.Components
@@ -19,9 +20,35 @@ namespace CoffeeShopPointOfSale.Views.Components
         public ProductViewModel Product
         {
             get => (ProductViewModel)FormValue;
-            set => FormValue = value;
+            set
+            {
+                FormValue = value;
+                if (value.PreviewImage != null)
+                {
+                    SetImagePreviewSource(value.PreviewImage.AsRandomAccessStream());
+                }
+                else
+                {
+                    DisableImagePreview();
+                }
+            }
         }
         
+        private async Task SetImagePreviewSource(IRandomAccessStream stream)
+        {
+            var bitmapImage = new BitmapImage();
+            await bitmapImage.SetSourceAsync(stream);
+            ProductImagePreview.Source = bitmapImage;
+            ProductImagePreview.Visibility = Visibility.Visible;
+            NoImageText.Visibility = Visibility.Collapsed;
+            stream.Seek(0);
+        }
+        
+        private void DisableImagePreview()
+        {
+            ProductImagePreview.Visibility = Visibility.Collapsed;
+            NoImageText.Visibility = Visibility.Visible;
+        }
 
         public ProductDialog()
         {
@@ -37,7 +64,7 @@ namespace CoffeeShopPointOfSale.Views.Components
                     .Add(new ProductIngredientViewModel
                     {
                         IngredientId = ingredient.IngredientId,
-                        Name = ingredient.Name,
+                        Name = ingredient.Name ?? "",
                         Amount = amount
                     });
                 IngredientComboBox.SelectedItem = null;
@@ -91,18 +118,20 @@ namespace CoffeeShopPointOfSale.Views.Components
 
                 if (file != null)
                 {
-                    ProductImagePreview.Visibility = Visibility.Visible;
-                    NoImageText.Visibility = Visibility.Collapsed;
-
                     var stream = await file.OpenAsync(Windows.Storage.FileAccessMode.Read);
-                    var bitmapImage = new BitmapImage();
-                    await bitmapImage.SetSourceAsync(stream);
-                    ProductImagePreview.Source = bitmapImage;
+                    await SetImagePreviewSource(stream);
+                    Product.PreviewImage = stream.AsStreamForRead();
                 }
                 else
                 {
-                    ProductImagePreview.Visibility = Visibility.Collapsed;
-                    NoImageText.Visibility = Visibility.Visible;
+                    if (Product.PreviewImage != null)
+                    {
+                        await SetImagePreviewSource(Product.PreviewImage.AsRandomAccessStream());
+                    }
+                    else
+                    {
+                        DisableImagePreview();
+                    }
                 }
             }
             else
@@ -111,16 +140,4 @@ namespace CoffeeShopPointOfSale.Views.Components
             }
         }
     }
-
-    public class ProductDialogResult
-    {
-        public string Name { get; set; }
-        public string Category { get; set; }
-        public float? Price { get; set; }
-        public int? EstimatedPrepTime { get; set; }
-        public string Description { get; set; }
-        public List<(Guid IngredientId, float Amount)> SelectedIngredients { get; set; }
-        public List<Guid> SelectedDevices { get; set; }
-    }
-
 }

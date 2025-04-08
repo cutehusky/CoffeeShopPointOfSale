@@ -38,7 +38,6 @@ namespace CoffeeShopPointOfSale.Views
         public ProductPage()
         {
             this.InitializeComponent();
-            PagingBar.PagingInfo.PageSize = 20;
         }
 
         protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -46,6 +45,7 @@ namespace CoffeeShopPointOfSale.Views
             base.OnNavigatedTo(e);
             await LoadIngredients();
             await LoadDevices();
+            PagingBar.PagingInfo.PageSize = 20;
         }
 
         private async Task LoadProducts(int offset, int limit)
@@ -56,7 +56,14 @@ namespace CoffeeShopPointOfSale.Views
 
             foreach (var productDto in res.Item1)
             {
-                ProductViewModel.Add(productDto);
+                var previewImage = await productService.GetFileAsync(productDto.ImageUrl ?? "");
+                if (previewImage != null)
+                {
+                    // TODO: Handle the preview image
+                    Debug.WriteLine("Preview image found for product: " + productDto.ProductId 
+                                                                        + " with size: " + previewImage.Length);
+                }
+                ProductViewModel.Add(productDto, previewImage);
             }
 
             PagingBar.PagingInfo.TotalItems = res.Item2;
@@ -111,17 +118,20 @@ namespace CoffeeShopPointOfSale.Views
             {
                 var viewModel = (ProductViewModel)value;
                 var dto = viewModel.ToDTO();
+                dto.ProductId = Guid.NewGuid();
                 var productService = ServicesProvider.GetService<IProductService>()!;
                 var res = await productService.Add(dto);
                 if (!res)
                 {
                     // TODO: show error message
+                    return;
                 }
-                else
-                {
-                    _lastSelectedIndex = 0;
-                    PagingBar.PagingInfo.ForceSetPage(1);
-                }
+
+                if (viewModel.PreviewImage != null)
+                    await productService.UploadFileAsync(dto.ProductId, "product", 
+                        "preview" + "_" + dto.ProductId, viewModel.PreviewImage);
+                _lastSelectedIndex = 0;
+                PagingBar.PagingInfo.ForceSetPage(1);
             };
             
             await dialog.ShowAsync();
@@ -151,6 +161,10 @@ namespace CoffeeShopPointOfSale.Views
                 var viewModel = (ProductViewModel)value;
                 var dto = viewModel.ToDTO();
                 var productService = ServicesProvider.GetService<IProductService>()!;
+                if (viewModel.PreviewImage != null)
+                    await productService.UploadFileAsync(dto.ProductId, "product", 
+                        "preview" + "_" + dto.ProductId, viewModel.PreviewImage);
+
                 var res = await productService.Update(dto);
                 if (!res)
                 {
@@ -176,7 +190,6 @@ namespace CoffeeShopPointOfSale.Views
 
             var productService = ServicesProvider.GetService<IProductService>()!;
             var product = (ProductViewModel)ProductsListView.SelectedItem;
-            int idx = ProductsListView.SelectedIndex;
             bool res = await productService.DeleteById(product.ProductId);
             if (!res)
             {
