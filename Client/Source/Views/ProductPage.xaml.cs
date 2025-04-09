@@ -20,7 +20,7 @@ namespace CoffeeShopPointOfSale.Views
     {
         // The collection of products displayed on the page.
         public ProductCollectionViewModel ProductViewModel { get; set; } = new();
-        
+
         // Collection to track the ingredients selected for the new product.
         public ObservableCollection<ProductIngredientViewModel> SelectedIngredients { get; set; } = new();
 
@@ -60,7 +60,7 @@ namespace CoffeeShopPointOfSale.Views
                 if (previewImage != null)
                 {
                     // TODO: Handle the preview image
-                    Debug.WriteLine("Preview image found for product: " + productDto.ProductId 
+                    Debug.WriteLine("Preview image found for product: " + productDto.ProductId
                                                                         + " with size: " + previewImage.Length);
                 }
                 ProductViewModel.Add(productDto, previewImage);
@@ -128,12 +128,12 @@ namespace CoffeeShopPointOfSale.Views
                 }
 
                 if (viewModel.PreviewImage != null)
-                    await productService.UploadFileAsync(dto.ProductId, "product", 
+                    await productService.UploadFileAsync(dto.ProductId, "product",
                         "preview" + "_" + dto.ProductId, viewModel.PreviewImage);
                 _lastSelectedIndex = 0;
                 PagingBar.PagingInfo.ForceSetPage(1);
             };
-            
+
             await dialog.ShowAsync();
         }
 
@@ -162,7 +162,7 @@ namespace CoffeeShopPointOfSale.Views
                 var dto = viewModel.ToDTO();
                 var productService = ServicesProvider.GetService<IProductService>()!;
                 if (viewModel.PreviewImage != null)
-                    await productService.UploadFileAsync(dto.ProductId, "product", 
+                    await productService.UploadFileAsync(dto.ProductId, "product",
                         "preview" + "_" + dto.ProductId, viewModel.PreviewImage);
 
                 var res = await productService.Update(dto);
@@ -199,7 +199,7 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                if (ProductsListView.SelectedIndex == 0 
+                if (ProductsListView.SelectedIndex == 0
                     && PagingBar.PagingInfo.CurrentPage > 1)
                     _lastSelectedIndex = -1;
                 else
@@ -222,6 +222,23 @@ namespace CoffeeShopPointOfSale.Views
         {
             return LoadProducts((PagingBar.PagingInfo.CurrentPage - 1) * PagingBar.PagingInfo.PageSize, PagingBar.PagingInfo.PageSize);
         }
+
+        private async void ViewProductDetails_OnClick(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.DataContext is ProductViewModel product)
+            {
+                var detailsDialog = new ProductDetailsDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Product = product,
+                };
+
+                detailsDialog.InitializeLists();
+
+                await detailsDialog.ShowAsync();
+            }
+        }
+
     }
 
 }

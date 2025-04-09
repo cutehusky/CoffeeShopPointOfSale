@@ -225,20 +225,16 @@
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
 
-                <!--  Ingredients Column  -->
-                <controls:DataGridTemplateColumn Width="2*" Header="Thành phần">
-                    <controls:DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding IngredientsSummary}" />
-                        </DataTemplate>
-                    </controls:DataGridTemplateColumn.CellTemplate>
-                </controls:DataGridTemplateColumn>
 
-                <!--  Devices Column  -->
-                <controls:DataGridTemplateColumn Width="2*" Header="Thiết bị">
+                <!-- View Details Column -->
+                <controls:DataGridTemplateColumn Width="Auto" Header="Xem">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding DevicesSummary}" />
+                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Button Content="Xem"  
+                                       Click="ViewProductDetails_OnClick"  
+                                       DataContext="{Binding}" />
+                            </Grid>
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>

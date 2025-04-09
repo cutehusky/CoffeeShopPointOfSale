@@ -8,8 +8,8 @@ using DTO;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
-    
-    public class ProductIngredientViewModel: ViewModelBase
+
+    public class ProductIngredientViewModel : ViewModelBase
     {
         private Guid _ingredientId;
         private string _name = "";
@@ -33,7 +33,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _amount;
             set => SetProperty(ref _amount, value);
         }
-        
+
         public string Unit
         {
             get => _unit;
@@ -41,7 +41,7 @@ namespace CoffeeShopPointOfSale.ViewModels
         }
     }
 
-    public class ProductDeviceViewModel: ViewModelBase
+    public class ProductDeviceViewModel : ViewModelBase
     {
         private string _name = "";
         private Guid _deviceId;
@@ -58,7 +58,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             set => SetProperty(ref _name, value);
         }
     }
-    
+
     public class ProductViewModel : ViewModelBase
     {
         private Guid _productId;
@@ -67,8 +67,6 @@ namespace CoffeeShopPointOfSale.ViewModels
         private string _category = "";
         private int _estimatedPrepTime = 0;
         private string _description = "";
-        private string _ingredientsSummary = "";
-        private string _devicesSummary = "";
         private ObservableCollection<ProductIngredientViewModel> _productIngredientInstances = new();
 
         private ObservableCollection<ProductDeviceViewModel> _productDeviceInstances = new();
@@ -110,46 +108,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _previewImage;
             set => SetProperty(ref _previewImage, value);
         }
-        
-        /// <summary>
-        /// A computed summary of the product's ingredients, e.g. "Sugar 10g, water 20ml".
-        /// </summary>
-        public string IngredientsSummary { 
-            get => _ingredientsSummary; 
-            set => SetProperty(ref _ingredientsSummary, value); 
-        }
 
-        /// <summary>
-        /// A computed summary of the product's devices, e.g. "POS Terminal 1, Printer A".
-        /// </summary>
-        public string DevicesSummary
-        {
-            get => _devicesSummary; 
-            set => SetProperty(ref _devicesSummary, value);
-        }
-        
-        private static void ComputeSummaries(ProductViewModel viewModel)
-        {
-            if (viewModel.ProductIngredientInstances?.Any() == true)
-            {
-                viewModel.IngredientsSummary = string.Join(", ",
-                    viewModel.ProductIngredientInstances.Select(t => $"{t.Name} {t.Amount}{t.Unit}"));
-            }
-            else
-            {
-                viewModel.IngredientsSummary = string.Empty;
-            }
-
-            if (viewModel.ProductDeviceInstances?.Any() == true)
-            {
-                viewModel.DevicesSummary = string.Join(", ",
-                    viewModel.ProductDeviceInstances.Select(d => d.Name));
-            }
-            else
-            {
-                viewModel.DevicesSummary = string.Empty;
-            }
-        }
 
         public static ProductViewModel FromDTO(ProductDTO dto)
         {
@@ -176,7 +135,6 @@ namespace CoffeeShopPointOfSale.ViewModels
                         Unit = t.Item1.Unit ?? string.Empty
                     }) ?? []),
             };
-            ComputeSummaries(vm);
             return vm;
         }
 
