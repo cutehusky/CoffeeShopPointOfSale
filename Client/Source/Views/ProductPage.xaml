@@ -218,12 +218,14 @@
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Image
+                                Source="{Binding PreviewBitmap}"
+                                Stretch="UniformToFill"
                                 Height="50"
-                                Source="{Binding ImageUrl}"
-                                Stretch="Uniform" />
+                                Width="50" />
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
+
 
 
                 <!-- View Details Column -->

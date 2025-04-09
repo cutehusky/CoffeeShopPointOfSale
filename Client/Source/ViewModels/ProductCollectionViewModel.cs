@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using DTO;
+using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -14,10 +15,18 @@ namespace CoffeeShopPointOfSale.ViewModels
         public ObservableCollection<ProductViewModel> Products { get; set; } = new();
 
         // Keep the existing DTO-based Add method
-        public void Add(ProductDTO productDto, Stream? preview)
+        public async void Add(ProductDTO productDto, Stream? preview)
         {
             var vm = ProductViewModel.FromDTO(productDto);
             vm.PreviewImage = preview;
+            if (preview != null)
+            {
+                var bmpImage = new BitmapImage();
+                var randomAccessStream = preview.AsRandomAccessStream();
+                await bmpImage.SetSourceAsync(randomAccessStream);
+                vm.PreviewBitmap = bmpImage;
+                randomAccessStream.Seek(0);
+            }
             Products.Add(vm);
         }
 

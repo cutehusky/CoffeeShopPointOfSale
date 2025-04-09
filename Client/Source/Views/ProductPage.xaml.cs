@@ -59,7 +59,6 @@ namespace CoffeeShopPointOfSale.Views
                 var previewImage = await productService.GetFileAsync(productDto.ImageUrl ?? "");
                 if (previewImage != null)
                 {
-                    // TODO: Handle the preview image
                     Debug.WriteLine("Preview image found for product: " + productDto.ProductId
                                                                         + " with size: " + previewImage.Length);
                 }

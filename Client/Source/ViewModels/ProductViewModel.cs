@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using Windows.Storage.Streams;
 using DTO;
+using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -71,6 +72,8 @@ namespace CoffeeShopPointOfSale.ViewModels
 
         private ObservableCollection<ProductDeviceViewModel> _productDeviceInstances = new();
         private Stream? _previewImage;
+        private BitmapImage? _previewBitmap;
+
 
         public Guid ProductId { get => _productId; set => SetProperty(ref _productId, value); }
         public string Name { get => _name; set => SetProperty(ref _name, value); }
@@ -109,6 +112,11 @@ namespace CoffeeShopPointOfSale.ViewModels
             set => SetProperty(ref _previewImage, value);
         }
 
+        public BitmapImage? PreviewBitmap
+        {
+            get => _previewBitmap;
+            set => SetProperty(ref _previewBitmap, value);
+        }
 
         public static ProductViewModel FromDTO(ProductDTO dto)
         {
