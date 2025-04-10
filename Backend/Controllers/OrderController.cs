@@ -1,6 +1,7 @@
 ﻿using Backend.Services.Application;
 using DTO;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 
 namespace Backend.Controllers;
 
@@ -46,6 +47,22 @@ public class OrderController : Controller
         }
         return BadRequest("Invalid order ID");
     }
+
+    [HttpGet("by-date-range")]
+    public async Task<IActionResult> GetByDateRangeAsync([FromQuery] DateTime startDate, [FromQuery] DateTime endDate)
+    {
+        DateTime start = DateTime.SpecifyKind(startDate, DateTimeKind.Utc);
+        DateTime end = DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
+
+        var orders = await _orderService.GetByDateRangeAsync(start, end);
+
+        return Ok(new GetAllResponse<OrderDTO>
+        {
+            Result = orders,
+            Total = await _orderService.Count()
+        });
+    }
+
 
     [HttpPost("[action]")]
     public async Task<IActionResult> Update([FromBody] OrderDTO order)

@@ -126,7 +126,7 @@
                         <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xE9F9;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
-                        <NavigationViewItem Content="Báo cáo Doanh thu - Lợi nhuận" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Báo cáo Doanh thu - Lợi nhuận" Tag="RevenueReportPage" />
                         <NavigationViewItem Content="Báo cáo sản phẩm" Tag="ProductsPage" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
