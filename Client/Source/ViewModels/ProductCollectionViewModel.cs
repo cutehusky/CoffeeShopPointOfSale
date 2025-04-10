@@ -1,50 +1,39 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using DTO;
+using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
     public class ProductCollectionViewModel
     {
-        private readonly ObservableCollection<IngredientDTO> _availableIngredients;
-        private readonly ObservableCollection<DeviceDTO> _availableDevices;
-
-        public ProductCollectionViewModel(
-            ObservableCollection<IngredientDTO> availableIngredients,
-            ObservableCollection<DeviceDTO> availableDevices)
-        {
-            _availableIngredients = availableIngredients;
-            _availableDevices = availableDevices;
-        }
+        public static ObservableCollection<IngredientDTO> AvailableIngredients { get; } = new();
+        public static ObservableCollection<DeviceDTO> AvailableDevices { get; } = new();
 
         public ObservableCollection<ProductViewModel> Products { get; set; } = new();
 
-        // Add this overload to handle ProductViewModel directly
-        public void Add(ProductViewModel productVm)
-        {
-            Products.Add(productVm);
-        }
-
         // Keep the existing DTO-based Add method
-        public void Add(ProductDTO productDto)
+        public async void Add(ProductDTO productDto, Stream? preview)
         {
-            Products.Add(new ProductViewModel(productDto, _availableIngredients, _availableDevices));
+            var vm = ProductViewModel.FromDTO(productDto);
+            vm.PreviewImage = preview;
+            if (preview != null)
+            {
+                var bmpImage = new BitmapImage();
+                var randomAccessStream = preview.AsRandomAccessStream();
+                await bmpImage.SetSourceAsync(randomAccessStream);
+                vm.PreviewBitmap = bmpImage;
+                randomAccessStream.Seek(0);
+            }
+            Products.Add(vm);
         }
 
         // Updates the product at the given index using the provided ProductDTO
         public void Update(int idx, ProductDTO productDto)
         {
-            if (idx < 0 || idx >= Products.Count)
-                return;
-            Products[idx].Name = productDto.Name!;
-            Products[idx].Category = productDto.Category!;
-            Products[idx].Price = productDto.Price;
-            Products[idx].EstimatedPrepTime = productDto.EstimatedPrepTime;
-            Products[idx].Description = productDto.Description!;
-            Products[idx].ProductIngredients = productDto.ProductIngredients;
-            Products[idx].ProductIngredientInstances = productDto.ProductIngredientInstances;
-            Products[idx].ProductDevices = productDto.ProductDevices;
-            Products[idx].ProductDeviceInstances = productDto.ProductDeviceInstances;
+            throw new NotImplementedException();
         }
 
         // Existing methods remain the same
