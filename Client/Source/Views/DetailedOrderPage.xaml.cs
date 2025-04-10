@@ -11,6 +11,7 @@ using DTO;
 using System.Linq;
 using CoffeeShopPointOfSale.Views.Components;
 using Microsoft.UI.Xaml;
+using System.Diagnostics;
 
 namespace CoffeeShopPointOfSale.Views
 {
@@ -106,25 +107,39 @@ namespace CoffeeShopPointOfSale.Views
 
         private async void AddButton_Click(object sender, RoutedEventArgs e)
         {
-            var dialog = new ProductOrderDialog
+            var addProductDialog = new ProductOrderDialog
             {
                 Title = "Thêm sản phẩm vào đơn hàng",
                 XamlRoot = this.XamlRoot,
-                AvailableProducts = new ObservableCollection<ProductDTO>(_products),
                 CustomPrimaryButtonText = "Thêm",
-                CustomCloseButtonText = "Hủy"
+                CustomCloseButtonText = "Hủy",
+                SelectedProduct = new DetailedOrderViewModel(),
             };
 
-            dialog.ButtonOkClick += async (s) =>
+            addProductDialog.ButtonOkClick += (value) =>
             {
-                var orderService = ServicesProvider.GetService<IOrderService>()!;
-                var product = dialog.SelectedProduct;
-                var quantity = dialog.Quantity;
+                var addProduct = (DetailedOrderViewModel)value;
+                foreach (var product in Products)
+                {
+                    if (product.ProductId != addProduct.ProductId)
+                        continue;
 
-                // Existing order update logic here...
+                    product.Quantity += addProduct.Quantity;
+                    product.TotalPrice = (product.Price * product.Quantity).ToString();
+                    return;
+                }
+
+                Products.Add(new DetailedOrderViewModel
+                {
+                    ProductId = addProduct.ProductId,
+                    Name = addProduct.Name,
+                    Quantity = addProduct.Quantity,
+                    Price = addProduct.Price,
+                    TotalPrice = addProduct.TotalPrice
+                });
             };
 
-            await dialog.ShowAsync();
+            await addProductDialog.ShowAsync();
         }
 
         private async void DeleteButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)

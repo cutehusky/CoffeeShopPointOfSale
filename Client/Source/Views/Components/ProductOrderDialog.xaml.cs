@@ -1,3 +1,5 @@
+using CoffeeShopPointOfSale.Services;
+using CoffeeShopPointOfSale.Services.Interfaces;
 using CoffeeShopPointOfSale.ViewModels;
 using DTO;
 using Microsoft.UI.Xaml;
@@ -9,31 +11,60 @@ namespace CoffeeShopPointOfSale.Views.Components
 {
     public sealed partial class ProductOrderDialog : CustomContentDialog
     {
-        public ObservableCollection<ProductDTO> AvailableProducts { get; set; }
-        public ProductDTO SelectedProduct { get; private set; }
+        public ObservableCollection<ProductDTO> AvailableProducts { get; private set; } = new();
         public int Quantity { get; private set; } = 1;
+
+        public DetailedOrderViewModel SelectedProduct
+        {
+            get => (DetailedOrderViewModel)FormValue;
+            set => FormValue = value;
+        }
 
         public ProductOrderDialog()
         {
             InitializeComponent();
+            LoadProducts();
         }
 
-        private void ButtonOK_OnClick(object sender, RoutedEventArgs e)
+        private async void LoadProducts()
         {
-            if (ProductComboBox.SelectedItem is ProductDTO product &&
-                int.TryParse(QuantityTextBox.Text, out int quantity))
+            var productService = ServicesProvider.GetService<IProductService>()!;
+            var res = await productService.GetAll(0, 0);
+            AvailableProducts.Clear();
+            foreach (var product in res.Item1)
             {
-                SelectedProduct = product;
-                Quantity = quantity;
-                //ButtonOkClick?.Invoke(this);
+                AvailableProducts.Add(product);
             }
-            Hide();
         }
 
-        private void ButtonCancel_OnClick(object sender, RoutedEventArgs e)
+        private void ProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            //ButtonCancelClick?.Invoke(this);
-            Hide();
+            if (ProductComboBox.SelectedItem is ProductDTO product)
+            {
+                Quantity = 1;
+                SelectedProduct.Name = product.Name!;
+                SelectedProduct.ProductId = product.ProductId;
+                SelectedProduct.Price = product.Price ?? 0;
+                SelectedProduct.Quantity = Quantity;
+                SelectedProduct.TotalPrice = (SelectedProduct.Price * SelectedProduct.Quantity).ToString();
+            }
+        }
+
+        private void QuantityTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (int.TryParse(QuantityTextBox.Text, out int quantity))
+            {
+                Quantity = quantity;
+                SelectedProduct.Quantity = Quantity;
+                SelectedProduct.TotalPrice = (SelectedProduct.Price * SelectedProduct.Quantity).ToString();
+            }
+            else
+            {
+                QuantityTextBox.Text = "1";
+                Quantity = 1;
+                SelectedProduct.Quantity = Quantity;
+                SelectedProduct.TotalPrice = (SelectedProduct.Price * SelectedProduct.Quantity).ToString();
+            }
         }
     }
 }
