@@ -1,11 +1,12 @@
-﻿using System;
+﻿using DTO;
+using System;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
     public class OrderViewModel : ViewModelBase
     {
         private Guid _orderId;
-        private string _orderStatus = "";
+        private OrderStatus _orderStatus = OrderStatus.Pending;
         private DateTime _orderCreatedAt = DateTime.Now;
         private string? _orderPriceBeforeTax = "";
         private string? _orderPrice = "";
@@ -15,13 +16,14 @@ namespace CoffeeShopPointOfSale.ViewModels
         private string _discountAmount = "";
         private string _timeNeeded = "";
 
+
         public Guid OrderId
         {
             get => _orderId;
             set => SetProperty(ref _orderId, value);
         }
 
-        public string OrderStatus
+        public OrderStatus OrderStatus
         {
             get => _orderStatus;
             set => SetProperty(ref _orderStatus, value);

@@ -27,6 +27,8 @@ namespace CoffeeShopPointOfSale.Views
 
         private float _tax { get; set; } = 1.1f;
 
+        public IEnumerable<OrderStatus> OrderStatusOptions => Enum.GetValues(typeof(OrderStatus)).Cast<OrderStatus>();
+
         public DetailedOrderPage()
         {
             this.InitializeComponent();
@@ -58,7 +60,7 @@ namespace CoffeeShopPointOfSale.Views
             if (_order != null)
             {
                 CurrentOrder.OrderId = _order.OrderId;
-                CurrentOrder.OrderStatus = _order.Status.ToString() ?? OrderStatus.Pending.ToString();
+                CurrentOrder.OrderStatus = _order.Status ?? OrderStatus.Pending;
                 CurrentOrder.OrderCreatedAt = _order.CreatedAt ?? new DateTime();
                 CurrentOrder.OrderPrice = _order.TotalPrice.ToString() ?? "0";
                 CurrentOrder.CustomerName = _order.CustomerName ?? "";
@@ -216,7 +218,7 @@ namespace CoffeeShopPointOfSale.Views
                     Price = productVm.Price
                 });
             }
-
+            _order.Status = CurrentOrder.OrderStatus;
             _order.TotalPrice = float.Parse(CurrentOrder.OrderPrice);
             _order.CustomerName = CurrentOrder.CustomerName;
             _order.CustomerTable = CurrentOrder.CustomerTable;

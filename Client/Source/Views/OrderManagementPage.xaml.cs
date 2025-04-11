@@ -55,7 +55,7 @@ namespace CoffeeShopPointOfSale.Views
                     CustomerTable = string.Empty,
                     // Pre-populate created at and status
                     OrderCreatedAt = DateTime.UtcNow,
-                    OrderStatus = "Pending"
+                    OrderStatus = DTO.OrderStatus.Pending,
                 },
                 CustomCloseButtonText = "Cancel",
                 CustomPrimaryButtonText = "Thêm"
@@ -73,7 +73,7 @@ namespace CoffeeShopPointOfSale.Views
                     CustomerName = orderVm.CustomerName,
                     CustomerTable = orderVm.CustomerTable,
                     CreatedAt = orderVm.OrderCreatedAt, // Fix: Use DateTime directly
-                    Status = orderVm.OrderStatus == "Pending" ? DTO.OrderStatus.Pending : throw new Exception("Invalid order status"),
+                    Status = orderVm.OrderStatus
                 };
 
                 if (await orderService.Add(orderDto))
