@@ -4,6 +4,7 @@ using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -11,11 +12,14 @@ namespace CoffeeShopPointOfSale.ViewModels
     {
         public List<DisplayItem<ReportCategory>> Categories { get; set; }
 
+        private int _initialYear = 2024;
+
         private List<DisplayItem<TimeRange>> _availableTimeRanges;
         private DisplayItem<ReportCategory> _selectedCategory;
         private DisplayItem<TimeRange> _selectedTimeRange;
 
         public ISeries[] Series { get; set; }
+        public Axis[] XAxes { get; set; }
 
         public List<DisplayItem<TimeRange>> AvailableTimeRanges
         {
@@ -68,7 +72,9 @@ namespace CoffeeShopPointOfSale.ViewModels
             {
                 new DisplayItem<ReportCategory>(ReportCategory.TotalRevenue, "Tổng doanh thu"),
                 new DisplayItem<ReportCategory>(ReportCategory.Expenses, "Chi phí"),
-                new DisplayItem<ReportCategory>(ReportCategory.Profit, "Lợi nhuận")
+                new DisplayItem<ReportCategory>(ReportCategory.Profit, "Lợi nhuận"),
+                new DisplayItem<ReportCategory>(ReportCategory.TotalRevenueComparison, "So sánh doanh thu"),
+                new DisplayItem<ReportCategory>(ReportCategory.ProfitComparison, "So sánh lợi nhuận"),
             };
 
             SelectedCategory = Categories[0];
@@ -91,8 +97,16 @@ namespace CoffeeShopPointOfSale.ViewModels
                 },
                 ReportCategory.Profit => new List<DisplayItem<TimeRange>>
                 {
-                    new DisplayItem<TimeRange>(TimeRange.Quarterly, "Tronng quý"),
+                    new DisplayItem<TimeRange>(TimeRange.Quarterly, "Trong quý"),
                     new DisplayItem<TimeRange>(TimeRange.Yearly, "Trong năm")
+                },
+                ReportCategory.TotalRevenueComparison => new List<DisplayItem<TimeRange>>
+                {
+                    new DisplayItem<TimeRange>(TimeRange.Quarterly, "Trong quý"),
+                },
+                ReportCategory.ProfitComparison => new List<DisplayItem<TimeRange>>
+                {
+                    new DisplayItem<TimeRange>(TimeRange.Quarterly, "Trong quý"),
                 },
                 _ => throw new ArgumentOutOfRangeException(nameof(category), category, null)
             };
@@ -102,7 +116,13 @@ namespace CoffeeShopPointOfSale.ViewModels
             var timeRange = SelectedTimeRange?.Value ?? TimeRange.Daily;
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
-            float[] data;
+
+            int currentYear = DateTime.Today.Year;
+            int yearCount = currentYear - _initialYear + 1;
+            var seriesList = new List<ISeries>();
+
+            float[] data = Array.Empty<float>();
+            string[] labels = Array.Empty<string>();
 
             switch (category)
             {
@@ -115,14 +135,14 @@ namespace CoffeeShopPointOfSale.ViewModels
                             var today = DateTime.Today;
                             var (ordersToday, _) = await orderService.GetByDateRangeAsync(today, today.AddDays(1));
 
-                            if (ordersToday != null)
+                            foreach (var order in ordersToday)
                             {
-                                foreach (var order in ordersToday)
-                                {
-                                    int hour = (order.CreatedAt ?? DateTime.MinValue).Hour;
-                                    data[hour] += order.TotalPrice ?? 0f;
-                                }
+                                int hour = (order.CreatedAt ?? DateTime.MinValue).Hour;
+                                data[hour] += order.TotalPrice ?? 0f;
                             }
+
+                            labels = Enumerable.Range(0, 23).Select(i => i.ToString()).ToArray();
+
                             break;
 
                         case TimeRange.Weekly:
@@ -141,6 +161,9 @@ namespace CoffeeShopPointOfSale.ViewModels
                                         data[dayIndex] += order.TotalPrice ?? 0f;
                                 }
                             }
+
+                            labels = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+
                             break;
 
                         case TimeRange.Monthly:
@@ -160,6 +183,9 @@ namespace CoffeeShopPointOfSale.ViewModels
                                         data[dayIndex] += order.TotalPrice ?? 0f;
                                 }
                             }
+
+                            labels = Enumerable.Range(1, daysInMonth).Select(i => i.ToString()).ToArray();
+
                             break;
 
                         default:
@@ -167,15 +193,25 @@ namespace CoffeeShopPointOfSale.ViewModels
                             break;
                     }
 
+                    XAxes = new Axis[]
+                    {
+                        new Axis
+                        {
+                            Labels = labels,
+                            LabelsRotation = 0
+                        }
+                    };
+
                     Series = new ISeries[]
                     {
                         new ColumnSeries<float>
                         {
-                            Values = data ?? [],
+                            Values = data,
                             Padding = 0,
                             MaxBarWidth = float.MaxValue
                         }
                     };
+
                     break;
 
                 case ReportCategory.Expenses:
@@ -199,6 +235,9 @@ namespace CoffeeShopPointOfSale.ViewModels
                                             data[quarterIndex] += invoice.ExpenseAmount ?? 0f;
                                     }
                                 }
+
+                                labels = new string[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
+
                                 break;
                             }
 
@@ -220,12 +259,24 @@ namespace CoffeeShopPointOfSale.ViewModels
                                             data[monthIndex] += invoice.ExpenseAmount ?? 0f;
                                     }
                                 }
+
+                                labels = Enumerable.Range(1, 12).Select(i => "Tháng " + i.ToString()).ToArray();
+
                                 break;
                             }
                         default:
                             data = Array.Empty<float>();
                             break;
                     }
+
+                    XAxes = new Axis[]
+                    {
+                        new Axis
+                        {
+                            Labels = labels,
+                            LabelsRotation = 0
+                        }
+                    };
 
                     Series = new ISeries[]
                     {
@@ -271,6 +322,9 @@ namespace CoffeeShopPointOfSale.ViewModels
                                             data[quarterIndex] -= invoice.ExpenseAmount ?? 0f;
                                     }
                                 }
+
+                                labels = new string[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
+
                                 break;
                             }
 
@@ -304,6 +358,9 @@ namespace CoffeeShopPointOfSale.ViewModels
                                             data[monthIndex] -= invoice.ExpenseAmount ?? 0f;
                                     }
                                 }
+
+                                labels = Enumerable.Range(1, 12).Select(i => "Tháng " + i.ToString()).ToArray();
+
                                 break;
                             }
 
@@ -311,6 +368,15 @@ namespace CoffeeShopPointOfSale.ViewModels
                             data = Array.Empty<float>();
                             break;
                     }
+
+                    XAxes = new Axis[]
+                    {
+                        new Axis
+                        {
+                            Labels = labels,
+                            LabelsRotation = 0
+                        }
+                    };
 
                     Series = new ISeries[]
                     {
@@ -321,6 +387,108 @@ namespace CoffeeShopPointOfSale.ViewModels
                             MaxBarWidth = float.MaxValue
                         }
                     };
+
+                    break;
+
+                case ReportCategory.TotalRevenueComparison:
+                    for (int i = 0; i < yearCount; i++)
+                    {
+                        var year = _initialYear + i;
+                        var firstOfYear = new DateTime(year, 1, 1);
+                        var nextYear = firstOfYear.AddYears(1);
+                        var (ordersYear, _) = await orderService.GetByDateRangeAsync(firstOfYear, nextYear);
+                        if (ordersYear != null)
+                        {
+                            data = new float[4];
+
+                            foreach (var order in ordersYear)
+                            {
+                                var created = order.CreatedAt ?? DateTime.MinValue;
+                                int quarterIndex = (created.Month - 1) / 3; // 0 for Q1, 1 for Q2, etc.
+                                if (quarterIndex >= 0 && quarterIndex < 4)
+                                    data[quarterIndex] += order.TotalPrice ?? 0f;
+                            }
+
+                            seriesList.Add(new ColumnSeries<float>
+                            {
+                                Values = data,
+                                Name = year.ToString(),
+                                Padding = 0,
+                                MaxBarWidth = float.MaxValue
+                            });
+                        }
+                    }
+
+                    labels = labels = new string[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
+
+                    XAxes = new Axis[]
+                    {
+                        new Axis
+                        {
+                            Labels = labels,
+                            LabelsRotation = 0
+                        }
+                    };
+
+                    Series = seriesList.ToArray();
+
+                    break;
+
+                case ReportCategory.ProfitComparison:
+                    for (int i = 0; i < yearCount; i++)
+                    {
+                        var year = _initialYear + i;
+                        var firstOfYear = new DateTime(year, 1, 1);
+                        var nextYear = firstOfYear.AddYears(1);
+                        var (ordersYear, _) = await orderService.GetByDateRangeAsync(firstOfYear, nextYear);
+                        var (invoiceYear, _) = await invoiceService.GetByDateRangeAsync(firstOfYear, nextYear);
+
+                        if (ordersYear != null)
+                        {
+                            data = new float[4];
+
+                            foreach (var order in ordersYear)
+                            {
+                                var created = order.CreatedAt ?? DateTime.MinValue;
+                                int quarterIndex = (created.Month - 1) / 3; // 0 for Q1, 1 for Q2, etc.
+                                if (quarterIndex >= 0 && quarterIndex < 4)
+                                    data[quarterIndex] += order.TotalPrice ?? 0f;
+                            }
+
+                            if (invoiceYear != null)
+                            {
+                                foreach (var invoice in invoiceYear)
+                                {
+                                    var created = invoice.Timestamp ?? DateTime.MinValue;
+                                    int quarterIndex = (created.Month - 1) / 3; // 0 for Q1, 1 for Q2, etc.
+                                    if (quarterIndex >= 0 && quarterIndex < 4)
+                                        data[quarterIndex] -= invoice.ExpenseAmount ?? 0f;
+                                }
+                            }
+
+                            seriesList.Add(new ColumnSeries<float>
+                            {
+                                Values = data,
+                                Name = year.ToString(),
+                                Padding = 0,
+                                MaxBarWidth = float.MaxValue
+                            });
+                        }
+                    }
+
+                    labels = new string[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
+
+                    XAxes = new Axis[]
+                    {
+                        new Axis
+                        {
+                            Labels = labels,
+                            LabelsRotation = 0
+                        }
+                    };
+
+                    Series = seriesList.ToArray();
+
                     break;
 
                 default:
@@ -337,13 +505,16 @@ namespace CoffeeShopPointOfSale.ViewModels
             }
 
             OnPropertyChanged(nameof(Series));
+            OnPropertyChanged(nameof(XAxes));
         }
 
         public enum ReportCategory
         {
             TotalRevenue,
             Expenses,
-            Profit
+            Profit,
+            TotalRevenueComparison,
+            ProfitComparison,
         }
 
         public enum TimeRange

@@ -36,7 +36,8 @@
         </StackPanel>
 
         <lvc:CartesianChart Grid.Row="1"
-            Series="{Binding Series}">
+            Series="{Binding Series}"
+            XAxes="{Binding XAxes}">
         </lvc:CartesianChart>
     </Grid>
 </Page>
