@@ -204,7 +204,7 @@
             <!-- Invoice Summary -->
             <Grid Padding="0,10,0,10">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
@@ -220,7 +220,7 @@
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0" Margin="0,0,0,10">
                     <Button Content="Áp dụng mã khuyến mãi" Foreground="{StaticResource Brown500}"/>
-                    <Button Content="Ra đơn" Foreground="{StaticResource Brown500}" Margin="10,0,0,0"/>
+                    <Button Content="Ra đơn" Click="NewOrder_ClickAsync"  Foreground="{StaticResource Brown500}" Margin="10,0,0,0"/>
                 </StackPanel>
 
                 <TextBlock Text="Mã khuyến mãi hiện tại:" Grid.Row="1" Grid.Column="0" Margin="0,0,0,10"/>
@@ -231,12 +231,12 @@
                 <TextBlock Text="Thiết bị pha chế yêu cầu" Grid.Row="2" Grid.Column="0" TextWrapping="Wrap" Margin="0,0,0,10"/>
                 <TextBlock Text="Coffee Mixture Machine" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Margin="0,0,0,10"/>
                 <TextBlock Text="Thuế GTGT 10% (VND)" Grid.Row="2" Grid.Column="2" Margin="0,0,0,10"/>
-                <TextBlock Text="6.200" Grid.Row="2" Grid.Column="3" Margin="0,0,0,10"/>
+                <TextBlock Text="{x:Bind CurrentOrder.TaxPrice, Mode=OneWay}" Grid.Row="2" Grid.Column="3" Margin="0,0,0,10"/>
 
                 <TextBlock Text="Thời gian hoàn thành" Grid.Row="3" Grid.Column="0" Margin="0,0,0,10"/>
-                <TextBlock Text="None" Grid.Row="3" Grid.Column="1" Margin="0,0,0,10"/>
+                <TextBlock Text="{x:Bind CurrentOrder.TimeNeeded, Mode=OneWay}" Grid.Row="3" Grid.Column="1" Margin="0,0,0,10"/>
                 <TextBlock Text="Khuyến mãi (VND)" Grid.Row="3" Grid.Column="2" Margin="0,0,0,10"/>
-                <TextBlock Text="-200" Grid.Row="3" Grid.Column="3" Margin="0,0,0,10"/>
+                <TextBlock Text="{x:Bind CurrentOrder.DiscountAmount, Mode=OneWay}" Grid.Row="3" Grid.Column="3" Margin="0,0,0,10"/>
 
                 <TextBlock Text="Trạng thái hóa đơn" FontWeight="Bold" Grid.Row="4" Grid.Column="0" Margin="0,0,0,10"/>
                 <TextBlock Text="Pending" FontWeight="Bold" Grid.Row="4" Grid.Column="1" Margin="0,0,0,10"/>

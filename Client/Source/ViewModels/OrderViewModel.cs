@@ -11,6 +11,9 @@ namespace CoffeeShopPointOfSale.ViewModels
         private string? _orderPrice = "";
         private string _customerName = "";
         private string _customerTable = "";
+        private string _taxPrice = "";
+        private string _discountAmount = "";
+        private string _timeNeeded = "";
 
         public Guid OrderId
         {
@@ -52,6 +55,24 @@ namespace CoffeeShopPointOfSale.ViewModels
         {
             get => _customerTable;
             set => SetProperty(ref _customerTable, value);
+        }
+
+        public string TaxPrice
+        {
+            get => _taxPrice;
+            set => SetProperty(ref _taxPrice, value);
+        }
+
+        public string DiscountAmount
+        {
+            get => _discountAmount;
+            set => SetProperty(ref _discountAmount, value);
+        }
+
+        public string TimeNeeded
+        {
+            get => _timeNeeded;
+            set => SetProperty(ref _timeNeeded, value);
         }
     }
 }
