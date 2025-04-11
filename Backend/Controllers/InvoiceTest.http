@@ -27,3 +27,11 @@ Content-Type: application/json
 GET http://localhost:5057/api/Invoice/GetAll
 
 ###
+POST http://localhost:5057/api/Invoice/DeleteById
+Content-Type: application/json
+{
+  "id": "0a5c011a-dbf2-4593-a954-a1801df69855"
+}
+
+###
+GET http://localhost:5057/api/Invoice/by-date-range?startDate=2025-01-01&endDate=2026-01-01

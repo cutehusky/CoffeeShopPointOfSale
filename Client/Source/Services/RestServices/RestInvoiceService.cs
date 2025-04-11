@@ -72,4 +72,15 @@ public class RestInvoiceService: RestService, IInvoiceService
         // Debug.WriteLine(response.StatusCode);
         return false;
     }
+
+    public async Task<Tuple<List<InvoiceDTO>, int>> GetByDateRangeAsync(DateTime startDate, DateTime endDate)
+    {
+        var response = await HttpClient.GetAsync($"api/Invoice/by-date-range?startDate={startDate}&endDate={endDate}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<GetAllResponse<InvoiceDTO>>();
+            return new Tuple<List<InvoiceDTO>, int>(result?.Result ?? [], result?.Total ?? 0);
+        }
+        return new Tuple<List<InvoiceDTO>, int>([], 0);
+    }
 }
