@@ -9,7 +9,10 @@ public class DateTimeConverter : IValueConverter
     {
         if (value is DateTime dateTime)
         {
-            return dateTime.ToString("dd/MM/yyyy HH:mm:ss");
+            var localTime = TimeZoneInfo.ConvertTimeFromUtc(dateTime,
+                    TimeZoneInfo.FindSystemTimeZoneById("SE Asia Standard Time"));
+
+            return localTime.ToString("dd/MM/yyyy HH:mm:ss");
         }
 
         if (value is DateTimeOffset dateTimeOffset)

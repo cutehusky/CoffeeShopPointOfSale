@@ -133,11 +133,12 @@ namespace CoffeeShopPointOfSale.ViewModels
                             // Hourly revenue for today
                             data = new float[24];
                             var today = DateTime.Today;
-                            var (ordersToday, _) = await orderService.GetByDateRangeAsync(today, today.AddDays(1));
+                            var (ordersToday, _) = await orderService.GetByDateRangeAsync(today.AddDays(-1), today.AddDays(1));
 
                             foreach (var order in ordersToday)
                             {
-                                int hour = (order.CreatedAt ?? DateTime.MinValue).Hour;
+                                DateTime date = ConvertUtcToLocal(order.CreatedAt ?? DateTime.MinValue);
+                                int hour = date.Hour;
                                 data[hour] += order.TotalPrice ?? 0f;
                             }
 
@@ -506,6 +507,16 @@ namespace CoffeeShopPointOfSale.ViewModels
 
             OnPropertyChanged(nameof(Series));
             OnPropertyChanged(nameof(XAxes));
+        }
+
+        static DateTime ConvertUtcToLocal(DateTime utcTime)
+        {
+            if (utcTime.Kind != DateTimeKind.Utc)
+            {
+                utcTime = DateTime.SpecifyKind(utcTime, DateTimeKind.Utc);
+            }
+
+            return utcTime.ToLocalTime();
         }
 
         public enum ReportCategory
