@@ -190,6 +190,17 @@
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
+
+                    <controls:DataGridTemplateColumn Width="*" Header="Giảm giá (VND)">
+                        <controls:DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DiscountAmount}" 
+                                           HorizontalAlignment="Left"
+                                           Foreground="Red"/>
+                            </DataTemplate>
+                        </controls:DataGridTemplateColumn.CellTemplate>
+                    </controls:DataGridTemplateColumn>
+
                     <controls:DataGridTemplateColumn Width="*" Header="Tổng tiền (VND)">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -219,12 +230,18 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0" Margin="0,0,0,10">
-                    <Button Content="Áp dụng mã khuyến mãi" Foreground="{StaticResource Brown500}"/>
+                    <Button Content="Áp dụng mã khuyến mãi" 
+                            Foreground="{StaticResource Brown500}"
+                            Click="ApplyVoucher_Click"/>
                     <Button Content="Ra đơn" Click="NewOrder_ClickAsync"  Foreground="{StaticResource Brown500}" Margin="10,0,0,0"/>
                 </StackPanel>
 
                 <TextBlock Text="Mã khuyến mãi hiện tại:" Grid.Row="1" Grid.Column="0" Margin="0,0,0,10"/>
-                <TextBlock Text="#1234" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10"/>
+                <TextBlock Text="{x:Bind CurrentOrder.AppliedVoucherCode, Mode=OneWay}" 
+                           Grid.Row="1" Grid.Column="1" 
+                           Margin="0,0,0,10"
+                           Foreground="{StaticResource Brown500}"
+                           FontWeight="SemiBold"/>
                 <TextBlock Text="Số tiền trước thuế (VND):" Grid.Row="1" Grid.Column="2" Margin="0,0,0,10"/>
                 <TextBlock Text="{x:Bind CurrentOrder.OrderPriceBeforeTax, Mode=OneWay}" Grid.Row="1" Grid.Column="3" Margin="0,0,0,10"/>
 

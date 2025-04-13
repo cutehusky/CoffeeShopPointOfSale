@@ -191,23 +191,10 @@ namespace CoffeeShopPointOfSale.Views
                 }
             }
         }
-
-        private void UpdatePriceOfOrder(OrderDTO orderDto)
-        {
-            float originalPrice = orderDto.OrderDetails.Sum(p => p.Price * p.Quantity);
-            float taxAmount = originalPrice * (_tax - 1); 
-            float totalPrice = originalPrice * _tax;
-
-            CurrentOrder.OrderPriceBeforeTax = originalPrice.ToString("N2");
-            CurrentOrder.TaxPrice = taxAmount.ToString("N2");
-            CurrentOrder.OrderPrice = totalPrice.ToString("N2");
-        }
-
         private async void NewOrder_ClickAsync(object sender, RoutedEventArgs e)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
 
-            // Update order details from Products collection (redundant if already synced)
             _order.OrderDetails.Clear();
             foreach (var productVm in Products)
             {
@@ -232,6 +219,117 @@ namespace CoffeeShopPointOfSale.Views
             {
                 // Handle error
             }
+        }
+
+        private async void ApplyVoucher_Click(object sender, RoutedEventArgs e)
+        {
+            var voucherDialog = new VoucherOrderDialog
+            {
+                XamlRoot = this.XamlRoot,
+                Title = "Áp dụng mã khuyến mãi",
+                CustomPrimaryButtonText = "Thêm",
+                CustomCloseButtonText = "Hủy",
+                SelectedVoucher = new VoucherDTO()
+
+            };
+
+            voucherDialog.ButtonOkClick += async (value) =>
+            {
+                var voucherService = ServicesProvider.GetService<IVoucherService>()!;
+                VoucherDTO voucher = null;
+
+                // Check which selection method was used
+                if (value != null)
+                {
+                    voucher = value as VoucherDTO;
+                }
+                else if (!string.IsNullOrEmpty(voucherDialog.EnteredCode))
+                {
+                    //voucher = await voucherService.Get(voucherDialog.EnteredCode);
+                    //voucher = voucherDialog.SelectedVoucher;
+
+                }
+
+                if (voucher != null && await ValidateVoucher(voucher))
+                {
+                    CurrentOrder.SelectedVoucher = voucher;
+                    CurrentOrder.AppliedVoucherCode = voucher.Code;
+                    UpdatePriceOfOrder(_order);
+
+                    // Update voucher usage count
+                    //await voucherService.RecordVoucherUsage(voucher.VoucherId);
+                }
+            };
+
+            await voucherDialog.ShowAsync();
+        }
+
+        private async Task<bool> ValidateVoucher(VoucherDTO voucher)
+        {
+            if (voucher == null)
+            {
+                ShowError("Mã khuyến mãi không tồn tại");
+                return false;
+            }
+
+            var now = DateTime.Now;
+            if (voucher.ExpirationDate < now)
+            {
+                ShowError("Mã khuyến mãi đã hết hạn");
+                return false;
+            }
+
+            if (voucher.IsUnlimited.HasValue && !voucher.IsUnlimited.Value && voucher.UsedCount >= voucher.MaxUseCount)
+            {
+                ShowError("Mã khuyến mãi đã hết lượt sử dụng");
+                return false;
+            }
+
+            return true;
+        }
+
+        private void ShowError(string message)
+        {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Lỗi",
+                    Content = message,
+                    CloseButtonText = "OK"
+                };
+                dialog.ShowAsync();
+            });
+        }
+
+        private void UpdatePriceOfOrder(OrderDTO orderDto)
+        {
+            float originalPrice = orderDto.OrderDetails.Sum(p => p.Price * p.Quantity);
+            float taxAmount = originalPrice * (_tax - 1);
+            float totalBeforeDiscount = originalPrice * _tax;
+
+            // Calculate discount
+            float discount = 0;
+            if (CurrentOrder.SelectedVoucher != null)
+            {
+                var voucher = CurrentOrder.SelectedVoucher;
+
+                // Apply discount based on type
+                if (voucher.DiscountAmount.HasValue)
+                {
+                    discount = Math.Min(voucher.DiscountAmount.Value, totalBeforeDiscount);
+                }
+                else if (voucher.DiscountPercent.HasValue)
+                {
+                    discount = totalBeforeDiscount * (voucher.DiscountPercent.Value / 100);
+                }
+            }
+
+            CurrentOrder.OrderPriceBeforeTax = originalPrice.ToString("N2");
+            CurrentOrder.TaxPrice = taxAmount.ToString("N2");
+            CurrentOrder.DiscountAmount = discount.ToString("N2");
+            CurrentOrder.OrderPrice = (totalBeforeDiscount - discount).ToString("N2");
         }
     }
 }

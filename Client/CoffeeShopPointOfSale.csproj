@@ -75,6 +75,7 @@
 		<None Remove="Source\Views\Components\ProductOrderDialog.xaml" />
 		<None Remove="Source\Views\Components\VoucherDialog.xaml" />
 		<None Remove="Source\Views\Components\ProductDialog.xaml" />
+		<None Remove="Source\Views\Components\VoucherOrderDialog.xaml" />
 		<None Remove="Source\Views\Dashboard.xaml" />
 		<None Remove="Source\Views\DashboardWindow.xaml" />
 		<None Remove="Source\Views\DetailedOrderPage.xaml" />
@@ -85,6 +86,11 @@
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\DTO\DTO.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Page Update="Source\Views\Components\VoucherOrderDialog.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
 	</ItemGroup>
 	<ItemGroup>
 		<Page Update="Source\Views\Components\OrderDialog.xaml">

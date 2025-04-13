@@ -16,6 +16,9 @@ namespace CoffeeShopPointOfSale.ViewModels
         private string _discountAmount = "";
         private string _timeNeeded = "";
 
+        private VoucherDTO _selectedVoucher;
+        private string _appliedVoucherCode = "";
+
 
         public Guid OrderId
         {
@@ -75,6 +78,18 @@ namespace CoffeeShopPointOfSale.ViewModels
         {
             get => _timeNeeded;
             set => SetProperty(ref _timeNeeded, value);
+        }
+
+        public VoucherDTO SelectedVoucher
+        {
+            get => _selectedVoucher;
+            set => SetProperty(ref _selectedVoucher, value);
+        }
+
+        public string AppliedVoucherCode
+        {
+            get => _appliedVoucherCode;
+            set => SetProperty(ref _appliedVoucherCode, value);
         }
     }
 }
