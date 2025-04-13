@@ -56,6 +56,9 @@ namespace CoffeeShopPointOfSale.Views
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             _order = await orderService.GetById(this._orderId);
             var products = _order.OrderDetails;
+            var productService = ServicesProvider.GetService<IProductService>()!;
+            this._products = (await productService.GetAll(0, 0)).Item1;
+
 
             if (_order != null)
             {
@@ -67,6 +70,10 @@ namespace CoffeeShopPointOfSale.Views
                 CurrentOrder.CustomerTable = _order.CustomerTable ?? "";
                 CurrentOrder.OrderPriceBeforeTax = (_order.TotalPrice / this._tax).ToString() ?? "0";
                 CurrentOrder.TaxPrice = (float.Parse(CurrentOrder.OrderPrice) - float.Parse(CurrentOrder.OrderPriceBeforeTax)).ToString();
+                CurrentOrder.TimeNeeded = _order.OrderDetails
+                    .Sum(detail => _products
+                        .FirstOrDefault(product => product.ProductId == detail.ProductId)?.EstimatedPrepTime * detail.Quantity ?? 0)
+                    .ToString();
             }
 
             foreach (var product in products)
@@ -82,8 +89,6 @@ namespace CoffeeShopPointOfSale.Views
                 this.Products.Add(productViewModel);
             }
 
-            var productService = ServicesProvider.GetService<IProductService>()!;
-            this._products = (await productService.GetAll(0, 0)).Item1;
         }
 
         private void OrderDataGrid_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -153,6 +158,11 @@ namespace CoffeeShopPointOfSale.Views
                         TotalPrice = (addProduct.Price * addProduct.Quantity).ToString()
                     });
                 }
+
+                CurrentOrder.TimeNeeded = _order.OrderDetails
+                    .Sum(detail => _products
+                        .FirstOrDefault(product => product.ProductId == detail.ProductId)?.EstimatedPrepTime * detail.Quantity ?? 0)
+                    .ToString();
 
                 UpdatePriceOfOrder(_order);
             };
@@ -245,6 +255,7 @@ namespace CoffeeShopPointOfSale.Views
                 }
                 else if (!string.IsNullOrEmpty(voucherDialog.EnteredCode))
                 {
+                    // TODO: Handle validating voucher by code
                     //voucher = await voucherService.Get(voucherDialog.EnteredCode);
                     //voucher = voucherDialog.SelectedVoucher;
 
