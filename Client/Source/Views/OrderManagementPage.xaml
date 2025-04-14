@@ -221,7 +221,7 @@
                     <controls:DataGridTemplateColumn Width="2*" Header="Ngày lập đơn">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding OrderCreatedAt}" HorizontalAlignment="Left"/>
+                                <TextBlock Text="{Binding OrderCreatedAt, Converter={StaticResource DateTimeConverter}}" HorizontalAlignment="Left"/>
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>

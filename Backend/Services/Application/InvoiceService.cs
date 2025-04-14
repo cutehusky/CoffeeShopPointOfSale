@@ -56,6 +56,17 @@ public class InvoiceService : EntityFrameworkService, IRepository<InvoiceDTO>
             .FirstOrDefaultAsync();
     }
 
+    public async Task<List<InvoiceDTO>> GetByDateRangeAsync(DateTime startDate, DateTime endDate)
+    {
+        return await AppDbContext.Invoices
+            .Where(invoice => invoice.Timestamp >= startDate && invoice.Timestamp <= endDate)
+            .Include(invoice => invoice.InvoiceDetail)
+            .ThenInclude(detail => detail.Ingredient)
+            .Select(invoice => new InvoiceDTOMapper().ConvertTo(invoice))
+            .AsNoTracking()
+            .ToListAsync();
+    }
+
     public async Task<bool> Update(InvoiceDTO newValue)
     {
         var target = await AppDbContext.Invoices

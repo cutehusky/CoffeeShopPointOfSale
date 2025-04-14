@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.WinUI.UI.Controls.DataGrid" Version="7.1.2" />
+    <PackageReference Include="CSharpMarkup.WinUI.LiveChartsCore.SkiaSharpView" Version="2.4.18" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.250228001" />
   </ItemGroup>
@@ -78,10 +79,16 @@
     <None Remove="Source\Views\DeviceManagement.xaml" />
     <None Remove="Source\Views\ImportExportOrderManagementPage.xaml" />
     <None Remove="Source\Views\OrderManagementPage.xaml" />
+    <None Remove="Source\Views\RevenueReportPage.xaml" />
     <None Remove="Source\Views\SalesPromotionFormPage.xaml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DTO\DTO.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\RevenueReportPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Source\Views\Components\VoucherDialog.xaml">
