@@ -1,9 +1,12 @@
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using CoffeeShopPointOfSale.ViewModels;
 using CommunityToolkit.WinUI.UI.Controls;
+using DTO;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
@@ -61,6 +64,7 @@ namespace CoffeeShopPointOfSale.Views
             Frame.Navigate(typeof(SalesPromotionFormPage), new FormContent()
             {
                 ButtonOkClick = ButtonAdd_OnClick,
+                ButtonCancelClick = (value) => {Frame.Navigate(GetType());},
                 CustomPrimaryButtonText = "Thêm",
                 CustomCloseButtonText = "Hủy",
                 Title = "Thêm khuyến mãi",
@@ -98,6 +102,7 @@ namespace CoffeeShopPointOfSale.Views
                     Title = "Chỉnh sửa khuyến mãi",
                     FormValue = (SalesPromotionViewModel) PromotionListView.SelectedItem,
                     ButtonOkClick = ButtonEdit_OnClick,
+                    ButtonCancelClick = (value) => {Frame.Navigate(GetType());}
                 });
         }
         
@@ -106,6 +111,16 @@ namespace CoffeeShopPointOfSale.Views
             var salesPromotionService = ServicesProvider.GetService<ISalesPromotionService>()!;
             var salesPromotion = (SalesPromotionViewModel) value;
             var salesPromotionDto = salesPromotion.ToDTO();
+            
+            if (salesPromotionDto.PromotionType == PromotionType.MinCount)
+            {
+                salesPromotionDto.ProductRequired?.Clear();
+            }
+            else
+            {
+                salesPromotionDto.MinOrderAmount = 0;
+            }
+            
             var res = await salesPromotionService.Update(salesPromotionDto);
             Debug.WriteLine(salesPromotionDto);
             if (!res)
@@ -138,7 +153,8 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                if (PromotionListView.SelectedIndex == 0)
+                if (PromotionListView.SelectedIndex == 0
+                    && PagingBar.PagingInfo.CurrentPage > 1)
                     _lastSelectedIndex = -1;
                 else
                     _lastSelectedIndex = PromotionListView.SelectedIndex;

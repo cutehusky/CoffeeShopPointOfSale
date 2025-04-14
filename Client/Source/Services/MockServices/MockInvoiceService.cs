@@ -32,4 +32,9 @@ public class MockInvoiceService: IInvoiceService
     {
         throw new System.NotImplementedException();
     }
+
+    Task<Tuple<List<InvoiceDTO>, int>> IInvoiceService.GetByDateRangeAsync(DateTime startDate, DateTime endDate)
+    {
+        throw new NotImplementedException();
+    }
 }

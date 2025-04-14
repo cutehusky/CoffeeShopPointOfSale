@@ -1,8 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using CoffeeShopPointOfSale.Services;
-using CoffeeShopPointOfSale.Services.Interfaces;
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Views.Components;
 using DTO;
@@ -152,10 +150,11 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-        private void AddButton_OnClick(object sender, RoutedEventArgs e)
+        private async void AddButton_OnClick(object sender, RoutedEventArgs e)
         {
             var addProductDialog = new EditProductInDetailListDialog()
             {
+                Title = "Thêm sản phẩm",
                 XamlRoot = XamlRoot,
                 CurrentProduct = new DetailedOrderViewModel(),
             };
@@ -171,7 +170,7 @@ namespace CoffeeShopPointOfSale.Views
                 }
                 SalesPromotion.ProductRequiredInstance.Add(addProduct);
             };
-            addProductDialog.ShowAsync();
+            await addProductDialog.ShowAsync();
         }
 
         private void ProductsDataGrid_OnSelectionChanged(object sender, SelectionChangedEventArgs e)

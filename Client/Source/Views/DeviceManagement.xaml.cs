@@ -94,7 +94,8 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                if (DevicesListView.SelectedIndex == 0)
+                if (DevicesListView.SelectedIndex == 0
+                    && PagingBar.PagingInfo.CurrentPage > 1)
                     _lastSelectedIndex = -1;
                 else
                     _lastSelectedIndex = DevicesListView.SelectedIndex;

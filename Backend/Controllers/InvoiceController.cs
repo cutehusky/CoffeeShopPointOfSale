@@ -66,4 +66,18 @@ public class InvoiceController : Controller
         }
         return BadRequest("Invalid id");
     }
+
+    [HttpGet("by-date-range")]
+    public async Task<IActionResult> GetByDateRange([FromQuery] DateTime startDate, [FromQuery] DateTime endDate)
+    {
+        DateTime start = DateTime.SpecifyKind(startDate, DateTimeKind.Utc);
+        DateTime end = DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
+
+        var invoices = await _invoiceService.GetByDateRangeAsync(start, end);
+        return Ok(new GetAllResponse<InvoiceDTO>
+        {
+            Result = invoices,
+            Total = await _invoiceService.Count()
+        });
+    }
 }

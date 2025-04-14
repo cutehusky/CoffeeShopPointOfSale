@@ -126,7 +126,10 @@ namespace Backend.Migrations
                     VoucherId = table.Column<Guid>(type: "uuid", nullable: false),
                     Code = table.Column<string>(type: "text", nullable: false),
                     DiscountAmount = table.Column<float>(type: "real", nullable: false),
-                    IsSingleUse = table.Column<bool>(type: "boolean", nullable: false),
+                    DiscountPercent = table.Column<float>(type: "real", nullable: false),
+                    MaxUseCount = table.Column<int>(type: "integer", nullable: false),
+                    UsedCount = table.Column<int>(type: "integer", nullable: false),
+                    IsUnlimited = table.Column<bool>(type: "boolean", nullable: false),
                     StartDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     ExpirationDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
@@ -289,6 +292,12 @@ namespace Backend.Migrations
                 name: "IX_SalesPromotion_Product_ProductId",
                 table: "SalesPromotion_Product",
                 column: "ProductId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Vouchers_Code",
+                table: "Vouchers",
+                column: "Code",
+                unique: true);
         }
 
         /// <inheritdoc />
