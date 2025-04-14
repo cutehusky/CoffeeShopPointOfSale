@@ -61,6 +61,7 @@
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
+                <!--
                 <NavigationViewItem Content="Bán Hàng" IsExpanded="False">
                     <NavigationViewItem.Icon>
                         <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEADF;" />
@@ -70,7 +71,7 @@
                         <NavigationViewItem Content="Bán hàng" Tag="DetailedOrderPage" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
-
+                -->
                 <!--  Hoa Don  -->
                 <NavigationViewItem
                     Content="Hóa đơn và Đơn hàng"
