@@ -122,6 +122,27 @@
                     </StackPanel>
                 </Button>
 
+                <Button
+                    x:Name="UpdateButton"
+                    Width="150"
+                    Height="40"
+                    Margin="10,10,0,10"
+                    Click="UpdateButton_ClickAsync">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <FontIcon
+                            Margin="0,2,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Glyph="&#xE70F;" />
+                        <TextBlock
+                            Margin="4,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Text="Cập nhật" />
+                    </StackPanel>
+                </Button>
+
+
                 <!--  Delete Button  -->
                 <Button
                     x:Name="DelButton"
@@ -184,7 +205,7 @@
                 <controls:DataGrid.Resources />
 
                 <controls:DataGrid.Columns>
-                    <controls:DataGridTemplateColumn Width="3*" Header="Mã hoá đơn">
+                    <controls:DataGridTemplateColumn Width="1*" Header="Mã hoá đơn">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding OrderId}" />
@@ -192,7 +213,23 @@
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
 
-                    <controls:DataGridTemplateColumn Width="2*" Header="Ngày lập đơn">
+                    <controls:DataGridTemplateColumn Width="1*" Header="Tên khách hàng">
+                        <controls:DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding CustomerName}" />
+                            </DataTemplate>
+                        </controls:DataGridTemplateColumn.CellTemplate>
+                    </controls:DataGridTemplateColumn>
+
+                    <controls:DataGridTemplateColumn Width="1*" Header="Số bàn">
+                        <controls:DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding CustomerTable}" />
+                            </DataTemplate>
+                        </controls:DataGridTemplateColumn.CellTemplate>
+                    </controls:DataGridTemplateColumn>
+
+                    <controls:DataGridTemplateColumn Width="1*" Header="Ngày lập đơn">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock
@@ -203,7 +240,7 @@
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
 
-                    <controls:DataGridTemplateColumn Width="2*" Header="Trạng thái">
+                    <controls:DataGridTemplateColumn Width="1*" Header="Trạng thái">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding OrderStatus}" />
@@ -211,7 +248,7 @@
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
 
-                    <controls:DataGridTemplateColumn Width="2*" Header="Giá (VNĐ)">
+                    <controls:DataGridTemplateColumn Width="1*" Header="Giá (VNĐ)">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding OrderPrice}" />

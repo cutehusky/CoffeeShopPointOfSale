@@ -145,5 +145,43 @@ namespace CoffeeShopPointOfSale.Views
         {
             return PagingBar.PagingInfo.CurrentPage;
         }
+
+        private async void UpdateButton_ClickAsync(object sender, RoutedEventArgs e)
+        {
+            if (OrdersDataGrid.SelectedItem == null)
+                return;
+
+
+            var dialog = new OrderDialog
+            {
+                Title = "Thêm đơn hàng",
+                XamlRoot = XamlRoot,
+                Order = (OrderViewModel)OrdersDataGrid.SelectedItem,
+                CustomCloseButtonText = "Hủy",
+                CustomPrimaryButtonText = "Cập nhật"
+            };
+
+            dialog.ButtonOkClick += ButtonUpdateDialog_OnClick;
+            await dialog.ShowAsync();
+        }
+
+        private async void ButtonUpdateDialog_OnClick(object value)
+        {
+            var orderService = ServicesProvider.GetService<IOrderService>()!;
+            var orderVm = (OrderViewModel)value;
+            var orderDto = orderVm.ToDTO();
+
+            if (!await orderService.Update(orderDto))
+            {
+                // TODO: show error message
+            }
+            else
+            {
+                _lastSelectedIndex = 0;
+                PagingBar.PagingInfo.ForceSetPage(1);
+            }
+        }
+
+
     }
 }
