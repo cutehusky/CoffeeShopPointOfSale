@@ -14,6 +14,7 @@ using System.Diagnostics;
 
 namespace CoffeeShopPointOfSale.Views
 {
+    // TODO: Refactor this class 
     public sealed partial class DetailedOrderPage : Page
     {
         private Guid _orderId { get; set; }

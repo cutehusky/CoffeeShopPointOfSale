@@ -155,6 +155,8 @@ public class MockOrderService: IOrderService
 
     public Task<OrderDTO?> GetById(Guid id)
     {
+        throw new NotImplementedException();
+        /*
         return Task.FromResult<OrderDTO?>(new OrderDTO
         {
             OrderId = id,
@@ -195,7 +197,7 @@ public class MockOrderService: IOrderService
                     }
                 },
             }
-        });
+        });*/
     }
 
     public Task<bool> Update(OrderDTO newValue)

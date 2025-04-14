@@ -1,6 +1,7 @@
 ﻿using DTO;
 using System;
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -8,10 +9,20 @@ namespace CoffeeShopPointOfSale.ViewModels
     {
         private Guid _invoiceId;
         private string? _invoiceDescription;
-        private string? _expenseAmount = "0";
         private DateTime? _timestamp;
-        private string? _invoicePriceBeforeTax = "0";
-        private string? _taxPrice = "0";
+        private string _name = "";
+        
+        public ObservableCollection<DetailedInvoiceViewModel> Invoices { get; } = [];
+        
+        public InvoiceViewModel()
+        {
+            Invoices.CollectionChanged += (s, e) =>
+            {
+                NotifyPropertyChanged(nameof(ExpenseAmount));
+                NotifyPropertyChanged(nameof(InvoicePriceBeforeTax));
+                NotifyPropertyChanged(nameof(TaxPrice));
+            };
+        }
 
         public Guid InvoiceId
         {
@@ -23,46 +34,71 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _invoiceDescription;
             set => SetProperty(ref _invoiceDescription, value);
         }
-        public string? ExpenseAmount
+
+        // TODO: Handle this in client (UI to add/update, and show in table)
+        public string Name
         {
-            get => _expenseAmount;
-            set => SetProperty(ref _expenseAmount, value);
+            get => _name;
+            set => SetProperty(ref _name, value);
         }
+
         public DateTime? Timestamp
         {
             get => _timestamp;
             set => SetProperty(ref _timestamp, value);
         }
-        public string? InvoicePriceBeforeTax
-        {
-            get => _invoicePriceBeforeTax;
-            set => SetProperty(ref _invoicePriceBeforeTax, value);
-        }
-        public string? TaxPrice
-        {
-            get => _taxPrice;
-            set => SetProperty(ref _taxPrice, value);
-        }
+        
+        public float ExpenseAmount => Invoices.Sum(x => x.ExpenseAmount * x.Quantity * (1 + x.Tax));
+
+        public float InvoicePriceBeforeTax => Invoices.Sum(x => x.ExpenseAmount * x.Quantity);
+
+        public float TaxPrice => Invoices.Sum(x => x.Tax * x.ExpenseAmount * x.Quantity);
+
         public static InvoiceViewModel FromDTO(InvoiceDTO invoiceDto)
         {
-            return new InvoiceViewModel()
+            var vm = new InvoiceViewModel()
             {
                 InvoiceId = invoiceDto.InvoiceId,
-                ExpenseAmount = invoiceDto.ExpenseAmount.ToString(),
+                Name = invoiceDto.Name ?? "",
                 InvoiceDescription = invoiceDto.InvoiceDescription,
                 Timestamp = invoiceDto.Timestamp,
-                InvoicePriceBeforeTax = "0",
-                TaxPrice = "0",
             };
+            
+            var detailedInvoices = invoiceDto.InvoiceDetail;
+            if (detailedInvoices == null) 
+                return vm;
+            foreach (var detailedInvoice in detailedInvoices)
+            {
+                var productViewModel = new DetailedInvoiceViewModel
+                {
+                    No = detailedInvoice.No,
+                    Name = detailedInvoice.Name ?? "",
+                    ExpenseAmount = detailedInvoice.ExpenseAmount,
+                    Tax = detailedInvoice.Tax ?? 0,
+                    IngredientId = detailedInvoice.IngredientId ?? null,
+                    Quantity = detailedInvoice.Quantity,
+                };
+                vm.Invoices.Add(productViewModel);
+            }
+            return vm;
         }
         public InvoiceDTO ToDTO()
         {
             return new InvoiceDTO()
             {
                 InvoiceId = InvoiceId,
-                ExpenseAmount = float.TryParse(ExpenseAmount, out var expenseAmount) ? expenseAmount : 0,
                 InvoiceDescription = InvoiceDescription,
-                Timestamp = Timestamp,
+                Name = Name,
+                Timestamp = Timestamp, // TODO: should be set in backend ?
+                InvoiceDetail = Invoices.Select(detailedInvoice => new InvoiceDetailDTO()
+                {
+                    No = detailedInvoice.No,
+                    Name = detailedInvoice.Name,
+                    Tax = detailedInvoice.Tax,
+                    ExpenseAmount = detailedInvoice.ExpenseAmount,
+                    IngredientId = detailedInvoice.IngredientId,
+                    Quantity = detailedInvoice.Quantity
+                }).ToList()
             };
         }
     }

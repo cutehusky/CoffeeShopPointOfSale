@@ -95,6 +95,10 @@ namespace Backend.Migrations
                     b.Property<string>("InvoiceDescription")
                         .HasColumnType("text");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<DateTime>("Timestamp")
                         .HasColumnType("timestamp with time zone");
 
@@ -125,6 +129,9 @@ namespace Backend.Migrations
                         .HasColumnType("text");
 
                     b.Property<float>("Quantity")
+                        .HasColumnType("real");
+
+                    b.Property<float>("Tax")
                         .HasColumnType("real");
 
                     b.HasKey("InvoiceId", "No");
