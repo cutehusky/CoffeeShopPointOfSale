@@ -11,10 +11,11 @@
     CloseButtonText=""
     DefaultButton="Primary">
     <StackPanel Spacing="10">
-        <ComboBox x:Name="VoucherComboBox"
-                  Header="Chọn mã khuyến mãi"
+        <TextBlock Margin="0,4" Text="Chọn mã khuyến mãi:" />
+        <ComboBox x:Name="VoucherComboBox"                  
                   ItemsSource="{x:Bind AvailableVouchers}"
                   DisplayMemberPath="Code"
+                  HorizontalAlignment="Stretch"
                   SelectionChanged="VoucherComboBox_SelectionChanged"/>
 
         <TextBlock Text="HOẶC" HorizontalAlignment="Center"/>
