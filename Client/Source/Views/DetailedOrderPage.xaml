@@ -257,7 +257,7 @@
 
             </controls:DataGrid>
 
-                                <!-- Invoice Summary -->
+            <!-- Invoice Summary -->
             <Grid Padding="0,10,0,10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />

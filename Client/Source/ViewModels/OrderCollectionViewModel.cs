@@ -11,25 +11,13 @@ namespace CoffeeShopPointOfSale.ViewModels
 
         public void Add(OrderDTO orderDto)
         {
-            Orders.Add(new OrderViewModel()
-            {
-                OrderId = orderDto.OrderId,
-                OrderStatus = orderDto.Status?.ToString() ?? "Pending",
-                OrderCreatedAt = orderDto.CreatedAt ?? DateTime.Now,
-                OrderPrice = orderDto.TotalPrice?.ToString() ?? "0",
-            });
+            Orders.Add(OrderViewModel.FromDTO(orderDto));
         }
 
         public void Add(List<OrderDTO> orders) { 
             foreach (var order in orders)
             {
-                Orders.Add(new OrderViewModel()
-                {
-                    OrderId = order.OrderId,
-                    OrderStatus = order.Status?.ToString() ?? "Pending",
-                    OrderCreatedAt = order.CreatedAt ?? DateTime.Now,
-                    OrderPrice = order.TotalPrice?.ToString() ?? "0",
-                });
+                Orders.Add(OrderViewModel.FromDTO(order));
             }
         }
 
@@ -41,7 +29,7 @@ namespace CoffeeShopPointOfSale.ViewModels
         public void Update(int idx, OrderDTO orderDto)
         {
             Orders[idx].OrderId = orderDto.OrderId;
-            Orders[idx].OrderStatus = orderDto.Status?.ToString() ?? "Pending";
+            Orders[idx].Status = orderDto.Status?.ToString() ?? "Pending";
             Orders[idx].OrderCreatedAt = orderDto.CreatedAt ?? DateTime.Now;
             Orders[idx].OrderPrice = orderDto.TotalPrice?.ToString() ?? "0";
             Orders[idx].CustomerName = orderDto.CustomerName ?? "";

@@ -1,0 +1,36 @@
+using Microsoft.UI.Xaml.Controls;
+using CoffeeShopPointOfSale.ViewModels;
+using System.Text.RegularExpressions;
+
+// To learn more about WinUI, the WinUI project structure,
+// and more about our project templates, see: http://aka.ms/winui-project-info.
+
+namespace CoffeeShopPointOfSale.Views.Components
+{
+    public sealed partial class OrderDialog : CustomContentDialog
+    {
+        public OrderViewModel Order
+        {
+            get => (OrderViewModel)FormValue;
+            set => FormValue = value;
+        }
+ 
+        public OrderDialog()
+        {
+            this.InitializeComponent();
+        }
+
+        private void CutomerTable_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (!Regex.IsMatch(CustomerTableTextBox.Text, @"^\d+$"))
+            {
+                CustomerTableTextBox.Header = "* Invalid Contact Number *";
+                return;
+            }
+            else
+            {
+                CustomerTableTextBox.Header = "";
+            }
+        }
+    }
+}

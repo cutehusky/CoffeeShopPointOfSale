@@ -70,11 +70,14 @@
   <ItemGroup>
     <None Remove="Source\Views\Components\AddProductToDetailListDialog.xaml" />
     <None Remove="Source\Views\Components\DeviceDialog.xaml" />
+    <None Remove="Source\Views\Components\IEOrderDialog.xaml" />
     <None Remove="Source\Views\Components\IngredientDialog.xaml" />
+    <None Remove="Source\Views\Components\OrderDialog.xaml" />
     <None Remove="Source\Views\Components\PagingBar.xaml" />
     <None Remove="Source\Views\Components\VoucherDialog.xaml" />
     <None Remove="Source\Views\Dashboard.xaml" />
     <None Remove="Source\Views\DashboardWindow.xaml" />
+    <None Remove="Source\Views\DetailedInvoicePage.xaml" />
     <None Remove="Source\Views\DetailedOrderPage.xaml" />
     <None Remove="Source\Views\DeviceManagement.xaml" />
     <None Remove="Source\Views\ImportExportOrderManagementPage.xaml" />
@@ -86,16 +89,38 @@
     <ProjectReference Include="..\DTO\DTO.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Source\Views\Components\DetailedInvoiceAddDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Update="Source\Views\RevenueReportPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Source\Views\Components\IEOrderDialog.xaml">
+       <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Update="Source\Views\Components\VoucherDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Source\Views\Components\OrderDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\DetailedInvoicePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Source\Views\ImportExportOrderManagementPage.xaml" >
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Source\Views\Components\DeviceDialog.xaml" >
+       <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Update="Source\Views\Components\EditProductInDetailListDialog.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -120,6 +145,7 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Page Update="Source\Views\OrderManagementPage.xaml" />
     <Page Update="Source\Views\OrderManagementPage.xaml">
         <Generator>MSBuild:Compile</Generator>
     </Page>

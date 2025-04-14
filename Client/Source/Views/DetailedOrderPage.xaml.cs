@@ -2,7 +2,6 @@ using Microsoft.UI.Xaml.Controls;
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
-using CoffeeShopPointOfSale.Services.MockServices;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System;
@@ -54,7 +53,7 @@ namespace CoffeeShopPointOfSale.Views
             if (order != null)
             {
                 CurrentOrder.OrderId = order.OrderId;
-                CurrentOrder.OrderStatus = order.Status.ToString() ?? OrderStatus.Pending.ToString();
+                CurrentOrder.Status = order.Status.ToString() ?? OrderStatus.Pending.ToString();
                 CurrentOrder.OrderCreatedAt = order.CreatedAt ?? new DateTime();
                 CurrentOrder.OrderPrice = order.TotalPrice.ToString() ?? "0";
                 CurrentOrder.CustomerName = order.CustomerName ?? "";
@@ -75,7 +74,7 @@ namespace CoffeeShopPointOfSale.Views
             }
 
             var productService = ServicesProvider.GetService<IProductService>()!;
-            this._products = (await productService.GetAll(0, 0)).Item1;
+            (this._products, _) = await productService.GetAll(0, 0);
         }
 
         private void ProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -102,7 +101,7 @@ namespace CoffeeShopPointOfSale.Views
                 CustomerName = CurrentOrder.CustomerName,
                 CustomerTable = CurrentOrder.CustomerTable,
                 CreatedAt = CurrentOrder.OrderCreatedAt,
-                Status = Enum.Parse<OrderStatus>(CurrentOrder.OrderStatus),
+                Status = Enum.Parse<OrderStatus>(CurrentOrder.Status),
                 TotalPrice = (oldOrder.TotalPrice + float.Parse(CurrentOrder.OrderPrice)) ?? 0f,
                 OrderDetails = new List<OrderDetailDTO>()
                 {
@@ -185,9 +184,7 @@ namespace CoffeeShopPointOfSale.Views
         private async void DeleteButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
             if (ProductsDataGrid.SelectedItem == null)
-            {
                 return;
-            }
 
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var idx = ProductsDataGrid.SelectedIndex;
