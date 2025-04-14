@@ -91,5 +91,36 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _appliedVoucherCode;
             set => SetProperty(ref _appliedVoucherCode, value);
         }
+        public static OrderViewModel FromDTO(OrderDTO orderDto)
+        {
+            return new OrderViewModel()
+            {
+                OrderId = orderDto.OrderId,
+                CustomerName = orderDto.CustomerName ?? "",
+                CustomerTable = orderDto.CustomerTable ?? "",
+                OrderCreatedAt = orderDto.CreatedAt ?? DateTime.Now,
+                OrderStatus = orderDto.Status ?? OrderStatus.Pending,
+                OrderPriceBeforeTax = "0",
+                OrderPrice = orderDto.TotalPrice?.ToString() ?? "0"
+            };
+        }
+
+        public OrderDTO ToDTO()
+        {
+            return new OrderDTO()
+            {
+                OrderId = OrderId,
+                CustomerName = CustomerName,
+                CustomerTable = "Table " + CustomerTable,
+                CreatedAt = OrderCreatedAt,
+                Status = OrderStatus.Pending,
+                TotalPrice = float.TryParse(OrderPrice, out var price) ? price : 0
+            };
+        }
+
+        public string GetFormattedOrderCreatedAt()
+        {
+            return OrderCreatedAt.ToString("HH:mm:ss");
+        }
     }
 }

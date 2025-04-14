@@ -207,4 +207,9 @@ public class MockOrderService: IOrderService
     {
         return Task.FromResult(true);
     }
+
+    public Task<Tuple<List<OrderDTO>, int>> GetByDateRangeAsync(DateTime startDate, DateTime endDate)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -32,12 +32,14 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
             offset = 0;
         if (limit <= 0)
             return await AppDbContext.Orders.AsNoTracking()
+                .OrderByDescending(o => o.CreatedAt)
                 .Include(order => order.OrderDetails)
                 .ThenInclude(detail => detail.Product)
                 .Select(order =>
                 new OrderDTOMapper().ConvertTo(order)).ToListAsync();
 
         return await AppDbContext.Orders.AsNoTracking()
+            .OrderByDescending(o => o.CreatedAt)
             .Include(order => order.OrderDetails)
             .ThenInclude(detail => detail.Product)
             .Select(order => new OrderDTOMapper().ConvertTo(order))
@@ -55,6 +57,17 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
             .Select(order => new OrderDTOMapper().ConvertTo(order))
             .AsNoTracking()
             .FirstOrDefaultAsync();
+    }
+
+    public async Task<List<OrderDTO>> GetByDateRangeAsync(DateTime startDate, DateTime endDate)
+    {
+        return await AppDbContext.Orders
+            .Where(order => order.CreatedAt >= startDate && order.CreatedAt <= endDate && order.Status.Equals(OrderStatus.Completed))
+            .Include(order => order.OrderDetails)
+            .ThenInclude(detail => detail.Product)
+            .Select(order => new OrderDTOMapper().ConvertTo(order))
+            .AsNoTracking()
+            .ToListAsync();
     }
 
     public async Task<bool> Update(OrderDTO newValue)

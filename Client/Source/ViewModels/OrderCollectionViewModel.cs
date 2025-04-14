@@ -11,26 +11,14 @@ namespace CoffeeShopPointOfSale.ViewModels
 
         public void Add(OrderDTO orderDto)
         {
-            Orders.Add(new OrderViewModel()
-            {
-                OrderId = orderDto.OrderId,
-                OrderStatus = orderDto.Status ?? OrderStatus.Pending,
-                OrderCreatedAt = orderDto.CreatedAt ?? DateTime.Now,
-                OrderPrice = orderDto.TotalPrice?.ToString() ?? "0",
-            });
+            Orders.Add(OrderViewModel.FromDTO(orderDto));
         }
 
         public void Add(List<OrderDTO> orders)
         {
             foreach (var order in orders)
             {
-                Orders.Add(new OrderViewModel()
-                {
-                    OrderId = order.OrderId,
-                    OrderStatus = order.Status ?? OrderStatus.Pending,
-                    OrderCreatedAt = order.CreatedAt ?? DateTime.Now,
-                    OrderPrice = order.TotalPrice?.ToString() ?? "0",
-                });
+                Orders.Add(OrderViewModel.FromDTO(order));
             }
         }
 

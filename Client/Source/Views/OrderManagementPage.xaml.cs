@@ -1,35 +1,50 @@
 ﻿using CoffeeShopPointOfSale.Services;
-using CoffeeShopPointOfSale.Services.Interfaces;
+using CoffeeShopPointOfSale.Views.Components;
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Views.Components;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
+using CommunityToolkit.WinUI.UI.Controls;
+using CoffeeShopPointOfSale.Services.Interfaces;
 using System.Threading.Tasks;
 
 namespace CoffeeShopPointOfSale.Views
 {
-    public sealed partial class OrderManagementPage : Page
+    public sealed partial class OrderManagementPage : Page, IPaginationPage
     {
+        private int _lastSelectedIndex = -2;
         public OrderCollectionViewModel OrdersViewModel { get; set; } = new();
 
         public OrderManagementPage()
         {
             this.InitializeComponent();
+            PagingBar.PagingInfo.PageSize = 10;
         }
 
         protected override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
-            _ = Load();
         }
 
-        public async Task Load()
+        public async Task Load(int offset, int limit)
         {
-            OrdersViewModel.Clear();
             var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var orders = await orderService.GetAll(0, 0);
-            OrdersViewModel.Add(orders.Item1);
+            (var orders, var count) = await orderService.GetAll(offset, limit);
+            OrdersViewModel.Clear();
+            OrdersViewModel.Add(orders);
+
+            PagingBar.PagingInfo.TotalItems = count;
+
+            if (_lastSelectedIndex < -1)
+                return;
+            if (_lastSelectedIndex == -1)
+                OrdersDataGrid.SelectedIndex = OrdersViewModel.Orders.Count - 1;
+            else if (_lastSelectedIndex < OrdersViewModel.Orders.Count)
+                OrdersDataGrid.SelectedIndex = _lastSelectedIndex;
+            else
+                OrdersDataGrid.SelectedIndex = OrdersViewModel.Orders.Count - 1;
+            _lastSelectedIndex = -2;
         }
 
         private void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -46,50 +61,32 @@ namespace CoffeeShopPointOfSale.Views
         {
             var dialog = new OrderDialog
             {
-                Title = "Thêm hóa đơn",
+                Title = "Thêm đơn hàng",
                 XamlRoot = this.XamlRoot,
-                // Create a new OrderViewModel and initialize fields:
-                Order = new OrderViewModel
-                {
-                    CustomerName = string.Empty,
-                    CustomerTable = string.Empty,
-                    // Pre-populate created at and status
-                    OrderCreatedAt = DateTime.UtcNow,
-                    OrderStatus = DTO.OrderStatus.Pending,
-                },
-                CustomCloseButtonText = "Cancel",
+                Order = new OrderViewModel(),
+                CustomCloseButtonText = "Hủy",
                 CustomPrimaryButtonText = "Thêm"
             };
 
-            // Subscribe to the OK click event.
-            dialog.ButtonOkClick += async (value) =>
-            {
-                var orderService = ServicesProvider.GetService<IOrderService>()!;
-                var orderVm = (OrderViewModel)value;
-
-                // Create an OrderDTO from the view model values.
-                var orderDto = new DTO.OrderDTO()
-                {
-                    CustomerName = orderVm.CustomerName,
-                    CustomerTable = orderVm.CustomerTable,
-                    CreatedAt = orderVm.OrderCreatedAt, // Fix: Use DateTime directly
-                    Status = orderVm.OrderStatus
-                };
-
-                if (await orderService.Add(orderDto))
-                {
-                    // Add the new order to the list.
-                    OrdersViewModel.Add(orderDto);
-                    // Navigate to details page if desired.
-                    Frame.Navigate(typeof(DetailedOrderPage), orderDto.OrderId);
-                }
-                else
-                {
-                    // TODO: show an error message in case of failure.
-                }
-            };
-
+            dialog.ButtonOkClick += ButtonAddDialog_OnClick;
             await dialog.ShowAsync();
+        }
+
+        private async void ButtonAddDialog_OnClick(object value)
+        {
+            var orderService = ServicesProvider.GetService<IOrderService>()!;
+            var orderVM = (OrderViewModel)value;
+            var orderDto = orderVM.ToDTO();
+
+            if (!await orderService.Add(orderDto))
+            {
+                // TODO: show error message
+            }
+            else
+            {
+                _lastSelectedIndex = 0;
+                PagingBar.PagingInfo.ForceSetPage(1);
+            }
         }
 
         private async void DeleteButton_Click(object sender, RoutedEventArgs e)
@@ -103,13 +100,19 @@ namespace CoffeeShopPointOfSale.Views
             var orderId = order.OrderId;
             var res = await orderService.DeleteById(orderId);
 
-            if (res)
+            if (!res)
             {
-                OrdersViewModel.RemoveAt(idx);
+                // TODO: show error message
+                _lastSelectedIndex = OrdersDataGrid.SelectedIndex;
+                PagingBar.PagingInfo.ForceRefresh();
             }
             else
             {
-                // TODO: show error message
+                if (OrdersDataGrid.SelectedIndex == 0)
+                    _lastSelectedIndex = -1;
+                else
+                    _lastSelectedIndex = OrdersDataGrid.SelectedIndex;
+                PagingBar.PagingInfo.ForceRefresh();
             }
         }
 
@@ -123,16 +126,31 @@ namespace CoffeeShopPointOfSale.Views
 
         private void OrderDataGrid_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (OrdersDataGrid.SelectedItem != null)
+            if (sender is DataGrid dataGrid)
             {
-                DelButton.IsEnabled = true;
-                ViewDetailButton.IsEnabled = true;
+                var selectedItem = dataGrid.SelectedItem;
+                if (selectedItem != null)
+                {
+                    DelButton.IsEnabled = true;
+                    ViewDetailButton.IsEnabled = true;
+                }
+                else
+                {
+                    DelButton.IsEnabled = false;
+                    ViewDetailButton.IsEnabled = false;
+                }
             }
-            else
-            {
-                DelButton.IsEnabled = false;
-                ViewDetailButton.IsEnabled = false;
-            }
+        }
+
+        private Task PagingBar_OnPageChanged(int offset, int limit)
+        {
+            return Load((PagingBar.PagingInfo.CurrentPage - 1) *
+                       PagingBar.PagingInfo.PageSize, PagingBar.PagingInfo.PageSize);
+        }
+
+        public int GetPageNumber()
+        {
+            return PagingBar.PagingInfo.CurrentPage;
         }
     }
 }

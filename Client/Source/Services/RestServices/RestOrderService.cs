@@ -48,6 +48,17 @@ public class RestOrderService : RestService, IOrderService
         return null;
     }
 
+    public async Task<Tuple<List<OrderDTO>, int>> GetByDateRangeAsync(DateTime startDate, DateTime endDate)
+    {
+        var response = await HttpClient.GetAsync($"api/Order/by-date-range?startDate={startDate}&endDate={endDate}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<GetAllResponse<OrderDTO>>();
+            return new Tuple<List<OrderDTO>, int>(result?.Result ?? [], result?.Total ?? 0);
+        }
+        return new Tuple<List<OrderDTO>, int>([], 0);
+    }
+
     public async Task<bool> Update(OrderDTO newValue)
     {
         var response = await HttpClient.PostAsJsonAsync("api/Order/Update", newValue);

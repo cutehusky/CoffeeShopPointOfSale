@@ -2,7 +2,6 @@
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
-using CoffeeShopPointOfSale.Services.MockServices;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System;

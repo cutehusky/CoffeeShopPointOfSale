@@ -18,7 +18,7 @@ public class InvoiceDTOMapper : IDTOMapper<Invoice, InvoiceDTO>
                 No = idx + 1,
                 Name = detail.Name,
                 ExpenseAmount = detail.ExpenseAmount,
-                IngredientId = detail.IngredientId,
+                IngredientId = detail.IngredientId ?? null,
                 Quantity = detail.Quantity
             }).ToList() ?? []
         };
@@ -37,7 +37,7 @@ public class InvoiceDTOMapper : IDTOMapper<Invoice, InvoiceDTO>
                 No = detail.No,
                 Name = detail.Name,
                 ExpenseAmount = detail.ExpenseAmount,
-                IngredientId = detail.IngredientId,
+                IngredientId = detail.IngredientId ?? null,
                 Ingredient = detail.Ingredient != null ?
                     new IngredientDTOMapper().ConvertTo(detail.Ingredient) : null,
                 Quantity = detail.Quantity
@@ -62,7 +62,7 @@ public class InvoiceDTOMapper : IDTOMapper<Invoice, InvoiceDTO>
                 No = idx + 1,
                 Name = detail.Name,
                 ExpenseAmount = detail.ExpenseAmount,
-                IngredientId = detail.IngredientId ?? Guid.NewGuid(),
+                IngredientId = detail.IngredientId,
                 Quantity = detail.Quantity
             }).ToList();
         }
