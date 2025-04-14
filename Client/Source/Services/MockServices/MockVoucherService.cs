@@ -6,7 +6,7 @@ using DTO;
 
 namespace CoffeeShopPointOfSale.Services.MockServices;
 
-public class MockVoucherService: IVoucherService
+public class MockVoucherService : IVoucherService
 {
     public Task<bool> Add(VoucherDTO value)
     {
@@ -31,5 +31,10 @@ public class MockVoucherService: IVoucherService
     public Task<bool> DeleteById(Guid id)
     {
         throw new System.NotImplementedException();
+    }
+
+    public Task<VoucherDTO?> GetByCode(string code)
+    {
+        throw new NotImplementedException();
     }
 }

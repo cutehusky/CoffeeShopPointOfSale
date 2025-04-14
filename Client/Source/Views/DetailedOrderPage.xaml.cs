@@ -227,7 +227,7 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                // Handle error
+                // TODO: Handle error
             }
         }
 
@@ -249,26 +249,22 @@ namespace CoffeeShopPointOfSale.Views
                 VoucherDTO voucher = null;
 
                 // Check which selection method was used
-                if (value != null)
+                if (value != null && value is VoucherDTO selectedVoucher)
                 {
-                    voucher = value as VoucherDTO;
+                    voucher = selectedVoucher;
                 }
-                else if (!string.IsNullOrEmpty(voucherDialog.EnteredCode))
+                else if (value != null && value is string code)
                 {
-                    // TODO: Handle validating voucher by code
-                    //voucher = await voucherService.Get(voucherDialog.EnteredCode);
-                    //voucher = voucherDialog.SelectedVoucher;
-
+                    voucher = await voucherService.GetByCode(code);
                 }
 
-                if (voucher != null && await ValidateVoucher(voucher))
+                var res = await ValidateVoucher(voucher);
+
+                if (res)
                 {
                     CurrentOrder.SelectedVoucher = voucher;
                     CurrentOrder.AppliedVoucherCode = voucher.Code;
                     UpdatePriceOfOrder(_order);
-
-                    // Update voucher usage count
-                    //await voucherService.RecordVoucherUsage(voucher.VoucherId);
                 }
             };
 

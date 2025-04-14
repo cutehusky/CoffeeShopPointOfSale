@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Services.Application;
 
-public class VoucherService: EntityFrameworkService, IRepository<VoucherDTO>
+public class VoucherService : EntityFrameworkService, IRepository<VoucherDTO>
 {
     public VoucherService(AppDbContext appDbContext) : base(appDbContext)
     {
@@ -47,6 +47,12 @@ public class VoucherService: EntityFrameworkService, IRepository<VoucherDTO>
     public async Task<VoucherDTO?> GetById(Guid id)
     {
         return await AppDbContext.Vouchers.Where(voucher => voucher.VoucherId == id).Select(voucher =>
+            new VoucherDTOMapper().ConvertTo(voucher)).AsNoTracking().FirstOrDefaultAsync();
+    }
+
+    public async Task<VoucherDTO?> GetByCode(string code)
+    {
+        return await AppDbContext.Vouchers.Where(voucher => voucher.Code == code).Select(voucher =>
             new VoucherDTOMapper().ConvertTo(voucher)).AsNoTracking().FirstOrDefaultAsync();
     }
 

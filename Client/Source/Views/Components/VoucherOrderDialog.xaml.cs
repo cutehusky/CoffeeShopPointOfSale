@@ -15,7 +15,11 @@ namespace CoffeeShopPointOfSale.Views.Components
             get => (VoucherDTO)FormValue;
             set => FormValue = value;
         }
-        public string EnteredCode { get; private set; } = string.Empty;
+        public string EnteredCode
+        {
+            get => (string)FormValue;
+            set => FormValue = value;
+        }
 
         public VoucherOrderDialog()
         {
