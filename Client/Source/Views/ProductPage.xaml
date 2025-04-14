@@ -187,7 +187,7 @@
                 </controls:DataGridTemplateColumn>
 
                 <!--  Category Column  -->
-                <controls:DataGridTemplateColumn Width="Auto" Header="Danh mục">
+                <controls:DataGridTemplateColumn Width="1*" Header="Danh mục">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Category}" />
@@ -205,7 +205,7 @@
                 </controls:DataGridTemplateColumn>
 
                 <!--  Description Column  -->
-                <controls:DataGridTemplateColumn Width="*" Header="Mô tả">
+                <controls:DataGridTemplateColumn Width="1*" Header="Mô tả">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Description}" />
