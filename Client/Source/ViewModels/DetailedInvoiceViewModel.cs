@@ -1,7 +1,4 @@
-﻿using DTO;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -27,12 +24,27 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _name;
             set => SetProperty(ref _name, value);
         }
+        
+        // TODO: Handle this in client (UI to add/update, and show in table)
+        public float Tax
+        {
+            get => _tax;
+            set
+            {
+                SetProperty(ref _tax, value);
+                NotifyPropertyChanged(nameof(TotalPrice));
+            }
+        }
 
-        private string _expenseAmount = "0";
-        public string ExpenseAmount
+        private float _expenseAmount = 0;
+        public float ExpenseAmount
         {
             get => _expenseAmount;
-            set => SetProperty(ref _expenseAmount, value);
+            set
+            {
+                SetProperty(ref _expenseAmount, value);
+                NotifyPropertyChanged(nameof(TotalPrice));
+            }
         }
 
         private Guid? _ingredientId;
@@ -43,40 +55,20 @@ namespace CoffeeShopPointOfSale.ViewModels
         }
 
         private float _quantity = 1;
+        // TODO: Handle this in client (UI to add/update, and show in table)
         public float Quantity
         {
             get => _quantity;
-            set => SetProperty(ref _quantity, value);
-        }
-
-        private string _totalPrice = "0";
-        public string TotalPrice
-        {
-            get => _totalPrice;
-            set => SetProperty(ref _totalPrice, value);
-        }
-
-        public InvoiceDTO ToDTO(InvoiceViewModel currentInvoice)
-        {
-            return new InvoiceDTO()
+            set
             {
-                InvoiceId = currentInvoice.InvoiceId,
-                ExpenseAmount = float.Parse(currentInvoice.ExpenseAmount ?? "0"),
-                InvoiceDescription = currentInvoice.InvoiceDescription,
-                Timestamp = currentInvoice.Timestamp,
-                InvoiceDetail = new List<InvoiceDetailDTO>
-            {
-                new InvoiceDetailDTO
-                {
-                    No = No,
-                    Name = Name,
-                    ExpenseAmount = float.TryParse(ExpenseAmount, out var expense) ? expense : 0,
-                    IngredientId = IngredientId,
-                    Quantity = Quantity
-                }
+                SetProperty(ref _quantity, value);
+                NotifyPropertyChanged(nameof(TotalPrice));
             }
-            };
         }
+
+        private float _tax;
+
+        public float TotalPrice => (_quantity * _expenseAmount) * (1 + _tax);
     }
 
 }

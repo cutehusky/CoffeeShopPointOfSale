@@ -77,7 +77,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                 CustomerTable = "Table " + CustomerTable,
                 CreatedAt = OrderCreatedAt,
                 Status = OrderStatus.Pending,
-                TotalPrice = float.TryParse(OrderPrice, out var price) ? price : 0
+                //TotalPrice = float.TryParse(OrderPrice, out var price) ? price : 0
             };
         }
 

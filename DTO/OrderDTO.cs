@@ -11,7 +11,13 @@ public enum OrderStatus
 public class OrderDTO
 {
     public Guid OrderId { get; set; } = Guid.NewGuid();
+    /// <summary>
+    /// Readonly compute in backend
+    /// </summary>
     public float? TotalPrice { get; set; }
+    /// <summary>
+    /// Readonly compute in backend
+    /// </summary>
     public float? DiscountApplied { get; set; }
     public float? Tax { get; set; }
     public float? ServiceCharge { get; set; }

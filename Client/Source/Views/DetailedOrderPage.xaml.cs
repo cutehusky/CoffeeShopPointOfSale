@@ -11,6 +11,7 @@ using System.Linq;
 
 namespace CoffeeShopPointOfSale.Views
 {
+    // TODO: Refactor this class 
     public sealed partial class DetailedOrderPage : Page
     {
         private Guid _orderId { get; set; }
@@ -102,7 +103,7 @@ namespace CoffeeShopPointOfSale.Views
                 CustomerTable = CurrentOrder.CustomerTable,
                 CreatedAt = CurrentOrder.OrderCreatedAt,
                 Status = Enum.Parse<OrderStatus>(CurrentOrder.Status),
-                TotalPrice = (oldOrder.TotalPrice + float.Parse(CurrentOrder.OrderPrice)) ?? 0f,
+                //TotalPrice = (oldOrder.TotalPrice + float.Parse(CurrentOrder.OrderPrice)) ?? 0f,
                 OrderDetails = new List<OrderDetailDTO>()
                 {
                     new OrderDetailDTO()
@@ -215,7 +216,7 @@ namespace CoffeeShopPointOfSale.Views
         private void UpdatePriceOfOrder(OrderDTO orderDto)
         {
             var originalPrice = orderDto.OrderDetails.Sum(p => p.Price * p.Quantity);
-            orderDto.TotalPrice = originalPrice * this._tax;
+            //orderDto.TotalPrice = originalPrice * this._tax;
 
             CurrentOrder.OrderPriceBeforeTax = originalPrice.ToString();
             CurrentOrder.OrderPrice = orderDto.TotalPrice.ToString();

@@ -29,11 +29,16 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
 
     public Order ConvertFrom(OrderDTO orderDto)
     {
+        var totalPrice = orderDto.OrderDetails?.Sum(od => od.Price * od.Quantity) ?? 0;
+        // TODO: calculate discount 
+        var discount = orderDto.DiscountApplied ?? 0;
+        totalPrice -= orderDto.DiscountApplied ?? 0;
+        totalPrice *= (1 + (orderDto.Tax ?? 0f) + (orderDto.ServiceCharge ?? 0f));
         return new Order
         {
             OrderId = orderDto.OrderId,
-            TotalPrice = orderDto.TotalPrice ?? 0,
-            DiscountApplied = orderDto.DiscountApplied ?? 0,
+            TotalPrice = totalPrice,
+            DiscountApplied = discount,
             Tax = orderDto.Tax ?? 0,
             ServiceCharge = orderDto.ServiceCharge ?? 0,
             Status = orderDto.Status.HasValue ? (OrderStatus)orderDto.Status : OrderStatus.Pending,
@@ -73,10 +78,6 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
     public void CopyFrom(Order source, OrderDTO target)
     {
         source.OrderId = target.OrderId;
-        if (target.TotalPrice != null)
-            source.TotalPrice = target.TotalPrice.Value;
-        if (target.DiscountApplied != null)
-            source.DiscountApplied = target.DiscountApplied.Value;
         if (target.Tax != null)
             source.Tax = target.Tax.Value;
         if (target.ServiceCharge != null)
@@ -101,5 +102,12 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
                 ProductId = od.ProductId
             }).ToList();
         }
+        var totalPrice = source.OrderDetails.Sum(od => od.Price * od.Quantity);
+        // TODO: calculate discount 
+        var discount = source.DiscountApplied;
+        totalPrice -= source.DiscountApplied;
+        totalPrice *= (1 + source.Tax + source.ServiceCharge);
+        source.TotalPrice = totalPrice;
+        source.DiscountApplied = discount;
     }
 }
