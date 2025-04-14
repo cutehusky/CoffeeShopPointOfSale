@@ -1,13 +1,13 @@
 ﻿using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Views.Components;
 using CoffeeShopPointOfSale.ViewModels;
+using CoffeeShopPointOfSale.Views.Components;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using System.Threading.Tasks;
-using Microsoft.UI.Xaml.Navigation;
-using CoffeeShopPointOfSale.Services.Interfaces;
-using DTO;
 using System;
 using CommunityToolkit.WinUI.UI.Controls;
+using CoffeeShopPointOfSale.Services.Interfaces;
+using System.Threading.Tasks;
 
 namespace CoffeeShopPointOfSale.Views
 {
@@ -15,13 +15,14 @@ namespace CoffeeShopPointOfSale.Views
     {
         private int _lastSelectedIndex = -2;
         public OrderCollectionViewModel OrdersViewModel { get; set; } = new();
+
         public OrderManagementPage()
         {
             this.InitializeComponent();
             PagingBar.PagingInfo.PageSize = 10;
         }
 
-        protected override void OnNavigatedTo(NavigationEventArgs e)
+        protected override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
         }
@@ -52,11 +53,11 @@ namespace CoffeeShopPointOfSale.Views
 
             if (selectedStatus != "All")
             {
-                
+                // TODO: implement filtering logic
             }
         }
 
-        private async void AddButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private async void AddButton_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new OrderDialog
             {
@@ -74,7 +75,7 @@ namespace CoffeeShopPointOfSale.Views
         private async void ButtonAddDialog_OnClick(object value)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var orderVM = (OrderViewModel) value;
+            var orderVM = (OrderViewModel)value;
             var orderDto = orderVM.ToDTO();
 
             if (!await orderService.Add(orderDto))
@@ -88,12 +89,10 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-        private async void DeleteButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private async void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
             if (OrdersDataGrid.SelectedItem == null)
-            {
                 return;
-            }
 
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var order = (OrderViewModel)OrdersDataGrid.SelectedItem;
@@ -117,7 +116,7 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-        private void ViewDetailButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private void ViewDetailButton_Click(object sender, RoutedEventArgs e)
         {
             if (OrdersDataGrid.SelectedItem is OrderViewModel order)
             {

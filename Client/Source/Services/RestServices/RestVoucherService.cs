@@ -9,7 +9,7 @@ using DTO;
 
 namespace CoffeeShopPointOfSale.Services.RestServices;
 
-public class RestVoucherService: RestService, IVoucherService
+public class RestVoucherService : RestService, IVoucherService
 {
     public RestVoucherService(HttpClient httpClient) : base(httpClient)
     {
@@ -51,6 +51,18 @@ public class RestVoucherService: RestService, IVoucherService
         return null;
     }
 
+    public async Task<VoucherDTO?> GetByCode(string code)
+    {
+        var response = await HttpClient.GetAsync($"api/Voucher/GetByCode?code={code}");
+        if (response.StatusCode == HttpStatusCode.OK)
+        {
+            var result = await response.Content.ReadFromJsonAsync<VoucherDTO>();
+            return result;
+        }
+        // Debug.WriteLine(response.StatusCode);
+        return null;
+    }
+
     public async Task<bool> Update(VoucherDTO newValue)
     {
         var response = await HttpClient.PostAsJsonAsync("api/Voucher/Update", newValue);
@@ -65,7 +77,7 @@ public class RestVoucherService: RestService, IVoucherService
 
     public async Task<bool> DeleteById(Guid id)
     {
-        var response = await HttpClient.PostAsJsonAsync($"api/Voucher/DeleteById", new IdRequest() {Id = id.ToString()});
+        var response = await HttpClient.PostAsJsonAsync($"api/Voucher/DeleteById", new IdRequest() { Id = id.ToString() });
         if (response.StatusCode == HttpStatusCode.OK)
         {
             var result = await response.Content.ReadFromJsonAsync<ActionResponse<bool>>();

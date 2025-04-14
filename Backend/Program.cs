@@ -1,3 +1,4 @@
+using Backend.Models;
 using Backend.Services;
 using Backend.Services.Application;
 
@@ -9,6 +10,7 @@ builder.Services.AddControllers();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddDbContext<AppDbContext>();
 
+builder.Services.AddSingleton<IFileStorage, LocalFileStorage>();
 builder.Services.AddScoped<DeviceService>();
 builder.Services.AddScoped<IngredientService>();
 builder.Services.AddScoped<InvoiceService>();

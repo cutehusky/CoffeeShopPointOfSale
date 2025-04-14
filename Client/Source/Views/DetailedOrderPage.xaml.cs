@@ -1,4 +1,4 @@
-using Microsoft.UI.Xaml.Controls;
+﻿using Microsoft.UI.Xaml.Controls;
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
@@ -8,6 +8,9 @@ using System;
 using System.Collections.Generic;
 using DTO;
 using System.Linq;
+using CoffeeShopPointOfSale.Views.Components;
+using Microsoft.UI.Xaml;
+using System.Diagnostics;
 
 namespace CoffeeShopPointOfSale.Views
 {
@@ -17,11 +20,14 @@ namespace CoffeeShopPointOfSale.Views
         private Guid _orderId { get; set; }
         private int _currentProductIndex { get; set; } = -1;
         private List<ProductDTO> _products { get; set; } = new();
+        private OrderDTO _order { get; set; } = new();
 
         public OrderViewModel CurrentOrder { get; set; } = new();
         public ObservableCollection<DetailedOrderViewModel> Products { get; } = new ObservableCollection<DetailedOrderViewModel>();
 
         private float _tax { get; set; } = 1.1f;
+
+        public IEnumerable<OrderStatus> OrderStatusOptions => Enum.GetValues(typeof(OrderStatus)).Cast<OrderStatus>();
 
         public DetailedOrderPage()
         {
@@ -48,116 +54,40 @@ namespace CoffeeShopPointOfSale.Views
             }
 
             var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var order = await orderService.GetById(this._orderId);
-            var products = order.OrderDetails;
+            _order = await orderService.GetById(this._orderId);
+            var products = _order.OrderDetails;
+            var productService = ServicesProvider.GetService<IProductService>()!;
+            this._products = (await productService.GetAll(0, 0)).Item1;
 
-            if (order != null)
+
+            if (_order != null)
             {
-                CurrentOrder.OrderId = order.OrderId;
-                CurrentOrder.Status = order.Status.ToString() ?? OrderStatus.Pending.ToString();
-                CurrentOrder.OrderCreatedAt = order.CreatedAt ?? new DateTime();
-                CurrentOrder.OrderPrice = order.TotalPrice.ToString() ?? "0";
-                CurrentOrder.CustomerName = order.CustomerName ?? "";
-                CurrentOrder.CustomerTable = order.CustomerTable ?? "";
-                CurrentOrder.OrderPriceBeforeTax = (order.TotalPrice / this._tax).ToString() ?? "0";
+                CurrentOrder.OrderId = _order.OrderId;
+                CurrentOrder.OrderStatus = _order.Status ?? OrderStatus.Pending;
+                CurrentOrder.OrderCreatedAt = _order.CreatedAt ?? new DateTime();
+                CurrentOrder.OrderPrice = _order.TotalPrice.ToString() ?? "0";
+                CurrentOrder.CustomerName = _order.CustomerName ?? "";
+                CurrentOrder.CustomerTable = _order.CustomerTable ?? "";
+                CurrentOrder.OrderPriceBeforeTax = (_order.TotalPrice / this._tax).ToString() ?? "0";
+                CurrentOrder.TaxPrice = (float.Parse(CurrentOrder.OrderPrice) - float.Parse(CurrentOrder.OrderPriceBeforeTax)).ToString();
+                CurrentOrder.TimeNeeded = _order.OrderDetails
+                    .Sum(detail => _products
+                        .FirstOrDefault(product => product.ProductId == detail.ProductId)?.EstimatedPrepTime * detail.Quantity ?? 0)
+                    .ToString();
             }
 
             foreach (var product in products)
             {
                 var productViewModel = new DetailedOrderViewModel
                 {
-                    Name = product.Product.Name,
+                    ProductId = product.ProductId,
                     Price = product.Price,
+                    Name = product.Product.Name,
                     Quantity = product.Quantity,
-                    TotalPrice = (product.Price * product.Quantity * 1.1).ToString()
+                    TotalPrice = (product.Price * product.Quantity).ToString()
                 };
                 this.Products.Add(productViewModel);
             }
-
-            var productService = ServicesProvider.GetService<IProductService>()!;
-            (this._products, _) = await productService.GetAll(0, 0);
-        }
-
-        private void ProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (ProductComboBox.SelectedItem is string selectedProduct)
-            {
-                var product = this._products.FirstOrDefault(p => p.Name == selectedProduct);
-                if (product != null)
-                {
-                    _currentProductIndex = this._products.IndexOf(product);
-                    ProductTextBox.Text = product.Name;
-                    ProductPriceTextBox.Text = product.Price.ToString();
-                }
-            }
-        }
-
-        private async void ButtonAddDialog_OnClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
-        {
-            var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var oldOrder = await orderService.GetById(this._orderId);
-            var orderDto = new OrderDTO()
-            {
-                OrderId = CurrentOrder.OrderId,
-                CustomerName = CurrentOrder.CustomerName,
-                CustomerTable = CurrentOrder.CustomerTable,
-                CreatedAt = CurrentOrder.OrderCreatedAt,
-                Status = Enum.Parse<OrderStatus>(CurrentOrder.Status),
-                //TotalPrice = (oldOrder.TotalPrice + float.Parse(CurrentOrder.OrderPrice)) ?? 0f,
-                OrderDetails = new List<OrderDetailDTO>()
-                {
-                    new OrderDetailDTO()
-                    {
-                        ProductId = this._products[_currentProductIndex].ProductId,
-                        Price = this._products[_currentProductIndex].Price ?? 0,
-                        Quantity = int.Parse(ProductNumberTextBox.Text) <= 0 ? 1 : int.Parse(ProductNumberTextBox.Text),
-                        Product = this._products[_currentProductIndex],
-                    }
-                }
-            };
-
-            if (oldOrder != null && oldOrder.OrderDetails.Count > 0)
-            {
-                foreach (var detail in oldOrder.OrderDetails)
-                {
-                    orderDto.OrderDetails.Add(detail);
-                }
-            }
-
-            UpdatePriceOfOrder(orderDto);
-
-            if (await orderService.Update(orderDto))
-            {
-                var product = orderDto.OrderDetails.ElementAt(0);
-                var detailedOrder = new DetailedOrderViewModel
-                {
-                    Name = product.Product.Name,
-                    Price = product.Price,
-                    Quantity = product.Quantity,
-                    TotalPrice = (product.Price * product.Quantity * 1.1).ToString()
-                };
-                Products.Add(detailedOrder);
-            }
-            else
-            {
-                // TODO: show error message
-            }
-
-            AddDialog.Hide();
-        }
-
-        private void ButtonAddDialogCancel_OnClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
-        {
-            AddDialog.Hide();
-        }
-
-        private void UpdateProductButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
-        {
-
-        }
-
-        private void ChangeProductQuantity_ValueChanged(NumberBox sender, NumberBoxValueChangedEventArgs args)
-        {
 
         }
 
@@ -173,19 +103,78 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-        private async void AddButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private async void AddButton_Click(object sender, RoutedEventArgs e)
         {
-            ProductTextBox.Text = "";
-            ProductNumberTextBox.Text = "1";
-            ProductPriceTextBox.Text = "";
-            ProductComboBox.ItemsSource = this._products.Select(p => p.Name);
-            await AddDialog.ShowAsync();
-        }
+            var addProductDialog = new ProductOrderDialog
+            {
+                Title = "Thêm sản phẩm vào đơn hàng",
+                XamlRoot = this.XamlRoot,
+                CustomPrimaryButtonText = "Thêm",
+                CustomCloseButtonText = "Hủy",
+                SelectedProduct = new DetailedOrderViewModel(),
+            };
 
+            addProductDialog.ButtonOkClick += (value) =>
+            {
+                var addProduct = (DetailedOrderViewModel)value;
+                bool productExistsInOrder = false;
+
+                // Check if product exists in the current order's details
+                foreach (var existingDetail in _order.OrderDetails)
+                {
+                    if (existingDetail.ProductId == addProduct.ProductId)
+                    {
+                        existingDetail.Quantity += addProduct.Quantity;
+                        productExistsInOrder = true;
+                        break;
+                    }
+                }
+
+                if (!productExistsInOrder)
+                {
+                    _order.OrderDetails.Add(new OrderDetailDTO
+                    {
+                        ProductId = addProduct.ProductId,
+                        Quantity = addProduct.Quantity,
+                        Price = addProduct.Price
+                    });
+                }
+
+                // Updates existing ViewModel instead of adding a new one
+                var existingProductVm = Products.FirstOrDefault(p => p.ProductId == addProduct.ProductId);
+                if (existingProductVm != null)
+                {
+                    existingProductVm.Quantity += addProduct.Quantity;
+                    existingProductVm.TotalPrice = (existingProductVm.Price * existingProductVm.Quantity).ToString();
+                }
+                else
+                {
+                    Products.Add(new DetailedOrderViewModel
+                    {
+                        ProductId = addProduct.ProductId,
+                        Name = addProduct.Name,
+                        Quantity = addProduct.Quantity,
+                        Price = addProduct.Price,
+                        TotalPrice = (addProduct.Price * addProduct.Quantity).ToString()
+                    });
+                }
+
+                CurrentOrder.TimeNeeded = _order.OrderDetails
+                    .Sum(detail => _products
+                        .FirstOrDefault(product => product.ProductId == detail.ProductId)?.EstimatedPrepTime * detail.Quantity ?? 0)
+                    .ToString();
+
+                UpdatePriceOfOrder(_order);
+            };
+
+            await addProductDialog.ShowAsync();
+        }
         private async void DeleteButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
             if (ProductsDataGrid.SelectedItem == null)
+            {
                 return;
+            }
 
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var idx = ProductsDataGrid.SelectedIndex;
@@ -212,14 +201,142 @@ namespace CoffeeShopPointOfSale.Views
                 }
             }
         }
+        private async void NewOrder_ClickAsync(object sender, RoutedEventArgs e)
+        {
+            var orderService = ServicesProvider.GetService<IOrderService>()!;
+
+            _order.OrderDetails.Clear();
+            foreach (var productVm in Products)
+            {
+                _order.OrderDetails.Add(new OrderDetailDTO
+                {
+                    ProductId = productVm.ProductId,
+                    Quantity = productVm.Quantity,
+                    Price = productVm.Price
+                });
+            }
+            _order.Status = CurrentOrder.OrderStatus;
+            _order.TotalPrice = float.Parse(CurrentOrder.OrderPrice);
+            _order.CustomerName = CurrentOrder.CustomerName;
+            _order.CustomerTable = CurrentOrder.CustomerTable;
+
+            var success = await orderService.Update(_order);
+            if (success)
+            {
+                Frame.Navigate(typeof(OrderManagementPage));
+            }
+            else
+            {
+                // TODO: Handle error
+            }
+        }
+
+        private async void ApplyVoucher_Click(object sender, RoutedEventArgs e)
+        {
+            var voucherDialog = new VoucherOrderDialog
+            {
+                XamlRoot = this.XamlRoot,
+                Title = "Áp dụng mã khuyến mãi",
+                CustomPrimaryButtonText = "Thêm",
+                CustomCloseButtonText = "Hủy",
+                SelectedVoucher = new VoucherDTO()
+
+            };
+
+            voucherDialog.ButtonOkClick += async (value) =>
+            {
+                var voucherService = ServicesProvider.GetService<IVoucherService>()!;
+                VoucherDTO voucher = null;
+
+                // Check which selection method was used
+                if (value != null && value is VoucherDTO selectedVoucher)
+                {
+                    voucher = selectedVoucher;
+                }
+                else if (value != null && value is string code)
+                {
+                    voucher = await voucherService.GetByCode(code);
+                }
+
+                var res = await ValidateVoucher(voucher);
+
+                if (res)
+                {
+                    CurrentOrder.SelectedVoucher = voucher;
+                    CurrentOrder.AppliedVoucherCode = voucher.Code;
+                    UpdatePriceOfOrder(_order);
+                }
+            };
+
+            await voucherDialog.ShowAsync();
+        }
+
+        private async Task<bool> ValidateVoucher(VoucherDTO voucher)
+        {
+            if (voucher == null)
+            {
+                ShowError("Mã khuyến mãi không tồn tại");
+                return false;
+            }
+
+            var now = DateTime.Now;
+            if (voucher.ExpirationDate < now)
+            {
+                ShowError("Mã khuyến mãi đã hết hạn");
+                return false;
+            }
+
+            if (voucher.IsUnlimited.HasValue && !voucher.IsUnlimited.Value && voucher.UsedCount >= voucher.MaxUseCount)
+            {
+                ShowError("Mã khuyến mãi đã hết lượt sử dụng");
+                return false;
+            }
+
+            return true;
+        }
+
+        private void ShowError(string message)
+        {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Lỗi",
+                    Content = message,
+                    CloseButtonText = "OK"
+                };
+                dialog.ShowAsync();
+            });
+        }
 
         private void UpdatePriceOfOrder(OrderDTO orderDto)
         {
-            var originalPrice = orderDto.OrderDetails.Sum(p => p.Price * p.Quantity);
-            //orderDto.TotalPrice = originalPrice * this._tax;
+            float originalPrice = orderDto.OrderDetails.Sum(p => p.Price * p.Quantity);
+            float taxAmount = originalPrice * (_tax - 1);
+            float totalBeforeDiscount = originalPrice * _tax;
 
-            CurrentOrder.OrderPriceBeforeTax = originalPrice.ToString();
-            CurrentOrder.OrderPrice = orderDto.TotalPrice.ToString();
+            // Calculate discount
+            float discount = 0;
+            if (CurrentOrder.SelectedVoucher != null)
+            {
+                var voucher = CurrentOrder.SelectedVoucher;
+
+                // Apply discount based on type
+                if (voucher.DiscountAmount.HasValue)
+                {
+                    discount = Math.Min(voucher.DiscountAmount.Value, totalBeforeDiscount);
+                }
+                else if (voucher.DiscountPercent.HasValue)
+                {
+                    discount = totalBeforeDiscount * (voucher.DiscountPercent.Value / 100);
+                }
+            }
+
+            CurrentOrder.OrderPriceBeforeTax = originalPrice.ToString("N2");
+            CurrentOrder.TaxPrice = taxAmount.ToString("N2");
+            CurrentOrder.DiscountAmount = discount.ToString("N2");
+            CurrentOrder.OrderPrice = (totalBeforeDiscount - discount).ToString("N2");
         }
     }
 }

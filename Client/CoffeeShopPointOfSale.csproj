@@ -1,39 +1,39 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0-windows10.0.22621.0</TargetFramework>
-    <TargetPlatformMinVersion>10.0.22621.0</TargetPlatformMinVersion>
-    <RootNamespace>CoffeeShopPointOfSale</RootNamespace>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Platforms>x86;x64;ARM64</Platforms>
-    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
-    <PublishProfile>win-$(Platform).pubxml</PublishProfile>
-    <UseWinUI>true</UseWinUI>
-    <EnableMsixTooling>true</EnableMsixTooling>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
-  <ItemGroup>
-    <Compile Remove="Source\View\**" />
-    <EmbeddedResource Remove="Source\View\**" />
-    <None Remove="Source\View\**" />
-    <Page Remove="Source\View\**" />
-  </ItemGroup>
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net9.0-windows10.0.22621.0</TargetFramework>
+		<TargetPlatformMinVersion>10.0.22621.0</TargetPlatformMinVersion>
+		<RootNamespace>CoffeeShopPointOfSale</RootNamespace>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<Platforms>x86;x64;ARM64</Platforms>
+		<RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+		<PublishProfile>win-$(Platform).pubxml</PublishProfile>
+		<UseWinUI>true</UseWinUI>
+		<EnableMsixTooling>true</EnableMsixTooling>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Remove="Source\View\**" />
+		<EmbeddedResource Remove="Source\View\**" />
+		<None Remove="Source\View\**" />
+		<Page Remove="Source\View\**" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <Content Include="Assets\SplashScreen.scale-200.png" />
-    <Content Include="Assets\LockScreenLogo.scale-200.png" />
-    <Content Include="Assets\Square150x150Logo.scale-200.png" />
-    <Content Include="Assets\Square44x44Logo.scale-200.png" />
-    <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
-    <Content Include="Assets\StoreLogo.png" />
-    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
-  </ItemGroup>
+	<ItemGroup>
+		<Content Include="Assets\SplashScreen.scale-200.png" />
+		<Content Include="Assets\LockScreenLogo.scale-200.png" />
+		<Content Include="Assets\Square150x150Logo.scale-200.png" />
+		<Content Include="Assets\Square44x44Logo.scale-200.png" />
+		<Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
+		<Content Include="Assets\StoreLogo.png" />
+		<Content Include="Assets\Wide310x150Logo.scale-200.png" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <Manifest Include="$(ApplicationManifest)" />
-  </ItemGroup>
+	<ItemGroup>
+		<Manifest Include="$(ApplicationManifest)" />
+	</ItemGroup>
 
-  <!--
+	<!--
     Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
     Tools extension to be activated for this project even if the Windows App SDK Nuget
     package has not yet been restored.
@@ -48,126 +48,118 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.250228001" />
   </ItemGroup>
 
-  <!--
+	<!--
     Defining the "HasPackageAndPublishMenuAddedByProject" property here allows the Solution
     Explorer "Package and Publish" context menu entry to be enabled for this project even if
     the Windows App SDK Nuget package has not yet been restored.
   -->
-  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
-    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
-  </PropertyGroup>
+	<PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+		<HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+	</PropertyGroup>
 
-  <!-- Publish Properties -->
-  <PropertyGroup>
-    <PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
-    <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
-    <PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
-    <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
-  </PropertyGroup>
-  <ItemGroup>
-    <PRIResource Remove="Source\View\**" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Remove="Source\Views\Components\AddProductToDetailListDialog.xaml" />
-    <None Remove="Source\Views\Components\DeviceDialog.xaml" />
-    <None Remove="Source\Views\Components\IEOrderDialog.xaml" />
-    <None Remove="Source\Views\Components\IngredientDialog.xaml" />
-    <None Remove="Source\Views\Components\OrderDialog.xaml" />
-    <None Remove="Source\Views\Components\PagingBar.xaml" />
-    <None Remove="Source\Views\Components\VoucherDialog.xaml" />
-    <None Remove="Source\Views\Dashboard.xaml" />
-    <None Remove="Source\Views\DashboardWindow.xaml" />
-    <None Remove="Source\Views\DetailedInvoicePage.xaml" />
-    <None Remove="Source\Views\DetailedOrderPage.xaml" />
-    <None Remove="Source\Views\DeviceManagement.xaml" />
-    <None Remove="Source\Views\ImportExportOrderManagementPage.xaml" />
-    <None Remove="Source\Views\OrderManagementPage.xaml" />
-    <None Remove="Source\Views\RevenueReportPage.xaml" />
-    <None Remove="Source\Views\SalesPromotionFormPage.xaml" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\DTO\DTO.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\Components\DetailedInvoiceAddDialog.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Source\Views\RevenueReportPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\Components\IEOrderDialog.xaml">
-       <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Source\Views\Components\VoucherDialog.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\Components\OrderDialog.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\DetailedInvoicePage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\ImportExportOrderManagementPage.xaml" >
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Source\Views\Components\DeviceDialog.xaml" >
-       <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Update="Source\Views\Components\EditProductInDetailListDialog.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\SalesPromotionFormPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\ImportExportOrderManagementPage.xaml">
-        <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\Components\DeviceDialog.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
+	<!-- Publish Properties -->
+	<PropertyGroup>
+		<PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">False</PublishReadyToRun>
+		<PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
+		<PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
+		<PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
+	</PropertyGroup>
+	<ItemGroup>
+		<PRIResource Remove="Source\View\**" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Remove="Source\Views\Components\AddProductToDetailListDialog.xaml" />
+		<None Remove="Source\Views\Components\DeviceDialog.xaml" />
+		<None Remove="Source\Views\Components\IngredientDialog.xaml" />
+		<None Remove="Source\Views\Components\OrderDialog.xaml" />
+		<None Remove="Source\Views\Components\PagingBar.xaml" />
+		<None Remove="Source\Views\Components\ProductOrderDialog.xaml" />
+		<None Remove="Source\Views\Components\VoucherDialog.xaml" />
+		<None Remove="Source\Views\Components\ProductDialog.xaml" />
+		<None Remove="Source\Views\Components\VoucherOrderDialog.xaml" />
+		<None Remove="Source\Views\Dashboard.xaml" />
+		<None Remove="Source\Views\DashboardWindow.xaml" />
+		<None Remove="Source\Views\DetailedOrderPage.xaml" />
+		<None Remove="Source\Views\DeviceManagement.xaml" />
+		<None Remove="Source\Views\ImportExportOrderManagementPage.xaml" />
+		<None Remove="Source\Views\OrderManagementPage.xaml" />
+		<None Remove="Source\Views\SalesPromotionFormPage.xaml" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\DTO\DTO.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Page Update="Source\Views\Components\VoucherOrderDialog.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\Components\OrderDialog.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\Components\ProductOrderDialog.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\Components\VoucherDialog.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\Components\EditProductInDetailListDialog.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\SalesPromotionFormPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\Components\ProductDialog.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\ImportExportOrderManagementPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\Components\DeviceDialog.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
 
-    <Page Update="Source\Views\DetailedOrderPage.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\OrderManagementPage.xaml" />
-    <Page Update="Source\Views\OrderManagementPage.xaml">
-        <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\Components\PagingBar.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\Dashboard.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\DeviceManagement.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="Source\Views\Components\IngredientDialog.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
+		<Page Update="Source\Views\DetailedOrderPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\OrderManagementPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\Components\PagingBar.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\Dashboard.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\DeviceManagement.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
+	<ItemGroup>
+		<Page Update="Source\Views\Components\IngredientDialog.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
 </Project>

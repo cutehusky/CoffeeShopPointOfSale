@@ -1,4 +1,5 @@
-﻿using Backend.Services.Application;
+﻿using Backend.Models.DTOs;
+using Backend.Services.Application;
 using DTO;
 using Microsoft.AspNetCore.Mvc;
 
@@ -62,5 +63,22 @@ public class ProductController : Controller
             return Ok(new ActionResponse<bool> { Result = res });
         }
         return BadRequest("Invalid product ID");
+    }
+    
+    [HttpPost("[action]")]
+    public async Task<IActionResult> AddImage([FromForm] FileUpload request)
+    {
+        var res = await _productService.AddImage(request);
+        return Ok(new ActionResponse<bool> { Result = res });
+    }
+
+    [HttpGet("[action]")]
+    public async Task<IActionResult> GetImage([FromQuery] string filePath)
+    {
+        var decodedPath = Uri.UnescapeDataString(filePath);
+        var res = await _productService.GetImage(decodedPath);
+        if (res == null)
+            return NotFound();
+        return File(res, "application/octet-stream", Path.GetFileName(decodedPath));
     }
 }

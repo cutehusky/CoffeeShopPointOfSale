@@ -61,16 +61,17 @@
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
+                <!--
                 <NavigationViewItem Content="Bán Hàng" IsExpanded="False">
                     <NavigationViewItem.Icon>
                         <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEADF;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
                         <NavigationViewItem Content="Menu" Tag="ProductsPage" />
-                        <NavigationViewItem Content="Bán hàng" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Bán hàng" Tag="DetailedOrderPage" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
-
+                -->
                 <!--  Hoa Don  -->
                 <NavigationViewItem
                     Content="Hóa đơn và Đơn hàng"
@@ -85,7 +86,7 @@
                 </NavigationViewItem>
 
                 <!--  San pham  -->
-                <NavigationViewItem Content="Quản lý sản phẩm" Tag="Product">
+                <NavigationViewItem Content="Quản lý sản phẩm" Tag="ProductPage">
                     <NavigationViewItem.Icon>
                         <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEC5B;" />
                     </NavigationViewItem.Icon>

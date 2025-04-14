@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using DTO;
@@ -31,5 +32,25 @@ public class MockProductService: IProductService
     public Task<bool> DeleteById(Guid id)
     {
         throw new System.NotImplementedException();
+    }
+
+    public Task<bool> UploadFileAsync(Guid id, string path, string fileName, Stream stream)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<bool> DeleteFileAsync(string fileName)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<Stream?> GetFileAsync(string filePath)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<bool> FileExistsAsync(string fileName)
+    {
+        throw new NotImplementedException();
     }
 }

@@ -14,7 +14,8 @@ namespace CoffeeShopPointOfSale.ViewModels
             Orders.Add(OrderViewModel.FromDTO(orderDto));
         }
 
-        public void Add(List<OrderDTO> orders) { 
+        public void Add(List<OrderDTO> orders)
+        {
             foreach (var order in orders)
             {
                 Orders.Add(OrderViewModel.FromDTO(order));
@@ -29,7 +30,7 @@ namespace CoffeeShopPointOfSale.ViewModels
         public void Update(int idx, OrderDTO orderDto)
         {
             Orders[idx].OrderId = orderDto.OrderId;
-            Orders[idx].Status = orderDto.Status?.ToString() ?? "Pending";
+            Orders[idx].OrderStatus = orderDto.Status ?? OrderStatus.Pending;
             Orders[idx].OrderCreatedAt = orderDto.CreatedAt ?? DateTime.Now;
             Orders[idx].OrderPrice = orderDto.TotalPrice?.ToString() ?? "0";
             Orders[idx].CustomerName = orderDto.CustomerName ?? "";

@@ -55,62 +55,6 @@
 
     <Grid Padding="20">
         <StackPanel>
-            <ContentDialog
-                x:Name="AddDialog"
-                Title="Thêm hóa đơn"
-                Grid.Row="0"
-                Background="{StaticResource Brown200}"
-                PrimaryButtonText=""
-                SecondaryButtonText="">
-                <StackPanel>
-                    <ComboBox x:Name="ProductComboBox" SelectionChanged="ProductComboBox_SelectionChanged" Header="Các sản phẩm" PlaceholderText="Chọn 1 sản phẩm" Width="400"></ComboBox>
-
-                    <TextBlock Margin="0,8" Text="Sản phẩm"/>
-                    <TextBox 
-                        x:Name="ProductTextBox" 
-                        Width="400"
-                        Margin="0,8"/>
-
-                    <TextBlock Margin="0,8" Text="Số lượng"/>
-                    <TextBox 
-                        x:Name="ProductNumberTextBox" 
-                        Width="400"
-                        Margin="0,8" 
-                        PlaceholderText="Nhập số lượng của sản phẩm" 
-                        PlaceholderForeground="{StaticResource White}"
-                        BorderBrush="{StaticResource White}" />
-
-                    <TextBlock Margin="0,8" Text="Giá của 1 sản phẩm"/>
-                    <TextBox
-                        x:Name="ProductPriceTextBox" 
-                        Width="400"
-                        Margin="0,8"/>
-
-                    <StackPanel Orientation="Horizontal">
-                        <Button
-                            Width="125"
-                            Margin="4,8"
-                            Click="ButtonAddDialog_OnClick"
-                            Content="Thêm">
-                            <Button.Resources>
-                                <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown400}" />
-                                <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
-
-                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown700}" />
-                                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{StaticResource White}" />
-                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource Brown500}" />
-                                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
-                            </Button.Resources>
-                        </Button>
-                        <Button
-                            Width="125"
-                            Margin="4,8"
-                            Click="ButtonAddDialogCancel_OnClick"
-                            Content="Cancel" />
-                    </StackPanel>
-                </StackPanel>
-            </ContentDialog>
-
             <!-- Invoice Details -->
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -171,7 +115,7 @@
                     Width="150"
                     Height="40"
                     Click="AddButton_Click"
-                    Margin="10,10,0,10">        
+                    Margin="10,10,0,10">
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                         <FontIcon Margin="0,2,0,0"
                           VerticalAlignment="Center"
@@ -246,6 +190,17 @@
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
+
+                    <controls:DataGridTemplateColumn Width="*" Header="Giảm giá (VND)">
+                        <controls:DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DiscountAmount}" 
+                                           HorizontalAlignment="Left"
+                                           Foreground="Red"/>
+                            </DataTemplate>
+                        </controls:DataGridTemplateColumn.CellTemplate>
+                    </controls:DataGridTemplateColumn>
+
                     <controls:DataGridTemplateColumn Width="*" Header="Tổng tiền (VND)">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -260,7 +215,7 @@
             <!-- Invoice Summary -->
             <Grid Padding="0,10,0,10">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
@@ -275,27 +230,38 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0" Margin="0,0,0,10">
-                    <Button Content="Áp dụng mã khuyến mãi" Foreground="{StaticResource Brown500}"/>
-                    <Button Content="Ra đơn" Foreground="{StaticResource Brown500}" Margin="10,0,0,0"/>
+                    <Button Content="Áp dụng mã khuyến mãi" 
+                            Foreground="{StaticResource Brown500}"
+                            Click="ApplyVoucher_Click"/>
+                    <Button Content="Ra đơn" Click="NewOrder_ClickAsync"  Foreground="{StaticResource Brown500}" Margin="10,0,0,0"/>
                 </StackPanel>
 
                 <TextBlock Text="Mã khuyến mãi hiện tại:" Grid.Row="1" Grid.Column="0" Margin="0,0,0,10"/>
-                <TextBlock Text="#1234" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10"/>
-                <TextBlock Text="Số tiền trước thuế (VND) " Grid.Row="1" Grid.Column="2" Margin="0,0,0,10"/>
+                <TextBlock Text="{x:Bind CurrentOrder.AppliedVoucherCode, Mode=OneWay}" 
+                           Grid.Row="1" Grid.Column="1" 
+                           Margin="0,0,0,10"
+                           Foreground="{StaticResource Brown500}"
+                           FontWeight="SemiBold"/>
+                <TextBlock Text="Số tiền trước thuế (VND):" Grid.Row="1" Grid.Column="2" Margin="0,0,0,10"/>
                 <TextBlock Text="{x:Bind CurrentOrder.OrderPriceBeforeTax, Mode=OneWay}" Grid.Row="1" Grid.Column="3" Margin="0,0,0,10"/>
 
-                <TextBlock Text="Thiết bị pha chế yêu cầu" Grid.Row="2" Grid.Column="0" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                <TextBlock Text="Coffee Mixture Machine" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                <TextBlock Text="Thuế GTGT 10% (VND)" Grid.Row="2" Grid.Column="2" Margin="0,0,0,10"/>
-                <TextBlock Text="6.200" Grid.Row="2" Grid.Column="3" Margin="0,0,0,10"/>
+                <TextBlock Text="Thuế GTGT 10% (VND):" Grid.Row="2" Grid.Column="2" Margin="0,0,0,10"/>
+                <TextBlock Text="{x:Bind CurrentOrder.TaxPrice, Mode=OneWay}" Grid.Row="2" Grid.Column="3" Margin="0,0,0,10"/>
 
-                <TextBlock Text="Thời gian hoàn thành" Grid.Row="3" Grid.Column="0" Margin="0,0,0,10"/>
-                <TextBlock Text="None" Grid.Row="3" Grid.Column="1" Margin="0,0,0,10"/>
-                <TextBlock Text="Khuyến mãi (VND)" Grid.Row="3" Grid.Column="2" Margin="0,0,0,10"/>
-                <TextBlock Text="-200" Grid.Row="3" Grid.Column="3" Margin="0,0,0,10"/>
+                <TextBlock Text="Thời gian hoàn thành:" Grid.Row="2" Grid.Column="0" Margin="0,0,0,10"/>
+                <TextBlock Text="{x:Bind CurrentOrder.TimeNeeded, Mode=OneWay}" Grid.Row="2" Grid.Column="1" Margin="0,0,0,10"/>
+                <TextBlock Text="Khuyến mãi (VND):" Grid.Row="3" Grid.Column="2" Margin="0,0,0,10"/>
+                <TextBlock Text="{x:Bind CurrentOrder.DiscountAmount, Mode=OneWay}" Grid.Row="3" Grid.Column="3" Margin="0,0,0,10"/>
 
-                <TextBlock Text="Trạng thái hóa đơn" FontWeight="Bold" Grid.Row="4" Grid.Column="0" Margin="0,0,0,10"/> 
-                <TextBlock Text="Pending" FontWeight="Bold" Grid.Row="4" Grid.Column="1" Margin="0,0,0,10"/> 
+                <TextBlock Text="Trạng thái hóa đơn" FontWeight="Bold" Grid.Row="3" Grid.Column="0" Margin="0,0,0,10"/>
+                <ComboBox  
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            ItemsSource="{x:Bind OrderStatusOptions, Mode=OneTime}"
+                            SelectedItem="{x:Bind CurrentOrder.OrderStatus, Mode=TwoWay}"
+                            FontWeight="Bold"
+                            VerticalAlignment="Center"/>
+
                 <TextBlock Text="Tổng hóa đơn (VND)" FontWeight="Bold" Grid.Row="4" Grid.Column="2" Margin="0,0,0,10"/>
                 <TextBlock Text="{x:Bind CurrentOrder.OrderPrice, Mode=OneWay}" FontWeight="Bold" Grid.Row="4" Grid.Column="3" Margin="0,0,0,10"/>
             </Grid>

@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.35828.75 d17.13
+VisualStudioVersion = 17.13.35828.75
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoffeeShopPointOfSale", "Client/CoffeeShopPointOfSale.csproj", "{3A7A5A72-EC8F-4900-BBF4-E617CA4D7324}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoffeeShopPointOfSale", "Client\CoffeeShopPointOfSale.csproj", "{3A7A5A72-EC8F-4900-BBF4-E617CA4D7324}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Backend", "Backend\Backend.csproj", "{A40487C7-89E8-4CE8-9526-8EBAC7506C6D}"
 EndProject
