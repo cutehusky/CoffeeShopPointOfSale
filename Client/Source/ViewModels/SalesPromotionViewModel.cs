@@ -111,6 +111,7 @@ public class SalesPromotionViewModel: ViewModelBase
                 Name = tuple.Item1.Name!,
                 Price = tuple.Item1.Price ?? 0,
                 Quantity = tuple.Item2,
+                EstimatedPrepTime = tuple.Item1.EstimatedPrepTime ?? 0,
             })).ToList() ?? []),
         };
     }

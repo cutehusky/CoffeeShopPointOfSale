@@ -24,6 +24,9 @@ public class Order: ITimestampedEntity
     public DateTime UpdatedAt { get; set; }
     public string? CustomerName { get; set; }
     public string? CustomerTable { get; set; }
+    
+    public Guid? AppliedVoucherId { get; set; }
+    public Voucher? AppliedVoucher { get; set; }
     public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
 }
 

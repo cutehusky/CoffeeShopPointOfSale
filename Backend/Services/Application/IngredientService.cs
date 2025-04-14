@@ -32,9 +32,13 @@ public class IngredientService: EntityFrameworkService, IRepository<IngredientDT
         if (offset < 0)
             offset = 0;
         if (limit <= 0)
-            return await AppDbContext.Ingredients.AsNoTracking().Select(ingredient =>
-                    new IngredientDTOMapper().ConvertTo(ingredient)).ToListAsync();
+            return await AppDbContext.Ingredients.AsNoTracking()
+                .OrderByDescending(ingredient => ingredient.UpdatedAt)
+                .Select(ingredient =>
+                    new IngredientDTOMapper().ConvertTo(ingredient))
+                .ToListAsync();
         return await AppDbContext.Ingredients.AsNoTracking()
+                .OrderByDescending(ingredient => ingredient.UpdatedAt)
                 .Select(ingredient => new IngredientDTOMapper().ConvertTo(ingredient))
                 .Skip(offset)
                 .Take(limit)

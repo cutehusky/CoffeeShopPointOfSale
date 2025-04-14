@@ -3,18 +3,17 @@ using CoffeeShopPointOfSale.Services.Interfaces;
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Views.Components;
 using CommunityToolkit.WinUI.UI.Controls;
-using DTO;
 using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Threading.Tasks;
 
 namespace CoffeeShopPointOfSale.Views
 {
-    public sealed partial class ImportExportOrderManagementPage : Page, IPaginationPage
+    public sealed partial class InvoiceManagement : Page, IPaginationPage
     {
         private int _lastSelectedIndex = -2;
         public InvoiceCollectionViewModel InvoicesViewModel { get; set; } = new();
-        public ImportExportOrderManagementPage()
+        public InvoiceManagement()
         {
             this.InitializeComponent();
             PagingBar.PagingInfo.PageSize = 10;
@@ -23,7 +22,7 @@ namespace CoffeeShopPointOfSale.Views
         public async Task Load(int offset, int limit)
         {
             var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
-            (var invoices, var count) = await invoiceService.GetAll(offset, limit);
+            var (invoices, count) = await invoiceService.GetAll(offset, limit);
             InvoicesViewModel.Clear();
             InvoicesViewModel.Add(invoices);
             PagingBar.PagingInfo.TotalItems = count;
@@ -67,7 +66,6 @@ namespace CoffeeShopPointOfSale.Views
                 return;
             var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
             var invoice = (InvoiceViewModel) IEOrdersDataGrid.SelectedItem;
-            var idx = IEOrdersDataGrid.SelectedIndex;
             var invoiceId = invoice.InvoiceId;
             var res = await invoiceService.DeleteById(invoiceId);
 
@@ -90,7 +88,7 @@ namespace CoffeeShopPointOfSale.Views
         {
             if (IEOrdersDataGrid.SelectedItem is InvoiceViewModel invoice)
             {
-                Frame.Navigate(typeof(DetailedInvoicePage), invoice.InvoiceId);
+                Frame.Navigate(typeof(DetailedInvoicePage), invoice);
             }
         }
 
@@ -115,15 +113,8 @@ namespace CoffeeShopPointOfSale.Views
         private async void ButtonAddDialog_OnClick(object value)
         {
             var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
-            var invoiceVM = (InvoiceViewModel)value;
-            var invoiceDto = invoiceVM.ToDTO();
-
-            //var invoiceDto = new InvoiceDTO()
-            //{
-            //    InvoiceDescription = IEOrderDescriptionTextBox.Text,
-            //    Timestamp = DateTime.SpecifyKind(DateTime.ParseExact(IEOrderCreatedAtTextBlock.Text, "dd/MM/yyyy HH:mm:ss", null), DateTimeKind.Utc),
-            //    ExpenseAmount = 0f
-            //};
+            var invoiceVm = (InvoiceViewModel)value;
+            var invoiceDto = invoiceVm.ToDTO();
 
             if (!await invoiceService.Add(invoiceDto))
             {

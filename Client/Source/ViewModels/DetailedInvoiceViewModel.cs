@@ -66,7 +66,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             }
         }
 
-        private float _tax;
+        private float _tax = 0.1f;
 
         public float TotalPrice => (_quantity * _expenseAmount) * (1 + _tax);
     }

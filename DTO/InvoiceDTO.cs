@@ -6,7 +6,7 @@ public class InvoiceDTO
     public string? Name { get; set; } = "";
     public string? InvoiceDescription { get; set; }
     /// <summary>
-    /// Readonly, compute in backend
+    /// Readonly in client, compute in backend
     /// </summary>
     public float? ExpenseAmount { get; set; }
     public DateTime? Timestamp { get; set; }

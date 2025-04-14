@@ -42,6 +42,7 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
                 .ThenInclude(pi => pi.Ingredient)
                 .Include(p => p.ProductDevices)
                 .ThenInclude(pd => pd.Device)
+                .OrderByDescending(product => product.UpdatedAt)
                 .Select(p => new ProductDTOMapper().ConvertTo(p))
                 .ToListAsync();
 
@@ -52,6 +53,7 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             .ThenInclude(pi => pi.Ingredient)
             .Include(p => p.ProductDevices)
             .ThenInclude(pd => pd.Device)
+            .OrderByDescending(product => product.UpdatedAt)
             .Select(p => new ProductDTOMapper().ConvertTo(p))
             .Skip(offset)
             .Take(limit)

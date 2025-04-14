@@ -1,7 +1,6 @@
 ﻿using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Views.Components;
 using CoffeeShopPointOfSale.ViewModels;
-using CoffeeShopPointOfSale.Views.Components;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
@@ -22,15 +21,10 @@ namespace CoffeeShopPointOfSale.Views
             PagingBar.PagingInfo.PageSize = 10;
         }
 
-        protected override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
-        {
-            base.OnNavigatedTo(e);
-        }
-
         public async Task Load(int offset, int limit)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
-            (var orders, var count) = await orderService.GetAll(offset, limit);
+            var (orders, count) = await orderService.GetAll(offset, limit);
             OrdersViewModel.Clear();
             OrdersViewModel.Add(orders);
 
@@ -62,7 +56,7 @@ namespace CoffeeShopPointOfSale.Views
             var dialog = new OrderDialog
             {
                 Title = "Thêm đơn hàng",
-                XamlRoot = this.XamlRoot,
+                XamlRoot = XamlRoot,
                 Order = new OrderViewModel(),
                 CustomCloseButtonText = "Hủy",
                 CustomPrimaryButtonText = "Thêm"
@@ -75,8 +69,8 @@ namespace CoffeeShopPointOfSale.Views
         private async void ButtonAddDialog_OnClick(object value)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var orderVM = (OrderViewModel)value;
-            var orderDto = orderVM.ToDTO();
+            var orderVm = (OrderViewModel)value;
+            var orderDto = orderVm.ToDTO();
 
             if (!await orderService.Add(orderDto))
             {
@@ -96,7 +90,6 @@ namespace CoffeeShopPointOfSale.Views
 
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var order = (OrderViewModel)OrdersDataGrid.SelectedItem;
-            var idx = OrdersDataGrid.SelectedIndex;
             var orderId = order.OrderId;
             var res = await orderService.DeleteById(orderId);
 
@@ -120,7 +113,7 @@ namespace CoffeeShopPointOfSale.Views
         {
             if (OrdersDataGrid.SelectedItem is OrderViewModel order)
             {
-                Frame.Navigate(typeof(DetailedOrderPage), order.OrderId);
+                Frame.Navigate(typeof(DetailedOrderPage), order);
             }
         }
 

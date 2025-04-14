@@ -36,6 +36,12 @@ public class AppDbContext : DbContext
             .HasIndex((voucher => voucher.Code))
             .IsUnique();
         
+        modelBuilder.Entity<Order>()
+            .HasOne(o => o.AppliedVoucher)
+            .WithMany()
+            .HasForeignKey(o => o.AppliedVoucherId)
+            .OnDelete(DeleteBehavior.SetNull); 
+        
         base.OnModelCreating(modelBuilder);
     }
 

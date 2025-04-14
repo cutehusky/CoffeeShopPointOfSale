@@ -1,5 +1,7 @@
 ﻿using DTO;
 using System;
+using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -8,17 +10,25 @@ namespace CoffeeShopPointOfSale.ViewModels
         private Guid _orderId;
         private OrderStatus _orderStatus = OrderStatus.Pending;
         private DateTime _orderCreatedAt = DateTime.Now;
-        private string? _orderPriceBeforeTax = "";
-        private string? _orderPrice = "";
         private string _customerName = "";
         private string _customerTable = "";
-        private string _taxPrice = "";
-        private string _discountAmount = "";
-        private string _timeNeeded = "";
+        private float _discountAmount;
 
-        private VoucherDTO _selectedVoucher;
+        private VoucherDTO? _selectedVoucher;
         private string _appliedVoucherCode = "";
-
+        private float _tax = 0.1f;
+        private float _serviceCharge = 0.05f;
+        public ObservableCollection<DetailedOrderViewModel> Products { get; } = new();
+        
+        public OrderViewModel()
+        {
+            Products.CollectionChanged += (s, e) =>
+            {
+                UpdateDiscount();
+                NotifyPropertyChanged(nameof(OrderPriceBeforeTax));
+                NotifyPropertyChanged(nameof(TimeNeeded));
+            };
+        }
 
         public Guid OrderId
         {
@@ -37,19 +47,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _orderCreatedAt;
             set => SetProperty(ref _orderCreatedAt, value);
         }
-
-        public string OrderPriceBeforeTax
-        {
-            get => _orderPriceBeforeTax;
-            set => SetProperty(ref _orderPriceBeforeTax, value);
-        }
-
-        public string OrderPrice
-        {
-            get => _orderPrice;
-            set => SetProperty(ref _orderPrice, value);
-        }
-
+        
         public string CustomerName
         {
             get => _customerName;
@@ -62,47 +60,117 @@ namespace CoffeeShopPointOfSale.ViewModels
             set => SetProperty(ref _customerTable, value);
         }
 
-        public string TaxPrice
+        public float OrderPriceBeforeTax => Products.Sum(detail => detail.TotalPrice);
+
+        public float OrderPriceAfterDiscount => Math.Max(0, OrderPriceBeforeTax - DiscountAmount);
+
+        public float OrderPrice => (OrderPriceAfterDiscount + TaxPrice + ServiceChargePrice);
+
+        public float TaxPrice => Tax * OrderPriceAfterDiscount;
+        
+        public float ServiceChargePrice => ServiceCharge * OrderPriceAfterDiscount;
+        
+        public int TimeNeeded => Products.Sum(detail => detail.Quantity * detail.EstimatedPrepTime);
+
+        // TODO: Handle this in client (UI to add/update, and show in table)
+        public float Tax
         {
-            get => _taxPrice;
-            set => SetProperty(ref _taxPrice, value);
+            get => _tax;
+            set
+            {
+                SetProperty(ref _tax, value);
+                NotifyPropertyChanged(nameof(OrderPrice));
+                NotifyPropertyChanged(nameof(TaxPrice));
+            }
         }
 
-        public string DiscountAmount
+        // TODO: Handle this in client (UI to add/update, and show in table)
+        public float ServiceCharge
+        {
+            get => _serviceCharge;
+            set
+            {
+                SetProperty(ref _serviceCharge, value);
+                NotifyPropertyChanged(nameof(OrderPrice));
+                NotifyPropertyChanged(nameof(ServiceChargePrice));
+            }
+        }
+
+        public float DiscountAmount
         {
             get => _discountAmount;
-            set => SetProperty(ref _discountAmount, value);
+            private set
+            {
+                SetProperty(ref _discountAmount, value);
+                NotifyPropertyChanged(nameof(OrderPriceAfterDiscount));
+                NotifyPropertyChanged(nameof(OrderPrice));
+                NotifyPropertyChanged(nameof(TaxPrice));
+                NotifyPropertyChanged(nameof(ServiceChargePrice));
+            }
         }
 
-        public string TimeNeeded
-        {
-            get => _timeNeeded;
-            set => SetProperty(ref _timeNeeded, value);
-        }
-
-        public VoucherDTO SelectedVoucher
+        public VoucherDTO? SelectedVoucher
         {
             get => _selectedVoucher;
-            set => SetProperty(ref _selectedVoucher, value);
+            set
+            {
+                SetProperty(ref _selectedVoucher, value);
+                _appliedVoucherCode = value?.Code ?? "";
+                NotifyPropertyChanged(nameof(AppliedVoucherCode));
+                UpdateDiscount();
+            }
         }
+        
+        public string AppliedVoucherCode => _appliedVoucherCode;
 
-        public string AppliedVoucherCode
+        /// <summary>
+        /// Calculate the discount amount based on total price before tax and service charge.
+        /// </summary>
+        private void UpdateDiscount()
         {
-            get => _appliedVoucherCode;
-            set => SetProperty(ref _appliedVoucherCode, value);
+            var discount = 0f;
+            if (SelectedVoucher != null)
+            {
+                var voucher = SelectedVoucher;
+                if (voucher.DiscountAmount is > 0)
+                    discount += voucher.DiscountAmount.Value;
+                if (voucher.DiscountPercent is > 0)
+                    discount += OrderPriceBeforeTax * (voucher.DiscountPercent.Value / 100f);
+            }
+            DiscountAmount = discount;
         }
+        
         public static OrderViewModel FromDTO(OrderDTO orderDto)
         {
-            return new OrderViewModel()
+            var vm= new OrderViewModel()
             {
                 OrderId = orderDto.OrderId,
                 CustomerName = orderDto.CustomerName ?? "",
                 CustomerTable = orderDto.CustomerTable ?? "",
+                Tax = orderDto.Tax ?? 0.1f,
+                ServiceCharge = orderDto.ServiceCharge ?? 0.05f,
                 OrderCreatedAt = orderDto.CreatedAt ?? DateTime.Now,
                 OrderStatus = orderDto.Status ?? OrderStatus.Pending,
-                OrderPriceBeforeTax = "0",
-                OrderPrice = orderDto.TotalPrice?.ToString() ?? "0"
+                DiscountAmount = orderDto.DiscountApplied ?? 0,
+                SelectedVoucher = orderDto.AppliedVoucher,
             };
+            
+            if (orderDto.OrderDetails == null)
+                return vm;
+            
+            foreach (var product in orderDto.OrderDetails)
+            {
+                var productViewModel = new DetailedOrderViewModel
+                {
+                    ProductId = product.ProductId,
+                    Price = product.Price,
+                    Name = product.Product?.Name ?? "",
+                    Quantity = product.Quantity,
+                    EstimatedPrepTime = product.Product?.EstimatedPrepTime ?? 0,
+                };
+                vm.Products.Add(productViewModel);
+            }
+            return vm;
         }
 
         public OrderDTO ToDTO()
@@ -111,16 +179,19 @@ namespace CoffeeShopPointOfSale.ViewModels
             {
                 OrderId = OrderId,
                 CustomerName = CustomerName,
-                CustomerTable = "Table " + CustomerTable,
-                CreatedAt = OrderCreatedAt,
-                Status = OrderStatus.Pending,
-                //TotalPrice = float.TryParse(OrderPrice, out var price) ? price : 0
+                CustomerTable = CustomerTable,
+                AppliedVoucherId = SelectedVoucher?.VoucherId ?? Guid.Empty,
+                Tax = Tax,
+                ServiceCharge = ServiceCharge,
+                Status = OrderStatus,
+                DiscountApplied = DiscountAmount, // Verify in backend
+                OrderDetails = Products.Select(product => new OrderDetailDTO
+                {
+                    ProductId = product.ProductId,
+                    Price = product.Price,
+                    Quantity = product.Quantity
+                }).ToList(),
             };
-        }
-
-        public string GetFormattedOrderCreatedAt()
-        {
-            return OrderCreatedAt.ToString("HH:mm:ss");
         }
     }
 }

@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.Linq;
 using System.Threading.Tasks;
 using DTO;
 using Microsoft.UI.Xaml;
@@ -20,12 +18,9 @@ namespace CoffeeShopPointOfSale.Views
     {
         // The collection of products displayed on the page.
         public ProductCollectionViewModel ProductViewModel { get; set; } = new();
-
-        // Collection to track the ingredients selected for the new product.
-        public ObservableCollection<ProductIngredientViewModel> SelectedIngredients { get; set; } = new();
-
-        // Collection to track the devices selected for the new product.
-        public ObservableCollection<ProductDeviceViewModel> SelectedDevices { get; set; } = new();
+        
+        public static ObservableCollection<IngredientDTO> AvailableIngredients { get; } = new();
+        public static ObservableCollection<DeviceDTO> AvailableDevices { get; } = new();
 
         /// <summary>
         /// -2: No item selected
@@ -81,10 +76,10 @@ namespace CoffeeShopPointOfSale.Views
         {
             var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
             var ingredients = await ingredientService.GetAll(0, 0);
-            ProductCollectionViewModel.AvailableIngredients.Clear();
+            AvailableIngredients.Clear();
             foreach (var ingredientDto in ingredients.Item1)
             {
-                ProductCollectionViewModel.AvailableIngredients.Add(ingredientDto);
+                AvailableIngredients.Add(ingredientDto);
             }
         }
 
@@ -93,10 +88,10 @@ namespace CoffeeShopPointOfSale.Views
             var deviceService = ServicesProvider.GetService<IDeviceService>()!;
             // Assuming GetAll returns a tuple: (List<DeviceDTO>, int totalItems)
             var devices = await deviceService.GetAll(0, 0);
-            ProductCollectionViewModel.AvailableDevices.Clear();
+            AvailableDevices.Clear();
             foreach (var deviceDto in devices.Item1)
             {
-                ProductCollectionViewModel.AvailableDevices.Add(deviceDto);
+                AvailableDevices.Add(deviceDto);
             }
         }
 
@@ -106,8 +101,8 @@ namespace CoffeeShopPointOfSale.Views
             {
                 Title = "Thêm sản phẩm",
                 XamlRoot = this.XamlRoot,
-                AvailableIngredients = ProductCollectionViewModel.AvailableIngredients,
-                AvailableDevices = ProductCollectionViewModel.AvailableDevices,
+                AvailableIngredients = AvailableIngredients,
+                AvailableDevices = AvailableDevices,
                 CustomCloseButtonText = "Hủy",
                 CustomPrimaryButtonText = "Thêm",
                 Product = new()
@@ -148,8 +143,8 @@ namespace CoffeeShopPointOfSale.Views
             {
                 Title = "Cập nhật sản phẩm",
                 XamlRoot = XamlRoot,
-                AvailableIngredients = ProductCollectionViewModel.AvailableIngredients,
-                AvailableDevices = ProductCollectionViewModel.AvailableDevices,
+                AvailableIngredients = AvailableIngredients,
+                AvailableDevices = AvailableDevices,
                 CustomCloseButtonText = "Hủy",
                 CustomPrimaryButtonText = "Cập nhật",
                 Product = productVm

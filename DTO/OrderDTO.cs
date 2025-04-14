@@ -8,20 +8,38 @@ public enum OrderStatus
     Canceled
 }
 
+// TODO: don't allow to update after create the OrderDetails, AppliedVouchers, Tax, ServiceCharge, CreatedAt
 public class OrderDTO
 {
     public Guid OrderId { get; set; } = Guid.NewGuid();
+    
     /// <summary>
-    /// Readonly compute in backend
+    /// Readonly in client, compute in backend
     /// </summary>
     public float? TotalPrice { get; set; }
+    
     /// <summary>
-    /// Readonly compute in backend
+    /// Get from backend to show the discount in UI
+    /// and used to send to backend to verify the discount
     /// </summary>
     public float? DiscountApplied { get; set; }
-    public float? Tax { get; set; }
-    public float? ServiceCharge { get; set; }
+
+    /// <summary>
+    /// Send to backend to calculate the discount when create only (not update)
+    /// </summary>
+    public Guid? AppliedVoucherId { get; set; } = Guid.Empty;
+    
+    /// <summary>
+    /// Used to get
+    /// </summary>
+    public VoucherDTO? AppliedVoucher { get; set; }
+    
+    public float? Tax { get; set; } = 0.1f;
+    public float? ServiceCharge { get; set; } = 0.05f;
     public OrderStatus? Status { get; set; }
+    /// <summary>
+    /// Readonly in client
+    /// </summary>
     public DateTime? CreatedAt { get; set; }
     public string? CustomerName { get; set; }
     public string? CustomerTable { get; set; }

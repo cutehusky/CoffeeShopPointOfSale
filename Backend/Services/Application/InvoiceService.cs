@@ -34,11 +34,13 @@ public class InvoiceService : EntityFrameworkService, IRepository<InvoiceDTO>
             return await AppDbContext.Invoices
                 .Include(invoice => invoice.InvoiceDetail)
                 .ThenInclude(detail => detail.Ingredient)
+                .OrderByDescending(invoice => invoice.UpdatedAt)
                 .Select(invoice =>
                 new InvoiceDTOMapper().ConvertTo(invoice)).ToListAsync();
         return await AppDbContext.Invoices.AsNoTracking()
             .Include(invoice => invoice.InvoiceDetail)
             .ThenInclude(detail => detail.Ingredient)
+            .OrderByDescending(invoice => invoice.UpdatedAt)
             .Select(invoice => new InvoiceDTOMapper().ConvertTo(invoice))
             .Skip(offset)
             .Take(limit)

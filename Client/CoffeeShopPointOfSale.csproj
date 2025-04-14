@@ -124,7 +124,7 @@
 		</Page>
 	</ItemGroup>
 	<ItemGroup>
-		<Page Update="Source\Views\ImportExportOrderManagementPage.xaml">
+		<Page Update="Source\Views\InvoiceManagement.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</Page>
 	</ItemGroup>

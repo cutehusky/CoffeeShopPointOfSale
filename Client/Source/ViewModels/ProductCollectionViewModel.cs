@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using DTO;
@@ -9,9 +8,6 @@ namespace CoffeeShopPointOfSale.ViewModels
 {
     public class ProductCollectionViewModel
     {
-        public static ObservableCollection<IngredientDTO> AvailableIngredients { get; } = new();
-        public static ObservableCollection<DeviceDTO> AvailableDevices { get; } = new();
-
         public ObservableCollection<ProductViewModel> Products { get; set; } = new();
 
         // Keep the existing DTO-based Add method

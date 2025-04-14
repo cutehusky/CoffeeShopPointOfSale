@@ -147,6 +147,9 @@ namespace Backend.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("AppliedVoucherId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -175,6 +178,8 @@ namespace Backend.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("OrderId");
+
+                    b.HasIndex("AppliedVoucherId");
 
                     b.ToTable("Orders");
                 });
@@ -387,6 +392,16 @@ namespace Backend.Migrations
                         .IsRequired();
 
                     b.Navigation("Ingredient");
+                });
+
+            modelBuilder.Entity("Backend.Models.Order", b =>
+                {
+                    b.HasOne("Backend.Models.Voucher", "AppliedVoucher")
+                        .WithMany()
+                        .HasForeignKey("AppliedVoucherId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("AppliedVoucher");
                 });
 
             modelBuilder.Entity("Backend.Models.OrderDetail", b =>

@@ -29,12 +29,7 @@ namespace CoffeeShopPointOfSale.ViewModels
 
         public void Update(int idx, OrderDTO orderDto)
         {
-            Orders[idx].OrderId = orderDto.OrderId;
-            Orders[idx].OrderStatus = orderDto.Status ?? OrderStatus.Pending;
-            Orders[idx].OrderCreatedAt = orderDto.CreatedAt ?? DateTime.Now;
-            Orders[idx].OrderPrice = orderDto.TotalPrice?.ToString() ?? "0";
-            Orders[idx].CustomerName = orderDto.CustomerName ?? "";
-            Orders[idx].CustomerTable = orderDto.CustomerTable?.ToString() ?? "";
+            throw new NotImplementedException();
         }
 
         public void RemoveAt(int idx)

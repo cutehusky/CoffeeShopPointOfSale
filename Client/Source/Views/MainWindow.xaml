@@ -81,7 +81,7 @@
                         <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEC5B;" />
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
-                        <NavigationViewItem Content="Quản lý chi tiêu và nhập hàng" Tag="ImportExportOrderManagementPage" />
+                        <NavigationViewItem Content="Quản lý chi tiêu và nhập hàng" Tag="InvoiceManagement" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
 

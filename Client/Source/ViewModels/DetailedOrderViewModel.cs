@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -12,7 +8,7 @@ namespace CoffeeShopPointOfSale.ViewModels
         private string _name = "";
         private int _quantity;
         private float _price;
-        private string _totalPrice = "";
+        private float _estimatedPrepTime;
         private Guid _productId;
 
         public Guid ProductId
@@ -33,20 +29,29 @@ namespace CoffeeShopPointOfSale.ViewModels
             set
             {
                 if (value != null && value > 0)
+                {
                     SetProperty(ref _quantity, value);
+                    NotifyPropertyChanged(nameof(TotalPrice));
+                }
             }
         }
 
         public float Price
         {
             get => _price;
-            set => SetProperty(ref _price, value);
+            set
+            {
+                SetProperty(ref _price, value);
+                NotifyPropertyChanged(nameof(TotalPrice));
+            }
         }
 
-        public string TotalPrice
+        public int EstimatedPrepTime
         {
-            get => _totalPrice;
-            set => SetProperty(ref _totalPrice, value);
+            get => (int)_estimatedPrepTime;
+            set => SetProperty(ref _estimatedPrepTime, value);
         }
+
+        public float TotalPrice => Price * Quantity;
     }
 }
