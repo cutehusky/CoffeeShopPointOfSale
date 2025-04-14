@@ -79,8 +79,8 @@ namespace CoffeeShopPointOfSale.ViewModels
             set
             {
                 SetProperty(ref _tax, value);
-                NotifyPropertyChanged(nameof(OrderPrice));
                 NotifyPropertyChanged(nameof(TaxPrice));
+                NotifyPropertyChanged(nameof(OrderPrice));
             }
         }
 
@@ -91,8 +91,8 @@ namespace CoffeeShopPointOfSale.ViewModels
             set
             {
                 SetProperty(ref _serviceCharge, value);
-                NotifyPropertyChanged(nameof(OrderPrice));
                 NotifyPropertyChanged(nameof(ServiceChargePrice));
+                NotifyPropertyChanged(nameof(OrderPrice));
             }
         }
 

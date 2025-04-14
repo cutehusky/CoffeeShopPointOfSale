@@ -35,6 +35,38 @@
             Text="{x:Bind Order.CustomerTable, Mode=TwoWay}"
             TextChanged="CutomerTable_TextChanged"/>
 
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Margin="0,8" Text="Thuế GTGT:" Grid.Row="0" Grid.Column="0" />
+            <NumberBox
+                 x:Name="TaxNumberBox"
+                 Margin="8,0,0,0"
+                 Minimum="0"
+                 Value="{x:Bind Order.Tax, Mode=TwoWay}"
+                 PlaceholderText="% Thuế GTGT"
+                 SpinButtonPlacementMode="Inline"
+                 Grid.Row="1" Grid.Column="0"
+              />
+            <TextBlock Margin="0,8" Text="Phí dịch vụ:" Grid.Row="0" Grid.Column="1" />
+            <NumberBox
+                 x:Name="ServiceFeeNumberBox"
+                 Margin="8,0,0,0"
+                 Minimum="0"
+                 Value="{x:Bind Order.ServiceCharge, Mode=TwoWay}" 
+                 PlaceholderText="% Phí dịch vụ"
+                 SpinButtonPlacementMode="Inline"
+                 Grid.Row="1" Grid.Column="1"
+              />
+        </Grid>
+
+
         <TextBlock Margin="0,8" Text="Ngày lập hóa đơn"/>
         <TextBlock 
             x:Name="OrderCreatedAtTextBlock" 
@@ -49,6 +81,8 @@
             IsReadOnly="True"
             BorderBrush="White"
             Text="{x:Bind Order.OrderStatus, Mode=OneWay}" />
+
+        
 
         <Grid Margin="4,8">
             <Grid.ColumnDefinitions>
