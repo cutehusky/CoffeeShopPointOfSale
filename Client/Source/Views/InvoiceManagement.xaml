@@ -180,10 +180,10 @@
                 <controls:DataGrid.Resources />
 
                 <controls:DataGrid.Columns>
-                    <controls:DataGridTemplateColumn Width="2*" Header="Mã hoá đơn">
+                    <controls:DataGridTemplateColumn Width="2*" Header="Tên hoá đơn">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding InvoiceId}" />
+                                <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Name}" />
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>

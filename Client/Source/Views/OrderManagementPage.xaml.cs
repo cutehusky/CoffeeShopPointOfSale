@@ -41,11 +41,15 @@ namespace CoffeeShopPointOfSale.Views
             _lastSelectedIndex = -2;
         }
 
-        private void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private async void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            string selectedStatus = (OrderFilterComboBox.SelectedItem as ComboBoxItem)?.Content.ToString() ?? "All";
+            var selectedItem = OrderFilterComboBox.SelectedItem as ComboBoxItem;
+            int selectedStatus = int.TryParse(selectedItem?.Tag?.ToString(), out var status) ? status : 4;
 
-            if (selectedStatus != "All")
+            if (selectedStatus != 4)
+            {
+            }
+            else
             {
                 // TODO: implement filtering logic
             }

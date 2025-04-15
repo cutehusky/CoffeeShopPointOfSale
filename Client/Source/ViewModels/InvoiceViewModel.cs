@@ -9,7 +9,7 @@ namespace CoffeeShopPointOfSale.ViewModels
     {
         private Guid _invoiceId;
         private string? _invoiceDescription;
-        private DateTime? _timestamp;
+        private DateTime? _timestamp = DateTime.Now;
         private string _name = "";
         
         public ObservableCollection<DetailedInvoiceViewModel> Invoices { get; } = [];
@@ -89,7 +89,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                 InvoiceId = InvoiceId,
                 InvoiceDescription = InvoiceDescription,
                 Name = Name,
-                Timestamp = Timestamp, // TODO: should be set in backend ?
+                //Timestamp = Timestamp, // TODO: should be set in backend ?
                 InvoiceDetail = Invoices.Select(detailedInvoice => new InvoiceDetailDTO()
                 {
                     No = detailedInvoice.No,
