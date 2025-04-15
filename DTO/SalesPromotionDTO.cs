@@ -1,5 +1,13 @@
 ﻿namespace DTO;
 
+public enum PromotionStatusFilter
+{
+    All = 0,
+    Active = 1,
+    NotStarted = 2,
+    Expired = 3,
+}
+
 public enum PromotionType
 {
     MinCount,

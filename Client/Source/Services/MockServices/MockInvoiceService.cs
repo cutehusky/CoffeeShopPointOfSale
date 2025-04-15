@@ -13,7 +13,7 @@ public class MockInvoiceService: IInvoiceService
         throw new NotImplementedException();
     }
 
-    public Task<Tuple<List<InvoiceDTO>, int>> GetAll(int offset, int limit)
+    public Task<Tuple<List<InvoiceDTO>, int>> GetAll(int offset, int limit, int filter)
     {
         throw new System.NotImplementedException();
     }

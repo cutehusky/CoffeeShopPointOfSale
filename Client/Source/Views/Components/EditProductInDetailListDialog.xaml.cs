@@ -29,7 +29,7 @@ namespace CoffeeShopPointOfSale.Views.Components
         private async void Load()
         {
             var productService = ServicesProvider.GetService<IProductService>()!;
-            var res = await productService.GetAll(0, 0);
+            var res = await productService.GetAll(0, 0, 0);
             Products.Clear();
             foreach (var product in res.Item1)
             {

@@ -6,6 +6,7 @@ using CoffeeShopPointOfSale.ViewModels;
 using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Views.Components;
 using CommunityToolkit.WinUI.UI.Controls;
+using DTO;
 using Microsoft.UI.Xaml;
 
 
@@ -33,7 +34,7 @@ namespace CoffeeShopPointOfSale.Views
         private async Task Load(int offset , int limit)
         {
             var deviceService = ServicesProvider.GetService<IDeviceService>()!;
-            var res = await deviceService.GetAll(offset, limit);
+            var res = await deviceService.GetAll(offset, limit, (int) _filter);
             DevicesViewModel.Clear();
             DevicesViewModel.Add(res.Item1);
             PagingBar.PagingInfo.TotalItems = res.Item2;
@@ -169,6 +170,17 @@ namespace CoffeeShopPointOfSale.Views
         {
             return Load((PagingBar.PagingInfo.CurrentPage - 1) * 
                        PagingBar.PagingInfo.PageSize, PagingBar.PagingInfo.PageSize);
+        }
+
+        private DeviceStatusFilter _filter;
+        private void DeviceFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (sender is ComboBox comboBox)
+            {
+                _filter = (DeviceStatusFilter) comboBox.SelectedIndex;
+                if (PagingBar != null && PagingBar.PagingInfo != null)
+                    PagingBar.PagingInfo.ForceSetPage(1);
+            }
         }
     }
 }

@@ -26,7 +26,7 @@ public class RestInvoiceService: RestService, IInvoiceService
         return false;
     }
 
-    public async Task<Tuple<List<InvoiceDTO>, int>> GetAll(int offset, int limit)
+    public async Task<Tuple<List<InvoiceDTO>, int>> GetAll(int offset, int limit, int filter)
     {
         var response = await HttpClient.GetAsync($"api/Invoice/GetAll?limit={limit}&offset={offset}");
         if (response.StatusCode == HttpStatusCode.OK)

@@ -2,6 +2,13 @@
 
 namespace DTO;
 
+public enum ProductStatusFilter
+{
+    All = 0,
+    Available,
+    Unavailable,
+}
+
 public class ProductDTO
 {
     [Key]

@@ -27,13 +27,16 @@ public class OrderController : Controller
     }
 
     [HttpGet("[action]")]
-    public async Task<IActionResult> GetAll([FromQuery] int limit, [FromQuery] int offset)
+    public async Task<IActionResult> GetAll(
+        [FromQuery] int limit, 
+        [FromQuery] int offset,
+        [FromQuery] OrderStatusFilter filter = OrderStatusFilter.All)
     {
-        var orders = await _orderService.GetAll(offset, limit);
+        var orders = await _orderService.GetAll(offset, limit, (int) filter);
         return Ok(new GetAllResponse<OrderDTO>
         {
             Result = orders,
-            Total = await _orderService.Count()
+            Total = await _orderService.Count((int) filter)
         });
     }
 
@@ -59,7 +62,7 @@ public class OrderController : Controller
         return Ok(new GetAllResponse<OrderDTO>
         {
             Result = orders,
-            Total = await _orderService.Count()
+            //Total = await _orderService.Count(0)
         });
     }
 

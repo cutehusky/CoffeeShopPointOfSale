@@ -6,6 +6,7 @@ using CoffeeShopPointOfSale.Services.Interfaces;
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Views.Components;
 using CommunityToolkit.WinUI.UI.Controls;
+using DTO;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
@@ -38,7 +39,7 @@ namespace CoffeeShopPointOfSale.Views
         private async Task Load(int offset, int limit)
         {
             var voucherService = ServicesProvider.GetService<IVoucherService>()!;
-            var res = await voucherService.GetAll(offset, limit);
+            var res = await voucherService.GetAll(offset, limit, (int) _filter);
             VouchersViewModel.Clear();
             VouchersViewModel.Add(res.Item1);
             PagingBar.PagingInfo.TotalItems = res.Item2;
@@ -184,6 +185,17 @@ namespace CoffeeShopPointOfSale.Views
         public int GetPageNumber()
         {
             return PagingBar.PagingInfo.CurrentPage;
+        }
+
+        private VoucherStatusFilter _filter = VoucherStatusFilter.All;
+        private void VoucherFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (sender is ComboBox comboBox)
+            {
+                _filter = (VoucherStatusFilter) comboBox.SelectedIndex;
+                if (PagingBar != null && PagingBar.PagingInfo != null)
+                    PagingBar.PagingInfo.ForceSetPage(1);
+            }
         }
     }
 }

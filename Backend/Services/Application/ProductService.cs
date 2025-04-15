@@ -3,6 +3,7 @@ using Backend.Models.DTOMapping;
 using Backend.Models.DTOs;
 using DTO;
 using Microsoft.EntityFrameworkCore;
+using DeviceStatus = DTO.DeviceStatus;
 
 namespace Backend.Services.Application;
 
@@ -30,31 +31,37 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
         }
     }
 
-    public async Task<List<ProductDTO>> GetAll(int offset, int limit)
+    public async Task<List<ProductDTO>> GetAll(int offset, int limit, int filter)
     {
         if (offset < 0)
             offset = 0;
+        IQueryable<Product> query = AppDbContext.Products.AsNoTracking()
+            .Include(product => product.ProductIngredients)
+            .ThenInclude(pi => pi.Ingredient)
+            .Include(product => product.ProductDevices)
+            .ThenInclude(pd => pd.Device);
+            
+        var productStatusFilter = (ProductStatusFilter)filter;
+        query = productStatusFilter switch
+        {
+            ProductStatusFilter.Available => query.Where(
+                product => product.ProductIngredients!.All(pi => pi.Quantity > 0) 
+                && product.ProductDevices!.All(d => d.Device!.DeviceStatus == Models.DeviceStatus.Active)),
+            ProductStatusFilter.Unavailable => query.Where(
+                product => product.ProductIngredients!.Any(pi => pi.Quantity <= 0)
+                || product.ProductDevices!.Any(d => d.Device!.DeviceStatus == Models.DeviceStatus.Inactive)),
+            _ => query
+        };
+        
+        var selectQuery = query
+            .OrderByDescending(product => product.UpdatedAt)
+            .Select(product => new ProductDTOMapper().ConvertTo(product));
+        
         if (limit <= 0)
-            return await AppDbContext.Products
-                .AsNoTracking()
-                .OrderByDescending(product => product.UpdatedAt)
-                .Include(p => p.ProductIngredients)
-                .ThenInclude(pi => pi.Ingredient)
-                .Include(p => p.ProductDevices)
-                .ThenInclude(pd => pd.Device)
-                .OrderByDescending(product => product.UpdatedAt)
-                .Select(p => new ProductDTOMapper().ConvertTo(p))
+            return await selectQuery
                 .ToListAsync();
 
-        return await AppDbContext.Products
-            .AsNoTracking()
-            .OrderByDescending(product => product.UpdatedAt)
-            .Include(p => p.ProductIngredients)
-            .ThenInclude(pi => pi.Ingredient)
-            .Include(p => p.ProductDevices)
-            .ThenInclude(pd => pd.Device)
-            .OrderByDescending(product => product.UpdatedAt)
-            .Select(p => new ProductDTOMapper().ConvertTo(p))
+        return await selectQuery
             .Skip(offset)
             .Take(limit)
             .ToListAsync();
@@ -99,9 +106,21 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
         return rowAffected != 0;
     }
 
-    public Task<int> Count()
+    public Task<int> Count(int filter)
     {
-        return AppDbContext.Products.CountAsync();
+        var query = AppDbContext.Products.AsNoTracking();
+        var productStatusFilter = (ProductStatusFilter)filter;
+        query = productStatusFilter switch
+        {
+            ProductStatusFilter.Available => query.Where(
+                product => product.ProductIngredients!.All(pi => pi.Quantity > 0) 
+                           && product.ProductDevices!.All(d => d.Device!.DeviceStatus == Models.DeviceStatus.Active)),
+            ProductStatusFilter.Unavailable => query.Where(
+                product => product.ProductIngredients!.Any(pi => pi.Quantity <= 0)
+                           || product.ProductDevices!.Any(d => d.Device!.DeviceStatus == Models.DeviceStatus.Inactive)),
+            _ => query
+        };
+        return query.CountAsync();
     }
     
     public async Task<Stream?> GetImage(string fileName)
@@ -135,5 +154,86 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
         product.ImageUrl = filePath;
         var rowAffected = await AppDbContext.SaveChangesAsync();
         return rowAffected != 0;
+    }
+
+    public async Task<List<ProductAndCount>> CountByDateRangeAsync(DateTime start, DateTime end, int offset, int limit)
+    {
+        if (offset < 0)
+            offset = 0;
+        if (limit <= 0)
+        {
+            return await AppDbContext.OrderDetails
+                .Include(od => od.Product)
+                .Include(od => od.Order)
+                .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
+                .GroupBy(order => order.Product)
+                .Select(group => new ProductAndCount()
+                {
+                    Name = group.Key!.Name,
+                    Quantity = group.Sum(order => order.Quantity)
+                })
+                .OrderByDescending(pc => pc.Quantity)
+                .ToListAsync();
+        }
+        
+        return await AppDbContext.OrderDetails
+            .Include(od => od.Product)
+            .Include(od => od.Order)
+            .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
+            .GroupBy(order => order.Product)
+            .Select(group => new ProductAndCount()
+            {
+                Name = group.Key!.Name,
+                Quantity = group.Sum(order => order.Quantity)
+            })
+            .OrderByDescending(pc => pc.Quantity)
+            .Skip(offset).Take(limit).ToListAsync();
+    }
+    
+    
+    public async Task<List<ProductAndProfit>> TotalByDateRangeAsync(DateTime start, DateTime end, int offset, int limit)
+    {
+        if (offset < 0)
+            offset = 0;
+        if (limit <= 0)
+        {
+            return await AppDbContext.OrderDetails
+                .Include(od => od.Product)
+                .Include(od => od.Order)
+                .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
+                .GroupBy(order => order.Product)
+                .Select(group => new ProductAndProfit()
+                {
+                    Name = group.Key!.Name,
+                    Profit = group.Sum(order => order.Quantity * order.Price)
+                })
+                .OrderByDescending(pc => pc.Profit)
+                .ToListAsync();
+        }
+        
+        return await AppDbContext.OrderDetails
+            .Include(od => od.Product)
+            .Include(od => od.Order)
+            .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
+            .GroupBy(order => order.Product)
+            .Select(group => new ProductAndProfit()
+            {
+                Name = group.Key!.Name,
+                Profit = group.Sum(order => order.Quantity * order.Price)
+            })
+            .OrderByDescending(pc => pc.Profit)
+            .Skip(offset).Take(limit).ToListAsync();
+    }
+    
+    public class ProductAndProfit
+    {
+        public string Name { get; set; } = "";
+        public float Profit { get; set; } = 0;
+    }
+    
+    public class ProductAndCount
+    {
+        public string Name { get; set; } = "";
+        public int Quantity { get; set; } = 0;
     }
 }

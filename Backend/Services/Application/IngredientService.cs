@@ -27,20 +27,29 @@ public class IngredientService: EntityFrameworkService, IRepository<IngredientDT
         }
     }
 
-    public async Task<List<IngredientDTO>> GetAll(int offset, int limit)
+    public async Task<List<IngredientDTO>> GetAll(int offset, int limit, int filter)
     {
         if (offset < 0)
             offset = 0;
+        var query = AppDbContext.Ingredients.AsNoTracking();
+        var ingredientStatusFilter = (IngredientStatusFilter)filter;
+        query = ingredientStatusFilter switch
+        {
+            IngredientStatusFilter.Normal => query.Where(ingredient =>
+                ingredient.Quantity > 0 && ingredient.Quantity > ingredient.WarningThreshold),
+            IngredientStatusFilter.Warning => query.Where(ingredient =>
+                ingredient.Quantity > 0 && ingredient.Quantity <= ingredient.WarningThreshold),
+            IngredientStatusFilter.OutOfStock => query.Where(ingredient => ingredient.Quantity <= 0),
+            _ => query
+        };
+        
+        var selectQuery = query
+            .OrderByDescending(ingredient => ingredient.UpdatedAt)
+            .Select(ingredient => new IngredientDTOMapper().ConvertTo(ingredient));
+
         if (limit <= 0)
-            return await AppDbContext.Ingredients.AsNoTracking()
-                .OrderByDescending(ingredient => ingredient.UpdatedAt)
-                .Select(ingredient =>
-                    new IngredientDTOMapper().ConvertTo(ingredient))
-                .ToListAsync();
-        return await AppDbContext.Ingredients.AsNoTracking()
-                .OrderByDescending(ingredient => ingredient.UpdatedAt)
-                .Select(ingredient => new IngredientDTOMapper().ConvertTo(ingredient))
-                .Skip(offset)
+            return await selectQuery.ToListAsync();
+        return await selectQuery.Skip(offset)
                 .Take(limit)
                 .ToListAsync();
     }
@@ -78,8 +87,19 @@ public class IngredientService: EntityFrameworkService, IRepository<IngredientDT
         return rowAffected != 0;
     }
 
-    public Task<int> Count()
+    public Task<int> Count(int filter)
     {
-        return AppDbContext.Ingredients.CountAsync();
+        var query = AppDbContext.Ingredients.AsNoTracking();
+        var ingredientStatusFilter = (IngredientStatusFilter)filter;
+        query = ingredientStatusFilter switch
+        {
+            IngredientStatusFilter.Normal => query.Where(ingredient =>
+                ingredient.Quantity > 0 && ingredient.Quantity > ingredient.WarningThreshold),
+            IngredientStatusFilter.Warning => query.Where(ingredient =>
+                ingredient.Quantity > 0 && ingredient.Quantity <= ingredient.WarningThreshold),
+            IngredientStatusFilter.OutOfStock => query.Where(ingredient => ingredient.Quantity <= 0),
+            _ => query
+        };
+        return query.CountAsync();
     }
 }

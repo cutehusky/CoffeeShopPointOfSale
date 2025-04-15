@@ -21,13 +21,16 @@ public class DeviceController: Controller
 
     
     [HttpGet("[action]")]
-    public async Task<IActionResult> GetAll([FromQuery] int limit,[FromQuery] int offset)
+    public async Task<IActionResult> GetAll(
+        [FromQuery] int limit,
+        [FromQuery] int offset,
+        [FromQuery] DeviceStatusFilter filter = DeviceStatusFilter.All)
     {
-        var vouchers = await _deviceService.GetAll(offset, limit);
+        var vouchers = await _deviceService.GetAll(offset, limit, (int) filter);
         return Ok(new GetAllResponse<DeviceDTO>
         {
             Result = vouchers,
-            Total = await _deviceService.Count()
+            Total = await _deviceService.Count((int) filter)
         });
     }
 

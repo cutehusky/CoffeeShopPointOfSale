@@ -26,13 +26,16 @@ public class ProductController : Controller
     }
 
     [HttpGet("[action]")]
-    public async Task<IActionResult> GetAll([FromQuery] int limit, [FromQuery] int offset)
+    public async Task<IActionResult> GetAll(
+        [FromQuery] int limit, 
+        [FromQuery] int offset,
+        [FromQuery] ProductStatusFilter filter = ProductStatusFilter.All)
     {
-        var products = await _productService.GetAll(offset, limit);
+        var products = await _productService.GetAll(offset, limit, (int) filter);
         return Ok(new GetAllResponse<ProductDTO>
         {
             Result = products,
-            Total = await _productService.Count()
+            Total = await _productService.Count((int) filter)
         });
     }
 
@@ -80,5 +83,40 @@ public class ProductController : Controller
         if (res == null)
             return NotFound();
         return File(res, "application/octet-stream", Path.GetFileName(decodedPath));
+    }
+    
+    [HttpGet("count-by-date-range")]
+    public async Task<IActionResult> CountByDateRangeAsync([FromQuery] DateTime startDate,
+        [FromQuery] DateTime endDate, 
+        [FromQuery] int offset = 0, 
+        [FromQuery] int limit = 10)
+    {
+        DateTime start = DateTime.SpecifyKind(startDate, DateTimeKind.Utc);
+        DateTime end = DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
+
+        var product = await _productService.CountByDateRangeAsync(start, end, offset, limit);
+
+        return Ok(new GetAllResponse<ProductService.ProductAndCount>
+        {
+            Result = product
+        });
+    }
+    
+    
+    [HttpGet("total-by-date-range")]
+    public async Task<IActionResult> TotalByDateRangeAsync([FromQuery] DateTime startDate,
+        [FromQuery] DateTime endDate, 
+        [FromQuery] int offset = 0, 
+        [FromQuery] int limit = 10)
+    {
+        DateTime start = DateTime.SpecifyKind(startDate, DateTimeKind.Utc);
+        DateTime end = DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
+
+        var product = await _productService.TotalByDateRangeAsync(start, end, offset, limit);
+
+        return Ok(new GetAllResponse<ProductService.ProductAndProfit>
+        {
+            Result = product
+        });
     }
 }

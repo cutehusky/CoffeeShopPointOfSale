@@ -26,23 +26,18 @@ public class InvoiceService : EntityFrameworkService, IRepository<InvoiceDTO>
         }
     }
 
-    public async Task<List<InvoiceDTO>> GetAll(int offset, int limit)
+    public async Task<List<InvoiceDTO>> GetAll(int offset, int limit, int filter)
     {
         if (offset < 0)
             offset = 0;
-        if (limit <= 0)
-            return await AppDbContext.Invoices
-                .Include(invoice => invoice.InvoiceDetail)
-                .ThenInclude(detail => detail.Ingredient)
-                .OrderByDescending(invoice => invoice.UpdatedAt)
-                .Select(invoice =>
-                new InvoiceDTOMapper().ConvertTo(invoice)).ToListAsync();
-        return await AppDbContext.Invoices.AsNoTracking()
+        var query = AppDbContext.Invoices.AsNoTracking()
             .Include(invoice => invoice.InvoiceDetail)
             .ThenInclude(detail => detail.Ingredient)
             .OrderByDescending(invoice => invoice.UpdatedAt)
-            .Select(invoice => new InvoiceDTOMapper().ConvertTo(invoice))
-            .Skip(offset)
+            .Select(invoice => new InvoiceDTOMapper().ConvertTo(invoice));
+        if (limit <= 0)
+            return await query.ToListAsync();
+        return await query.Skip(offset)
             .Take(limit)
             .ToListAsync();
     }
@@ -92,7 +87,7 @@ public class InvoiceService : EntityFrameworkService, IRepository<InvoiceDTO>
         return rowAffected != 0;
     }
 
-    public Task<int> Count()
+    public Task<int> Count(int filter)
     {
         return AppDbContext.Invoices.CountAsync();
     }

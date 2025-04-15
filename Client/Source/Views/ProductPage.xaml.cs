@@ -46,7 +46,7 @@ namespace CoffeeShopPointOfSale.Views
         private async Task LoadProducts(int offset, int limit)
         {
             var productService = ServicesProvider.GetService<IProductService>()!;
-            var res = await productService.GetAll(offset, limit);
+            var res = await productService.GetAll(offset, limit, 0);
             ProductViewModel.Clear();
 
             foreach (var productDto in res.Item1)
@@ -75,7 +75,7 @@ namespace CoffeeShopPointOfSale.Views
         private async Task LoadIngredients()
         {
             var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
-            var ingredients = await ingredientService.GetAll(0, 0);
+            var ingredients = await ingredientService.GetAll(0, 0, 0);
             AvailableIngredients.Clear();
             foreach (var ingredientDto in ingredients.Item1)
             {
@@ -87,7 +87,7 @@ namespace CoffeeShopPointOfSale.Views
         {
             var deviceService = ServicesProvider.GetService<IDeviceService>()!;
             // Assuming GetAll returns a tuple: (List<DeviceDTO>, int totalItems)
-            var devices = await deviceService.GetAll(0, 0);
+            var devices = await deviceService.GetAll(0, 0, 0);
             AvailableDevices.Clear();
             foreach (var deviceDto in devices.Item1)
             {
