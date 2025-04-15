@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.ObjectModel;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -70,5 +71,4 @@ namespace CoffeeShopPointOfSale.ViewModels
 
         public float TotalPrice => (_quantity * _expenseAmount) * (1 + _tax);
     }
-
 }

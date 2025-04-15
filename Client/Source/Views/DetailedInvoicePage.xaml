@@ -21,14 +21,21 @@
         <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Brown200" />
         <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Brown200" />
         <StaticResource x:Key="TextControlBorderBrush" ResourceKey="Brown100" />
-        <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="White" />
-        <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="White" />
         <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="White" />
         <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="White" />
         <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
         <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
         <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
-        <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="White" />
+        <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBorderBrushPointerOver" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonBorderBrushPressed" ResourceKey="Transparent" />
+        <StaticResource x:Key="TextControlButtonForeground" ResourceKey="White" />
+        <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="LightGray" />
+        <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="Gray" />
 
         <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
         <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
@@ -39,6 +46,8 @@
         <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
+        <StaticResource x:Key="DataGridRowSelectedUnfocusedBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundColor" ResourceKey="Brown300" />
 
         <StaticResource x:Key="DataGridColumnHeaderForegroundBrush" ResourceKey="White" />
         <StaticResource x:Key="DataGridColumnHeaderBackgroundColor" ResourceKey="Brown500" />
@@ -50,6 +59,8 @@
 
         <StaticResource x:Key="DataGridDetailsPresenterBackgroundBrush" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridFillerColumnGridLinesBrush" ResourceKey="Brown300" />
+
+
     </Page.Resources>
 
     <Grid Padding="20">
@@ -61,6 +72,15 @@
                     <ColumnDefinition Width="1.5*" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
+                <Grid.Resources>
+                    <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown400}" />
+                    <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
+
+                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown200}" />
+                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{StaticResource White}" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource Brown500}" />
+                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
+                </Grid.Resources>
 
                 <StackPanel>
                     <TextBlock
@@ -206,6 +226,28 @@
                             Text="Xóa" />
                     </StackPanel>
                 </Button>
+
+                <!-- Updating Button-->
+                <Button
+                    x:Name="UpdateButton"
+                    Width="150"
+                    Height="40"
+                    Margin="10,10,0,10"
+                    Click="UpdateButton_Click"
+                    IsEnabled="False">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <FontIcon
+                            Margin="0,2,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Glyph="&#xE73A;" />
+                        <TextBlock
+                            Margin="4,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Text="Cập nhật" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
 
             <controls:DataGrid
@@ -240,7 +282,13 @@
                     <controls:DataGridTemplateColumn Width="*" Header="Số lượng">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock HorizontalAlignment="Left" Text="{Binding Quantity}" />
+                                <!--<TextBlock HorizontalAlignment="Left" Text="{Binding Quantity}" />-->
+                                <NumberBox
+                                    MaxWidth="150"
+                                    Margin="0,8"
+                                    Minimum="1"
+                                    SpinButtonPlacementMode="Inline"
+                                    Value="{Binding Quantity, Mode=TwoWay}" />
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
@@ -293,7 +341,7 @@
                     Grid.Row="1"
                     Grid.Column="2"
                     Margin="0,0,0,10"
-                    Text="Thuế GTGT 10% (VND)" />
+                    Text="Tổng tiền thuế" />
                 <TextBlock
                     Grid.Row="1"
                     Grid.Column="3"

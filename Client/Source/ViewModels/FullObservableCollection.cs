@@ -5,9 +5,11 @@ using System.ComponentModel;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
-    public sealed class FullObservableCollection<T> : ObservableCollection<T> 
+    public sealed class FullObservableCollection<T> : ObservableCollection<T>
         where T : ViewModelBase
     {
+        public event NotifyCollectionChangedEventHandler? CollectionItemChanged;
+
         public FullObservableCollection()
         {
             CollectionChanged += FullObservableCollectionCollectionChanged;
@@ -44,7 +46,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             var args = new NotifyCollectionChangedEventArgs(
                 NotifyCollectionChangedAction.Replace, sender, sender, IndexOf((T)sender!)
             );
-            OnCollectionChanged(args);
+            CollectionItemChanged?.Invoke(this, args);
         }
     }
 }
