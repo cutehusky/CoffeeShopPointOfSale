@@ -1,6 +1,7 @@
 ﻿using DTO;
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 
 namespace CoffeeShopPointOfSale.ViewModels
@@ -19,7 +20,7 @@ namespace CoffeeShopPointOfSale.ViewModels
         private float _tax = 0.1f;
         private float _serviceCharge = 0.05f;
         public ObservableCollection<DetailedOrderViewModel> Products { get; } = new();
-        
+
         public OrderViewModel()
         {
             Products.CollectionChanged += (s, e) =>
@@ -28,7 +29,44 @@ namespace CoffeeShopPointOfSale.ViewModels
                 NotifyPropertyChanged(nameof(OrderPriceBeforeTax));
                 NotifyPropertyChanged(nameof(TimeNeeded));
             };
+
+            Products.CollectionChanged += (s, e) =>
+            {
+                if (e.NewItems != null)
+                {
+                    foreach (DetailedOrderViewModel item in e.NewItems)
+                    {
+                        item.PropertyChanged += DetailedOrder_PropertyChanged;
+                    }
+                }
+
+                if (e.OldItems != null)
+                {
+                    foreach (DetailedOrderViewModel item in e.OldItems)
+                    {
+                        item.PropertyChanged -= DetailedOrder_PropertyChanged;
+                    }
+                }
+
+                UpdateDiscount();
+                NotifyPropertyChanged(nameof(OrderPriceBeforeTax));
+                NotifyPropertyChanged(nameof(TimeNeeded));
+            };
         }
+
+        private void DetailedOrder_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            // Refresh totals when any property in a DetailedOrderViewModel changes
+            if (e.PropertyName == nameof(DetailedOrderViewModel.Quantity) ||
+                e.PropertyName == nameof(DetailedOrderViewModel.Price))
+            {
+                UpdateDiscount();
+                NotifyPropertyChanged(nameof(OrderPriceBeforeTax));
+                NotifyPropertyChanged(nameof(TimeNeeded));
+            }
+        }
+
+
 
         public Guid OrderId
         {
@@ -47,7 +85,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _orderCreatedAt;
             set => SetProperty(ref _orderCreatedAt, value);
         }
-        
+
         public string CustomerName
         {
             get => _customerName;
@@ -67,9 +105,9 @@ namespace CoffeeShopPointOfSale.ViewModels
         public float OrderPrice => (OrderPriceAfterDiscount + TaxPrice + ServiceChargePrice);
 
         public float TaxPrice => Tax * OrderPriceAfterDiscount;
-        
+
         public float ServiceChargePrice => ServiceCharge * OrderPriceAfterDiscount;
-        
+
         public int TimeNeeded => Products.Sum(detail => detail.Quantity * detail.EstimatedPrepTime);
 
         // TODO: Handle this in client (UI to add/update, and show in table)
@@ -120,7 +158,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                 UpdateDiscount();
             }
         }
-        
+
         public string AppliedVoucherCode => _appliedVoucherCode;
 
         /// <summary>
@@ -139,10 +177,10 @@ namespace CoffeeShopPointOfSale.ViewModels
             }
             DiscountAmount = discount;
         }
-        
+
         public static OrderViewModel FromDTO(OrderDTO orderDto)
         {
-            var vm= new OrderViewModel()
+            var vm = new OrderViewModel()
             {
                 OrderId = orderDto.OrderId,
                 CustomerName = orderDto.CustomerName ?? "",
@@ -154,10 +192,10 @@ namespace CoffeeShopPointOfSale.ViewModels
                 DiscountAmount = orderDto.DiscountApplied ?? 0,
                 SelectedVoucher = orderDto.AppliedVoucher,
             };
-            
+
             if (orderDto.OrderDetails == null)
                 return vm;
-            
+
             foreach (var product in orderDto.OrderDetails)
             {
                 var productViewModel = new DetailedOrderViewModel

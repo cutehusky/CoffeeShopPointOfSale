@@ -196,6 +196,34 @@
                             Text="Xóa" />
                     </StackPanel>
                 </Button>
+
+                <Button
+                    x:Name="IncreaseButton"
+                    Width="150"
+                    Height="40"
+                    Margin="10,10,0,10"
+                    Click="IncreaseButton_Click"
+                    IsEnabled="False">
+                    <FontIcon
+                        Margin="0,2,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="16"
+                        Glyph="&#xE710;" />
+                </Button>
+
+                <Button  
+                   x:Name="DecreaseButton"  
+                   Width="150"  
+                   Height="40"  
+                   Margin="10,10,0,10"  
+                   Click="DecreaseButton_Click"  
+                   IsEnabled="False">
+                    <FontIcon  
+                       Margin="0,2,0,0"  
+                       VerticalAlignment="Center"  
+                       FontSize="16"  
+                       Glyph="&#xE108;" />
+                </Button>
             </StackPanel>
 
             <controls:DataGrid
