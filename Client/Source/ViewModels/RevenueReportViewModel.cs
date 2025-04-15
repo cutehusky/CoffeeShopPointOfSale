@@ -117,7 +117,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
 
-            var today = DateTime.Today.ToUniversalTime();   
+            var today = DateTime.UtcNow.Date;   
             int currentYear = today.Year;
             int yearCount = currentYear - _initialYear + 1;
             var seriesList = new List<ISeries>();
@@ -133,7 +133,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                         case TimeRange.Daily:
                             // Hourly revenue for today
                             data = new float[24];
-                            var (ordersToday, _) = await orderService.GetByDateRangeAsync(today, today.AddDays(2));
+                            var (ordersToday, _) = await orderService.GetByDateRangeAsync(today.AddDays(-1), today.AddDays(1));
 
                             foreach (var order in ordersToday)
                             {
@@ -162,7 +162,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                                 }
                             }
 
-                            labels = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"];
+                            labels = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
 
                             break;
 
