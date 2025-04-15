@@ -213,8 +213,6 @@ namespace CoffeeShopPointOfSale.Views
                     Product = product,
                 };
 
-                detailsDialog.InitializeLists();
-
                 await detailsDialog.ShowAsync();
             }
         }

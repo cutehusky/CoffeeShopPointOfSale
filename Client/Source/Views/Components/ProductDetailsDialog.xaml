@@ -7,42 +7,102 @@
     xmlns:vm="using:CoffeeShopPointOfSale.ViewModels"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
+    
     Title="Chi tiết sản phẩm"
     Background="{StaticResource Brown200}"
     Foreground="White"
     PrimaryButtonText="OK"
     SecondaryButtonText=""
     mc:Ignorable="d">
+    <StackPanel Padding="10" Spacing="10">
+        <StackPanel.Resources>
+            <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="TextBoxFocusVisualSecondaryBrush" Color="Transparent" />
 
-    <ScrollViewer>
-        <StackPanel Padding="10" Spacing="10">
-            <!-- Ingredients Section -->
-            <TextBlock Text="Thành phần" FontWeight="SemiBold" FontSize="18"/>
-            <ScrollViewer Height="150" Background="{StaticResource Brown100}" BorderBrush="White" BorderThickness="1" Padding="4">
-                <ItemsControl x:Name="IngredientsList">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:ProductIngredientViewModel">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{x:Bind Name}" />
-                                <TextBlock Text="{x:Bind Amount}" Margin="5,0,0,0"/>
-                                <TextBlock Text="{x:Bind Unit}"/>
-                            </StackPanel>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
+            <StaticResource x:Key="TextControlForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="White" />
+            <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="White" />
+            <StaticResource x:Key="TextControlBackground" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBorderBrush" ResourceKey="Brown100" />
+            <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="White" />
+            <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
+            <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
+            <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrushPointerOver" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrushPressed" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="LightGray" />
+            <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="Gray" />
 
-            <!-- Devices Section -->
-            <TextBlock Text="Thiết bị" FontWeight="SemiBold" FontSize="18" Margin="0,10,0,0"/>
-            <ScrollViewer Height="150" Background="{StaticResource Brown100}" BorderBrush="White" BorderThickness="1" Padding="4">
-                <ItemsControl x:Name="DevicesList">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:ProductDeviceViewModel">
-                            <TextBlock Text="{x:Bind Name}" />
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
-        </StackPanel>
-    </ScrollViewer>
+            <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
+            <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
+
+            <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color=" Transparent" />
+
+            <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
+            <StaticResource x:Key="DataGridRowSelectedUnfocusedBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundColor" ResourceKey="Brown300" />
+
+            <StaticResource x:Key="DataGridColumnHeaderForegroundBrush" ResourceKey="White" />
+            <StaticResource x:Key="DataGridColumnHeaderBackgroundColor" ResourceKey="Brown500" />
+            <StaticResource x:Key="DataGridColumnHeaderHoveredBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridColumnHeaderPressedBackgroundColor" ResourceKey="Brown700" />
+            <StaticResource x:Key="DataGridColumnHeaderDraggedBackgroundBrush" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridColumnHeaderPointerOverBrush" ResourceKey="DataGridColumnHeaderHoveredBackgroundColor" />
+            <StaticResource x:Key="DataGridColumnHeaderPressedBrush" ResourceKey="DataGridColumnHeaderPressedBackgroundColor" />
+
+            <StaticResource x:Key="DataGridDetailsPresenterBackgroundBrush" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridFillerColumnGridLinesBrush" ResourceKey="Brown300" />
+
+        </StackPanel.Resources>
+        <!-- Ingredients Section -->
+        <TextBlock Text="Thành phần" FontWeight="SemiBold" FontSize="18"/>
+        <controls:DataGrid x:Name="IngredientsDataGrid"
+            AutoGenerateColumns="False"
+            HeadersVisibility="Column"
+            Height="300"
+            HorizontalAlignment="Stretch"
+            Background="{StaticResource Brown100}"
+            ColumnHeaderStyle="{StaticResource CustomHeaderStyle}"
+            GridLinesVisibility="All"
+            RowStyle="{StaticResource CustomDataGridRowStyle}"
+            SelectionMode="Single"
+            ItemsSource="{x:Bind Product.ProductIngredientInstances}">
+            <controls:DataGrid.Columns>
+                <controls:DataGridTextColumn Header="Thành phần" Binding="{Binding Name}" Width="2*" />
+                <controls:DataGridTextColumn Header="Số lượng" Binding="{Binding Amount}" Width="1*" />
+                <controls:DataGridTextColumn Header="Đơn vị" Binding="{Binding Unit}" Width="1*" />
+            </controls:DataGrid.Columns>
+        </controls:DataGrid>
+
+        <!-- Devices Section -->
+        <TextBlock Text="Thiết bị" FontWeight="SemiBold" FontSize="18" Margin="0,10,0,0"/>
+        <controls:DataGrid x:Name="DevicesDataGrid"
+                AutoGenerateColumns="False"
+                HeadersVisibility="Column"
+                Height="300"
+                HorizontalAlignment="Stretch"
+                Background="{StaticResource Brown100}"
+                ColumnHeaderStyle="{StaticResource CustomHeaderStyle}"
+                GridLinesVisibility="All"
+                RowStyle="{StaticResource CustomDataGridRowStyle}"
+                SelectionMode="Single"
+                ItemsSource="{x:Bind Product.ProductDeviceInstances}">
+            <controls:DataGrid.Columns>
+                <controls:DataGridTextColumn Header="Thiết bị" Binding="{Binding Name}" Width="2*" />
+            </controls:DataGrid.Columns>
+        </controls:DataGrid>
+    </StackPanel>
 </components:CustomContentDialog>

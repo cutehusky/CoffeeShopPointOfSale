@@ -179,7 +179,7 @@
                               ItemsSource="{x:Bind AvailableIngredients, Mode=OneWay}"
                               PlaceholderText="Chọn thành phần" />
                     <NumberBox x:Name="IngredientAmountNumberBox"
-                               Width="100"
+                               Width="120"
                                Minimum="1"
                                SpinButtonPlacementMode="Inline"
                                Value="1"
