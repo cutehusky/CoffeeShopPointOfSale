@@ -7,6 +7,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using LiveChartsCore.Kernel.Sketches;
+using Microsoft.VisualBasic;
+using System.Threading.Tasks;
+using DTO;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -123,396 +126,327 @@ namespace CoffeeShopPointOfSale.ViewModels
                 _ => throw new ArgumentOutOfRangeException(nameof(category), category, null)
             };
         }
+
         private async void LoadChartForCategory(ReportCategory category, TimeRange timeRange)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
-
-            var today = DateTime.UtcNow.Date;   
-            int currentYear = today.Year;
-            int yearCount = currentYear - _initialYear + 1;
-            var seriesList = new List<ISeries>();
-
-            float[] data = Array.Empty<float>();
-            string[] labels = Array.Empty<string>();
+            (var startDate, var endDate) = GetStartAndEndDate(timeRange);
 
             switch (category)
             {
                 case ReportCategory.TotalRevenue:
-                    switch (timeRange)
-                    {
-                        case TimeRange.Daily:
-                            // Hourly revenue for today
-                            data = new float[24];
-                            var (ordersToday, _) = await orderService.GetByDateRangeAsync(today.AddDays(-1), today.AddDays(1));
-
-                            foreach (var order in ordersToday)
-                            {
-                                DateTime date = ConvertUtcToLocal(order.CreatedAt ?? DateTime.MinValue);
-                                int hour = date.Hour;
-                                data[hour] += order.TotalPrice ?? 0f;
-                            }
-
-                            labels = Enumerable.Range(0, 23).Select(i => i.ToString()).ToArray();
-
-                            break;
-
-                        case TimeRange.Weekly:
-                            data = new float[7];
-                            var startOfWeek = today.AddDays(-(int)today.DayOfWeek);
-                            var endOfWeek = startOfWeek.AddDays(7);
-                            var (ordersWeek, _) = await orderService.GetByDateRangeAsync(startOfWeek, endOfWeek);
-
-                            if (ordersWeek != null)
-                            {
-                                foreach (var order in ordersWeek)
-                                {
-                                    int dayIndex = ((order.CreatedAt ?? DateTime.MinValue).Date - startOfWeek).Days;
-                                    if (dayIndex >= 0 && dayIndex < 7)
-                                        data[dayIndex] += order.TotalPrice ?? 0f;
-                                }
-                            }
-
-                            labels = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
-
-                            break;
-
-                        case TimeRange.Monthly:
-                            // Daily revenue for current month
-                            var firstOfMonth = new DateTime(today.Year, today.Month, 1);
-                            var nextMonth = firstOfMonth.AddMonths(1);
-                            int daysInMonth = (nextMonth - firstOfMonth).Days;
-                            data = new float[daysInMonth];
-                            var (ordersMonth, _) = await orderService.GetByDateRangeAsync(firstOfMonth, nextMonth);
-                            
-                            if (ordersMonth != null)
-                            {
-                                foreach (var order in ordersMonth)
-                                {
-                                    int dayIndex = ((order.CreatedAt ?? DateTime.MinValue).Date - firstOfMonth).Days;
-                                    if (dayIndex >= 0 && dayIndex < daysInMonth)
-                                        data[dayIndex] += order.TotalPrice ?? 0f;
-                                }
-                            }
-
-                            labels = Enumerable.Range(1, daysInMonth).Select(i => i.ToString()).ToArray();
-
-                            break;
-
-                        default:
-                            data = Array.Empty<float>();
-                            break;
-                    }
-
-                    XAxes.Clear();
-                    XAxes.Add(
-                        new Axis
-                        {
-                            Labels = labels,
-                            LabelsRotation = 0
-                        });
-
-                    Series.Clear();
-                    Series.Add(
-                        new ColumnSeries<float>
-                        {
-                            Values = data,
-                            Padding = 0,
-                            MaxBarWidth = float.MaxValue
-                        });
-
+                    await LoadTotalRevenueChart(orderService, timeRange, startDate, endDate);
                     break;
 
                 case ReportCategory.Expenses:
-                    switch(timeRange)
-                    {
-                        case TimeRange.Quarterly:
-                            {
-                                data = new float[4]; // One for each quarter: Q1, Q2, Q3, Q4
-                                var firstOfYear = new DateTime(today.Year, 1, 1);
-                                var nextYear = firstOfYear.AddYears(1);
-
-                                var (invoiceQuarter, _) = await invoiceService.GetByDateRangeAsync(firstOfYear, nextYear);
-
-                                if (invoiceQuarter != null)
-                                {
-                                    foreach (var invoice in invoiceQuarter)
-                                    {
-                                        var created = invoice.Timestamp ?? DateTime.MinValue;
-                                        int quarterIndex = (created.Month - 1) / 3; // 0 for Q1, 1 for Q2, etc.
-                                        if (quarterIndex >= 0 && quarterIndex < 4)
-                                            data[quarterIndex] += invoice.ExpenseAmount ?? 0f;
-                                    }
-                                }
-
-                                labels = new string[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
-
-                                break;
-                            }
-
-                        case TimeRange.Yearly:
-                            {
-                                data = new float[12]; // One for each month
-                                var firstOfYear = new DateTime(today.Year, 1, 1);
-                                var nextYear = firstOfYear.AddYears(1);
-
-                                var (invoiceQuarter, _) = await invoiceService.GetByDateRangeAsync(firstOfYear, nextYear);
-
-                                if (invoiceQuarter != null)
-                                {
-                                    foreach (var invoice in invoiceQuarter)
-                                    {
-                                        var created = invoice.Timestamp ?? DateTime.MinValue;
-                                        int monthIndex = created.Month - 1; // 0 for Jan, 1 for Feb, etc.
-                                        if (monthIndex >= 0 && monthIndex < 12)
-                                            data[monthIndex] += invoice.ExpenseAmount ?? 0f;
-                                    }
-                                }
-
-                                labels = Enumerable.Range(1, 12).Select(i => "Tháng " + i.ToString()).ToArray();
-
-                                break;
-                            }
-                        default:
-                            data = Array.Empty<float>();
-                            break;
-                    }
-
-                    XAxes.Clear();
-                    XAxes.Add(
-                        new Axis
-                        {
-                            Labels = labels,
-                            LabelsRotation = 0
-                        });
-
-                    Series.Clear();
-                    Series.Add(
-                        new ColumnSeries<float>
-                        {
-                            Values = data,
-                            Padding = 0,
-                            MaxBarWidth = float.MaxValue
-                        });
+                    await LoadExpensesChart(invoiceService, timeRange, startDate, endDate);
                     break;
 
                 case ReportCategory.Profit:
-                    switch (timeRange)
-                    {
-                        case TimeRange.Quarterly:
-                            {
-                                data = new float[4]; // One for each quarter: Q1, Q2, Q3, Q4
-                                var firstOfYear = new DateTime(today.Year, 1, 1);
-                                var nextYear = firstOfYear.AddYears(1);
-
-                                var (ordersQuarter, _) = await orderService.GetByDateRangeAsync(firstOfYear, nextYear);
-                                var (invoiceQuarter, _) = await invoiceService.GetByDateRangeAsync(firstOfYear, nextYear);
-
-                                if (ordersQuarter != null)
-                                {
-                                    foreach (var order in ordersQuarter)
-                                    {
-                                        var created = order.CreatedAt ?? DateTime.MinValue;
-                                        int quarterIndex = (created.Month - 1) / 3; // 0 for Q1, 1 for Q2, etc.
-                                        if (quarterIndex >= 0 && quarterIndex < 4)
-                                            data[quarterIndex] += order.TotalPrice ?? 0f;
-                                    }
-                                }
-
-                                if (invoiceQuarter != null)
-                                {
-                                    foreach (var invoice in invoiceQuarter)
-                                    {
-                                        var created = invoice.Timestamp ?? DateTime.MinValue;
-                                        int quarterIndex = (created.Month - 1) / 3; // 0 for Q1, 1 for Q2, etc.
-                                        if (quarterIndex >= 0 && quarterIndex < 4)
-                                            data[quarterIndex] -= invoice.ExpenseAmount ?? 0f;
-                                    }
-                                }
-
-                                labels = new string[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
-
-                                break;
-                            }
-
-                        case TimeRange.Yearly:
-                            {
-                                data = new float[12]; // One for each month
-                                var firstOfYear = new DateTime(today.Year, 1, 1);
-                                var nextYear = firstOfYear.AddYears(1);
-
-                                var (ordersYear, _) = await orderService.GetByDateRangeAsync(firstOfYear, nextYear);
-                                var (invoiceQuarter, _) = await invoiceService.GetByDateRangeAsync(firstOfYear, nextYear);
-
-                                if (ordersYear != null)
-                                {
-                                    foreach (var order in ordersYear)
-                                    {
-                                        var created = order.CreatedAt ?? DateTime.MinValue;
-                                        int monthIndex = created.Month - 1; // 0 for Jan, 1 for Feb, etc.
-                                        if (monthIndex >= 0 && monthIndex < 12)
-                                            data[monthIndex] += order.TotalPrice ?? 0f;
-                                    }
-                                }
-
-                                if (invoiceQuarter != null)
-                                {
-                                    foreach (var invoice in invoiceQuarter)
-                                    {
-                                        var created = invoice.Timestamp ?? DateTime.MinValue;
-                                        int monthIndex = created.Month - 1; // 0 for Jan, 1 for Feb, etc.
-                                        if (monthIndex >= 0 && monthIndex < 12)
-                                            data[monthIndex] -= invoice.ExpenseAmount ?? 0f;
-                                    }
-                                }
-
-                                labels = Enumerable.Range(1, 12).Select(i => "Tháng " + i.ToString()).ToArray();
-
-                                break;
-                            }
-
-                        default:
-                            data = Array.Empty<float>();
-                            break;
-                    }
-
-                    XAxes.Clear();
-                    XAxes.Add(
-                        new Axis
-                        {
-                            Labels = labels,
-                            LabelsRotation = 0
-                        });
-
-                    Series.Clear();
-                    Series.Add(
-                        new ColumnSeries<float>
-                        {
-                            Values = data,
-                            Padding = 0,
-                            MaxBarWidth = float.MaxValue
-                        });
-
+                    await LoadProfitChart(orderService, invoiceService, timeRange, startDate, endDate);
                     break;
 
                 case ReportCategory.TotalRevenueComparison:
-                    Series.Clear();
-                    for (int i = 0; i < yearCount; i++)
-                    {
-                        var year = _initialYear + i;
-                        var firstOfYear = new DateTime(year, 1, 1);
-                        var nextYear = firstOfYear.AddYears(1);
-                        var (ordersYear, _) = await orderService.GetByDateRangeAsync(firstOfYear, nextYear);
-                        if (ordersYear != null)
-                        {
-                            data = new float[4];
-
-                            foreach (var order in ordersYear)
-                            {
-                                var created = order.CreatedAt ?? DateTime.MinValue;
-                                int quarterIndex = (created.Month - 1) / 3; // 0 for Q1, 1 for Q2, etc.
-                                if (quarterIndex >= 0 && quarterIndex < 4)
-                                    data[quarterIndex] += order.TotalPrice ?? 0f;
-                            }
-
-                            Series.Add(new ColumnSeries<float>
-                            {
-                                Values = data,
-                                Name = year.ToString(),
-                                Padding = 0,
-                                MaxBarWidth = float.MaxValue
-                            });
-                        }
-                    }
-
-                    labels = ["Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4"];
-
-                    XAxes.Clear();
-                    XAxes.Add(
-                        new Axis
-                        {
-                            Labels = labels,
-                            LabelsRotation = 0
-                        });
+                    await LoadTotalRevenueComparisonChart(orderService, endDate);
                     break;
 
                 case ReportCategory.ProfitComparison:
-                    Series.Clear();
-                    for (int i = 0; i < yearCount; i++)
-                    {
-                        var year = _initialYear + i;
-                        var firstOfYear = new DateTime(year, 1, 1);
-                        var nextYear = firstOfYear.AddYears(1);
-                        var (ordersYear, _) = await orderService.GetByDateRangeAsync(firstOfYear, nextYear);
-                        var (invoiceYear, _) = await invoiceService.GetByDateRangeAsync(firstOfYear, nextYear);
-
-                        if (ordersYear != null)
-                        {
-                            data = new float[4];
-
-                            foreach (var order in ordersYear)
-                            {
-                                var created = order.CreatedAt ?? DateTime.MinValue;
-                                int quarterIndex = (created.Month - 1) / 3; // 0 for Q1, 1 for Q2, etc.
-                                if (quarterIndex >= 0 && quarterIndex < 4)
-                                    data[quarterIndex] += order.TotalPrice ?? 0f;
-                            }
-
-                            if (invoiceYear != null)
-                            {
-                                foreach (var invoice in invoiceYear)
-                                {
-                                    var created = invoice.Timestamp ?? DateTime.MinValue;
-                                    int quarterIndex = (created.Month - 1) / 3; // 0 for Q1, 1 for Q2, etc.
-                                    if (quarterIndex >= 0 && quarterIndex < 4)
-                                        data[quarterIndex] -= invoice.ExpenseAmount ?? 0f;
-                                }
-                            }
-
-                            Series.Add(new ColumnSeries<float>
-                            {
-                                Values = data,
-                                Name = year.ToString(),
-                                Padding = 0,
-                                MaxBarWidth = float.MaxValue
-                            });
-                        }
-                    }
-
-                    labels = ["Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4"];
-                    XAxes.Clear();
-                    XAxes.Add(
-                        new Axis
-                        {
-                            Labels = labels,
-                            LabelsRotation = 0
-                        });
-
+                    await LoadProfitComparisonChart(orderService, invoiceService, endDate);
                     break;
 
                 default:
-                    
-                    XAxes.Clear();
-                    XAxes.Add(
-                        new Axis
-                        {
-                            Labels = [],
-                            LabelsRotation = 0
-                        });
-
-                    Series.Clear();
-                    Series.Add(
-                        new ColumnSeries<float>
-                        {
-                            Values = [],
-                            Padding = 0,
-                            MaxBarWidth = float.MaxValue
-                        });
+                    RenderChart(Array.Empty<float>(), Array.Empty<string>());
                     break;
             }
 
             OnPropertyChanged(nameof(Series));
             OnPropertyChanged(nameof(XAxes));
+        }
+
+        // Total Revenue
+        private async Task LoadTotalRevenueChart(IOrderService orderService, TimeRange timeRange, DateTime startDate, DateTime endDate)
+        {
+            float[] data;
+            string[] labels;
+
+            switch (timeRange)
+            {
+                case TimeRange.Daily:
+                    data = new float[24];
+                    var (ordersToday, _) = await orderService.GetByDateRangeAsync(startDate, endDate);
+                    foreach (var order in ordersToday)
+                    {
+                        DateTime date = ConvertUtcToLocal(order.CreatedAt ?? DateTime.MinValue);
+                        data[date.Hour] += order.TotalPrice ?? 0f;
+                    }
+                    labels = Enumerable.Range(0, 24).Select(i => i.ToString()).ToArray();
+                    break;
+
+                case TimeRange.Weekly:
+                    data = new float[7];
+                    var (ordersWeek, _) = await orderService.GetByDateRangeAsync(startDate, endDate);
+                    foreach (var order in ordersWeek)
+                    {
+                        int dayIndex = ((order.CreatedAt ?? DateTime.MinValue).Date - startDate).Days;
+                        if (dayIndex >= 0 && dayIndex < 7)
+                            data[dayIndex] += order.TotalPrice ?? 0f;
+                    }
+                    labels = new[] { "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy" };
+                    break;
+
+                case TimeRange.Monthly:
+                    int daysInMonth = (endDate - startDate).Days;
+                    data = new float[daysInMonth];
+                    var (ordersMonth, _) = await orderService.GetByDateRangeAsync(startDate, endDate);
+                    foreach (var order in ordersMonth)
+                    {
+                        int dayIndex = ((order.CreatedAt ?? DateTime.MinValue).Date - startDate).Days;
+                        if (dayIndex >= 0 && dayIndex < daysInMonth)
+                            data[dayIndex] += order.TotalPrice ?? 0f;
+                    }
+                    labels = Enumerable.Range(1, daysInMonth).Select(i => i.ToString()).ToArray();
+                    break;
+
+                default:
+                    data = Array.Empty<float>();
+                    labels = Array.Empty<string>();
+                    break;
+            }
+
+            RenderChart(data, labels);
+        }
+
+        // Expenses
+        private async Task LoadExpensesChart(IInvoiceService invoiceService, TimeRange timeRange, DateTime startDate, DateTime endDate)
+        {
+            float[] data;
+            string[] labels;
+
+            switch (timeRange)
+            {
+                case TimeRange.Quarterly:
+                    data = new float[4];
+                    var (invoiceQuarter, _) = await invoiceService.GetByDateRangeAsync(startDate, endDate);
+                    foreach (var invoice in invoiceQuarter)
+                    {
+                        var created = invoice.Timestamp ?? DateTime.MinValue;
+                        int quarterIndex = (created.Month - 1) / 3;
+                        if (quarterIndex >= 0 && quarterIndex < 4)
+                            data[quarterIndex] += invoice.ExpenseAmount ?? 0f;
+                    }
+                    labels = new[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
+                    break;
+
+                case TimeRange.Yearly:
+                    data = new float[12];
+                    var (invoiceYear, _) = await invoiceService.GetByDateRangeAsync(startDate, endDate);
+                    foreach (var invoice in invoiceYear)
+                    {
+                        int monthIndex = (invoice.Timestamp ?? DateTime.MinValue).Month - 1;
+                        if (monthIndex >= 0 && monthIndex < 12)
+                            data[monthIndex] += invoice.ExpenseAmount ?? 0f;
+                    }
+                    labels = Enumerable.Range(1, 12).Select(i => $"Tháng {i}").ToArray();
+                    break;
+
+                default:
+                    data = Array.Empty<float>();
+                    labels = Array.Empty<string>();
+                    break;
+            }
+
+            RenderChart(data, labels);
+        }
+
+        // Profit
+        private async Task LoadProfitChart(IOrderService orderService, IInvoiceService invoiceService, TimeRange timeRange, DateTime startDate, DateTime endDate)
+        {
+            float[] data;
+            string[] labels;
+
+            switch (timeRange)
+            {
+                case TimeRange.Quarterly:
+                    data = new float[4];
+                    var (ordersQuarter, _) = await orderService.GetByDateRangeAsync(startDate, endDate);
+                    var (invoicesQuarter, _) = await invoiceService.GetByDateRangeAsync(startDate, endDate);
+                    AccumulateProfitData(data, ordersQuarter, invoicesQuarter, byQuarter: true);
+                    labels = new[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
+                    break;
+
+                case TimeRange.Yearly:
+                    data = new float[12];
+                    var (ordersYear, _) = await orderService.GetByDateRangeAsync(startDate, endDate);
+                    var (invoicesYear, _) = await invoiceService.GetByDateRangeAsync(startDate, endDate);
+                    AccumulateProfitData(data, ordersYear, invoicesYear, byQuarter: false);
+                    labels = Enumerable.Range(1, 12).Select(i => $"Tháng {i}").ToArray();
+                    break;
+
+                default:
+                    data = Array.Empty<float>();
+                    labels = Array.Empty<string>();
+                    break;
+            }
+
+            RenderChart(data, labels);
+        }
+
+        // Comparison Chart Helpers
+        private async Task LoadTotalRevenueComparisonChart(IOrderService orderService, DateTime endDate)
+        {
+            int yearCount = endDate.Year - _initialYear + 1;
+            var allSeries = new List<ColumnSeries<float>>();
+            string[] labels = new[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
+
+            for (int i = 0; i < yearCount; i++)
+            {
+                var year = _initialYear + i;
+                var (start, end) = (new DateTime(year, 1, 1), new DateTime(year + 1, 1, 1));
+                var (ordersYear, _) = await orderService.GetByDateRangeAsync(start, end);
+                var data = new float[4];
+
+                foreach (var order in ordersYear)
+                {
+                    int quarterIndex = ((order.CreatedAt ?? DateTime.MinValue).Month - 1) / 3;
+                    if (quarterIndex >= 0 && quarterIndex < 4)
+                        data[quarterIndex] += order.TotalPrice ?? 0f;
+                }
+
+                allSeries.Add(new ColumnSeries<float>
+                {
+                    Values = data,
+                    Name = year.ToString(),
+                    Padding = 0,
+                    MaxBarWidth = float.MaxValue
+                });
+            }
+
+            RenderChart(allSeries, labels);
+        }
+
+        private async Task LoadProfitComparisonChart(IOrderService orderService, IInvoiceService invoiceService, DateTime endDate)
+        {
+            int yearCount = endDate.Year - _initialYear + 1;
+            var allSeries = new List<ColumnSeries<float>>();
+            string[] labels = new[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
+
+            for (int i = 0; i < yearCount; i++)
+            {
+                var year = _initialYear + i;
+                var (start, end) = (new DateTime(year, 1, 1), new DateTime(year + 1, 1, 1));
+                var (ordersYear, _) = await orderService.GetByDateRangeAsync(start, end);
+                var (invoicesYear, _) = await invoiceService.GetByDateRangeAsync(start, end);
+
+                var data = new float[4];
+                AccumulateProfitData(data, ordersYear, invoicesYear, byQuarter: true);
+
+                allSeries.Add(new ColumnSeries<float>
+                {
+                    Values = data,
+                    Name = year.ToString(),
+                    Padding = 0,
+                    MaxBarWidth = float.MaxValue
+                });
+            }
+
+            RenderChart(allSeries, labels);
+        }
+
+        // Helper: Calculate profit
+        private void AccumulateProfitData(float[] data, IEnumerable<OrderDTO> orders, IEnumerable<InvoiceDTO> invoices, bool byQuarter)
+        {
+            foreach (var order in orders)
+            {
+                var date = order.CreatedAt ?? DateTime.MinValue;
+                int index = byQuarter ? (date.Month - 1) / 3 : date.Month - 1;
+                if (index >= 0 && index < data.Length)
+                    data[index] += order.TotalPrice ?? 0f;
+            }
+
+            foreach (var invoice in invoices)
+            {
+                var date = invoice.Timestamp ?? DateTime.MinValue;
+                int index = byQuarter ? (date.Month - 1) / 3 : date.Month - 1;
+                if (index >= 0 && index < data.Length)
+                    data[index] -= invoice.ExpenseAmount ?? 0f;
+            }
+        }
+
+        private void RenderChart(float[] data, string[] labels, string? seriesName = null, double rotation = 0)
+        {
+            XAxes.Clear();
+            XAxes.Add(
+                new Axis 
+                { 
+                    Labels = labels, 
+                    LabelsRotation = rotation
+                });
+
+            Series.Clear();
+            Series.Add(new ColumnSeries<float>
+            {
+                Values = data,
+                Name = seriesName,
+                Padding = 0,
+                MaxBarWidth = float.MaxValue
+            });
+        }
+
+        private void RenderChart(IEnumerable<ColumnSeries<float>> seriesCollection, string[] labels, double rotation = 0)
+        {
+            XAxes.Clear();
+            XAxes.Add(new Axis
+            {
+                Labels = labels,
+                LabelsRotation = rotation
+            });
+
+            Series.Clear();
+            foreach (var series in seriesCollection)
+            {
+                Series.Add(series);
+            }
+        }
+
+        private Tuple<DateTime, DateTime> GetStartAndEndDate(TimeRange timeRange)
+        {
+            var today = DateTime.UtcNow.Date;
+            DateTime startDate;
+            DateTime endDate;
+            switch (timeRange)
+            {
+                case TimeRange.Daily:
+                    startDate = today.AddDays(-1);
+                    endDate = today.AddDays(1);
+                    break;
+                case TimeRange.Weekly:
+                    startDate = today.AddDays(-(int)today.DayOfWeek);
+                    endDate = startDate.AddDays(7);
+                    break;
+                case TimeRange.Monthly:
+                    startDate = new DateTime(today.Year, today.Month, 1);
+                    endDate = startDate.AddMonths(1);
+                    break;
+                case TimeRange.Quarterly:
+                    startDate = new DateTime(today.Year, 1, 1);
+                    if (today.Month > 3)
+                        startDate = new DateTime(today.Year, 4, 1);
+                    else if (today.Month > 6)
+                        startDate = new DateTime(today.Year, 7, 1);
+                    else if (today.Month > 9)
+                        startDate = new DateTime(today.Year, 10, 1);
+                    endDate = startDate.AddMonths(3);
+                    break;
+                case TimeRange.Yearly:
+                    startDate = new DateTime(today.Year, 1, 1);
+                    endDate = startDate.AddYears(1);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(timeRange), timeRange, null);
+            }
+
+            return Tuple.Create(startDate, endDate);
         }
 
         static DateTime ConvertUtcToLocal(DateTime utcTime)
