@@ -22,6 +22,8 @@ namespace CoffeeShopPointOfSale.Views
         public static ObservableCollection<IngredientDTO> AvailableIngredients { get; } = new();
         public static ObservableCollection<DeviceDTO> AvailableDevices { get; } = new();
 
+        private ProductStatusFilter _filter = ProductStatusFilter.All;
+
         /// <summary>
         /// -2: No item selected
         /// -1: Last item selected
@@ -46,7 +48,7 @@ namespace CoffeeShopPointOfSale.Views
         private async Task LoadProducts(int offset, int limit)
         {
             var productService = ServicesProvider.GetService<IProductService>()!;
-            var res = await productService.GetAll(offset, limit, 0);
+            var res = await productService.GetAll(offset, limit, (int)_filter);
             ProductViewModel.Clear();
 
             foreach (var productDto in res.Item1)
@@ -215,6 +217,15 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
+        private void StateFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (sender is ComboBox comboBox)
+            {
+                _filter = (ProductStatusFilter)comboBox.SelectedIndex;
+                if (PagingBar != null && PagingBar.PagingInfo != null)
+                    PagingBar.PagingInfo.ForceSetPage(1);
+            }
+        }
     }
 
 }
