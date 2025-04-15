@@ -35,7 +35,15 @@
                 Margin="10,0,0,0"
                 DisplayMemberPath="DisplayName"
                 ItemsSource="{x:Bind ViewModel.AvailableLimitRanges, Mode=OneWay}"
-                SelectedItem="{x:Bind ViewModel.SelectedLimitRange, Mode=TwoWay}" />
+                SelectedItem="{x:Bind ViewModel.SelectedLimitRange, Mode=TwoWay}"
+                Visibility="{x:Bind ViewModel.ShowLimitRangeSelection, Mode=OneWay}" />
+            <ComboBox
+                Width="200"
+                Margin="10,0,0,0"
+                DisplayMemberPath="Name"
+                ItemsSource="{x:Bind ViewModel.Products, Mode=OneWay}"
+                SelectedItem="{x:Bind ViewModel.SelectedProduct, Mode=TwoWay}"
+                Visibility="{x:Bind ViewModel.ShowProductSelection, Mode=OneWay}" />
         </StackPanel>
 
         <winUi:CartesianChart

@@ -54,3 +54,32 @@ public class ProductAndCount
     public string Name { get; set; } = "";
     public int Quantity { get; set; } = 0;
 }
+
+public class ProductAndCountPerDate
+{
+    public TimeRange TimeRange { get; set; }
+    public int Quantity { get; set; } = 0;
+    public DateTime Date { get; set; }
+    public int Week { get; set; } = 0;
+    public int Month { get; set; } = 0;
+    public int Year { get; set; } = 0;
+    public int Quarter { get; set; } = 0;
+}
+
+
+public class ProductAndTotalPerDate
+{
+    public TimeRange TimeRange { get; set; }
+    public float Total { get; set; } = 0;
+    public DateTime Date { get; set; }
+    public int Week { get; set; } = 0;
+    public int Month { get; set; } = 0;
+    public int Year { get; set; } = 0;
+    public int Quarter { get; set; } = 0;
+}
+
+public class ProductAndPercentage 
+{
+    public string Name { get; set; } = "";
+    public float Percentage  { get; set; } = 0;
+}
