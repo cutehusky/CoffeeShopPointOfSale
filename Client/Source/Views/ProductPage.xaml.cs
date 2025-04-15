@@ -113,6 +113,7 @@ namespace CoffeeShopPointOfSale.Views
             var productService = ServicesProvider.GetService<IProductService>()!;
             var product = (ProductViewModel)value;
             var productDTO = product.ToDTO();
+            productDTO.ProductId = Guid.NewGuid();
             var res = await productService.Add(productDTO);
             if (!res)
             {
@@ -149,15 +150,12 @@ namespace CoffeeShopPointOfSale.Views
             var product = (ProductViewModel)value;
             var productDTO = product.ToDTO();
             var res = await productService.Update(productDTO);
+            if (product.PreviewImage != null)
+                await productService.UploadFileAsync(productDTO.ProductId, "product",
+                    "preview" + "_" + productDTO.ProductId, product.PreviewImage);
             if (!res)
             {
                 // TODO: show error message
-            }
-            else
-            {
-                if (product.PreviewImage != null)
-                    await productService.UploadFileAsync(productDTO.ProductId, "product",
-                        "preview" + "_" + productDTO.ProductId, product.PreviewImage);
             }
             Frame.Navigate(GetType());
         }
