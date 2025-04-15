@@ -243,7 +243,9 @@
                     <controls:DataGridTemplateColumn Width="1*" Header="Trạng thái">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding OrderStatus}" />
+                                <TextBlock 
+                                    Foreground="{Binding Converter={StaticResource OrderStateColorConverter}}"
+                                    Style="{StaticResource CellTextBlockStyle}" Text="{Binding OrderStatus}" />
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
