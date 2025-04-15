@@ -100,7 +100,7 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
     public async Task<List<OrderDTO>> GetByDateRangeAsync(DateTime startDate, DateTime endDate)
     {
         return await AppDbContext.Orders
-            .Where(order => order.CreatedAt >= startDate && order.CreatedAt <= endDate && order.Status.Equals(OrderStatus.Completed))
+            .Where(order => order.CreatedAt >= startDate && order.CreatedAt <= endDate && (int)order.Status == (int)OrderStatus.Completed)
             .Include(order => order.OrderDetails)
             .ThenInclude(detail => detail.Product)
             .Include(order => order.AppliedVoucher)

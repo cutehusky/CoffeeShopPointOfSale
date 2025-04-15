@@ -50,7 +50,10 @@ public class RestOrderService : RestService, IOrderService
 
     public async Task<Tuple<List<OrderDTO>, int>> GetByDateRangeAsync(DateTime startDate, DateTime endDate)
     {
-        var response = await HttpClient.GetAsync($"api/Order/by-date-range?startDate={startDate}&endDate={endDate}");
+        var startDateStr = Uri.EscapeDataString(startDate.ToString("yyyy-MM-dd"));
+        var endDateStr = Uri.EscapeDataString(endDate.ToString("yyyy-MM-dd"));
+
+        var response = await HttpClient.GetAsync($"api/Order/by-date-range?startDate={startDateStr}&endDate={endDateStr}");
         if (response.StatusCode == HttpStatusCode.OK)
         {
             var result = await response.Content.ReadFromJsonAsync<GetAllResponse<OrderDTO>>();

@@ -117,7 +117,8 @@ namespace CoffeeShopPointOfSale.ViewModels
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
 
-            int currentYear = DateTime.Today.Year;
+            var today = DateTime.Today.ToUniversalTime();   
+            int currentYear = today.Year;
             int yearCount = currentYear - _initialYear + 1;
             var seriesList = new List<ISeries>();
 
@@ -132,8 +133,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                         case TimeRange.Daily:
                             // Hourly revenue for today
                             data = new float[24];
-                            var today = DateTime.Today;
-                            var (ordersToday, _) = await orderService.GetByDateRangeAsync(today.AddDays(-1), today.AddDays(1));
+                            var (ordersToday, _) = await orderService.GetByDateRangeAsync(today, today.AddDays(2));
 
                             foreach (var order in ordersToday)
                             {
@@ -147,9 +147,8 @@ namespace CoffeeShopPointOfSale.ViewModels
                             break;
 
                         case TimeRange.Weekly:
-                            // Daily revenue for current week (Sunday to Saturday)
                             data = new float[7];
-                            var startOfWeek = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek);
+                            var startOfWeek = today.AddDays(-(int)today.DayOfWeek);
                             var endOfWeek = startOfWeek.AddDays(7);
                             var (ordersWeek, _) = await orderService.GetByDateRangeAsync(startOfWeek, endOfWeek);
 
@@ -163,13 +162,13 @@ namespace CoffeeShopPointOfSale.ViewModels
                                 }
                             }
 
-                            labels = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+                            labels = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"];
 
                             break;
 
                         case TimeRange.Monthly:
                             // Daily revenue for current month
-                            var firstOfMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+                            var firstOfMonth = new DateTime(today.Year, today.Month, 1);
                             var nextMonth = firstOfMonth.AddMonths(1);
                             int daysInMonth = (nextMonth - firstOfMonth).Days;
                             data = new float[daysInMonth];
@@ -221,7 +220,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                         case TimeRange.Quarterly:
                             {
                                 data = new float[4]; // One for each quarter: Q1, Q2, Q3, Q4
-                                var firstOfYear = new DateTime(DateTime.Today.Year, 1, 1);
+                                var firstOfYear = new DateTime(today.Year, 1, 1);
                                 var nextYear = firstOfYear.AddYears(1);
 
                                 var (invoiceQuarter, _) = await invoiceService.GetByDateRangeAsync(firstOfYear, nextYear);
@@ -245,7 +244,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                         case TimeRange.Yearly:
                             {
                                 data = new float[12]; // One for each month
-                                var firstOfYear = new DateTime(DateTime.Today.Year, 1, 1);
+                                var firstOfYear = new DateTime(today.Year, 1, 1);
                                 var nextYear = firstOfYear.AddYears(1);
 
                                 var (invoiceQuarter, _) = await invoiceService.GetByDateRangeAsync(firstOfYear, nextYear);
@@ -296,7 +295,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                         case TimeRange.Quarterly:
                             {
                                 data = new float[4]; // One for each quarter: Q1, Q2, Q3, Q4
-                                var firstOfYear = new DateTime(DateTime.Today.Year, 1, 1);
+                                var firstOfYear = new DateTime(today.Year, 1, 1);
                                 var nextYear = firstOfYear.AddYears(1);
 
                                 var (ordersQuarter, _) = await orderService.GetByDateRangeAsync(firstOfYear, nextYear);
@@ -332,7 +331,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                         case TimeRange.Yearly:
                             {
                                 data = new float[12]; // One for each month
-                                var firstOfYear = new DateTime(DateTime.Today.Year, 1, 1);
+                                var firstOfYear = new DateTime(today.Year, 1, 1);
                                 var nextYear = firstOfYear.AddYears(1);
 
                                 var (ordersYear, _) = await orderService.GetByDateRangeAsync(firstOfYear, nextYear);
