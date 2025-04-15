@@ -59,16 +59,12 @@ namespace CoffeeShopPointOfSale.Views.Components
             {
                 DetailedInvoiceIngredientsComboBox.IsEnabled = true;
                 DetailedInvoiceIngredientsComboBox.SelectedItem = null;
-                InvoiceTaxTextBox.IsEnabled = true;
-                InvoicePriceTextBox.IsEnabled = true;
                 InvoiceTextBox.IsEnabled = false;
             }
             else
             {
                 DetailedInvoiceIngredientsComboBox.IsEnabled = false;
                 DetailedInvoiceIngredientsComboBox.SelectedItem = null;
-                InvoiceTaxTextBox.IsEnabled = true;
-                InvoicePriceTextBox.IsEnabled = true;
                 InvoiceTextBox.IsEnabled = true;
             }
         }

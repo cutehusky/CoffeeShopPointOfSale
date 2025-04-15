@@ -32,7 +32,7 @@ namespace CoffeeShopPointOfSale.Views
         private async Task LoadDetailedInvoiceIngredients()
         {
             var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
-            var res = await ingredientService.GetAll(0, 0);
+            var res = await ingredientService.GetAll(0, 0, 0);
             AvailableIngredients.Clear();
             foreach (var ingredientDto in res.Item1)
             {
@@ -101,11 +101,13 @@ namespace CoffeeShopPointOfSale.Views
             {
                 EditButton.IsEnabled = true;
                 DelButton.IsEnabled = true;
+                UpdateButton.IsEnabled = true;
             }
             else
             {
                 EditButton.IsEnabled = false;
                 DelButton.IsEnabled = false;
+                UpdateButton.IsEnabled = false;
             }
         }
 
@@ -132,6 +134,20 @@ namespace CoffeeShopPointOfSale.Views
             if (await invoiceService.Update(invoiceDto))
             {
                 
+            }
+            else
+            {
+                // Handle error
+            }
+        }
+
+        private async void UpdateButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        {
+            var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
+            var invoiceDto = CurrentInvoice.ToDTO();
+            if (await invoiceService.Update(invoiceDto))
+            {
+
             }
             else
             {

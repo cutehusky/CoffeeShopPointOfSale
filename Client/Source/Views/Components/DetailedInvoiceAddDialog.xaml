@@ -35,7 +35,7 @@
                 IsEnabled="False"/>
         </StackPanel>
         
-        <TextBlock x:Name="InvoiceTextBoxHeader" Margin="0,8" Text="Hóa đơn chi tiêu/ nhập hàng"/>
+        <TextBlock Margin="0,8" Text="Hóa đơn chi tiêu/ nhập hàng"/>
         <TextBox 
             x:Name="InvoiceTextBox" 
             Width="400"
@@ -44,7 +44,7 @@
             PlaceholderText="e.g. Hóa đơn tiền điện"
             IsEnabled="False"/>
 
-        <TextBlock x:Name="InvoicePriceTextBoxHeader" Margin="0,8" Text="Giá hóa đơn"/>
+        <TextBlock Margin="0,8" Text="Giá một hóa đơn"/>
         <TextBox
             x:Name="InvoicePriceTextBox" 
             Width="400"
@@ -52,7 +52,16 @@
             Text="{x:Bind DetailedInvoiceViewModel.ExpenseAmount, Mode=TwoWay}"
             TextChanged="InvoicePrice_TextChanged"
             PlaceholderText="e.g. 100000"
-            IsEnabled="False"/>
+            />
+
+        <TextBlock Margin="0,8" Text="Số lượng hóa đơn"/>
+        <NumberBox
+            Width="400"
+            Margin="0,8"
+            BorderBrush="{StaticResource White}"
+            Minimum="1"
+            SpinButtonPlacementMode="Inline"
+            Value="{x:Bind DetailedInvoiceViewModel.Quantity, Mode=TwoWay}" />
 
         <TextBlock Margin="0,8" Text="Thuế (%)"/>
         <TextBox
@@ -62,7 +71,7 @@
             Text="{x:Bind DetailedInvoiceViewModel.Tax, Mode=TwoWay}"
             TextChanged="InvoiceTax_TextChanged"
             PlaceholderText="e.g. 0.1"
-            IsEnabled="False"/>
+            />
 
         <Grid>
             <Grid.ColumnDefinitions>
