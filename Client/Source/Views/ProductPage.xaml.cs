@@ -18,7 +18,7 @@ namespace CoffeeShopPointOfSale.Views
     {
         // The collection of products displayed on the page.
         public ProductCollectionViewModel ProductViewModel { get; set; } = new();
-        
+
         public static ObservableCollection<IngredientDTO> AvailableIngredients { get; } = new();
         public static ObservableCollection<DeviceDTO> AvailableDevices { get; } = new();
 
@@ -95,86 +95,72 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-        private async void ButtonAddProductDialog_OnClick(object sender, RoutedEventArgs e)
+        private void ButtonAddProductDialog_OnClick(object sender, RoutedEventArgs e)
         {
-            var dialog = new ProductDialog
+            Frame.Navigate(typeof(ProductFormPage), new FormContent()
             {
-                Title = "Thêm sản phẩm",
-                XamlRoot = this.XamlRoot,
-                AvailableIngredients = AvailableIngredients,
-                AvailableDevices = AvailableDevices,
-                CustomCloseButtonText = "Hủy",
+                ButtonOkClick = ButtonAdd_OnClick,
+                ButtonCancelClick = (value) => { Frame.Navigate(GetType()); },
                 CustomPrimaryButtonText = "Thêm",
-                Product = new()
-            };
+                CustomCloseButtonText = "Hủy",
+                Title = "Thêm sản phẩm",
+                FormValue = new ProductViewModel()
+            });
+        }
 
-            dialog.ButtonOkClick += async value =>
+        private async void ButtonAdd_OnClick(object value)
+        {
+            var productService = ServicesProvider.GetService<IProductService>()!;
+            var product = (ProductViewModel)value;
+            var productDTO = product.ToDTO();
+            var res = await productService.Add(productDTO);
+            if (!res)
             {
-                var viewModel = (ProductViewModel)value;
-                var dto = viewModel.ToDTO();
-                dto.ProductId = Guid.NewGuid();
-                var productService = ServicesProvider.GetService<IProductService>()!;
-                var res = await productService.Add(dto);
-                if (!res)
-                {
-                    // TODO: show error message
-                    return;
-                }
-
-                if (viewModel.PreviewImage != null)
-                    await productService.UploadFileAsync(dto.ProductId, "product",
-                        "preview" + "_" + dto.ProductId, viewModel.PreviewImage);
-                _lastSelectedIndex = 0;
-                PagingBar.PagingInfo.ForceSetPage(1);
-            };
-
-            await dialog.ShowAsync();
+                // TODO: show error message
+            }
+            else
+            {
+                if (product.PreviewImage != null)
+                    await productService.UploadFileAsync(productDTO.ProductId, "product",
+                        "preview" + "_" + productDTO.ProductId, product.PreviewImage);
+            }
+            Frame.Navigate(GetType());
         }
 
 
-
-        private async void ButtonEditProductDialog_OnClick(object sender, RoutedEventArgs e)
+        private void ButtonEditProductDialog_OnClick(object sender, RoutedEventArgs e)
         {
             if (ProductsListView.SelectedItem == null)
                 return;
-
-            var productVm = (ProductViewModel)ProductsListView.SelectedItem;
-            var dialog = new ProductDialog
+            Frame.Navigate(typeof(ProductFormPage), new FormContent()
             {
-                Title = "Cập nhật sản phẩm",
-                XamlRoot = XamlRoot,
-                AvailableIngredients = AvailableIngredients,
-                AvailableDevices = AvailableDevices,
-                CustomCloseButtonText = "Hủy",
+                ButtonOkClick = ButtonEdit_OnClick,
+                ButtonCancelClick = (value) => { Frame.Navigate(GetType()); },
                 CustomPrimaryButtonText = "Cập nhật",
-                Product = productVm
-            };
-
-            dialog.ButtonOkClick += async (value) =>
-            {
-                var viewModel = (ProductViewModel)value;
-                var dto = viewModel.ToDTO();
-                var productService = ServicesProvider.GetService<IProductService>()!;
-                if (viewModel.PreviewImage != null)
-                    await productService.UploadFileAsync(dto.ProductId, "product",
-                        "preview" + "_" + dto.ProductId, viewModel.PreviewImage);
-
-                var res = await productService.Update(dto);
-                if (!res)
-                {
-                    // TODO: show error message
-                    _lastSelectedIndex = ProductsListView.SelectedIndex;
-                    PagingBar.PagingInfo.ForceRefresh();
-                }
-                else
-                {
-                    _lastSelectedIndex = 0;
-                    PagingBar.PagingInfo.ForceSetPage(1);
-                }
-            };
-            await dialog.ShowAsync();
+                CustomCloseButtonText = "Hủy",
+                Title = "Cập nhật sản phẩm",
+                FormValue = ProductsListView.SelectedItem
+            });
         }
 
+        private async void ButtonEdit_OnClick(object value)
+        {
+            var productService = ServicesProvider.GetService<IProductService>()!;
+            var product = (ProductViewModel)value;
+            var productDTO = product.ToDTO();
+            var res = await productService.Update(productDTO);
+            if (!res)
+            {
+                // TODO: show error message
+            }
+            else
+            {
+                if (product.PreviewImage != null)
+                    await productService.UploadFileAsync(productDTO.ProductId, "product",
+                        "preview" + "_" + productDTO.ProductId, product.PreviewImage);
+            }
+            Frame.Navigate(GetType());
+        }
 
 
         private async void ButtonDeleteProduct_OnClick(object sender, RoutedEventArgs e)
