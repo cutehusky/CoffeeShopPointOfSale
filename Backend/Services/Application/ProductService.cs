@@ -160,23 +160,8 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
     {
         if (offset < 0)
             offset = 0;
-        if (limit <= 0)
-        {
-            return await AppDbContext.OrderDetails
-                .Include(od => od.Product)
-                .Include(od => od.Order)
-                .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
-                .GroupBy(order => order.Product)
-                .Select(group => new ProductAndCount()
-                {
-                    Name = group.Key!.Name,
-                    Quantity = group.Sum(order => order.Quantity)
-                })
-                .OrderByDescending(pc => pc.Quantity)
-                .ToListAsync();
-        }
-        
-        return await AppDbContext.OrderDetails
+        Console.WriteLine("Start: " + start + " End: " + end + " Offset: " + offset + " Limit: " + limit);
+        var query = AppDbContext.OrderDetails
             .Include(od => od.Product)
             .Include(od => od.Order)
             .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
@@ -186,54 +171,36 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
                 Name = group.Key!.Name,
                 Quantity = group.Sum(order => order.Quantity)
             })
-            .OrderByDescending(pc => pc.Quantity)
-            .Skip(offset).Take(limit).ToListAsync();
+            .OrderByDescending(pc => pc.Quantity);
+        if (limit <= 0)
+        {
+            return await query.ToListAsync();
+        }
+        
+        return await query.Skip(offset).Take(limit).ToListAsync();
     }
     
     
-    public async Task<List<ProductAndProfit>> TotalByDateRangeAsync(DateTime start, DateTime end, int offset, int limit)
+    public async Task<List<ProductAndTotal>> TotalByDateRangeAsync(DateTime start, DateTime end, int offset, int limit)
     {
         if (offset < 0)
             offset = 0;
-        if (limit <= 0)
-        {
-            return await AppDbContext.OrderDetails
-                .Include(od => od.Product)
-                .Include(od => od.Order)
-                .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
-                .GroupBy(order => order.Product)
-                .Select(group => new ProductAndProfit()
-                {
-                    Name = group.Key!.Name,
-                    Profit = group.Sum(order => order.Quantity * order.Price)
-                })
-                .OrderByDescending(pc => pc.Profit)
-                .ToListAsync();
-        }
-        
-        return await AppDbContext.OrderDetails
+        var query = AppDbContext.OrderDetails
             .Include(od => od.Product)
             .Include(od => od.Order)
             .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
             .GroupBy(order => order.Product)
-            .Select(group => new ProductAndProfit()
+            .Select(group => new ProductAndTotal()
             {
                 Name = group.Key!.Name,
-                Profit = group.Sum(order => order.Quantity * order.Price)
+                Total = group.Sum(order => order.Quantity * order.Price)
             })
-            .OrderByDescending(pc => pc.Profit)
-            .Skip(offset).Take(limit).ToListAsync();
-    }
-    
-    public class ProductAndProfit
-    {
-        public string Name { get; set; } = "";
-        public float Profit { get; set; } = 0;
-    }
-    
-    public class ProductAndCount
-    {
-        public string Name { get; set; } = "";
-        public int Quantity { get; set; } = 0;
+            .OrderByDescending(pc => pc.Total);
+        if (limit <= 0)
+        {
+            return await query.ToListAsync();
+        }
+        
+        return await query.Skip(offset).Take(limit).ToListAsync();
     }
 }

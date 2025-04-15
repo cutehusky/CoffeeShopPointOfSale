@@ -41,3 +41,16 @@ public class ProductDTO
     /// </summary>
     public ICollection<DeviceDTO>? ProductDeviceInstances { get; set; }
 }
+
+
+public class ProductAndTotal
+{
+    public string Name { get; set; } = "";
+    public float Total { get; set; } = 0;
+}
+    
+public class ProductAndCount
+{
+    public string Name { get; set; } = "";
+    public int Quantity { get; set; } = 0;
+}

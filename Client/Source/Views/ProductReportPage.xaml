@@ -16,28 +16,31 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <Grid.DataContext>
-            <viewModels:ProductReportViewModel />
-        </Grid.DataContext>
 
         <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
             <ComboBox
                 Width="200"
                 DisplayMemberPath="DisplayName"
-                ItemsSource="{Binding Categories}"
-                SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" />
+                ItemsSource="{x:Bind ViewModel.Categories, Mode=OneWay}"
+                SelectedItem="{x:Bind ViewModel.SelectedCategory, Mode=TwoWay}" />
 
             <ComboBox
                 Width="200"
                 Margin="10,0,0,0"
                 DisplayMemberPath="DisplayName"
-                ItemsSource="{Binding AvailableTimeRanges}"
-                SelectedItem="{Binding SelectedTimeRange, Mode=TwoWay}" />
+                ItemsSource="{x:Bind ViewModel.AvailableTimeRanges, Mode=OneWay}"
+                SelectedItem="{x:Bind ViewModel.SelectedTimeRange, Mode=TwoWay}" />
+            <ComboBox
+                Width="200"
+                Margin="10,0,0,0"
+                DisplayMemberPath="DisplayName"
+                ItemsSource="{x:Bind ViewModel.AvailableLimitRanges, Mode=OneWay}"
+                SelectedItem="{x:Bind ViewModel.SelectedLimitRange, Mode=TwoWay}" />
         </StackPanel>
 
         <winUi:CartesianChart
             Grid.Row="1"
-            Series="{Binding Series}"
-            XAxes="{Binding XAxes}" />
+            Series="{x:Bind ViewModel.Series, Mode=OneWay}"
+            XAxes="{x:Bind ViewModel.XAxes, Mode=OneWay}" />
     </Grid>
 </Page>

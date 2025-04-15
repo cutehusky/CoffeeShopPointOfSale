@@ -96,7 +96,7 @@ public class ProductController : Controller
 
         var product = await _productService.CountByDateRangeAsync(start, end, offset, limit);
 
-        return Ok(new GetAllResponse<ProductService.ProductAndCount>
+        return Ok(new GetAllResponse<ProductAndCount>
         {
             Result = product
         });
@@ -114,7 +114,7 @@ public class ProductController : Controller
 
         var product = await _productService.TotalByDateRangeAsync(start, end, offset, limit);
 
-        return Ok(new GetAllResponse<ProductService.ProductAndProfit>
+        return Ok(new GetAllResponse<ProductAndTotal>
         {
             Result = product
         });

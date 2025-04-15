@@ -53,4 +53,14 @@ public class MockProductService: IProductService
     {
         throw new NotImplementedException();
     }
+
+    public Task<Tuple<List<ProductAndCount>, int>> CountByDateRangeAsync(DateTime startDate, DateTime endDate, int limit, int offset)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<Tuple<List<ProductAndTotal>, int>> TotalByDateRangeAsync(DateTime startDate, DateTime endDate, int limit, int offset)
+    {
+        throw new NotImplementedException();
+    }
 }

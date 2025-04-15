@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Net.Http;
@@ -108,6 +109,33 @@ namespace CoffeeShopPointOfSale.Services.RestServices
         public Task<bool> FileExistsAsync(string fileName)
         {
             throw new NotImplementedException();
+        }
+
+        public async Task<Tuple<List<ProductAndCount>, int>> CountByDateRangeAsync(DateTime startDate, DateTime endDate, int limit, int offset)
+        {
+            var startDateStr = Uri.EscapeDataString(startDate.ToString("yyyy-MM-dd"));
+            var endDateStr = Uri.EscapeDataString(endDate.ToString("yyyy-MM-dd"));
+            // Debug.WriteLine($"api/Product/count-by-date-range?startDate={startDateStr}&endDate={endDateStr}&limit={limit}&offset={offset}");
+            var response = await HttpClient.GetAsync($"api/Product/count-by-date-range?startDate={startDateStr}&endDate={endDateStr}&limit={limit}&offset={offset}");
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var result = await response.Content.ReadFromJsonAsync<GetAllResponse<ProductAndCount>>();
+                return new Tuple<List<ProductAndCount>, int>(result?.Result ?? [], result?.Total ?? 0);
+            }
+            return new Tuple<List<ProductAndCount>, int>([], 0);
+        }
+
+        public async Task<Tuple<List<ProductAndTotal>, int>> TotalByDateRangeAsync(DateTime startDate, DateTime endDate, int limit, int offset)
+        {
+            var startDateStr = Uri.EscapeDataString(startDate.ToString("yyyy-MM-dd"));
+            var endDateStr = Uri.EscapeDataString(endDate.ToString("yyyy-MM-dd"));
+            var response = await HttpClient.GetAsync($"api/Product/total-by-date-range?startDate={startDateStr}&endDate={endDateStr}&limit={limit}&offset={offset}");
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var result = await response.Content.ReadFromJsonAsync<GetAllResponse<ProductAndTotal>>();
+                return new Tuple<List<ProductAndTotal>, int>(result?.Result ?? [], result?.Total ?? 0);
+            }
+            return new Tuple<List<ProductAndTotal>, int>([], 0);
         }
     }
 }

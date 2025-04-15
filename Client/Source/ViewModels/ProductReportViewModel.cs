@@ -1,7 +1,11 @@
-﻿namespace CoffeeShopPointOfSale.ViewModels;
+﻿using System.Collections.ObjectModel;
+using DTO;
+using LiveChartsCore.Kernel.Sketches;
 
-using CoffeeShopPointOfSale.Services;
-using CoffeeShopPointOfSale.Services.Interfaces;
+namespace CoffeeShopPointOfSale.ViewModels;
+
+using Services;
+using Services.Interfaces;
 using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
 using System;
@@ -10,47 +14,90 @@ using System.Linq;
 
 public class ProductReportViewModel : ViewModelBase
 {
-    public List<DisplayItem<ReportCategory>> Categories { get; } = new()
-    {
+    public List<DisplayItem<ReportCategory>> Categories { get; } =
+    [
         new(ReportCategory.TopNSellingProducts, "Top n sản phẩm bán chạy"),
         new(ReportCategory.TopNTotalProducts, "Top n sản phẩm doanh thu cao nhất"),
         new(ReportCategory.PrecentageTotal, "Tỉ trọng doanh thu"),
         new(ReportCategory.SellingOfProducts, "Số lượng bán ra theo từng sản phẩm"),
-        new(ReportCategory.TotalOfProducts, "Doanh thu theo từng sản phẩm"),
-    };
+        new(ReportCategory.TotalOfProducts, "Doanh thu theo từng sản phẩm")
+    ];
 
-    public List<DisplayItem<TimeRange>> AvailableTimeRanges { get; } = new()
-    {
+    public List<DisplayItem<TimeRange>> AvailableTimeRanges { get; } =
+    [
         new(TimeRange.Daily, "Trong ngày"),
         new(TimeRange.Weekly, "Trong tuần"),
         new(TimeRange.Monthly, "Trong tháng"),
         new(TimeRange.Quarterly, "Trong quý"),
-        new(TimeRange.Yearly, "Trong năm"),
-    };
+        new(TimeRange.Yearly, "Trong năm")
+    ];
+    
+    public List<DisplayItem<int>> AvailableLimitRanges { get; } =
+    [
+        new(5, "5"),
+        new(10, "10"),
+        new(20, "20")
+    ];
+
     
     private int _initialYear = 2024;
 
-    private DisplayItem<ReportCategory> _selectedCategory;
-    private DisplayItem<TimeRange> _selectedTimeRange;
+    private DisplayItem<ReportCategory>? _selectedCategory;
+    private DisplayItem<TimeRange>? _selectedTimeRange;
+    private DisplayItem<int>? _selectedLimitRange;
 
-    public ISeries[] Series { get; set; }
-    public Axis[] XAxes { get; set; }
+    public ObservableCollection<ISeries> Series { get; set; } = new()
+    {
+        new ColumnSeries<int>
+        {
+            Values = [],
+            Padding = 0,
+            MaxBarWidth = int.MaxValue
+        }
+    };
 
-    public DisplayItem<ReportCategory> SelectedCategory
+    public ObservableCollection<ICartesianAxis> XAxes { get; set; } = new ()
+    {
+        new Axis
+        {
+            Labels = [],
+            LabelsRotation = 0
+        }
+    };
+    
+    public DisplayItem<int>? SelectedLimitRange
+    {
+        get => _selectedLimitRange;
+        set
+        {
+            if (_selectedLimitRange != value)
+            {
+                SetProperty(ref _selectedLimitRange, value);
+                if (SelectedCategory != null && SelectedLimitRange != null && SelectedTimeRange != null)
+                    LoadChartForCategory(SelectedCategory.Value, 
+                        SelectedTimeRange.Value, SelectedLimitRange.Value);
+            }
+        }
+    }
+
+    public DisplayItem<ReportCategory>? SelectedCategory
     {
         get => _selectedCategory;
         set
         {
             if (_selectedCategory != value)
             {
-                SetProperty(ref _selectedCategory, value, nameof(SelectedCategory));
+                SelectedLimitRange = AvailableLimitRanges[0];
                 SelectedTimeRange = AvailableTimeRanges[0];
-                LoadChartForCategory(value.Value);
+                SetProperty(ref _selectedCategory, value);
+                if (SelectedCategory != null && SelectedLimitRange != null && SelectedTimeRange != null)
+                    LoadChartForCategory(SelectedCategory.Value, 
+                        SelectedTimeRange.Value, SelectedLimitRange.Value);
             }
         }
     }
 
-    public DisplayItem<TimeRange> SelectedTimeRange
+    public DisplayItem<TimeRange>? SelectedTimeRange
     {
         get => _selectedTimeRange;
         set
@@ -58,7 +105,9 @@ public class ProductReportViewModel : ViewModelBase
             if (_selectedTimeRange != value)
             {
                 SetProperty(ref _selectedTimeRange, value);
-                LoadChartForCategory(SelectedCategory.Value);
+                if (SelectedCategory != null && SelectedLimitRange != null && SelectedTimeRange != null)
+                    LoadChartForCategory(SelectedCategory.Value, 
+                        SelectedTimeRange.Value, SelectedLimitRange.Value);
             }
         }
     }
@@ -66,125 +115,81 @@ public class ProductReportViewModel : ViewModelBase
     public ProductReportViewModel()
     {
         SelectedCategory = Categories[0];
-        SelectedTimeRange = AvailableTimeRanges[0];
     }
 
-    private async void LoadChartForCategory(ReportCategory category)
+    private Tuple<DateTime, DateTime> GetStartAndEndDate(TimeRange timeRange)
     {
-        var timeRange = SelectedTimeRange.Value;
-        var orderService = ServicesProvider.GetService<IOrderService>()!;
-        var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
-
-        int currentYear = DateTime.Today.Year;
-        int yearCount = currentYear - _initialYear + 1;
-        var seriesList = new List<ISeries>();
-
-        float[] data = Array.Empty<float>();
-        string[] labels = Array.Empty<string>();
-
-        switch (category)
+        var today = DateTime.UtcNow.Date;
+        DateTime startDate;
+        DateTime endDate;
+        switch (timeRange)
         {
-            case ReportCategory.TopNSellingProducts:
-                switch (timeRange)
-                {
-                    case TimeRange.Daily:
-                        data = new float[24];
-                        var today = DateTime.Today;
-                        var (ordersToday, _) = await orderService.GetByDateRangeAsync(today.AddDays(-1), today.AddDays(1));
-
-                        foreach (var order in ordersToday)
-                        {
-                            DateTime date = ConvertUtcToLocal(order.CreatedAt ?? DateTime.MinValue);
-                            int hour = date.Hour;
-                            data[hour] += order.TotalPrice ?? 0f;
-                        }
-
-                        labels = Enumerable.Range(0, 23).Select(i => i.ToString()).ToArray();
-
-                        break;
-
-                    case TimeRange.Weekly:
-                        // Daily revenue for current week (Sunday to Saturday)
-                        data = new float[7];
-                        var startOfWeek = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek);
-                        var endOfWeek = startOfWeek.AddDays(7);
-                        var (ordersWeek, _) = await orderService.GetByDateRangeAsync(startOfWeek, endOfWeek);
-
-                        if (ordersWeek != null)
-                        {
-                            foreach (var order in ordersWeek)
-                            {
-                                int dayIndex = ((order.CreatedAt ?? DateTime.MinValue).Date - startOfWeek).Days;
-                                if (dayIndex >= 0 && dayIndex < 7)
-                                    data[dayIndex] += order.TotalPrice ?? 0f;
-                            }
-                        }
-
-                        labels = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
-
-                        break;
-
-                    case TimeRange.Monthly:
-                        // Daily revenue for current month
-                        var firstOfMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
-                        var nextMonth = firstOfMonth.AddMonths(1);
-                        int daysInMonth = (nextMonth - firstOfMonth).Days;
-                        data = new float[daysInMonth];
-                        var (ordersMonth, _) = await orderService.GetByDateRangeAsync(firstOfMonth, nextMonth);
-                        
-                        if (ordersMonth != null)
-                        {
-                            foreach (var order in ordersMonth)
-                            {
-                                int dayIndex = ((order.CreatedAt ?? DateTime.MinValue).Date - firstOfMonth).Days;
-                                if (dayIndex >= 0 && dayIndex < daysInMonth)
-                                    data[dayIndex] += order.TotalPrice ?? 0f;
-                            }
-                        }
-
-                        labels = Enumerable.Range(1, daysInMonth).Select(i => i.ToString()).ToArray();
-
-                        break;
-
-                    default:
-                        data = Array.Empty<float>();
-                        break;
-                }
-
-                XAxes = new Axis[]
-                {
-                    new Axis
-                    {
-                        Labels = labels,
-                        LabelsRotation = 0
-                    }
-                };
-
-                Series = new ISeries[]
-                {
-                    new ColumnSeries<float>
-                    {
-                        Values = data,
-                        Padding = 0,
-                        MaxBarWidth = float.MaxValue
-                    }
-                };
-
-                break; 
+            case TimeRange.Daily:
+                startDate = today.AddDays(-1);
+                endDate = today.AddDays(1);
+                break;
+            case TimeRange.Weekly:
+                startDate = today.AddDays(-(int)today.DayOfWeek);
+                endDate = startDate.AddDays(7);
+                break;
+            case TimeRange.Monthly:
+                startDate = new DateTime(today.Year, today.Month, 1);
+                endDate = startDate.AddMonths(1);
+                break;
+            case TimeRange.Quarterly:
+                startDate = new DateTime(today.Year, 1, 1);
+                endDate = startDate.AddYears(1);
+                break;
+            case TimeRange.Yearly:
+                startDate = new DateTime(today.Year, 1, 1);
+                endDate = startDate.AddYears(1);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(timeRange), timeRange, null);
         }
 
+        return Tuple.Create(startDate, endDate);
+    }
+    
+    private async void LoadChartForCategory(ReportCategory category, 
+        TimeRange timeRange, int limitRange)
+    {
+        var productService = ServicesProvider.GetService<IProductService>()!;
+        var (startDate, endDate) = GetStartAndEndDate(timeRange);
+        if (category == ReportCategory.TopNSellingProducts)
+        {
+            var (pcList, _) = await productService.CountByDateRangeAsync(startDate,
+                endDate, limitRange, 0); 
+            UpdateChart(pcList.Select(pc => pc.Quantity).ToList(), pcList.Select(pc => pc.Name).ToList());
+        } else if (category == ReportCategory.TopNTotalProducts)
+        {
+            var (pcList, _) = await productService.TotalByDateRangeAsync(startDate,
+                endDate, limitRange, 0); 
+            UpdateChart(pcList.Select(pc => pc.Total).ToList(),
+                pcList.Select(pc => pc.Name).ToList());
+        }
+    }
+    
+    private void UpdateChart<T>(IList<T> data, IList<string> labels)
+    {
+        Series.Clear();
+        XAxes.Clear();
+        XAxes.Add(new Axis
+        {
+            Labels = labels,
+            LabelsRotation = 0
+        });
+        
+        Series.Add(
+            new ColumnSeries<T>
+            {
+                Values = data,
+                Padding = 0,
+                MaxBarWidth = double.MaxValue,
+            });
+        
         OnPropertyChanged(nameof(Series));
         OnPropertyChanged(nameof(XAxes));
-    }
-
-    static DateTime ConvertUtcToLocal(DateTime utcTime)
-    {
-        if (utcTime.Kind != DateTimeKind.Utc)
-        {
-            utcTime = DateTime.SpecifyKind(utcTime, DateTimeKind.Utc);
-        }
-
-        return utcTime.ToLocalTime();
     }
 
     public enum ReportCategory
