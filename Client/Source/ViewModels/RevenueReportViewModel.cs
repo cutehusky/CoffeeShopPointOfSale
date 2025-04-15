@@ -4,22 +4,48 @@ using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
+using LiveChartsCore.Kernel.Sketches;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
     public class RevenueReportViewModel : ViewModelBase
     {
-        public List<DisplayItem<ReportCategory>> Categories { get; set; }
+        public List<DisplayItem<ReportCategory>> Categories { get; set; } = new List<DisplayItem<ReportCategory>>
+        {
+            new DisplayItem<ReportCategory>(ReportCategory.TotalRevenue, "Tổng doanh thu"),
+            new DisplayItem<ReportCategory>(ReportCategory.Expenses, "Chi phí"),
+            new DisplayItem<ReportCategory>(ReportCategory.Profit, "Lợi nhuận"),
+            new DisplayItem<ReportCategory>(ReportCategory.TotalRevenueComparison, "So sánh doanh thu"),
+            new DisplayItem<ReportCategory>(ReportCategory.ProfitComparison, "So sánh lợi nhuận"),
+        };
 
         private int _initialYear = 2024;
 
         private List<DisplayItem<TimeRange>> _availableTimeRanges;
-        private DisplayItem<ReportCategory> _selectedCategory;
-        private DisplayItem<TimeRange> _selectedTimeRange;
+        private DisplayItem<ReportCategory>? _selectedCategory;
+        private DisplayItem<TimeRange>? _selectedTimeRange;
 
-        public ISeries[] Series { get; set; }
-        public Axis[] XAxes { get; set; }
+        
+        public ObservableCollection<ISeries> Series { get; set; } = new()
+        {
+            new ColumnSeries<int>
+            {
+                Values = [],
+                Padding = 0,
+                MaxBarWidth = int.MaxValue
+            }
+        };
+
+        public ObservableCollection<ICartesianAxis> XAxes { get; set; } = new ()
+        {
+            new Axis
+            {
+                Labels = [],
+                LabelsRotation = 0
+            }
+        };
 
         public List<DisplayItem<TimeRange>> AvailableTimeRanges
         {
@@ -31,56 +57,42 @@ namespace CoffeeShopPointOfSale.ViewModels
             }
         }
 
-        public DisplayItem<ReportCategory> SelectedCategory
+        public DisplayItem<ReportCategory>? SelectedCategory
         {
             get => _selectedCategory;
             set
             {
-                if (_selectedCategory != value)
+                if (value != null && _selectedCategory != value)
                 {
-                    SetProperty(ref _selectedCategory, value, nameof(SelectedCategory));
-                    OnPropertyChanged(nameof(SelectedCategory));
-
                     LoadTimeRange(value.Value);
-
-                    SelectedTimeRange = AvailableTimeRanges?[0];
-                    OnPropertyChanged(nameof(AvailableTimeRanges));
-
-                    LoadChartForCategory(value.Value);
+                    SelectedTimeRange = AvailableTimeRanges[0];
+                    SetProperty(ref _selectedCategory, value);
+                    if (SelectedCategory != null && SelectedTimeRange != null)
+                        LoadChartForCategory(SelectedCategory.Value, SelectedTimeRange.Value);
                 }
             }
         }
 
-        public DisplayItem<TimeRange> SelectedTimeRange
+        public DisplayItem<TimeRange>? SelectedTimeRange
         {
             get => _selectedTimeRange;
             set
             {
                 if (_selectedTimeRange != value)
                 {
-                    SetProperty(ref _selectedTimeRange, value, nameof(SelectedTimeRange));
-                    OnPropertyChanged(nameof(SelectedTimeRange));
-
-                    LoadChartForCategory(SelectedCategory?.Value ?? ReportCategory.TotalRevenue);
+                    SetProperty(ref _selectedTimeRange, value);
+                    if (SelectedCategory != null && SelectedTimeRange != null)
+                        LoadChartForCategory(SelectedCategory.Value, SelectedTimeRange.Value);
                 }
             }
         }
 
         public RevenueReportViewModel()
         {
-            Categories = new List<DisplayItem<ReportCategory>>
-            {
-                new DisplayItem<ReportCategory>(ReportCategory.TotalRevenue, "Tổng doanh thu"),
-                new DisplayItem<ReportCategory>(ReportCategory.Expenses, "Chi phí"),
-                new DisplayItem<ReportCategory>(ReportCategory.Profit, "Lợi nhuận"),
-                new DisplayItem<ReportCategory>(ReportCategory.TotalRevenueComparison, "So sánh doanh thu"),
-                new DisplayItem<ReportCategory>(ReportCategory.ProfitComparison, "So sánh lợi nhuận"),
-            };
-
             SelectedCategory = Categories[0];
         }
 
-        private void LoadTimeRange(ReportCategory category)
+        private void LoadTimeRange(ReportCategory? category)
         {
             AvailableTimeRanges = category switch
             {
@@ -111,9 +123,8 @@ namespace CoffeeShopPointOfSale.ViewModels
                 _ => throw new ArgumentOutOfRangeException(nameof(category), category, null)
             };
         }
-        private async void LoadChartForCategory(ReportCategory category)
+        private async void LoadChartForCategory(ReportCategory category, TimeRange timeRange)
         {
-            var timeRange = SelectedTimeRange?.Value ?? TimeRange.Daily;
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
 
@@ -193,24 +204,22 @@ namespace CoffeeShopPointOfSale.ViewModels
                             break;
                     }
 
-                    XAxes = new Axis[]
-                    {
+                    XAxes.Clear();
+                    XAxes.Add(
                         new Axis
                         {
                             Labels = labels,
                             LabelsRotation = 0
-                        }
-                    };
+                        });
 
-                    Series = new ISeries[]
-                    {
+                    Series.Clear();
+                    Series.Add(
                         new ColumnSeries<float>
                         {
                             Values = data,
                             Padding = 0,
                             MaxBarWidth = float.MaxValue
-                        }
-                    };
+                        });
 
                     break;
 
@@ -269,24 +278,22 @@ namespace CoffeeShopPointOfSale.ViewModels
                             break;
                     }
 
-                    XAxes = new Axis[]
-                    {
+                    XAxes.Clear();
+                    XAxes.Add(
                         new Axis
                         {
                             Labels = labels,
                             LabelsRotation = 0
-                        }
-                    };
+                        });
 
-                    Series = new ISeries[]
-                    {
+                    Series.Clear();
+                    Series.Add(
                         new ColumnSeries<float>
                         {
-                            Values = data ?? [],
+                            Values = data,
                             Padding = 0,
                             MaxBarWidth = float.MaxValue
-                        }
-                    };
+                        });
                     break;
 
                 case ReportCategory.Profit:
@@ -369,28 +376,27 @@ namespace CoffeeShopPointOfSale.ViewModels
                             break;
                     }
 
-                    XAxes = new Axis[]
-                    {
+                    XAxes.Clear();
+                    XAxes.Add(
                         new Axis
                         {
                             Labels = labels,
                             LabelsRotation = 0
-                        }
-                    };
+                        });
 
-                    Series = new ISeries[]
-                    {
+                    Series.Clear();
+                    Series.Add(
                         new ColumnSeries<float>
                         {
-                            Values = data ?? [],
+                            Values = data,
                             Padding = 0,
                             MaxBarWidth = float.MaxValue
-                        }
-                    };
+                        });
 
                     break;
 
                 case ReportCategory.TotalRevenueComparison:
+                    Series.Clear();
                     for (int i = 0; i < yearCount; i++)
                     {
                         var year = _initialYear + i;
@@ -409,7 +415,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                                     data[quarterIndex] += order.TotalPrice ?? 0f;
                             }
 
-                            seriesList.Add(new ColumnSeries<float>
+                            Series.Add(new ColumnSeries<float>
                             {
                                 Values = data,
                                 Name = year.ToString(),
@@ -419,22 +425,19 @@ namespace CoffeeShopPointOfSale.ViewModels
                         }
                     }
 
-                    labels = labels = new string[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
+                    labels = ["Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4"];
 
-                    XAxes = new Axis[]
-                    {
+                    XAxes.Clear();
+                    XAxes.Add(
                         new Axis
                         {
                             Labels = labels,
                             LabelsRotation = 0
-                        }
-                    };
-
-                    Series = seriesList.ToArray();
-
+                        });
                     break;
 
                 case ReportCategory.ProfitComparison:
+                    Series.Clear();
                     for (int i = 0; i < yearCount; i++)
                     {
                         var year = _initialYear + i;
@@ -466,7 +469,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                                 }
                             }
 
-                            seriesList.Add(new ColumnSeries<float>
+                            Series.Add(new ColumnSeries<float>
                             {
                                 Values = data,
                                 Name = year.ToString(),
@@ -476,31 +479,35 @@ namespace CoffeeShopPointOfSale.ViewModels
                         }
                     }
 
-                    labels = new string[] { "Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4" };
-
-                    XAxes = new Axis[]
-                    {
+                    labels = ["Qúy 1", "Qúy 2", "Qúy 3", "Qúy 4"];
+                    XAxes.Clear();
+                    XAxes.Add(
                         new Axis
                         {
                             Labels = labels,
                             LabelsRotation = 0
-                        }
-                    };
-
-                    Series = seriesList.ToArray();
+                        });
 
                     break;
 
                 default:
-                    Series = new ISeries[]
-                    {
+                    
+                    XAxes.Clear();
+                    XAxes.Add(
+                        new Axis
+                        {
+                            Labels = [],
+                            LabelsRotation = 0
+                        });
+
+                    Series.Clear();
+                    Series.Add(
                         new ColumnSeries<float>
                         {
                             Values = [],
                             Padding = 0,
                             MaxBarWidth = float.MaxValue
-                        }
-                    };
+                        });
                     break;
             }
 

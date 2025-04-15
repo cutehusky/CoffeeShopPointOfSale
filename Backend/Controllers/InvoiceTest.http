@@ -3,6 +3,7 @@ Content-Type: application/json
 
 {
   "ExpenseAmount": 150.75,
+  "Name": "ABC",
   "InvoiceDescription": "Monthly ingredient expenses",
   "Timestamp": "2025-03-28T10:30:00Z",
   "InvoiceDetail": [

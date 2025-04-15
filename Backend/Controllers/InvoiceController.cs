@@ -1,6 +1,7 @@
 ﻿using Backend.Services.Application;
 using DTO;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 
 namespace Backend.Controllers;
 

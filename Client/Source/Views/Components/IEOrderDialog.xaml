@@ -14,6 +14,14 @@
     mc:Ignorable="d">
 
     <StackPanel>
+        <TextBlock Margin="0,8" Text="Tên hóa đơn"/>
+        <TextBox 
+            x:Name="IEOrdernameTextBox" 
+            Width="400"
+            Margin="0,8"
+            TextWrapping="Wrap"
+            Text="{x:Bind Order.Name, Mode=TwoWay}"/>
+        
         <TextBlock Margin="0,8" Text="Mô tả hóa đơn"/>
         <TextBox 
             x:Name="IEOrderDescriptionTextBox" 
