@@ -7,6 +7,7 @@ using System;
 using CommunityToolkit.WinUI.UI.Controls;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using System.Threading.Tasks;
+using DTO;
 
 namespace CoffeeShopPointOfSale.Views
 {
@@ -24,7 +25,7 @@ namespace CoffeeShopPointOfSale.Views
         public async Task Load(int offset, int limit)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var (orders, count) = await orderService.GetAll(offset, limit, 0);
+            var (orders, count) = await orderService.GetAll(offset, limit, (int) _filter);
             OrdersViewModel.Clear();
             OrdersViewModel.Add(orders);
 
@@ -41,13 +42,14 @@ namespace CoffeeShopPointOfSale.Views
             _lastSelectedIndex = -2;
         }
 
+        private OrderStatusFilter _filter = OrderStatusFilter.All;
         private void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            string selectedStatus = (OrderFilterComboBox.SelectedItem as ComboBoxItem)?.Content.ToString() ?? "All";
-
-            if (selectedStatus != "All")
+            if (sender is ComboBox comboBox)
             {
-                // TODO: implement filtering logic
+                _filter = (OrderStatusFilter)comboBox.SelectedIndex;
+                if (PagingBar != null && PagingBar.PagingInfo != null)
+                    PagingBar.PagingInfo.ForceSetPage(1);
             }
         }
 

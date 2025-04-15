@@ -95,6 +95,7 @@
                     <ComboBoxItem Content="Active" />
                     <ComboBoxItem Content="NotStarted" />
                     <ComboBoxItem Content="Expired" />
+                    <ComboBoxItem Content="Not Available" />
                 </ComboBox>
             </StackPanel>
             <StackPanel

@@ -4,9 +4,9 @@ public enum VoucherStatusFilter
 {
     All = 0,
     Active = 1,
-    NotAvailable = 2,
     NotStarted = 2,
     Expired = 3,
+    NotAvailable = 4,
 }
 
 public class VoucherDTO

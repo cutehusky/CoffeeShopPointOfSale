@@ -85,9 +85,9 @@
                         PlaceholderText="Chọn trạng thái"
                         SelectedIndex="0"
                         SelectionChanged="OrderFilter_SelectionChanged">
-                        <ComboBoxItem Content="Pending" IsSelected="True" />
+                        <ComboBoxItem Content="All" IsSelected="True" />
+                        <ComboBoxItem Content="Pending" />
                         <ComboBoxItem Content="Processing" />
-                        <ComboBoxItem Content="Confirmed" />
                         <ComboBoxItem Content="Completed" />
                         <ComboBoxItem Content="Canceled" />
                     </ComboBox>
@@ -240,12 +240,10 @@
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>
 
-                    <controls:DataGridTemplateColumn Width="1*" Header="Trạng thái">
+                    <controls:DataGridTemplateColumn Width="150" Header="Trạng thái">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock 
-                                    Foreground="{Binding Converter={StaticResource OrderStateColorConverter}}"
-                                    Style="{StaticResource CellTextBlockStyle}" Text="{Binding OrderStatus}" />
+                                <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding OrderStatus}" />
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>

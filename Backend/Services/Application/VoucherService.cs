@@ -35,9 +35,14 @@ public class VoucherService : EntityFrameworkService, IRepository<VoucherDTO>
         query = voucherStatusFilter switch
         {
             VoucherStatusFilter.Active => query.Where(voucher => voucher.StartDate <= now
-                                                                && voucher.ExpirationDate >= now),
+                                                                && voucher.ExpirationDate >= now
+                                                                && (voucher.IsUnlimited || voucher.MaxUseCount > voucher.UsedCount)),
             VoucherStatusFilter.Expired => query.Where(voucher => voucher.ExpirationDate < now),
             VoucherStatusFilter.NotStarted => query.Where(voucher => voucher.StartDate > now),
+            VoucherStatusFilter.NotAvailable => query.Where(voucher => voucher.StartDate <= now
+                                                                       && voucher.ExpirationDate >= now 
+                                                                       && voucher.IsUnlimited == false 
+                                                                       && voucher.MaxUseCount <= voucher.UsedCount),
             _ => query
         };
         var selectQuery = query
@@ -91,7 +96,12 @@ public class VoucherService : EntityFrameworkService, IRepository<VoucherDTO>
         query = voucherStatusFilter switch
         {
             VoucherStatusFilter.Active => query.Where(voucher => voucher.StartDate <= now
-                                                                 && voucher.ExpirationDate >= now),
+                                                                 && voucher.ExpirationDate >= now 
+                                                                 && (voucher.IsUnlimited || voucher.MaxUseCount > voucher.UsedCount)),
+            VoucherStatusFilter.NotAvailable => query.Where(voucher => voucher.StartDate <= now
+                                                               && voucher.ExpirationDate >= now 
+                                                               && voucher.IsUnlimited == false 
+                                                               && voucher.MaxUseCount <= voucher.UsedCount),
             VoucherStatusFilter.Expired => query.Where(voucher => voucher.ExpirationDate < now),
             VoucherStatusFilter.NotStarted => query.Where(voucher => voucher.StartDate > now),
             _ => query
