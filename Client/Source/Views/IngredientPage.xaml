@@ -7,6 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewModel="using:CoffeeShopPointOfSale.ViewModels"
+    xmlns:userControls="using:CoffeeShopPointOfSale.Views.Components"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
     mc:Ignorable="d">
     <Page.Resources>
@@ -76,12 +77,11 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+
         </Grid.RowDefinitions>
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-        </Grid.ColumnDefinitions>
+
 
         <Grid.Resources>
             <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown400}" />
@@ -93,15 +93,24 @@
             <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
         </Grid.Resources>
 
-        <TextBlock
-            Grid.Row="0"
-            Grid.Column="0"
-            VerticalAlignment="Center"
-            FontSize="24"
-            FontWeight="Bold"
-            Foreground="Black"
-            Text="Quản lý nguyên liệu" />
 
+        <StackPanel
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="10">
+            <ComboBox
+                    x:Name="StateFilterCombobox"
+                    Width="150"
+                    PlaceholderText="Chọn trạng thái"
+                    SelectedIndex="0"
+                    SelectionChanged="StateFilter_SelectionChanged">
+                <ComboBoxItem Content="Tất cả" IsSelected="True" />
+                <ComboBoxItem Content="Còn hàng" />
+                <ComboBoxItem Content="Sắp hết" />
+                <ComboBoxItem Content="Hết hàng" />
+            </ComboBox>
+        </StackPanel>
 
         <!--  Buttons for Adding, Editing, and Deleting Ingredients  -->
         <StackPanel
@@ -220,5 +229,9 @@
                 </controls:DataGridTemplateColumn>
             </controls:DataGrid.Columns>
         </controls:DataGrid>
+        <userControls:PagingBar
+            x:Name="PagingBar"
+            Grid.Row="2"
+            PageChanged="PagingBar_OnPageChanged" />
     </Grid>
 </Page>
