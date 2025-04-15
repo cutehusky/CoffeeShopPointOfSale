@@ -2,26 +2,42 @@
 using CoffeeShopPointOfSale.Services.Interfaces;
 using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Views.Components;
+using DTO;
 using Microsoft.UI.Xaml.Controls;
 using System;
+using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 
 namespace CoffeeShopPointOfSale.Views
 {
     public sealed partial class DetailedInvoicePage : Page
     {
         public InvoiceViewModel CurrentInvoice { get; private set; } = new();
+        public static ObservableCollection<IngredientDTO> AvailableIngredients { get; } = new();
         public DetailedInvoicePage()
         {
             this.InitializeComponent();
         }
 
-        protected override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
+        protected override async void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
             if (e.Parameter is InvoiceViewModel invoiceViewModel)
             {
                 CurrentInvoice = invoiceViewModel;
+                await LoadDetailedInvoiceIngredients();
             } 
+        }
+
+        private async Task LoadDetailedInvoiceIngredients()
+        {
+            var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
+            var res = await ingredientService.GetAll(0, 0);
+            AvailableIngredients.Clear();
+            foreach (var ingredientDto in res.Item1)
+            {
+                AvailableIngredients.Add(ingredientDto);
+            }
         }
 
         private async void AddButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
@@ -31,9 +47,11 @@ namespace CoffeeShopPointOfSale.Views
                 Title = "Thêm hóa đơn chi tiêu/ nhập hàng",
                 XamlRoot = this.XamlRoot,
                 DetailedInvoiceViewModel = new DetailedInvoiceViewModel(),
+                AvailableIngredients = AvailableIngredients,
                 CustomCloseButtonText = "Hủy",
                 CustomPrimaryButtonText = "Thêm"
             };
+
 
             dialog.ButtonOkClick += ButtonAddDialog_OnClick;
             await dialog.ShowAsync();
@@ -49,6 +67,7 @@ namespace CoffeeShopPointOfSale.Views
                 Title = "Sửa hóa đơn chi tiêu/ nhập hàng",
                 XamlRoot = this.XamlRoot,
                 DetailedInvoiceViewModel = selectedItem,
+                AvailableIngredients = AvailableIngredients,
                 CustomCloseButtonText = "Hủy",
                 CustomPrimaryButtonText = "Cập nhật"
             };
@@ -88,11 +107,6 @@ namespace CoffeeShopPointOfSale.Views
                 EditButton.IsEnabled = false;
                 DelButton.IsEnabled = false;
             }
-        }
-
-        private void ProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-
         }
 
         private async void ButtonAddDialog_OnClick(object value)
