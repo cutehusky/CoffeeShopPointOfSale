@@ -18,7 +18,7 @@ namespace CoffeeShopPointOfSale.Views
     /// </summary>
     public sealed partial class SalesPromotionManagement : Page, IPaginationPage
     {
-        
+
         public SalesPromotionCollectionViewModel SalesPromotionsViewModel { get; set; } = new();
         /// <summary>
         /// -2: No item selected
@@ -27,8 +27,8 @@ namespace CoffeeShopPointOfSale.Views
         /// ...
         /// </summary>
         private int _lastSelectedIndex = -2;
-        
-        private async Task Load(int offset , int limit)
+
+        private async Task Load(int offset, int limit)
         {
             var salesPromotionService = ServicesProvider.GetService<ISalesPromotionService>()!;
             var res = await salesPromotionService.GetAll(offset, limit, (int) _filter);
@@ -36,7 +36,7 @@ namespace CoffeeShopPointOfSale.Views
             SalesPromotionsViewModel.Add(res.Item1);
             PagingBar.PagingInfo.TotalItems = res.Item2;
             //Debug.WriteLine(_lastSelectedIndex);
-            
+
             if (_lastSelectedIndex < -1)
                 return;
             if (_lastSelectedIndex == -1)
@@ -61,18 +61,18 @@ namespace CoffeeShopPointOfSale.Views
             Frame.Navigate(typeof(SalesPromotionFormPage), new FormContent()
             {
                 ButtonOkClick = ButtonAdd_OnClick,
-                ButtonCancelClick = (value) => {Frame.Navigate(GetType());},
+                ButtonCancelClick = (value) => { Frame.Navigate(GetType()); },
                 CustomPrimaryButtonText = "Thêm",
                 CustomCloseButtonText = "Hủy",
                 Title = "Thêm khuyến mãi",
                 FormValue = new SalesPromotionViewModel()
             });
         }
-        
+
         private async void ButtonAdd_OnClick(object value)
         {
             var salesPromotionService = ServicesProvider.GetService<ISalesPromotionService>()!;
-            var salesPromotion = (SalesPromotionViewModel) value;
+            var salesPromotion = (SalesPromotionViewModel)value;
             var salesPromotionDto = salesPromotion.ToDTO();
             var res = await salesPromotionService.Add(salesPromotionDto);
             Debug.WriteLine(salesPromotionDto);
@@ -89,26 +89,26 @@ namespace CoffeeShopPointOfSale.Views
             }
             Frame.Navigate(GetType());
         }
-        
+
         private void ButtonEditDialog_OnClick(object sender, RoutedEventArgs e)
         {
             Frame.Navigate(typeof(SalesPromotionFormPage), new FormContent()
-                {
-                    CustomPrimaryButtonText = "Lưu",
-                    CustomCloseButtonText = "Hủy",
-                    Title = "Chỉnh sửa khuyến mãi",
-                    FormValue = (SalesPromotionViewModel) PromotionListView.SelectedItem,
-                    ButtonOkClick = ButtonEdit_OnClick,
-                    ButtonCancelClick = (value) => {Frame.Navigate(GetType());}
-                });
+            {
+                CustomPrimaryButtonText = "Lưu",
+                CustomCloseButtonText = "Hủy",
+                Title = "Chỉnh sửa khuyến mãi",
+                FormValue = (SalesPromotionViewModel)PromotionListView.SelectedItem,
+                ButtonOkClick = ButtonEdit_OnClick,
+                ButtonCancelClick = (value) => { Frame.Navigate(GetType()); }
+            });
         }
-        
+
         private async void ButtonEdit_OnClick(object value)
         {
             var salesPromotionService = ServicesProvider.GetService<ISalesPromotionService>()!;
-            var salesPromotion = (SalesPromotionViewModel) value;
+            var salesPromotion = (SalesPromotionViewModel)value;
             var salesPromotionDto = salesPromotion.ToDTO();
-            
+
             if (salesPromotionDto.PromotionType == PromotionType.MinCount)
             {
                 salesPromotionDto.ProductRequired?.Clear();
@@ -117,7 +117,7 @@ namespace CoffeeShopPointOfSale.Views
             {
                 salesPromotionDto.MinOrderAmount = 0;
             }
-            
+
             var res = await salesPromotionService.Update(salesPromotionDto);
             Debug.WriteLine(salesPromotionDto);
             if (!res)
@@ -139,7 +139,7 @@ namespace CoffeeShopPointOfSale.Views
             if (PromotionListView.SelectedItem == null)
                 return;
             var salesPromotionService = ServicesProvider.GetService<ISalesPromotionService>()!;
-            var salesProm = (SalesPromotionViewModel) PromotionListView.SelectedItem;
+            var salesProm = (SalesPromotionViewModel)PromotionListView.SelectedItem;
             var promoId = salesProm.PromoId;
             var res = await salesPromotionService.DeleteById(promoId);
             if (!res)

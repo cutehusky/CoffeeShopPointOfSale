@@ -289,43 +289,5 @@
                 Content="{x:Bind CustomCloseButtonText, Mode=OneWay}" />
         </Grid>
 
-        <StackPanel.Resources>
-            <Color x:Key="ToggleSwitchFillOn">#78562a</Color>
-            <Color x:Key="ToggleSwitchFillOnPointerOver">#78562a</Color>
-            <Color x:Key="ToggleSwitchFillOnPressed">#5f401b</Color>
-            <Color x:Key="ToggleSwitchStrokeOn">#5f401b</Color>
-
-            <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="Transparent" />
-            <SolidColorBrush x:Key="TextBoxFocusVisualSecondaryBrush" Color="Transparent" />
-
-            <StaticResource x:Key="TextControlForeground" ResourceKey="White" />
-            <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="White" />
-            <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="White" />
-            <StaticResource x:Key="TextControlBackground" ResourceKey="Brown200" />
-            <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Brown200" />
-            <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Brown200" />
-            <StaticResource x:Key="TextControlBorderBrush" ResourceKey="Brown100" />
-            <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="White" />
-            <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="White" />
-            <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="White" />
-            <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="White" />
-            <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
-            <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
-            <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
-            <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
-            <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Transparent" />
-            <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Transparent" />
-            <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Transparent" />
-            <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="Transparent" />
-            <StaticResource x:Key="TextControlButtonBorderBrushPointerOver" ResourceKey="Transparent" />
-            <StaticResource x:Key="TextControlButtonBorderBrushPressed" ResourceKey="Transparent" />
-            <StaticResource x:Key="TextControlButtonForeground" ResourceKey="White" />
-            <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="LightGray" />
-            <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="Gray" />
-
-            <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
-            <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
-
-        </StackPanel.Resources>
     </StackPanel>
 </components:CustomContentDialog>

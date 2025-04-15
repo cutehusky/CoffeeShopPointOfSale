@@ -229,7 +229,7 @@
 
 
                 <!-- View Details Column -->
-                <controls:DataGridTemplateColumn Width="Auto" Header="Xem">
+                <controls:DataGridTemplateColumn Width="Auto" Header="Chi tiết">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid HorizontalAlignment="Center" VerticalAlignment="Center">

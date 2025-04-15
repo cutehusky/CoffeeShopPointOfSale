@@ -13,10 +13,5 @@ namespace CoffeeShopPointOfSale.Views.Components
             this.InitializeComponent();
         }
 
-        public void InitializeLists()
-        {
-            IngredientsList.ItemsSource = Product?.ProductIngredientInstances;
-            DevicesList.ItemsSource = Product?.ProductDeviceInstances;
-        }
     }
 }
