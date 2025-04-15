@@ -180,6 +180,8 @@
             <converters:PromotionTypeConverter x:Key="PromotionTypeConverter" />
             <converters:DateTimeConverter x:Key="DateTimeConverter" />
             <converters:DateExpirationColorConverter x:Key="DateExpirationColorConverter" />
+            <converters:OrderStateColorConverter x:Key="OrderStateColorConverter" />
+
             <converters:VoucherUseCountConverter x:Key="VoucherUseCountConverter" />
         </ResourceDictionary>
 

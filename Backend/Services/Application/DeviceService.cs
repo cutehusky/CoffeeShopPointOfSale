@@ -26,18 +26,26 @@ public class DeviceService: EntityFrameworkService, IRepository<DeviceDTO>
         }
     }
 
-    public async Task<List<DeviceDTO>> GetAll(int offset, int limit)
+    public async Task<List<DeviceDTO>> GetAll(int offset, int limit, int filter)
     {
         if (offset < 0)
             offset = 0;
+        var query = AppDbContext.Devices.AsNoTracking();
+        var deviceStatusFilter = (DeviceStatusFilter)filter;
+        query = deviceStatusFilter switch
+        {
+            DeviceStatusFilter.Active => query.Where(device => device.DeviceStatus == Models.DeviceStatus.Active),
+            DeviceStatusFilter.Inactive => query.Where(device => device.DeviceStatus == Models.DeviceStatus.Inactive),
+            _ => query
+        };
+        
+        var selectQuery = query
+            .OrderByDescending(device => device.UpdatedAt)
+            .Select(device => new DeviceDTOMapper().ConvertTo(device));
+
         if (limit <= 0)
-            return await AppDbContext.Devices
-                .AsNoTracking()
-                .OrderByDescending(d => d.UpdatedAt)
-                .Select(device =>
-                new DeviceDTOMapper().ConvertTo(device)).ToListAsync();
-        return await AppDbContext.Devices.AsNoTracking().OrderByDescending(d=> d.UpdatedAt).Select(device =>
-            new DeviceDTOMapper().ConvertTo(device)).Skip(offset).Take(limit).ToListAsync();
+            return await selectQuery.ToListAsync();
+        return await selectQuery.Skip(offset).Take(limit).ToListAsync();
     }
 
     public async Task<DeviceDTO?> GetById(Guid id)
@@ -71,8 +79,16 @@ public class DeviceService: EntityFrameworkService, IRepository<DeviceDTO>
         return rowAffected != 0;
     }
 
-    public Task<int> Count()
+    public Task<int> Count(int filter)
     {
-        return AppDbContext.Devices.CountAsync();
+        var query = AppDbContext.Devices.AsNoTracking();
+        var deviceStatusFilter = (DeviceStatusFilter)filter;
+        query = deviceStatusFilter switch
+        {
+            DeviceStatusFilter.Active => query.Where(device => device.DeviceStatus == Models.DeviceStatus.Active),
+            DeviceStatusFilter.Inactive => query.Where(device => device.DeviceStatus == Models.DeviceStatus.Inactive),
+            _ => query
+        };
+        return query.CountAsync();
     }
 }

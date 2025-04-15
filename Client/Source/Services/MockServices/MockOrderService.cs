@@ -14,7 +14,7 @@ public class MockOrderService: IOrderService
         return Task.FromResult(true);
     }
 
-    public Task<Tuple<List<OrderDTO>, int>> GetAll(int offset, int limit)
+    public Task<Tuple<List<OrderDTO>, int>> GetAll(int offset, int limit, int filter)
     {
         throw new NotImplementedException();
         /*

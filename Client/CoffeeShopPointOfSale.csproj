@@ -68,6 +68,7 @@
 		<PRIResource Remove="Source\View\**" />
 	</ItemGroup>
 	<ItemGroup>
+		<None Remove="Source\Views\BlankPage1.xaml" />
 		<None Remove="Source\Views\Components\AddProductToDetailListDialog.xaml" />
 		<None Remove="Source\Views\Components\DeviceDialog.xaml" />
 		<None Remove="Source\Views\Components\IngredientDialog.xaml" />
@@ -83,10 +84,16 @@
 		<None Remove="Source\Views\DeviceManagement.xaml" />
 		<None Remove="Source\Views\ImportExportOrderManagementPage.xaml" />
 		<None Remove="Source\Views\OrderManagementPage.xaml" />
+		<None Remove="Source\Views\ProductFormPage.xaml" />
 		<None Remove="Source\Views\SalesPromotionFormPage.xaml" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\DTO\DTO.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Page Update="Source\Views\ProductFormPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
 	</ItemGroup>
 	<ItemGroup>
 	  <Page Update="Source\Views\Components\VoucherOrderDialog.xaml">

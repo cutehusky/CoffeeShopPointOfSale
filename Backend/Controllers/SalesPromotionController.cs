@@ -20,13 +20,16 @@ public class SalesPromotionController: Controller
 
     
     [HttpGet("[action]")]
-    public async Task<IActionResult> GetAll([FromQuery] int limit,[FromQuery] int offset)
+    public async Task<IActionResult> GetAll(
+        [FromQuery] int limit,
+        [FromQuery] int offset,
+        [FromQuery] PromotionStatusFilter filter = PromotionStatusFilter.All)
     {
-        var salesPromotion = await _salesPromotionService.GetAll(offset, limit);
+        var salesPromotion = await _salesPromotionService.GetAll(offset, limit, (int) filter);
         return Ok(new GetAllResponse<SalesPromotionDTO>
         {
             Result = salesPromotion,
-            Total = await _salesPromotionService.Count()
+            Total = await _salesPromotionService.Count((int) filter)
         });
     }
 

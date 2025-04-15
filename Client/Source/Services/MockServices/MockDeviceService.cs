@@ -13,7 +13,7 @@ public class MockDeviceService: IDeviceService
         throw new NotImplementedException();
     }
 
-    public Task<Tuple<List<DeviceDTO>, int>> GetAll(int offset, int limit)
+    public Task<Tuple<List<DeviceDTO>, int>> GetAll(int offset, int limit, int filter)
     {
         throw new System.NotImplementedException();
     }

@@ -34,6 +34,7 @@ public class Order: ITimestampedEntity
 public class OrderDetail
 {
     public Guid OrderId { get; set; }
+    public Order? Order { get; set; }
     public int No { get; set; }
     public int Quantity { get; set; }
     public float Price { get; set; }

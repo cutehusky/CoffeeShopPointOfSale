@@ -128,7 +128,7 @@
                     </NavigationViewItem.Icon>
                     <NavigationViewItem.MenuItems>
                         <NavigationViewItem Content="Báo cáo Doanh thu - Lợi nhuận" Tag="RevenueReportPage" />
-                        <NavigationViewItem Content="Báo cáo sản phẩm" Tag="ProductsPage" />
+                        <NavigationViewItem Content="Báo cáo sản phẩm" Tag="ProductReportPage" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
             </NavigationView.MenuItems>

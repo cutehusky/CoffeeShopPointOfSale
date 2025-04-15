@@ -28,9 +28,9 @@ public class RestSalesPromotionService: RestService, ISalesPromotionService
         return false;
     }
 
-    public async Task<Tuple<List<SalesPromotionDTO>, int>> GetAll(int offset, int limit)
+    public async Task<Tuple<List<SalesPromotionDTO>, int>> GetAll(int offset, int limit, int filter)
     {
-        var response = await HttpClient.GetAsync($"api/SalesPromotion/GetAll?limit={limit}&offset={offset}");
+        var response = await HttpClient.GetAsync($"api/SalesPromotion/GetAll?limit={limit}&offset={offset}&filter={filter}");
         if (response.StatusCode == HttpStatusCode.OK)
         {
             var result = await response.Content.ReadFromJsonAsync<GetAllResponse<SalesPromotionDTO>>();

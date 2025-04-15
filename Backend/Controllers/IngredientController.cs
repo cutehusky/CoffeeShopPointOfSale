@@ -20,13 +20,16 @@ public class IngredientController : Controller
 
 
     [HttpGet("[action]")]
-    public async Task<IActionResult> GetAll([FromQuery] int limit, [FromQuery] int offset)
+    public async Task<IActionResult> GetAll(
+        [FromQuery] int limit, 
+        [FromQuery] int offset,
+        [FromQuery] IngredientStatusFilter filter = IngredientStatusFilter.All)
     {
-        var ingredients = await _ingredientService.GetAll(offset, limit);
+        var ingredients = await _ingredientService.GetAll(offset, limit, (int) filter);
         return Ok(new GetAllResponse<IngredientDTO>
         {
             Result = ingredients,
-            Total = await _ingredientService.Count()
+            Total = await _ingredientService.Count((int) filter)
         });
     }
 

@@ -25,22 +25,32 @@ public class VoucherService : EntityFrameworkService, IRepository<VoucherDTO>
         }
     }
 
-    public async Task<List<VoucherDTO>> GetAll(int offset, int limit)
+    public async Task<List<VoucherDTO>> GetAll(int offset, int limit, int filter)
     {
         if (offset < 0)
             offset = 0;
-        if (limit <= 0)
-            return await AppDbContext.Vouchers
-                .OrderByDescending((voucher => voucher.UpdatedAt))
-                .AsNoTracking()
-                .Select(voucher =>
-                new VoucherDTOMapper().ConvertTo(voucher)).ToListAsync();
-        return await AppDbContext.Vouchers
+        var now = DateTime.Now.ToUniversalTime();
+        var query = AppDbContext.Vouchers.AsNoTracking();
+        var voucherStatusFilter = (VoucherStatusFilter)filter;
+        query = voucherStatusFilter switch
+        {
+            VoucherStatusFilter.Active => query.Where(voucher => voucher.StartDate <= now
+                                                                && voucher.ExpirationDate >= now
+                                                                && (voucher.IsUnlimited || voucher.MaxUseCount > voucher.UsedCount)),
+            VoucherStatusFilter.Expired => query.Where(voucher => voucher.ExpirationDate < now),
+            VoucherStatusFilter.NotStarted => query.Where(voucher => voucher.StartDate > now),
+            VoucherStatusFilter.NotAvailable => query.Where(voucher => voucher.StartDate <= now
+                                                                       && voucher.ExpirationDate >= now 
+                                                                       && voucher.IsUnlimited == false 
+                                                                       && voucher.MaxUseCount <= voucher.UsedCount),
+            _ => query
+        };
+        var selectQuery = query
             .OrderByDescending(voucher => voucher.UpdatedAt)
-            .AsNoTracking()
-            .Select(voucher =>
-            new VoucherDTOMapper().ConvertTo(voucher))
-            .Skip(offset)
+            .Select(voucher => new VoucherDTOMapper().ConvertTo(voucher));
+        if (limit <= 0)
+            return await selectQuery.ToListAsync();
+        return await selectQuery.Skip(offset)
             .Take(limit).ToListAsync();
     }
 
@@ -78,8 +88,24 @@ public class VoucherService : EntityFrameworkService, IRepository<VoucherDTO>
         return rowAffected != 0;
     }
 
-    public Task<int> Count()
+    public Task<int> Count(int filter)
     {
-        return AppDbContext.Vouchers.CountAsync();
+        var now = DateTime.Now.ToUniversalTime();
+        var query = AppDbContext.Vouchers.AsNoTracking();
+        var voucherStatusFilter = (VoucherStatusFilter)filter;
+        query = voucherStatusFilter switch
+        {
+            VoucherStatusFilter.Active => query.Where(voucher => voucher.StartDate <= now
+                                                                 && voucher.ExpirationDate >= now 
+                                                                 && (voucher.IsUnlimited || voucher.MaxUseCount > voucher.UsedCount)),
+            VoucherStatusFilter.NotAvailable => query.Where(voucher => voucher.StartDate <= now
+                                                               && voucher.ExpirationDate >= now 
+                                                               && voucher.IsUnlimited == false 
+                                                               && voucher.MaxUseCount <= voucher.UsedCount),
+            VoucherStatusFilter.Expired => query.Where(voucher => voucher.ExpirationDate < now),
+            VoucherStatusFilter.NotStarted => query.Where(voucher => voucher.StartDate > now),
+            _ => query
+        };
+        return query.CountAsync();
     }
 }

@@ -37,3 +37,5 @@ Content-Type: application/json
 GET http://localhost:5057/api/Device/GetAll
 
 ###
+
+GET http://localhost:5057/api/Device/GetAll?filter=1

@@ -22,7 +22,7 @@ namespace CoffeeShopPointOfSale.Views
         public async Task Load(int offset, int limit)
         {
             var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
-            var (invoices, count) = await invoiceService.GetAll(offset, limit);
+            var (invoices, count) = await invoiceService.GetAll(offset, limit, 0);
             InvoicesViewModel.Clear();
             InvoicesViewModel.Add(invoices);
             PagingBar.PagingInfo.TotalItems = count;

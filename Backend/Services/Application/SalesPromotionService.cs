@@ -1,4 +1,5 @@
-﻿using Backend.Models.DTOMapping;
+﻿using Backend.Models;
+using Backend.Models.DTOMapping;
 using DTO;
 using Microsoft.EntityFrameworkCore;
 
@@ -26,26 +27,32 @@ public class SalesPromotionService: EntityFrameworkService, IRepository<SalesPro
         }
     }
 
-    public async Task<List<SalesPromotionDTO>> GetAll(int offset, int limit)
+    public async Task<List<SalesPromotionDTO>> GetAll(int offset, int limit, int filter)
     {
         if (offset < 0)
             offset = 0;
-        if (limit <= 0)
-            return await AppDbContext.SalesPromotions
-                .Include(promotion => promotion.ProductRequired)
-                .ThenInclude(product => product.Product)
-                .OrderByDescending(sp=> sp.UpdatedAt)
-                .AsNoTracking()
-                .Select(salesPromotion =>
-                new SalesPromotionDTOMapper().ConvertTo(salesPromotion)).ToListAsync();
-        return await AppDbContext.SalesPromotions
+        var now = DateTime.Now.ToUniversalTime();
+        IQueryable<SalesPromotion> query = AppDbContext.SalesPromotions.AsNoTracking()
             .Include(promotion => promotion.ProductRequired)
-            .ThenInclude(product => product.Product)
-            .OrderByDescending(sp => sp.UpdatedAt)
-            .AsNoTracking()
-            .Select(salesPromotion =>
-            new SalesPromotionDTOMapper().ConvertTo(salesPromotion))
-            .Skip(offset).Take(limit).ToListAsync();
+            .ThenInclude(product => product.Product);
+        var salesPromotionStatusFilter = (PromotionStatusFilter)filter;
+        query = salesPromotionStatusFilter switch
+        {
+            PromotionStatusFilter.Active => query.Where(salesPromotion => salesPromotion.StartDate <= now 
+                                                                          && salesPromotion.ValidUntil >= now),
+            PromotionStatusFilter.Expired => query.Where(salesPromotion => salesPromotion.ValidUntil < now),
+            PromotionStatusFilter.NotStarted => query.Where(salesPromotion => salesPromotion.StartDate > now),
+            _ => query
+        };
+        var selectQuery = query
+            .OrderByDescending(salesPromotion => salesPromotion.UpdatedAt)
+            .Select(salesPromotion => new SalesPromotionDTOMapper().ConvertTo(salesPromotion));
+        if (limit <= 0)
+            return await selectQuery.ToListAsync();
+        return await selectQuery
+            .Skip(offset)
+            .Take(limit)
+            .ToListAsync();
     }
 
     public async Task<SalesPromotionDTO?> GetById(Guid id)
@@ -82,8 +89,19 @@ public class SalesPromotionService: EntityFrameworkService, IRepository<SalesPro
         return rowAffected != 0;
     }
 
-    public Task<int> Count()
+    public Task<int> Count(int filter)
     {
-        return AppDbContext.SalesPromotions.CountAsync();
+        var query = AppDbContext.SalesPromotions.AsNoTracking();
+        var salesPromotionStatusFilter = (PromotionStatusFilter)filter;
+        var now = DateTime.Now.ToUniversalTime();
+        query = salesPromotionStatusFilter switch
+        {
+            PromotionStatusFilter.Active => query.Where(salesPromotion => salesPromotion.StartDate <= now 
+                                                                          && salesPromotion.ValidUntil >= now),
+            PromotionStatusFilter.Expired => query.Where(salesPromotion => salesPromotion.ValidUntil < now),
+            PromotionStatusFilter.NotStarted => query.Where(salesPromotion => salesPromotion.StartDate > now),
+            _ => query
+        };
+        return query.CountAsync();
     }
 }

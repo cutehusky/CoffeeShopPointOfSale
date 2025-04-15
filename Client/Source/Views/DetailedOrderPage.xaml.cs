@@ -16,7 +16,7 @@ namespace CoffeeShopPointOfSale.Views
     public sealed partial class DetailedOrderPage : Page
     {
         public ObservableCollection<ProductDTO> AvailableProducts { get; set; } = new();
-        
+
         public OrderViewModel CurrentOrder { get; set; } = new();
 
         public IEnumerable<OrderStatus> OrderStatusOptions => Enum.GetValues(typeof(OrderStatus)).Cast<OrderStatus>();
@@ -36,11 +36,11 @@ namespace CoffeeShopPointOfSale.Views
                 await LoadProducts(0, 0);
             }
         }
-        
+
         private async Task LoadProducts(int offset, int limit)
         {
             var productService = ServicesProvider.GetService<IProductService>()!;
-            var res = await productService.GetAll(offset, limit);
+            var res = await productService.GetAll(offset, limit, 0);
             AvailableProducts.Clear();
 
             foreach (var productDto in res.Item1)
@@ -52,6 +52,8 @@ namespace CoffeeShopPointOfSale.Views
         private void OrderDataGrid_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             DelButton.IsEnabled = ProductsDataGrid.SelectedItem != null;
+            IncreaseButton.IsEnabled = ProductsDataGrid.SelectedItem != null;
+            DecreaseButton.IsEnabled = ProductsDataGrid.SelectedItem != null;
         }
 
         private async void AddButton_Click(object sender, RoutedEventArgs e)
@@ -69,7 +71,7 @@ namespace CoffeeShopPointOfSale.Views
             addProductDialog.ButtonOkClick += (value) =>
             {
                 var addProduct = (DetailedOrderViewModel)value;
-                
+
                 // Updates existing ViewModel instead of adding a new one
                 var existingProductVm = CurrentOrder.Products.FirstOrDefault(p => p.ProductId == addProduct.ProductId);
                 if (existingProductVm != null)
@@ -84,7 +86,7 @@ namespace CoffeeShopPointOfSale.Views
 
             await addProductDialog.ShowAsync();
         }
-        
+
         private async void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
             if (ProductsDataGrid.SelectedItem == null)
@@ -92,7 +94,7 @@ namespace CoffeeShopPointOfSale.Views
             var idx = ProductsDataGrid.SelectedIndex;
             CurrentOrder.Products.RemoveAt(idx);
         }
-        
+
         private async void NewOrder_ClickAsync(object sender, RoutedEventArgs e)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
@@ -116,7 +118,7 @@ namespace CoffeeShopPointOfSale.Views
                 Title = "Áp dụng mã khuyến mãi",
                 CustomPrimaryButtonText = "Thêm",
                 CustomCloseButtonText = "Hủy",
-                SelectedVoucher = new VoucherDTO() {VoucherId = Guid.Empty},
+                SelectedVoucher = new VoucherDTO() { VoucherId = Guid.Empty },
             };
 
             voucherDialog.ButtonOkClick += async (value) =>
@@ -151,7 +153,7 @@ namespace CoffeeShopPointOfSale.Views
                 ShowError("Mã khuyến mãi chưa bắt đầu");
                 return false;
             }
-            
+
             if (voucher.ExpirationDate < now)
             {
                 ShowError("Mã khuyến mãi đã hết hạn");
@@ -180,6 +182,26 @@ namespace CoffeeShopPointOfSale.Views
                 };
                 dialog.ShowAsync();
             });
+        }
+
+        private void IncreaseButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (ProductsDataGrid.SelectedItem == null)
+                return;
+            var selectedProduct = (DetailedOrderViewModel)ProductsDataGrid.SelectedItem;
+            selectedProduct.Quantity++;
+
+        }
+
+        private void DecreaseButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (ProductsDataGrid.SelectedItem == null)
+                return;
+            var selectedProduct = (DetailedOrderViewModel)ProductsDataGrid.SelectedItem;
+            if (selectedProduct.Quantity > 1)
+            {
+                selectedProduct.Quantity--;
+            }
         }
     }
 }

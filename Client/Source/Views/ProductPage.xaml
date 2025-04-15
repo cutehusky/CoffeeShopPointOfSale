@@ -67,7 +67,7 @@
 
     </Page.Resources>
 
-    <Grid>
+    <Grid Padding="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -82,6 +82,23 @@
             <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource Brown500}" />
             <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
         </Grid.Resources>
+
+        <StackPanel
+        HorizontalAlignment="Left"
+        VerticalAlignment="Center"
+        Orientation="Horizontal"
+        Spacing="10">
+            <ComboBox
+            x:Name="StateFilterCombobox"
+            Width="150"
+            PlaceholderText="Chọn trạng thái"
+            SelectedIndex="0"
+            SelectionChanged="StateFilter_SelectionChanged">
+                <ComboBoxItem Content="Tất cả" IsSelected="True" />
+                <ComboBoxItem Content="Còn hàng" />
+                <ComboBoxItem Content="Hết hàng" />
+            </ComboBox>
+        </StackPanel>
 
         <!--  Buttons Panel  -->
         <StackPanel
@@ -229,7 +246,7 @@
 
 
                 <!-- View Details Column -->
-                <controls:DataGridTemplateColumn Width="Auto" Header="Xem">
+                <controls:DataGridTemplateColumn Width="Auto" Header="Chi tiết">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Grid HorizontalAlignment="Center" VerticalAlignment="Center">

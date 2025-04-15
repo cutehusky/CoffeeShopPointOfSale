@@ -78,76 +78,99 @@
             <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
         </Grid.Resources>
 
-        <StackPanel
+        <Grid
             Grid.Row="0"
-            Margin="0,0,10,10"
-            HorizontalAlignment="Right"
-            Orientation="Horizontal">
-            <!--  Add Button  -->
-            <Button
-                x:Name="AddButton"
-                Width="150"
-                Height="40"
-                Margin="10,10,0,10"
-                Click="ButtonAddDialog_OnClick">
-                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                    <FontIcon
-                        Margin="0,2,0,0"
-                        VerticalAlignment="Center"
-                        FontSize="16"
-                        Glyph="&#xE710;" />
-                    <TextBlock
-                        Margin="4,0,0,0"
-                        VerticalAlignment="Center"
-                        FontSize="16"
-                        Text="Thêm" />
-                </StackPanel>
-            </Button>
+            Padding="5"
+            ColumnDefinitions="200,*">
+            <StackPanel
+                Grid.Column="0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="10">
+                <ComboBox
+                    Width="150"
+                    PlaceholderText="Chọn trạng thái"
+                    SelectedIndex="0"
+                    SelectionChanged="PromotionFilter_SelectionChanged">
+                    <ComboBoxItem Content="All" IsSelected="True" />
+                    <ComboBoxItem Content="Active" />
+                    <ComboBoxItem Content="NotStarted" />
+                    <ComboBoxItem Content="Expired" />
+                </ComboBox>
+            </StackPanel>
 
-            <!--  Edit Button  -->
-            <Button
-                x:Name="EditButton"
-                Width="150"
-                Height="40"
-                Margin="10,10,0,10"
-                Click="ButtonEditDialog_OnClick"
-                IsEnabled="False">
-                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                    <FontIcon
-                        Margin="0,2,0,0"
-                        VerticalAlignment="Center"
-                        FontSize="16"
-                        Glyph="&#xE70F;" />
-                    <TextBlock
-                        Margin="4,0,0,0"
-                        VerticalAlignment="Center"
-                        FontSize="16"
-                        Text="Cập nhật" />
-                </StackPanel>
-            </Button>
+            <StackPanel
+                Grid.Column="1"
+                Margin="0,0,10,10"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+                <!--  Add Button  -->
+                <Button
+                    x:Name="AddButton"
+                    Width="150"
+                    Height="40"
+                    Margin="10,10,0,10"
+                    Click="ButtonAddDialog_OnClick">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <FontIcon
+                            Margin="0,2,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Glyph="&#xE710;" />
+                        <TextBlock
+                            Margin="4,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Text="Thêm" />
+                    </StackPanel>
+                </Button>
 
-            <!--  Delete Button  -->
-            <Button
-                x:Name="DelButton"
-                Width="150"
-                Height="40"
-                Margin="10,10,0,10"
-                Click="ButtonDelete_OnClick"
-                IsEnabled="False">
-                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                    <FontIcon
-                        Margin="0,2,0,0"
-                        VerticalAlignment="Center"
-                        FontSize="16"
-                        Glyph="&#xE74D;" />
-                    <TextBlock
-                        Margin="4,0,0,0"
-                        VerticalAlignment="Center"
-                        FontSize="16"
-                        Text="Xóa" />
-                </StackPanel>
-            </Button>
-        </StackPanel>
+                <!--  Edit Button  -->
+                <Button
+                    x:Name="EditButton"
+                    Width="150"
+                    Height="40"
+                    Margin="10,10,0,10"
+                    Click="ButtonEditDialog_OnClick"
+                    IsEnabled="False">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <FontIcon
+                            Margin="0,2,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Glyph="&#xE70F;" />
+                        <TextBlock
+                            Margin="4,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Text="Cập nhật" />
+                    </StackPanel>
+                </Button>
+
+                <!--  Delete Button  -->
+                <Button
+                    x:Name="DelButton"
+                    Width="150"
+                    Height="40"
+                    Margin="10,10,0,10"
+                    Click="ButtonDelete_OnClick"
+                    IsEnabled="False">
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <FontIcon
+                            Margin="0,2,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Glyph="&#xE74D;" />
+                        <TextBlock
+                            Margin="4,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Text="Xóa" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
 
         <!--  Data Grid  -->
         <controls:DataGrid
