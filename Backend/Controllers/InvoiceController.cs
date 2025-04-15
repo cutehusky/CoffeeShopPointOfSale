@@ -22,11 +22,11 @@ public class InvoiceController : Controller
     [HttpGet("[action]")]
     public async Task<IActionResult> GetAll([FromQuery] int limit, [FromQuery] int offset)
     {
-        var invoices = await _invoiceService.GetAll(offset, limit);
+        var invoices = await _invoiceService.GetAll(offset, limit, 0);
         return Ok(new GetAllResponse<InvoiceDTO>
         {
             Result = invoices,
-            Total = await _invoiceService.Count()
+            Total = await _invoiceService.Count(0)
         });
     }
 
@@ -77,7 +77,7 @@ public class InvoiceController : Controller
         return Ok(new GetAllResponse<InvoiceDTO>
         {
             Result = invoices,
-            Total = await _invoiceService.Count()
+            //Total = await _invoiceService.Count(0)
         });
     }
 }

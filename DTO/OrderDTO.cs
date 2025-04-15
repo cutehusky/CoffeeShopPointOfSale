@@ -1,5 +1,15 @@
 ﻿namespace DTO;
 
+
+public enum OrderStatusFilter
+{
+    All = 0,
+    Pending,
+    Processing,
+    Completed,
+    Canceled
+}
+
 public enum OrderStatus
 {
     Pending,

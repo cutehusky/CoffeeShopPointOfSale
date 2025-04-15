@@ -14,7 +14,7 @@ public class MockProductService: IProductService
         throw new NotImplementedException();
     }
 
-    public Task<Tuple<List<ProductDTO>, int>> GetAll(int offset, int limit)
+    public Task<Tuple<List<ProductDTO>, int>> GetAll(int offset, int limit, int filter)
     {
         throw new System.NotImplementedException();
     }

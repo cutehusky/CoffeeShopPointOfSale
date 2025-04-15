@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using CoffeeShopPointOfSale.Services;
@@ -9,7 +7,6 @@ using CommunityToolkit.WinUI.UI.Controls;
 using DTO;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Navigation;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -34,7 +31,7 @@ namespace CoffeeShopPointOfSale.Views
         private async Task Load(int offset , int limit)
         {
             var salesPromotionService = ServicesProvider.GetService<ISalesPromotionService>()!;
-            var res = await salesPromotionService.GetAll(offset, limit);
+            var res = await salesPromotionService.GetAll(offset, limit, (int) _filter);
             SalesPromotionsViewModel.Clear();
             SalesPromotionsViewModel.Add(res.Item1);
             PagingBar.PagingInfo.TotalItems = res.Item2;
@@ -188,6 +185,17 @@ namespace CoffeeShopPointOfSale.Views
         public int GetPageNumber()
         {
             return PagingBar.PagingInfo.CurrentPage;
+        }
+
+        private PromotionStatusFilter _filter = PromotionStatusFilter.All;
+        private void PromotionFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (sender is ComboBox comboBox)
+            {
+                _filter = (PromotionStatusFilter) comboBox.SelectedIndex;
+                if (PagingBar != null && PagingBar.PagingInfo != null)
+                    PagingBar.PagingInfo.ForceSetPage(1);
+            }
         }
     }
 }

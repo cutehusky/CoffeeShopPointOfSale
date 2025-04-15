@@ -27,7 +27,7 @@ namespace CoffeeShopPointOfSale.Views
 
         private async void LoadIngredients()
         {
-            var ingredients = await _ingredientService.GetAll(0, 100);
+            var ingredients = await _ingredientService.GetAll(0, 100, 0);
             IngredientsViewModel.Clear();
             IngredientsViewModel.Add(ingredients.Item1);
         }

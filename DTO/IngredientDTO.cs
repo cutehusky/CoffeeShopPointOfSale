@@ -2,6 +2,14 @@
 
 namespace DTO;
 
+public enum IngredientStatusFilter
+{
+    All = 0,
+    Normal,
+    Warning,
+    OutOfStock
+}
+
 public class IngredientDTO
 {
     public Guid IngredientId { get; set; } = Guid.NewGuid();

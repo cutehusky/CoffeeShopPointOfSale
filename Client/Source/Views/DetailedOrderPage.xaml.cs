@@ -40,7 +40,7 @@ namespace CoffeeShopPointOfSale.Views
         private async Task LoadProducts(int offset, int limit)
         {
             var productService = ServicesProvider.GetService<IProductService>()!;
-            var res = await productService.GetAll(offset, limit);
+            var res = await productService.GetAll(offset, limit, 0);
             AvailableProducts.Clear();
 
             foreach (var productDto in res.Item1)

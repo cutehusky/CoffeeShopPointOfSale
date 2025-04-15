@@ -24,7 +24,7 @@ namespace CoffeeShopPointOfSale.Views
         public async Task Load(int offset, int limit)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var (orders, count) = await orderService.GetAll(offset, limit);
+            var (orders, count) = await orderService.GetAll(offset, limit, 0);
             OrdersViewModel.Clear();
             OrdersViewModel.Add(orders);
 

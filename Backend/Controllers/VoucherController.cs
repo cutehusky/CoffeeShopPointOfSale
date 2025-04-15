@@ -20,13 +20,16 @@ public class VoucherController : Controller
 
 
     [HttpGet("[action]")]
-    public async Task<IActionResult> GetAll([FromQuery] int limit, [FromQuery] int offset)
+    public async Task<IActionResult> GetAll(
+        [FromQuery] int limit, 
+        [FromQuery] int offset,
+        [FromQuery] VoucherStatusFilter filter = VoucherStatusFilter.All)
     {
-        var vouchers = await _voucherService.GetAll(offset, limit);
+        var vouchers = await _voucherService.GetAll(offset, limit, (int) filter);
         return Ok(new GetAllResponse<VoucherDTO>
         {
             Result = vouchers,
-            Total = await _voucherService.Count()
+            Total = await _voucherService.Count((int) filter)
         });
     }
 

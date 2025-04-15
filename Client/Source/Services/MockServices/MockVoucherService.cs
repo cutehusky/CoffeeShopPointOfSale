@@ -13,7 +13,7 @@ public class MockVoucherService : IVoucherService
         throw new NotImplementedException();
     }
 
-    public Task<Tuple<List<VoucherDTO>, int>> GetAll(int offset, int limit)
+    public Task<Tuple<List<VoucherDTO>, int>> GetAll(int offset, int limit, int filter)
     {
         throw new System.NotImplementedException();
     }

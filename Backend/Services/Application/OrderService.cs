@@ -16,6 +16,34 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
     {
         try
         {
+            float discount = 0;
+            var totalPriceBeforeTax = value.OrderDetails?.Sum(od => od.Price * od.Quantity) ?? 0;
+            if (value.AppliedVoucherId != null)
+            {
+                var voucher = await AppDbContext.Vouchers
+                    .Where(v => v.VoucherId == value.AppliedVoucherId)
+                    .FirstOrDefaultAsync();
+                if (voucher != null)
+                {
+                    if (voucher.ExpirationDate < DateTime.Now || 
+                        voucher.StartDate > DateTime.Now ||
+                        (voucher.IsUnlimited == false && voucher.UsedCount >= voucher.MaxUseCount))
+                    {
+                        return false;
+                    }
+                    if (voucher.DiscountAmount > 0)
+                    {
+                        discount += voucher.DiscountAmount;
+                    }
+                    if (voucher.DiscountPercent > 0)
+                    {
+                        discount += totalPriceBeforeTax * voucher.DiscountPercent / 100;
+                    }
+
+                    voucher.UsedCount++;
+                }
+            }
+            
             await AppDbContext.Orders.AddAsync(
                 new OrderDTOMapper().ConvertFrom(value));
             var rowAffected = await AppDbContext.SaveChangesAsync();
@@ -28,28 +56,31 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
         }
     }
 
-    public async Task<List<OrderDTO>> GetAll(int offset, int limit)
+    public async Task<List<OrderDTO>> GetAll(int offset, int limit, int filter)
     {
         if (offset < 0)
             offset = 0;
-        if (limit <= 0)
-            return await AppDbContext.Orders.AsNoTracking()
-                .OrderByDescending(o => o.CreatedAt)
-                .Include(order => order.OrderDetails)
-                .ThenInclude(detail => detail.Product)
-                .Include(order => order.AppliedVoucher)
-                .OrderByDescending(order => order.UpdatedAt)
-                .Select(order =>
-                new OrderDTOMapper().ConvertTo(order)).ToListAsync();
-
-        return await AppDbContext.Orders.AsNoTracking()
-            .OrderByDescending(o => o.CreatedAt)
+        var query = AppDbContext.Orders.AsNoTracking();
+        var orderStatusFilter = (OrderStatusFilter)filter;
+        query = orderStatusFilter switch
+        {
+            OrderStatusFilter.Pending => query.Where(order => order.Status == Models.OrderStatus.Pending),
+            OrderStatusFilter.Completed => query.Where(order => order.Status == Models.OrderStatus.Completed),
+            OrderStatusFilter.Canceled => query.Where(order => order.Status == Models.OrderStatus.Canceled),
+            OrderStatusFilter.Processing => query.Where(order => order.Status == Models.OrderStatus.Processing),
+            _ => query
+        };
+        var selectQuery = query
             .Include(order => order.OrderDetails)
             .ThenInclude(detail => detail.Product)
-            .Include(order  => order.AppliedVoucher)
+            .Include(order => order.AppliedVoucher)
             .OrderByDescending(order => order.UpdatedAt)
-            .Select(order => new OrderDTOMapper().ConvertTo(order))
-            .Skip(offset)
+            .Select(order => new OrderDTOMapper().ConvertTo(order));
+        
+        if (limit <= 0)
+            return await selectQuery.ToListAsync();
+
+        return await selectQuery.Skip(offset)
             .Take(limit)
             .ToListAsync();
     }
@@ -104,8 +135,18 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
         return rowAffected != 0;
     }
 
-    public Task<int> Count()
+    public Task<int> Count(int filter)
     {
-        return AppDbContext.Orders.CountAsync();
+        var query = AppDbContext.Orders.AsNoTracking();
+        var orderStatusFilter = (OrderStatusFilter)filter;
+        query = orderStatusFilter switch
+        {
+            OrderStatusFilter.Pending => query.Where(order => order.Status == Models.OrderStatus.Pending),
+            OrderStatusFilter.Completed => query.Where(order => order.Status == Models.OrderStatus.Completed),
+            OrderStatusFilter.Canceled => query.Where(order => order.Status == Models.OrderStatus.Canceled),
+            OrderStatusFilter.Processing => query.Where(order => order.Status == Models.OrderStatus.Processing),
+            _ => query
+        };
+        return query.CountAsync();
     }
 }

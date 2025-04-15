@@ -7,6 +7,13 @@ public enum DeviceStatus
     Inactive = 1
 }
 
+public enum DeviceStatusFilter
+{
+    All = 0,
+    Active = 1,
+    Inactive = 2
+}
+
 public class DeviceDTO
 {
     public Guid DeviceId { get; set; } = Guid.NewGuid();
