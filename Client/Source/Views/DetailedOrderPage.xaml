@@ -37,6 +37,8 @@
         <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="Transparent" />
         <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color=" Transparent" />
 
+        <StaticResource x:Key="DataGridRowSelectedUnfocusedBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
@@ -211,18 +213,18 @@
                         Glyph="&#xE710;" />
                 </Button>
 
-                <Button  
-                   x:Name="DecreaseButton"  
-                   Width="150"  
-                   Height="40"  
-                   Margin="10,10,0,10"  
-                   Click="DecreaseButton_Click"  
-                   IsEnabled="False">
-                    <FontIcon  
-                       Margin="0,2,0,0"  
-                       VerticalAlignment="Center"  
-                       FontSize="16"  
-                       Glyph="&#xE108;" />
+                <Button
+                    x:Name="DecreaseButton"
+                    Width="150"
+                    Height="40"
+                    Margin="10,10,0,10"
+                    Click="DecreaseButton_Click"
+                    IsEnabled="False">
+                    <FontIcon
+                        Margin="0,2,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="16"
+                        Glyph="&#xE108;" />
                 </Button>
             </StackPanel>
 

@@ -18,15 +18,15 @@ namespace CoffeeShopPointOfSale.ViewModels
         {
             Invoices.CollectionChanged += (s, e) =>
             {
-                NotifyPropertyChanged(nameof(ExpenseAmount));
-                NotifyPropertyChanged(nameof(InvoicePriceBeforeTax));
-                NotifyPropertyChanged(nameof(TaxPrice));
+                OnPropertyChanged(nameof(ExpenseAmount));
+                OnPropertyChanged(nameof(InvoicePriceBeforeTax));
+                OnPropertyChanged(nameof(TaxPrice));
             };
             Invoices.CollectionItemChanged += (s, e) =>
             {
-                NotifyPropertyChanged(nameof(ExpenseAmount));
-                NotifyPropertyChanged(nameof(InvoicePriceBeforeTax));
-                NotifyPropertyChanged(nameof(TaxPrice));
+                OnPropertyChanged(nameof(ExpenseAmount));
+                OnPropertyChanged(nameof(InvoicePriceBeforeTax));
+                OnPropertyChanged(nameof(TaxPrice));
             };
         }
 

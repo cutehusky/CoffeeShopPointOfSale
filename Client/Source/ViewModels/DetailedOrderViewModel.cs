@@ -31,7 +31,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                 if (value != null && value > 0)
                 {
                     SetProperty(ref _quantity, value);
-                    NotifyPropertyChanged(nameof(TotalPrice));
+                    OnPropertyChanged(nameof(TotalPrice));
                 }
             }
         }
@@ -42,7 +42,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             set
             {
                 SetProperty(ref _price, value);
-                NotifyPropertyChanged(nameof(TotalPrice));
+                OnPropertyChanged(nameof(TotalPrice));
             }
         }
 
