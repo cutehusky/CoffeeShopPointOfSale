@@ -31,7 +31,7 @@ namespace CoffeeShopPointOfSale.Views
         private async Task Load(int offset, int limit)
         {
             var salesPromotionService = ServicesProvider.GetService<ISalesPromotionService>()!;
-            var res = await salesPromotionService.GetAll(offset, limit, 0);
+            var res = await salesPromotionService.GetAll(offset, limit, (int) _filter);
             SalesPromotionsViewModel.Clear();
             SalesPromotionsViewModel.Add(res.Item1);
             PagingBar.PagingInfo.TotalItems = res.Item2;
@@ -192,7 +192,7 @@ namespace CoffeeShopPointOfSale.Views
         {
             if (sender is ComboBox comboBox)
             {
-                _filter = (PromotionStatusFilter)comboBox.SelectedIndex;
+                _filter = (PromotionStatusFilter) comboBox.SelectedIndex;
                 if (PagingBar != null && PagingBar.PagingInfo != null)
                     PagingBar.PagingInfo.ForceSetPage(1);
             }
