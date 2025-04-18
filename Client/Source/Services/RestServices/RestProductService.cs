@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Net.Http;
@@ -108,6 +109,89 @@ namespace CoffeeShopPointOfSale.Services.RestServices
         public Task<bool> FileExistsAsync(string fileName)
         {
             throw new NotImplementedException();
+        }
+
+        public async Task<Tuple<List<ProductAndCount>, int>> CountByDateRangeAsync(DateTime startDate, DateTime endDate, int limit, int offset)
+        {
+            var startDateStr = Uri.EscapeDataString(startDate.ToString("yyyy-MM-dd"));
+            var endDateStr = Uri.EscapeDataString(endDate.ToString("yyyy-MM-dd"));
+            // Debug.WriteLine($"api/Product/count-by-date-range?startDate={startDateStr}&endDate={endDateStr}&limit={limit}&offset={offset}");
+            var response = await HttpClient.GetAsync($"api/Product/count-by-date-range?startDate={startDateStr}&endDate={endDateStr}&limit={limit}&offset={offset}");
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var result = await response.Content.ReadFromJsonAsync<GetAllResponse<ProductAndCount>>();
+                return new Tuple<List<ProductAndCount>, int>(result?.Result ?? [], result?.Total ?? 0);
+            }
+            return new Tuple<List<ProductAndCount>, int>([], 0);
+        }
+
+        public async Task<Tuple<List<ProductAndTotal>, int>> TotalByDateRangeAsync(DateTime startDate, DateTime endDate, int limit, int offset)
+        {
+            var startDateStr = Uri.EscapeDataString(startDate.ToString("yyyy-MM-dd"));
+            var endDateStr = Uri.EscapeDataString(endDate.ToString("yyyy-MM-dd"));
+            var response = await HttpClient.GetAsync($"api/Product/total-by-date-range?startDate={startDateStr}&endDate={endDateStr}&limit={limit}&offset={offset}");
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var result = await response.Content.ReadFromJsonAsync<GetAllResponse<ProductAndTotal>>();
+                foreach (var productAndTotal in result.Result)
+                {
+                    Debug.WriteLine($"{productAndTotal.Name}: {productAndTotal.Total}");
+                }
+                return new Tuple<List<ProductAndTotal>, int>(result?.Result ?? [], result?.Total ?? 0);
+            }
+            return new Tuple<List<ProductAndTotal>, int>([], 0);
+        }
+
+        public async Task<Tuple<List<ProductAndPercentage>, int>> PercentageOfCountByDateRangeAsync(DateTime startDate, DateTime endDate)
+        {
+            var startDateStr = Uri.EscapeDataString(startDate.ToString("yyyy-MM-dd"));
+            var endDateStr = Uri.EscapeDataString(endDate.ToString("yyyy-MM-dd"));
+            var response = await HttpClient.GetAsync($"api/Product/percent-count-by-date-range?startDate={startDateStr}&endDate={endDateStr}");
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var result = await response.Content.ReadFromJsonAsync<GetAllResponse<ProductAndPercentage>>();
+                return new Tuple<List<ProductAndPercentage>, int>(result?.Result ?? [], result?.Total ?? 0);
+            }
+            return new Tuple<List<ProductAndPercentage>, int>([], 0);
+        }
+
+        public async Task<Tuple<List<ProductAndPercentage>, int>> PercentageOfTotalByDateRangeAsync(DateTime startDate, DateTime endDate)
+        {
+            var startDateStr = Uri.EscapeDataString(startDate.ToString("yyyy-MM-dd"));
+            var endDateStr = Uri.EscapeDataString(endDate.ToString("yyyy-MM-dd"));
+            var response = await HttpClient.GetAsync($"api/Product/percent-total-by-date-range?startDate={startDateStr}&endDate={endDateStr}");
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var result = await response.Content.ReadFromJsonAsync<GetAllResponse<ProductAndPercentage>>();
+                return new Tuple<List<ProductAndPercentage>, int>(result?.Result ?? [], result?.Total ?? 0);
+            }
+            return new Tuple<List<ProductAndPercentage>, int>([], 0);
+        }
+
+        public async Task<Tuple<List<ProductAndCountPerDate>, int>> CountProductByDateRangeAsync(Guid productId, DateTime startDate, DateTime endDate, TimeRange timeRange)
+        {
+            var startDateStr = Uri.EscapeDataString(startDate.ToString("yyyy-MM-dd"));
+            var endDateStr = Uri.EscapeDataString(endDate.ToString("yyyy-MM-dd"));
+            var response = await HttpClient.GetAsync($"api/Product/product-count-by-date-range?startDate={startDateStr}&endDate={endDateStr}&productId={productId}&timeRange={timeRange}");
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var result = await response.Content.ReadFromJsonAsync<GetAllResponse<ProductAndCountPerDate>>();
+                return new Tuple<List<ProductAndCountPerDate>, int>(result?.Result ?? [], result?.Total ?? 0);
+            }
+            return new Tuple<List<ProductAndCountPerDate>, int>([], 0);
+        }
+
+        public async Task<Tuple<List<ProductAndTotalPerDate>, int>> TotalProductByDateRangeAsync(Guid productId, DateTime startDate, DateTime endDate, TimeRange timeRange)
+        {
+            var startDateStr = Uri.EscapeDataString(startDate.ToString("yyyy-MM-dd"));
+            var endDateStr = Uri.EscapeDataString(endDate.ToString("yyyy-MM-dd"));
+            var response = await HttpClient.GetAsync($"api/Product/product-total-by-date-range?startDate={startDateStr}&endDate={endDateStr}&productId={productId}&timeRange={timeRange}");
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var result = await response.Content.ReadFromJsonAsync<GetAllResponse<ProductAndTotalPerDate>>();
+                return new Tuple<List<ProductAndTotalPerDate>, int>(result?.Result ?? [], result?.Total ?? 0);
+            }
+            return new Tuple<List<ProductAndTotalPerDate>, int>([], 0);
         }
     }
 }

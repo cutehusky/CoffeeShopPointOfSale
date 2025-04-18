@@ -67,6 +67,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             {
                 if (value != null && _selectedCategory != value)
                 {
+                    _selectedCategory = null; // avoid duplicate LoadChartForCategory calls
                     LoadTimeRange(value.Value);
                     SelectedTimeRange = AvailableTimeRanges[0];
                     SetProperty(ref _selectedCategory, value);

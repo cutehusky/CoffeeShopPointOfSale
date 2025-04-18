@@ -96,7 +96,7 @@ public class ProductController : Controller
 
         var product = await _productService.CountByDateRangeAsync(start, end, offset, limit);
 
-        return Ok(new GetAllResponse<ProductService.ProductAndCount>
+        return Ok(new GetAllResponse<ProductAndCount>
         {
             Result = product
         });
@@ -113,8 +113,77 @@ public class ProductController : Controller
         DateTime end = DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
 
         var product = await _productService.TotalByDateRangeAsync(start, end, offset, limit);
+        
+        return Ok(new GetAllResponse<ProductAndTotal>
+        {
+            Result = product
+        });
+    }
+    
+    [HttpGet("percent-count-by-date-range")]
+    public async Task<IActionResult> PercentageOfCountByDateRangeAsync([FromQuery] DateTime startDate,
+        [FromQuery] DateTime endDate)
+    {
+        DateTime start = DateTime.SpecifyKind(startDate, DateTimeKind.Utc);
+        DateTime end = DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
 
-        return Ok(new GetAllResponse<ProductService.ProductAndProfit>
+        var product = await _productService.PercentageOfCountByDateRangeAsync(start, end);
+
+        return Ok(new GetAllResponse<ProductAndPercentage>
+        {
+            Result = product
+        });
+    }
+    
+    
+    [HttpGet("percent-total-by-date-range")]
+    public async Task<IActionResult> PercentageOfTotalByDateRangeAsync([FromQuery] DateTime startDate,
+        [FromQuery] DateTime endDate)
+    {
+        DateTime start = DateTime.SpecifyKind(startDate, DateTimeKind.Utc);
+        DateTime end = DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
+
+        var product = await _productService.PercentageOfTotalByDateRangeAsync(start, end);
+
+        return Ok(new GetAllResponse<ProductAndPercentage>
+        {
+            Result = product
+        });
+    }
+    
+    
+    [HttpGet("product-count-by-date-range")]
+    public async Task<IActionResult> CountProductByDateRangeAsync(
+        [FromQuery] Guid productId,
+        [FromQuery] DateTime startDate,
+        [FromQuery] DateTime endDate,
+        [FromQuery] TimeRange timeRange)
+    {
+        DateTime start = DateTime.SpecifyKind(startDate, DateTimeKind.Utc);
+        DateTime end = DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
+
+        var product = await _productService.CountProductByDateRangeAsync(productId, start, end, timeRange);
+
+        return Ok(new GetAllResponse<ProductAndCountPerDate>
+        {
+            Result = product
+        });
+    }
+    
+    
+    [HttpGet("product-total-by-date-range")]
+    public async Task<IActionResult> TotalProductByDateRangeAsync(
+        [FromQuery] Guid productId,
+        [FromQuery] DateTime startDate,
+        [FromQuery] DateTime endDate,
+        [FromQuery] TimeRange timeRange)
+    {
+        DateTime start = DateTime.SpecifyKind(startDate, DateTimeKind.Utc);
+        DateTime end = DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
+
+        var product = await _productService.TotalProductByDateRangeAsync(productId, start, end, timeRange);
+
+        return Ok(new GetAllResponse<ProductAndTotalPerDate>
         {
             Result = product
         });

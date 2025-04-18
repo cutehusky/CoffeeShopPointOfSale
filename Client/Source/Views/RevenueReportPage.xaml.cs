@@ -1,3 +1,4 @@
+using CoffeeShopPointOfSale.ViewModels;
 using Microsoft.UI.Xaml.Controls;
 using CoffeeShopPointOfSale.ViewModels;
 
