@@ -95,6 +95,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                 InvoiceId = InvoiceId,
                 InvoiceDescription = InvoiceDescription,
                 Name = Name,
+                ExpenseAmount = ExpenseAmount,
                 //Timestamp = Timestamp, // TODO: should be set in backend ?
                 InvoiceDetail = Invoices.Select(detailedInvoice => new InvoiceDetailDTO()
                 {
