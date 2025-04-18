@@ -195,7 +195,7 @@ namespace Backend.Migrations
                     b.Property<float>("Price")
                         .HasColumnType("real");
 
-                    b.Property<Guid>("ProductId")
+                    b.Property<Guid?>("ProductId")
                         .HasColumnType("uuid");
 
                     b.Property<int>("Quantity")
@@ -406,7 +406,7 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Backend.Models.OrderDetail", b =>
                 {
-                    b.HasOne("Backend.Models.Order", null)
+                    b.HasOne("Backend.Models.Order", "Order")
                         .WithMany("OrderDetails")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -415,8 +415,9 @@ namespace Backend.Migrations
                     b.HasOne("Backend.Models.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Order");
 
                     b.Navigation("Product");
                 });

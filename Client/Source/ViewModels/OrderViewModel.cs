@@ -133,6 +133,9 @@ namespace CoffeeShopPointOfSale.ViewModels
         /// </summary>
         private void UpdateDiscount()
         {
+            if (OrderStatus != OrderStatus.Pending)
+                return;
+            // TODO: Add calculate discount based on sale promotion
             var discount = 0f;
             if (SelectedVoucher != null)
             {
@@ -169,7 +172,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                 {
                     ProductId = product.ProductId,
                     Price = product.Price,
-                    Name = product.Product?.Name ?? "",
+                    Name = product.Product?.Name ?? "Removed Product",
                     Quantity = product.Quantity,
                     EstimatedPrepTime = product.Product?.EstimatedPrepTime ?? 0,
                 };

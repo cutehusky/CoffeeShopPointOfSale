@@ -301,10 +301,12 @@
                     HorizontalAlignment="Left"
                     Orientation="Horizontal">
                     <Button
+                        x:Name="VoucherButton"
                         Click="ApplyVoucher_Click"
                         Content="Áp dụng mã khuyến mãi"
                         Foreground="{StaticResource Brown500}" />
                     <Button
+                        x:Name="NewOrderButton"
                         Margin="10,0,0,0"
                         Click="NewOrder_ClickAsync"
                         Content="Ra đơn"
@@ -394,13 +396,12 @@
                     Margin="0,0,0,10"
                     FontWeight="Bold"
                     Text="Trạng thái hóa đơn" />
-                <ComboBox
+                <TextBlock
                     Grid.Row="3"
                     Grid.Column="1"
                     VerticalAlignment="Center"
                     FontWeight="Bold"
-                    ItemsSource="{x:Bind OrderStatusOptions, Mode=OneTime}"
-                    SelectedItem="{x:Bind CurrentOrder.OrderStatus, Mode=TwoWay}" />
+                    Text="{x:Bind CurrentOrder.OrderStatus, Mode=OneWay}" />
 
                 <TextBlock
                     Grid.Row="6"

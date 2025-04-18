@@ -44,7 +44,7 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
         query = productStatusFilter switch
         {
             ProductStatusFilter.Available => query.Where(
-                product => product.ProductIngredients.All(pi => pi.Quantity > 0) 
+                product => product.ProductIngredients.All(pi => pi.Ingredient!.Quantity - pi.Quantity > 0) 
                 && product.ProductDevices.All(d => d.Device!.DeviceStatus == Models.DeviceStatus.Active)),
             ProductStatusFilter.Unavailable => query.Where(
                 product => product.ProductIngredients.Any(pi => pi.Quantity <= 0)
@@ -107,12 +107,17 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
 
     public Task<int> Count(int filter)
     {
-        var query = AppDbContext.Products.AsNoTracking();
+        var query = AppDbContext.Products
+            .Include(p => p.ProductIngredients)
+            .ThenInclude(pi => pi.Ingredient)
+            .Include(p => p.ProductDevices)
+            .ThenInclude(pd => pd.Device)
+            .AsNoTracking();
         var productStatusFilter = (ProductStatusFilter)filter;
         query = productStatusFilter switch
         {
             ProductStatusFilter.Available => query.Where(
-                product => product.ProductIngredients.All(pi => pi.Quantity > 0) 
+                product => product.ProductIngredients.All(pi => pi.Ingredient!.Quantity - pi.Quantity > 0) 
                            && product.ProductDevices.All(d => d.Device!.DeviceStatus == Models.DeviceStatus.Active)),
             ProductStatusFilter.Unavailable => query.Where(
                 product => product.ProductIngredients.Any(pi => pi.Quantity <= 0)

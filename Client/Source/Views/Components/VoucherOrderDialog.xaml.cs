@@ -30,7 +30,7 @@ namespace CoffeeShopPointOfSale.Views.Components
         private async void LoadVouchers()
         {
             var voucherService = ServicesProvider.GetService<IVoucherService>()!;
-            var vouchers = await voucherService.GetAll(0, 0, 0);
+            var vouchers = await voucherService.GetAll(0, 0, (int) VoucherStatusFilter.Active);
             AvailableVouchers.Clear();
             foreach (var voucher in vouchers.Item1)
             {

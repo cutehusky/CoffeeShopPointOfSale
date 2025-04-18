@@ -240,7 +240,10 @@ public class ProductReportViewModel : ViewModelBase
         {
             if (_selectedProduct == null)
                 return;
-            var (pcList, _) = await productService.CountProductByDateRangeAsync(_selectedProduct.ProductId, startDate, endDate, timeRange);
+            startDate = DateTime.MinValue;
+            endDate = DateTime.MaxValue; // TODO: Add filter for date range
+            var (pcList, _) = await productService.CountProductByDateRangeAsync(_selectedProduct.ProductId, 
+                startDate, endDate, timeRange);
             switch (timeRange)
             {
                 case TimeRange.Daily:
@@ -268,6 +271,8 @@ public class ProductReportViewModel : ViewModelBase
         {
             if (_selectedProduct == null)
                 return;
+            startDate = DateTime.MinValue;
+            endDate = DateTime.MaxValue; // TODO: Add filter for date range
             var (pcList, _) = await productService.TotalProductByDateRangeAsync(_selectedProduct.ProductId, startDate, endDate, timeRange);
             switch (timeRange)
             {

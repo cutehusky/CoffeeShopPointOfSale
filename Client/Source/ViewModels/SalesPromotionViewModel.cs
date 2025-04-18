@@ -91,8 +91,6 @@ public class SalesPromotionViewModel: ViewModelBase
     
     public static SalesPromotionViewModel FromDTO(SalesPromotionDTO salesPromotionDto)
     {
-        Debug.WriteLine(salesPromotionDto.StartDate.Value + " " 
-                                                          + salesPromotionDto.StartDate.Value.Kind);
         return new SalesPromotionViewModel()
         {
             PromoId = salesPromotionDto.PromoId,
@@ -128,8 +126,9 @@ public class SalesPromotionViewModel: ViewModelBase
             MinOrderAmount = MinOrderAmount == 0 ? null : MinOrderAmount,
             StartDate = (StartDate.Date + StartTime).ToUniversalTime(),
             ValidUntil = (ValidUntil.Date + ValidUntilTime).ToUniversalTime(),
-            ProductRequired = ProductRequiredInstance.Select(
-                (product) => new Tuple<Guid, int>(product.ProductId,
+            ProductRequired = ProductRequiredInstance
+                .Where(product => product.ProductId != null)
+                .Select((product) => new Tuple<Guid, int>(product.ProductId!.Value,
                 product.Quantity)).ToList(),
         };
     }

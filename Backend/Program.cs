@@ -18,6 +18,7 @@ builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<ProductService>();
 builder.Services.AddScoped<SalesPromotionService>();
 builder.Services.AddScoped<VoucherService>();
+builder.Services.AddScoped<LLmSearch>();
 
 var app = builder.Build();
 
