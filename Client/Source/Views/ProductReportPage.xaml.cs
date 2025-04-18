@@ -1,3 +1,4 @@
+using CoffeeShopPointOfSale.ViewModels;
 using Microsoft.UI.Xaml.Controls;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -10,6 +11,7 @@ namespace CoffeeShopPointOfSale.Views
     /// </summary>
     public sealed partial class ProductReportPage : Page
     {
+        public ProductReportViewModel ViewModel { get; set; } = new ProductReportViewModel();
         public ProductReportPage()
         {
             this.InitializeComponent();
