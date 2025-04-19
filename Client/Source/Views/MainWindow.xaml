@@ -131,6 +131,13 @@
                         <NavigationViewItem Content="Báo cáo sản phẩm" Tag="ProductReportPage" />
                     </NavigationViewItem.MenuItems>
                 </NavigationViewItem>
+                
+                <!-- LLM Search -->
+                <NavigationViewItem Content="Tìm kiếm bằng LLM" IsExpanded="False" Tag="LLMSearchPage">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xE773;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
             </NavigationView.MenuItems>
             <Frame x:Name="Container" />
         </NavigationView>

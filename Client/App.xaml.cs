@@ -41,6 +41,7 @@ namespace CoffeeShopPointOfSale
             ServicesProvider.AddSingletonService<IProductService>(new RestProductService(HttpClient));
             ServicesProvider.AddSingletonService<ISalesPromotionService>(new RestSalesPromotionService(HttpClient));
             ServicesProvider.AddSingletonService<IVoucherService>(new RestVoucherService(HttpClient));
+            ServicesProvider.AddSingletonService<ILLMService>(new RestLLMService(HttpClient));
         }
 
         protected override void OnLaunched(LaunchActivatedEventArgs args)
