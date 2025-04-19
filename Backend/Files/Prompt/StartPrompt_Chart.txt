@@ -1,0 +1,3 @@
+﻿Here are database tables:
+{0}
+Generate SQL query for PostgreSQL to get data to draw chart (pair of label and value) with the following details: 

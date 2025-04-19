@@ -365,4 +365,7 @@ FodyWeavers.xsd
 onnx-models
 
 .env
-/Backend/Files/**/*
+/Backend/Files/product/**/*
+*key.txt
+
+/Backend/Files/Key/**/*
