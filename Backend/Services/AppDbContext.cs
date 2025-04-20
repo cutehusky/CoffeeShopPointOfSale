@@ -42,6 +42,12 @@ public class AppDbContext : DbContext
             .HasForeignKey(o => o.AppliedVoucherId)
             .OnDelete(DeleteBehavior.SetNull); 
         
+        modelBuilder.Entity<OrderDetail>()
+            .HasOne(o => o.Product)
+            .WithMany()
+            .HasForeignKey(o => o.ProductId)
+            .OnDelete(DeleteBehavior.SetNull); 
+        
         base.OnModelCreating(modelBuilder);
     }
 

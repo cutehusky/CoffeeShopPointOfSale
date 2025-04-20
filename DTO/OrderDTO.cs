@@ -24,7 +24,7 @@ public class OrderDTO
     public Guid OrderId { get; set; } = Guid.NewGuid();
     
     /// <summary>
-    /// Readonly in client, compute in backend
+    /// Readonly (used in reporting) in client, compute in backend
     /// </summary>
     public float? TotalPrice { get; set; }
     
@@ -64,7 +64,7 @@ public class OrderDetailDTO
     /// <summary>
     /// Used to set
     /// </summary>
-    public Guid ProductId { get; set; }
+    public Guid? ProductId { get; set; }
     
     public ProductDTO? Product { get; set; }
 }

@@ -68,11 +68,11 @@
     <Grid Padding="10">
         <!--  Table Header  -->
         <Grid RowDefinitions="Auto, Auto, *, Auto">
-            <Grid
+            <!--<Grid
                 Grid.Row="0"
                 Padding="5"
                 ColumnDefinitions="*,*">
-                <!--  StackPanel to align elements to the right  -->
+                --><!--  StackPanel to align elements to the right  --><!--
                 <StackPanel
                     Grid.Column="0"
                     HorizontalAlignment="Left"
@@ -91,7 +91,7 @@
                         <ComboBoxItem Content="12 months" />
                     </ComboBox>
                 </StackPanel>
-            </Grid>
+            </Grid>-->
 
             <!--  Buttons for Adding, Viewing, and Deleting Orders  -->
             <StackPanel
@@ -180,10 +180,10 @@
                 <controls:DataGrid.Resources />
 
                 <controls:DataGrid.Columns>
-                    <controls:DataGridTemplateColumn Width="2*" Header="Mã hoá đơn">
+                    <controls:DataGridTemplateColumn Width="2*" Header="Tên hoá đơn">
                         <controls:DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding InvoiceId}" />
+                                <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Name}" />
                             </DataTemplate>
                         </controls:DataGridTemplateColumn.CellTemplate>
                     </controls:DataGridTemplateColumn>

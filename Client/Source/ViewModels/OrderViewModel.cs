@@ -1,7 +1,5 @@
 ﻿using DTO;
 using System;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Linq;
 
 namespace CoffeeShopPointOfSale.ViewModels
@@ -19,55 +17,24 @@ namespace CoffeeShopPointOfSale.ViewModels
         private string _appliedVoucherCode = "";
         private float _tax = 0.1f;
         private float _serviceCharge = 0.05f;
-        public ObservableCollection<DetailedOrderViewModel> Products { get; } = new();
+        public FullObservableCollection<DetailedOrderViewModel> Products { get; } = new();
 
         public OrderViewModel()
         {
             Products.CollectionChanged += (s, e) =>
             {
                 UpdateDiscount();
-                NotifyPropertyChanged(nameof(OrderPriceBeforeTax));
-                NotifyPropertyChanged(nameof(TimeNeeded));
+                OnPropertyChanged(nameof(OrderPriceBeforeTax));
+                OnPropertyChanged(nameof(TimeNeeded));
             };
-
-            Products.CollectionChanged += (s, e) =>
-            {
-                if (e.NewItems != null)
-                {
-                    foreach (DetailedOrderViewModel item in e.NewItems)
-                    {
-                        item.PropertyChanged += DetailedOrder_PropertyChanged;
-                    }
-                }
-
-                if (e.OldItems != null)
-                {
-                    foreach (DetailedOrderViewModel item in e.OldItems)
-                    {
-                        item.PropertyChanged -= DetailedOrder_PropertyChanged;
-                    }
-                }
-
-                UpdateDiscount();
-                NotifyPropertyChanged(nameof(OrderPriceBeforeTax));
-                NotifyPropertyChanged(nameof(TimeNeeded));
-            };
-        }
-
-        private void DetailedOrder_PropertyChanged(object? sender, PropertyChangedEventArgs e)
-        {
-            // Refresh totals when any property in a DetailedOrderViewModel changes
-            if (e.PropertyName == nameof(DetailedOrderViewModel.Quantity) ||
-                e.PropertyName == nameof(DetailedOrderViewModel.Price))
+            Products.CollectionItemChanged += (s, e) =>
             {
                 UpdateDiscount();
-                NotifyPropertyChanged(nameof(OrderPriceBeforeTax));
-                NotifyPropertyChanged(nameof(TimeNeeded));
-            }
+                OnPropertyChanged(nameof(OrderPriceBeforeTax));
+                OnPropertyChanged(nameof(TimeNeeded));
+            };
         }
-
-
-
+        
         public Guid OrderId
         {
             get => _orderId;
@@ -117,8 +84,8 @@ namespace CoffeeShopPointOfSale.ViewModels
             set
             {
                 SetProperty(ref _tax, value);
-                NotifyPropertyChanged(nameof(TaxPrice));
-                NotifyPropertyChanged(nameof(OrderPrice));
+                OnPropertyChanged(nameof(TaxPrice));
+                OnPropertyChanged(nameof(OrderPrice));
             }
         }
 
@@ -129,8 +96,8 @@ namespace CoffeeShopPointOfSale.ViewModels
             set
             {
                 SetProperty(ref _serviceCharge, value);
-                NotifyPropertyChanged(nameof(ServiceChargePrice));
-                NotifyPropertyChanged(nameof(OrderPrice));
+                OnPropertyChanged(nameof(ServiceChargePrice));
+                OnPropertyChanged(nameof(OrderPrice));
             }
         }
 
@@ -140,10 +107,10 @@ namespace CoffeeShopPointOfSale.ViewModels
             private set
             {
                 SetProperty(ref _discountAmount, value);
-                NotifyPropertyChanged(nameof(OrderPriceAfterDiscount));
-                NotifyPropertyChanged(nameof(OrderPrice));
-                NotifyPropertyChanged(nameof(TaxPrice));
-                NotifyPropertyChanged(nameof(ServiceChargePrice));
+                OnPropertyChanged(nameof(OrderPriceAfterDiscount));
+                OnPropertyChanged(nameof(OrderPrice));
+                OnPropertyChanged(nameof(TaxPrice));
+                OnPropertyChanged(nameof(ServiceChargePrice));
             }
         }
 
@@ -154,7 +121,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             {
                 SetProperty(ref _selectedVoucher, value);
                 _appliedVoucherCode = value?.Code ?? "";
-                NotifyPropertyChanged(nameof(AppliedVoucherCode));
+                OnPropertyChanged(nameof(AppliedVoucherCode));
                 UpdateDiscount();
             }
         }
@@ -166,6 +133,9 @@ namespace CoffeeShopPointOfSale.ViewModels
         /// </summary>
         private void UpdateDiscount()
         {
+            if (OrderStatus != OrderStatus.Pending)
+                return;
+            // TODO: Add calculate discount based on sale promotion
             var discount = 0f;
             if (SelectedVoucher != null)
             {
@@ -202,7 +172,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                 {
                     ProductId = product.ProductId,
                     Price = product.Price,
-                    Name = product.Product?.Name ?? "",
+                    Name = product.Product?.Name ?? "Removed Product",
                     Quantity = product.Quantity,
                     EstimatedPrepTime = product.Product?.EstimatedPrepTime ?? 0,
                 };

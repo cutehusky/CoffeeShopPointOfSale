@@ -1,4 +1,6 @@
+using CoffeeShopPointOfSale.ViewModels;
 using Microsoft.UI.Xaml.Controls;
+using CoffeeShopPointOfSale.ViewModels;
 
 namespace CoffeeShopPointOfSale.Views
 {
@@ -7,6 +9,7 @@ namespace CoffeeShopPointOfSale.Views
     /// </summary>
     public sealed partial class RevenueReportPage : Page
     {
+        public RevenueReportViewModel ViewModel { get; } = new RevenueReportViewModel();
         public RevenueReportPage()
         {
             this.InitializeComponent();

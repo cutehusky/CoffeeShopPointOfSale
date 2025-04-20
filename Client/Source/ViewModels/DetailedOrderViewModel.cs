@@ -9,9 +9,9 @@ namespace CoffeeShopPointOfSale.ViewModels
         private int _quantity;
         private float _price;
         private float _estimatedPrepTime;
-        private Guid _productId;
+        private Guid? _productId;
 
-        public Guid ProductId
+        public Guid? ProductId
         {
             get => _productId;
             set => SetProperty(ref _productId, value);
@@ -31,7 +31,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                 if (value != null && value > 0)
                 {
                     SetProperty(ref _quantity, value);
-                    NotifyPropertyChanged(nameof(TotalPrice));
+                    OnPropertyChanged(nameof(TotalPrice));
                 }
             }
         }
@@ -42,7 +42,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             set
             {
                 SetProperty(ref _price, value);
-                NotifyPropertyChanged(nameof(TotalPrice));
+                OnPropertyChanged(nameof(TotalPrice));
             }
         }
 

@@ -35,15 +35,15 @@ namespace CoffeeShopPointOfSale.Views
             else
                 IEOrdersDataGrid.SelectedIndex = InvoicesViewModel.Invoices.Count - 1;
         }
-        private void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            string selectedStatus = (OrderFilterComboBox.SelectedItem as ComboBoxItem)?.Content.ToString() ?? "1 month";
+        //private void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        //{
+        //    string selectedStatus = (OrderFilterComboBox.SelectedItem as ComboBoxItem)?.Content.ToString() ?? "1 month";
 
-            if (selectedStatus != "1 month")
-            {
+        //    if (selectedStatus != "1 month")
+        //    {
 
-            }
-        }
+        //    }
+        //}
 
         private async void AddButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {

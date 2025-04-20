@@ -4,7 +4,6 @@ using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using System.Threading.Tasks;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using DTO;
 using System.Linq;
@@ -18,9 +17,7 @@ namespace CoffeeShopPointOfSale.Views
         public ObservableCollection<ProductDTO> AvailableProducts { get; set; } = new();
 
         public OrderViewModel CurrentOrder { get; set; } = new();
-
-        public IEnumerable<OrderStatus> OrderStatusOptions => Enum.GetValues(typeof(OrderStatus)).Cast<OrderStatus>();
-
+        
         public DetailedOrderPage()
         {
             this.InitializeComponent();
@@ -33,6 +30,24 @@ namespace CoffeeShopPointOfSale.Views
             if (e.Parameter is OrderViewModel orderViewModel)
             {
                 CurrentOrder = orderViewModel;
+                if (CurrentOrder.OrderStatus != OrderStatus.Pending)
+                {
+                    DelButton.IsEnabled = false;
+                    IncreaseButton.IsEnabled = false;
+                    DecreaseButton.IsEnabled = false;
+                    AddButton.IsEnabled = false;
+                    VoucherButton.IsEnabled = false;
+                    NewOrderButton.IsEnabled = false;
+                } 
+                else
+                {
+                    DelButton.IsEnabled = true;
+                    IncreaseButton.IsEnabled = true;
+                    DecreaseButton.IsEnabled = true;
+                    AddButton.IsEnabled = true;
+                    VoucherButton.IsEnabled = true;
+                    NewOrderButton.IsEnabled = true;
+                }
                 await LoadProducts(0, 0);
             }
         }
@@ -40,7 +55,8 @@ namespace CoffeeShopPointOfSale.Views
         private async Task LoadProducts(int offset, int limit)
         {
             var productService = ServicesProvider.GetService<IProductService>()!;
-            var res = await productService.GetAll(offset, limit, 0);
+            var res = await productService.GetAll(offset, limit,
+                (int) ProductStatusFilter.Available);
             AvailableProducts.Clear();
 
             foreach (var productDto in res.Item1)
@@ -51,6 +67,13 @@ namespace CoffeeShopPointOfSale.Views
 
         private void OrderDataGrid_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            if (CurrentOrder.OrderStatus != OrderStatus.Pending)
+            {
+                DelButton.IsEnabled = false;
+                IncreaseButton.IsEnabled = false;
+                DecreaseButton.IsEnabled = false;
+                return;
+            }
             DelButton.IsEnabled = ProductsDataGrid.SelectedItem != null;
             IncreaseButton.IsEnabled = ProductsDataGrid.SelectedItem != null;
             DecreaseButton.IsEnabled = ProductsDataGrid.SelectedItem != null;
@@ -98,7 +121,21 @@ namespace CoffeeShopPointOfSale.Views
         private async void NewOrder_ClickAsync(object sender, RoutedEventArgs e)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
+            
+            if (CurrentOrder.OrderStatus != OrderStatus.Pending)
+            {
+                ShowError("Không thể sửa đơn hàng đang được xử lý");
+                return;
+            }
+            
+            if (CurrentOrder.Products.Count == 0)
+            {
+                ShowError("Đơn hàng không có sản phẩm nào");
+                return;
+            }
+            
             var orderDto = CurrentOrder.ToDTO();
+            orderDto.Status = OrderStatus.Processing;
             var success = await orderService.Update(orderDto);
             if (success)
             {
@@ -189,8 +226,13 @@ namespace CoffeeShopPointOfSale.Views
             if (ProductsDataGrid.SelectedItem == null)
                 return;
             var selectedProduct = (DetailedOrderViewModel)ProductsDataGrid.SelectedItem;
+            var selectedProductDto = AvailableProducts
+                .FirstOrDefault(x => x.ProductId == selectedProduct.ProductId);
+            var valid = selectedProductDto!.ProductIngredientInstances
+                !.All(x => x.Item1.Quantity > x.Item2 * (selectedProduct.Quantity + 1));
+            if (!valid)
+                return;
             selectedProduct.Quantity++;
-
         }
 
         private void DecreaseButton_Click(object sender, RoutedEventArgs e)

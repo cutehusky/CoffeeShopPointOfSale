@@ -92,6 +92,8 @@ namespace CoffeeShopPointOfSale.Views
 
             var orderService = ServicesProvider.GetService<IOrderService>()!;
             var order = (OrderViewModel)OrdersDataGrid.SelectedItem;
+            if (order.OrderStatus != OrderStatus.Pending)
+                return;
             var orderId = order.OrderId;
             var res = await orderService.DeleteById(orderId);
 
@@ -124,15 +126,35 @@ namespace CoffeeShopPointOfSale.Views
             if (sender is DataGrid dataGrid)
             {
                 var selectedItem = dataGrid.SelectedItem;
-                if (selectedItem != null)
+                var order = (OrderViewModel)selectedItem;
+                if (order != null)
                 {
-                    DelButton.IsEnabled = true;
                     ViewDetailButton.IsEnabled = true;
+                    switch (order.OrderStatus)
+                    {
+                        case OrderStatus.Canceled or OrderStatus.Completed:
+                            DelButton.IsEnabled = false;
+                            CompleteButton.IsEnabled = false;
+                            CancelButton.IsEnabled = false;
+                            break;
+                        case OrderStatus.Processing:
+                            DelButton.IsEnabled = false;
+                            CompleteButton.IsEnabled = true;
+                            CancelButton.IsEnabled = true;
+                            break;
+                        case OrderStatus.Pending:
+                            DelButton.IsEnabled = true;
+                            CompleteButton.IsEnabled = false;
+                            CancelButton.IsEnabled = false;
+                            break;
+                    }
                 }
                 else
                 {
                     DelButton.IsEnabled = false;
                     ViewDetailButton.IsEnabled = false;
+                    CompleteButton.IsEnabled = false;
+                    CancelButton.IsEnabled = false;
                 }
             }
         }
@@ -147,35 +169,21 @@ namespace CoffeeShopPointOfSale.Views
         {
             return PagingBar.PagingInfo.CurrentPage;
         }
-
-        private async void UpdateButton_ClickAsync(object sender, RoutedEventArgs e)
-        {
-            if (OrdersDataGrid.SelectedItem == null)
-                return;
-
-
-            var dialog = new OrderDialog
-            {
-                Title = "Thêm đơn hàng",
-                XamlRoot = XamlRoot,
-                Order = (OrderViewModel)OrdersDataGrid.SelectedItem,
-                CustomCloseButtonText = "Hủy",
-                CustomPrimaryButtonText = "Cập nhật"
-            };
-
-            dialog.ButtonOkClick += ButtonUpdateDialog_OnClick;
-            await dialog.ShowAsync();
-        }
-
-        private async void ButtonUpdateDialog_OnClick(object value)
+        
+        private async void CompleteButton_ClickAsync(object sender, RoutedEventArgs e)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var orderVm = (OrderViewModel)value;
-            var orderDto = orderVm.ToDTO();
-
-            if (!await orderService.Update(orderDto))
+            var order = (OrderViewModel)OrdersDataGrid.SelectedItem;
+            if (order is not { OrderStatus: OrderStatus.Processing })
+                return;
+            var res = await orderService.Update(new OrderDTO()
             {
-                // TODO: show error message
+                OrderId = order.OrderId,
+                Status = OrderStatus.Completed,
+            });
+            if (!res)
+            {
+                
             }
             else
             {
@@ -184,6 +192,26 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-
+        private async void CancelButton_ClickAsync(object sender, RoutedEventArgs e)
+        {
+            var orderService = ServicesProvider.GetService<IOrderService>()!;
+            var order = (OrderViewModel)OrdersDataGrid.SelectedItem;
+            if (order is not { OrderStatus: OrderStatus.Processing })
+                return;
+            var res = await orderService.Update(new OrderDTO()
+            {
+                OrderId = order.OrderId,
+                Status = OrderStatus.Canceled,
+            });
+            if (!res)
+            {
+                
+            }
+            else
+            {
+                _lastSelectedIndex = 0;
+                PagingBar.PagingInfo.ForceSetPage(1);
+            }
+        }
     }
 }

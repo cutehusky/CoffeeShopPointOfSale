@@ -23,36 +23,27 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
             {
                 Quantity = od.Quantity,
                 Price = od.Price,
-                ProductId = od.ProductId,
-                Product = new ProductDTOMapper().ConvertTo(od.Product)
+                ProductId = od.ProductId ?? Guid.Empty,
+                Product = od.Product != null ? new ProductDTOMapper().ConvertTo(od.Product) : null
             }).ToList()
         };
     }
 
+    /// <summary>
+    /// For Add pending order
+    /// </summary>
+    /// <param name="orderDto"></param>
+    /// <returns></returns>
     public Order ConvertFrom(OrderDTO orderDto)
     {
-        var totalPrice = orderDto.OrderDetails?.Sum(od => od.Price * od.Quantity) ?? 0;
-        var discount = orderDto.DiscountApplied ?? 0;
-        totalPrice -= orderDto.DiscountApplied ?? 0;
-        totalPrice *= (1 + (orderDto.Tax ?? 0f) + (orderDto.ServiceCharge ?? 0f));
         return new Order
         {
             OrderId = orderDto.OrderId,
-            TotalPrice = totalPrice,
-            DiscountApplied = discount,
             Tax = orderDto.Tax ?? 0.1f,
-            AppliedVoucherId = (orderDto.AppliedVoucherId == null || orderDto.AppliedVoucherId == Guid.Empty) ? null : orderDto.AppliedVoucherId,
             ServiceCharge = orderDto.ServiceCharge ?? 0.05f,
-            Status = orderDto.Status.HasValue ? (OrderStatus)orderDto.Status : OrderStatus.Pending,
+            Status = OrderStatus.Pending,
             CustomerName = orderDto.CustomerName,
-            CustomerTable = orderDto.CustomerTable,
-            OrderDetails = orderDto.OrderDetails?.Select((od, index) => new OrderDetail
-            {
-                No = index + 1,
-                Quantity = od.Quantity,
-                Price = od.Price,
-                ProductId = od.ProductId
-            }).ToList()?? []
+            CustomerTable = orderDto.CustomerTable
         };
     }
 
@@ -73,8 +64,8 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
         {
             Quantity = od.Quantity,
             Price = od.Price,
-            ProductId = od.ProductId,
-            Product = new ProductDTOMapper().ConvertTo(od.Product)
+            ProductId = od.ProductId ?? null,
+            Product = od.Product != null ? new ProductDTOMapper().ConvertTo(od.Product) : null
         }).ToList();
     }
 
@@ -107,12 +98,15 @@ public class OrderDTOMapper : IDTOMapper<Order, OrderDTO>
                 ProductId = od.ProductId
             }).ToList();
         }
-        var totalPrice = source.OrderDetails.Sum(od => od.Price * od.Quantity);
-        // TODO: calculate discount based on applied voucher and promotion
-        var discount = source.DiscountApplied;
-        totalPrice -= source.DiscountApplied;
-        totalPrice *= (1 + source.Tax + source.ServiceCharge);
-        source.TotalPrice = totalPrice;
-        source.DiscountApplied = discount;
+
+        if (target.OrderDetails != null || target.AppliedVoucher != null)
+        {
+            var totalPrice = source.OrderDetails.Sum(od => od.Price * od.Quantity);
+            var discount = target.DiscountApplied ?? 0;
+            totalPrice -= source.DiscountApplied;
+            totalPrice *= (1 + source.Tax + source.ServiceCharge);
+            source.TotalPrice = totalPrice;
+            source.DiscountApplied = discount;
+        }
     }
 }

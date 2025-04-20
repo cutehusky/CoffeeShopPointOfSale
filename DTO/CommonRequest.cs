@@ -6,3 +6,12 @@ public class IdRequest
 }
 
 public enum FilterType;
+
+public enum TimeRange
+{
+    Daily,
+    Weekly,
+    Monthly,
+    Quarterly,
+    Yearly
+}

@@ -71,8 +71,8 @@ public class InvoiceDTOMapper : IDTOMapper<Invoice, InvoiceDTO>
                 IngredientId = detail.IngredientId,
                 Quantity = detail.Quantity
             }).ToList();
-            var expenseAmount = to.InvoiceDetail.Sum(detail => detail.ExpenseAmount);
-            from.ExpenseAmount = expenseAmount;
+            var expenseAmount = to.InvoiceDetail.Sum(detail => detail.ExpenseAmount * detail.Quantity * (1 + detail.Tax));
+            from.ExpenseAmount = expenseAmount ?? 0f;
         }
     }
 

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.ObjectModel;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -32,7 +33,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             set
             {
                 SetProperty(ref _tax, value);
-                NotifyPropertyChanged(nameof(TotalPrice));
+                OnPropertyChanged(nameof(TotalPrice));
             }
         }
 
@@ -43,7 +44,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             set
             {
                 SetProperty(ref _expenseAmount, value);
-                NotifyPropertyChanged(nameof(TotalPrice));
+                OnPropertyChanged(nameof(TotalPrice));
             }
         }
 
@@ -62,7 +63,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             set
             {
                 SetProperty(ref _quantity, value);
-                NotifyPropertyChanged(nameof(TotalPrice));
+                OnPropertyChanged(nameof(TotalPrice));
             }
         }
 
@@ -70,5 +71,4 @@ namespace CoffeeShopPointOfSale.ViewModels
 
         public float TotalPrice => (_quantity * _expenseAmount) * (1 + _tax);
     }
-
 }

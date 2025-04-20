@@ -9,18 +9,24 @@ namespace CoffeeShopPointOfSale.ViewModels
     {
         private Guid _invoiceId;
         private string? _invoiceDescription;
-        private DateTime? _timestamp;
+        private DateTime? _timestamp = DateTime.Now;
         private string _name = "";
         
-        public ObservableCollection<DetailedInvoiceViewModel> Invoices { get; } = [];
+        public FullObservableCollection<DetailedInvoiceViewModel> Invoices { get; } = [];
         
         public InvoiceViewModel()
         {
             Invoices.CollectionChanged += (s, e) =>
             {
-                NotifyPropertyChanged(nameof(ExpenseAmount));
-                NotifyPropertyChanged(nameof(InvoicePriceBeforeTax));
-                NotifyPropertyChanged(nameof(TaxPrice));
+                OnPropertyChanged(nameof(ExpenseAmount));
+                OnPropertyChanged(nameof(InvoicePriceBeforeTax));
+                OnPropertyChanged(nameof(TaxPrice));
+            };
+            Invoices.CollectionItemChanged += (s, e) =>
+            {
+                OnPropertyChanged(nameof(ExpenseAmount));
+                OnPropertyChanged(nameof(InvoicePriceBeforeTax));
+                OnPropertyChanged(nameof(TaxPrice));
             };
         }
 
@@ -89,7 +95,8 @@ namespace CoffeeShopPointOfSale.ViewModels
                 InvoiceId = InvoiceId,
                 InvoiceDescription = InvoiceDescription,
                 Name = Name,
-                Timestamp = Timestamp, // TODO: should be set in backend ?
+                ExpenseAmount = ExpenseAmount,
+                //Timestamp = Timestamp, // TODO: should be set in backend ?
                 InvoiceDetail = Invoices.Select(detailedInvoice => new InvoiceDetailDTO()
                 {
                     No = detailedInvoice.No,

@@ -3,6 +3,7 @@ Content-Type: application/json
 
 {
   "ExpenseAmount": 150.75,
+  "Name": "ABC",
   "InvoiceDescription": "Monthly ingredient expenses",
   "Timestamp": "2025-03-28T10:30:00Z",
   "InvoiceDetail": [
@@ -35,3 +36,23 @@ Content-Type: application/json
 
 ###
 GET http://localhost:5057/api/Invoice/by-date-range?startDate=2025-01-01&endDate=2026-01-01
+
+###
+POST http://localhost:5057/api/Invoice/Update
+Content-Type: application/json
+{
+  "invoiceId": "019639fe-efe0-7485-991a-d89be8c75302",
+  "name": "cr7",
+  "expenseAmount": 200,
+  "invoiceDetail": [
+        {
+          "no": 1,
+          "name": "Coffee bean",
+          "tax": 0.1,
+          "expenseAmount": 100000,
+          "ingredientId": null,
+          "ingredient": null,
+          "quantity": 2
+        }
+      ]
+}

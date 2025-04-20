@@ -16,34 +16,6 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
     {
         try
         {
-            float discount = 0;
-            var totalPriceBeforeTax = value.OrderDetails?.Sum(od => od.Price * od.Quantity) ?? 0;
-            if (value.AppliedVoucherId != null)
-            {
-                var voucher = await AppDbContext.Vouchers
-                    .Where(v => v.VoucherId == value.AppliedVoucherId)
-                    .FirstOrDefaultAsync();
-                if (voucher != null)
-                {
-                    if (voucher.ExpirationDate < DateTime.Now || 
-                        voucher.StartDate > DateTime.Now ||
-                        (voucher.IsUnlimited == false && voucher.UsedCount >= voucher.MaxUseCount))
-                    {
-                        return false;
-                    }
-                    if (voucher.DiscountAmount > 0)
-                    {
-                        discount += voucher.DiscountAmount;
-                    }
-                    if (voucher.DiscountPercent > 0)
-                    {
-                        discount += totalPriceBeforeTax * voucher.DiscountPercent / 100;
-                    }
-
-                    voucher.UsedCount++;
-                }
-            }
-            
             await AppDbContext.Orders.AddAsync(
                 new OrderDTOMapper().ConvertFrom(value));
             var rowAffected = await AppDbContext.SaveChangesAsync();
@@ -100,7 +72,7 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
     public async Task<List<OrderDTO>> GetByDateRangeAsync(DateTime startDate, DateTime endDate)
     {
         return await AppDbContext.Orders
-            .Where(order => order.CreatedAt >= startDate && order.CreatedAt <= endDate && order.Status.Equals(OrderStatus.Completed))
+            .Where(order => order.CreatedAt >= startDate && order.CreatedAt <= endDate && (int)order.Status == (int)OrderStatus.Completed)
             .Include(order => order.OrderDetails)
             .ThenInclude(detail => detail.Product)
             .Include(order => order.AppliedVoucher)
@@ -121,10 +93,52 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
         {
             return false;
         }
-
-        new OrderDTOMapper().CopyFrom(target, newValue);
-        var rowAffected = await AppDbContext.SaveChangesAsync();
-        return rowAffected != 0;
+        
+        switch (target.Status)
+        {
+            case Models.OrderStatus.Completed or Models.OrderStatus.Canceled:
+                return false;
+            case Models.OrderStatus.Pending when newValue.Status == OrderStatus.Processing:
+            {
+                if (newValue.OrderDetails == null || newValue.OrderDetails.Count == 0)
+                    return false;
+                if (newValue.AppliedVoucherId != null)
+                {
+                    var voucher = await AppDbContext.Vouchers
+                        .Where(v => v.VoucherId == newValue.AppliedVoucherId)
+                        .FirstOrDefaultAsync();
+                    if (voucher != null) // TODO: Validate voucher
+                        voucher.UsedCount++;
+                }
+                
+                // TODO: Validate discount of sale promotion and voucher
+                
+                new OrderDTOMapper().CopyFrom(target, newValue);
+                foreach (var orderDetail in target.OrderDetails)
+                {
+                    var product = await AppDbContext.Products
+                        .Where(p => p.ProductId == orderDetail.ProductId)
+                        .Include(p => p.ProductIngredients)
+                        .ThenInclude(pd=> pd.Ingredient)
+                        .FirstOrDefaultAsync();
+                    foreach (var ingredient in product!.ProductIngredients)
+                        ingredient.Ingredient!.Quantity -= ingredient.Quantity * orderDetail.Quantity;
+                }
+                var rowAffected = await AppDbContext.SaveChangesAsync();
+                return rowAffected != 0;
+            }
+            case Models.OrderStatus.Processing when
+                newValue.Status == OrderStatus.Completed:
+            case Models.OrderStatus.Processing when
+                newValue.Status == OrderStatus.Canceled:
+            {
+                new OrderDTOMapper().CopyFrom(target, newValue);
+                var rowAffected = await AppDbContext.SaveChangesAsync();
+                return rowAffected != 0;
+            }
+            default:
+                return false;
+        }
     }
 
     public async Task<bool> DeleteById(Guid id)

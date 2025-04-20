@@ -2,6 +2,8 @@ using CoffeeShopPointOfSale.ViewModels;
 using DTO;
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.Linq;
 
 namespace CoffeeShopPointOfSale.Views.Components
 {
@@ -9,6 +11,7 @@ namespace CoffeeShopPointOfSale.Views.Components
     {
         public ObservableCollection<ProductDTO> AvailableProducts { get; set; } = new();
         public int Quantity { get; private set; } = 1;
+        private ProductDTO SelectedProductDTO;
 
         public DetailedOrderViewModel SelectedProduct
         {
@@ -30,13 +33,25 @@ namespace CoffeeShopPointOfSale.Views.Components
                 SelectedProduct.ProductId = product.ProductId;
                 SelectedProduct.Price = product.Price ?? 0;
                 SelectedProduct.Quantity = Quantity;
+                SelectedProductDTO = product;
             }
         }
 
         private void QuantityTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
+            // TODO: Use number box instead of text box
             if (int.TryParse(QuantityTextBox.Text, out int quantity))
             {
+                var valid = SelectedProductDTO.ProductIngredientInstances
+                    !.All(x => x.Item1.Quantity > x.Item2 * quantity);
+                if (!valid)
+                {
+                    Quantity = 1;
+                    QuantityTextBox.Text = "1"; // TODO: Calculate Max available here instead of reset to 1 
+                    SelectedProduct.Quantity = Quantity;
+                    return;
+                }
+                
                 Quantity = quantity;
                 SelectedProduct.Quantity = Quantity;
             }

@@ -1,7 +1,6 @@
 ﻿using Backend.Services.Application;
 using DTO;
 using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
 
 namespace Backend.Controllers;
 
@@ -21,7 +20,6 @@ public class OrderController : Controller
     [HttpPost("[action]")]
     public async Task<IActionResult> Add([FromBody] OrderDTO order)
     {
-        Console.WriteLine("test");
         var createdOrder = await _orderService.Add(order);
         return Ok(new ActionResponse<bool> { Result = createdOrder });
     }

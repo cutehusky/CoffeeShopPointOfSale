@@ -1,5 +1,8 @@
 using CoffeeShopPointOfSale.ViewModels;
+using DTO;
 using Microsoft.UI.Xaml.Controls;
+using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Text.RegularExpressions;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -9,6 +12,7 @@ namespace CoffeeShopPointOfSale.Views.Components
 {
     public sealed partial class DetailedInvoiceDialog : CustomContentDialog
     {
+        public ObservableCollection<IngredientDTO> AvailableIngredients { get; set; }
         public DetailedInvoiceViewModel DetailedInvoiceViewModel
         {
             get => (DetailedInvoiceViewModel)FormValue;
@@ -32,5 +36,53 @@ namespace CoffeeShopPointOfSale.Views.Components
                 InvoicePriceTextBox.Header = "";
             }
         }
+
+        private void InvoiceTax_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (!Regex.IsMatch(InvoiceTaxTextBox.Text, @"^\d+(\.\d+)?$"))
+            {
+                InvoiceTaxTextBox.Header = "* Invalid Tax *";
+                return;
+            }
+            else
+            {
+                InvoiceTaxTextBox.Header = "";
+            }
+        }
+
+        private void DetailedInvoiceTypeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedItem = DetailedInvoiceComboBox.SelectedItem as ComboBoxItem;
+            string selectedStatus = selectedItem?.Tag?.ToString() ?? "Ingredient";
+
+            if (selectedStatus == "Ingredient")
+            {
+                DetailedInvoiceIngredientsComboBox.IsEnabled = true;
+                DetailedInvoiceIngredientsComboBox.SelectedItem = null;
+                InvoiceTextBox.IsEnabled = false;
+            }
+            else
+            {
+                DetailedInvoiceIngredientsComboBox.IsEnabled = false;
+                DetailedInvoiceIngredientsComboBox.SelectedItem = null;
+                InvoiceTextBox.IsEnabled = true;
+            }
+        }
+
+        private void DetailedInvoiceIngredientsComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            int selectedIndex = DetailedInvoiceIngredientsComboBox.SelectedIndex;
+
+            if (selectedIndex >= 0 && selectedIndex < AvailableIngredients.Count)
+            {
+                var selectedIngredient = AvailableIngredients[selectedIndex];
+                DetailedInvoiceViewModel.Name = selectedIngredient?.Name ?? "";
+            }
+            else
+            {
+
+            }
+        }
+
     }
 }

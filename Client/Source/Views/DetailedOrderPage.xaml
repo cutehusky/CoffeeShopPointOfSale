@@ -37,6 +37,8 @@
         <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="Transparent" />
         <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color=" Transparent" />
 
+        <StaticResource x:Key="DataGridRowSelectedUnfocusedBackgroundColor" ResourceKey="Brown300" />
+        <StaticResource x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
@@ -211,18 +213,18 @@
                         Glyph="&#xE710;" />
                 </Button>
 
-                <Button  
-                   x:Name="DecreaseButton"  
-                   Width="150"  
-                   Height="40"  
-                   Margin="10,10,0,10"  
-                   Click="DecreaseButton_Click"  
-                   IsEnabled="False">
-                    <FontIcon  
-                       Margin="0,2,0,0"  
-                       VerticalAlignment="Center"  
-                       FontSize="16"  
-                       Glyph="&#xE108;" />
+                <Button
+                    x:Name="DecreaseButton"
+                    Width="150"
+                    Height="40"
+                    Margin="10,10,0,10"
+                    Click="DecreaseButton_Click"
+                    IsEnabled="False">
+                    <FontIcon
+                        Margin="0,2,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="16"
+                        Glyph="&#xE108;" />
                 </Button>
             </StackPanel>
 
@@ -299,10 +301,12 @@
                     HorizontalAlignment="Left"
                     Orientation="Horizontal">
                     <Button
+                        x:Name="VoucherButton"
                         Click="ApplyVoucher_Click"
                         Content="Áp dụng mã khuyến mãi"
                         Foreground="{StaticResource Brown500}" />
                     <Button
+                        x:Name="NewOrderButton"
                         Margin="10,0,0,0"
                         Click="NewOrder_ClickAsync"
                         Content="Ra đơn"
@@ -392,13 +396,12 @@
                     Margin="0,0,0,10"
                     FontWeight="Bold"
                     Text="Trạng thái hóa đơn" />
-                <ComboBox
+                <TextBlock
                     Grid.Row="3"
                     Grid.Column="1"
                     VerticalAlignment="Center"
                     FontWeight="Bold"
-                    ItemsSource="{x:Bind OrderStatusOptions, Mode=OneTime}"
-                    SelectedItem="{x:Bind CurrentOrder.OrderStatus, Mode=TwoWay}" />
+                    Text="{x:Bind CurrentOrder.OrderStatus, Mode=OneWay}" />
 
                 <TextBlock
                     Grid.Row="6"
