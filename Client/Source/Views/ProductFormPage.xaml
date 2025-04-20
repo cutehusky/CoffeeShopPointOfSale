@@ -164,7 +164,7 @@
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    Foreground="{StaticResource Brown300}"
-                                   Text="Chưa có hình ảnh" />
+                                   Text="X" />
                     </Grid>
                 </Border>
             </StackPanel>
