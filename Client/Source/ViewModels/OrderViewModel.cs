@@ -1,6 +1,10 @@
-﻿using DTO;
+﻿using CoffeeShopPointOfSale.Services.Interfaces;
+using CoffeeShopPointOfSale.Services;
+using DTO;
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -18,6 +22,7 @@ namespace CoffeeShopPointOfSale.ViewModels
         private float _tax = 0.1f;
         private float _serviceCharge = 0.05f;
         public FullObservableCollection<DetailedOrderViewModel> Products { get; } = new();
+        private readonly ISalesPromotionService _promotionService = ServicesProvider.GetService<ISalesPromotionService>();
 
         public OrderViewModel()
         {
@@ -34,7 +39,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                 OnPropertyChanged(nameof(TimeNeeded));
             };
         }
-        
+
         public Guid OrderId
         {
             get => _orderId;
@@ -128,24 +133,111 @@ namespace CoffeeShopPointOfSale.ViewModels
 
         public string AppliedVoucherCode => _appliedVoucherCode;
 
+        public string AppliedPromotionsDescription
+        {
+            get
+            {
+                return Task.Run(async () =>
+                {
+                    var activePromotions = await GetActivePromotions();
+                    return string.Join("\n", activePromotions
+                        .Where(IsPromotionApplicable)
+                        .Select(p => p.Name));
+                }).Result;
+            }
+        }
+
+
         /// <summary>
         /// Calculate the discount amount based on total price before tax and service charge.
         /// </summary>
-        private void UpdateDiscount()
+
+        private async void UpdateDiscount()
         {
             if (OrderStatus != OrderStatus.Pending)
                 return;
-            // TODO: Add calculate discount based on sale promotion
+
             var discount = 0f;
+
             if (SelectedVoucher != null)
             {
-                var voucher = SelectedVoucher;
-                if (voucher.DiscountAmount is > 0)
-                    discount += voucher.DiscountAmount.Value;
-                if (voucher.DiscountPercent is > 0)
-                    discount += OrderPriceBeforeTax * (voucher.DiscountPercent.Value / 100f);
+                if (SelectedVoucher.DiscountAmount is > 0)
+                    discount += SelectedVoucher.DiscountAmount.Value;
+                if (SelectedVoucher.DiscountPercent is > 0)
+                    discount += OrderPriceBeforeTax * (SelectedVoucher.DiscountPercent.Value / 100f);
             }
-            DiscountAmount = discount;
+
+            var activePromotions = await GetActivePromotions();
+            foreach (var promotion in activePromotions)
+            {
+                if (IsPromotionApplicable(promotion))
+                {
+                    discount += CalculatePromotionDiscount(promotion);
+                }
+            }
+
+            // Prevent negative prices
+            DiscountAmount = Math.Min(discount, OrderPriceBeforeTax); 
+        }
+
+        private async Task<List<SalesPromotionDTO>> GetActivePromotions()
+        {
+            try
+            {
+                var result = await _promotionService.GetAll(0, int.MaxValue, (int)PromotionStatusFilter.Active);
+                return result.Item1;
+            }
+            catch
+            {
+                return new List<SalesPromotionDTO>();
+            }
+        }
+
+        private bool IsPromotionApplicable(SalesPromotionDTO promotion)
+        {
+            return promotion.PromotionType switch
+            {
+                PromotionType.MinCount => CheckMinCountPromotion(promotion),
+                PromotionType.Product => CheckProductPromotion(promotion),
+                _ => false
+            };
+        }
+
+        private bool CheckMinCountPromotion(SalesPromotionDTO promotion)
+        {
+            // Check minimum order amount requirement
+            if (promotion.MinOrderAmount.HasValue &&
+                OrderPriceBeforeTax < promotion.MinOrderAmount.Value)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private bool CheckProductPromotion(SalesPromotionDTO promotion)
+        {
+            if (promotion.ProductRequired == null) return false;
+
+            foreach (var required in promotion.ProductRequired)
+            {
+                var productInOrder = Products.FirstOrDefault(p => p.ProductId == required.Item1);
+                if (productInOrder == null || productInOrder.Quantity < required.Item2)
+                    return false;
+            }
+            return true;
+        }
+
+        private float CalculatePromotionDiscount(SalesPromotionDTO promotion)
+        {
+            float discount = 0;
+
+            if (promotion.DiscountAmount.HasValue)
+                discount += promotion.DiscountAmount.Value;
+
+            if (promotion.DiscountPercent.HasValue)
+                discount += OrderPriceBeforeTax * (promotion.DiscountPercent.Value / 100f);
+
+            return discount;
         }
 
         public static OrderViewModel FromDTO(OrderDTO orderDto)

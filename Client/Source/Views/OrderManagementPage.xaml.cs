@@ -25,7 +25,7 @@ namespace CoffeeShopPointOfSale.Views
         public async Task Load(int offset, int limit)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
-            var (orders, count) = await orderService.GetAll(offset, limit, (int) _filter);
+            var (orders, count) = await orderService.GetAll(offset, limit, (int)_filter);
             OrdersViewModel.Clear();
             OrdersViewModel.Add(orders);
 
@@ -169,7 +169,7 @@ namespace CoffeeShopPointOfSale.Views
         {
             return PagingBar.PagingInfo.CurrentPage;
         }
-        
+
         private async void CompleteButton_ClickAsync(object sender, RoutedEventArgs e)
         {
             var orderService = ServicesProvider.GetService<IOrderService>()!;
@@ -183,7 +183,7 @@ namespace CoffeeShopPointOfSale.Views
             });
             if (!res)
             {
-                
+
             }
             else
             {
@@ -205,7 +205,7 @@ namespace CoffeeShopPointOfSale.Views
             });
             if (!res)
             {
-                
+
             }
             else
             {
