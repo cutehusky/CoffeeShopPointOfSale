@@ -52,23 +52,23 @@
                                 Style="{StaticResource ProductTextStyle}"
                                 FontSize="16"
                                 >
-                                <Run FontWeight="Bold" Text="Name: " />
+                                <Run FontWeight="Bold" Text="Tên: " />
                                 <Run Text="{Binding Name}" />
                             </TextBlock>
 
                             <TextBlock
                                 Style="{StaticResource ProductTextStyle}"
                             >
-                                <Run FontWeight="Bold" Text="Category: " />
+                                <Run FontWeight="Bold" Text="Danh mục: " />
                                 <Run Text="{Binding Category}" />
                             </TextBlock>
 
                             <TextBlock
                                 Style="{StaticResource ProductTextStyle}"
                             >
-                                <Run FontWeight="Bold" Text="Price: " />
+                                <Run FontWeight="Bold" Text="Giá: " />
                                 <Run Text="{Binding Price}" />
-                                <Run Text="$" />
+                                <Run Text="VND" />
                             </TextBlock>
                         </StackPanel>
                     </StackPanel>
