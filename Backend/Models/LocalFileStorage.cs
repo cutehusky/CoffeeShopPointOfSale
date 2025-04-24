@@ -85,4 +85,22 @@ public class LocalFileStorage: IFileStorage
             return Task.FromResult(false);
         }
     }
+
+    public async Task<string> ReadTextFileAsync(string fileName)
+    {
+        try
+        {
+            var filePath = Path.Combine(_fileStorageRootPath, fileName);
+            if (File.Exists(filePath))
+            {
+                return await File.ReadAllTextAsync(filePath);
+            }
+            return "";
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e.Message);
+            return "";
+        }
+    }
 }

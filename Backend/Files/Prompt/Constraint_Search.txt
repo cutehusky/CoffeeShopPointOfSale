@@ -1,0 +1,4 @@
+﻿The SQL query must be valid and return a list of {0}. 
+The SQL query must be in the format of:
+SELECT * FROM "{1}" WHERE ... base on description.
+{2}

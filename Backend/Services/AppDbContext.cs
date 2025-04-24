@@ -1,4 +1,5 @@
 ﻿using Backend.Models;
+using DTO;
 using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Services;
@@ -17,6 +18,8 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<ChartDataFloat>().HasNoKey().ToView(null);
+
         modelBuilder.Entity<Product_Device>()
             .HasOne(pd => pd.Device)
             .WithMany()

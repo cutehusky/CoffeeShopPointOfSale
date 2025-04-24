@@ -300,7 +300,7 @@ public class ProductReportViewModel : ViewModelBase
         }
     }
     
-    private void UpdateChart<T>(IList<T> data, IList<string> labels)
+private void UpdateChart<T>(IList<T> data, IList<string> labels)
     {
         Series.Clear();
         XAxes.Clear();
@@ -309,15 +309,15 @@ public class ProductReportViewModel : ViewModelBase
             Labels = labels,
             LabelsRotation = 0
         });
-        
+
         Series.Add(
             new ColumnSeries<T>
             {
-                Values = data,
+                Values = data.ToArray(),
                 Padding = 0,
                 MaxBarWidth = double.MaxValue,
             });
-        
+
         OnPropertyChanged(nameof(Series));
         OnPropertyChanged(nameof(XAxes));
     }

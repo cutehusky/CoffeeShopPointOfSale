@@ -43,9 +43,11 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.WinUI.UI.Controls.DataGrid" Version="7.1.2" />
-    <PackageReference Include="CSharpMarkup.WinUI.LiveChartsCore.SkiaSharpView" Version="2.4.18" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WinUI" Version="2.0.0-rc5.3" />
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.2.0" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.250228001" />
+    <PackageReference Include="SkiaSharp.Views.WinUI" Version="3.116.0" />
   </ItemGroup>
 
 	<!--
@@ -83,6 +85,7 @@
 		<None Remove="Source\Views\DetailedOrderPage.xaml" />
 		<None Remove="Source\Views\DeviceManagement.xaml" />
 		<None Remove="Source\Views\ImportExportOrderManagementPage.xaml" />
+		<None Remove="Source\Views\LLMSearchPage.xaml" />
 		<None Remove="Source\Views\Menu.xaml" />
 		<None Remove="Source\Views\OrderManagementPage.xaml" />
 		<None Remove="Source\Views\ProductFormPage.xaml" />
@@ -92,6 +95,9 @@
 		<ProjectReference Include="..\DTO\DTO.csproj" />
 	</ItemGroup>
 	<ItemGroup>
+	  <Page Update="Source\Views\LLMSearchPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
 	  <Page Update="Source\Views\Menu.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </Page>
