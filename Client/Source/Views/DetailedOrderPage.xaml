@@ -325,6 +325,7 @@
                     FontWeight="SemiBold"
                     Foreground="{StaticResource Brown500}"
                     Text="{x:Bind CurrentOrder.AppliedVoucherCode, Mode=OneWay}" />
+
                 <TextBlock
                     Grid.Row="1"
                     Grid.Column="2"
@@ -402,6 +403,20 @@
                     VerticalAlignment="Center"
                     FontWeight="Bold"
                     Text="{x:Bind CurrentOrder.OrderStatus, Mode=OneWay}" />
+
+                <TextBlock
+                    Grid.Row="4"
+                    Grid.Column="0"
+                    Margin="0,0,0,10"
+                    Text="Chương trình khuyến mãi hiện tại:" />
+                <TextBlock
+                    Grid.Row="4"
+                    Grid.Column="1"
+                    Margin="0,0,0,10"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource Brown500}"
+                    Text="{x:Bind CurrentOrder.AppliedPromotionsDescription, Mode=OneWay}" />
+
 
                 <TextBlock
                     Grid.Row="6"

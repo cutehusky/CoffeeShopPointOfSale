@@ -86,6 +86,7 @@
 		<None Remove="Source\Views\DeviceManagement.xaml" />
 		<None Remove="Source\Views\ImportExportOrderManagementPage.xaml" />
 		<None Remove="Source\Views\LLMSearchPage.xaml" />
+		<None Remove="Source\Views\Menu.xaml" />
 		<None Remove="Source\Views\OrderManagementPage.xaml" />
 		<None Remove="Source\Views\ProductFormPage.xaml" />
 		<None Remove="Source\Views\SalesPromotionFormPage.xaml" />
@@ -95,6 +96,9 @@
 	</ItemGroup>
 	<ItemGroup>
 	  <Page Update="Source\Views\LLMSearchPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+	  <Page Update="Source\Views\Menu.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </Page>
 	</ItemGroup>
