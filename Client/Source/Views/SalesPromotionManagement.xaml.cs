@@ -53,7 +53,7 @@ namespace CoffeeShopPointOfSale.Views
         {
             this.InitializeComponent();
             Debug.WriteLine("SalesPromotionManagement");
-            PagingBar.PagingInfo.PageSize = 10;
+            PagingBar.PagingInfo.PageSize = 3;
         }
 
         private void ButtonAddDialog_OnClick(object sender, RoutedEventArgs e)

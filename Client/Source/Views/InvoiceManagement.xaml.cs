@@ -16,7 +16,7 @@ namespace CoffeeShopPointOfSale.Views
         public InvoiceManagement()
         {
             this.InitializeComponent();
-            PagingBar.PagingInfo.PageSize = 10;
+            PagingBar.PagingInfo.PageSize = 5;
         }
 
         public async Task Load(int offset, int limit)
@@ -35,15 +35,6 @@ namespace CoffeeShopPointOfSale.Views
             else
                 IEOrdersDataGrid.SelectedIndex = InvoicesViewModel.Invoices.Count - 1;
         }
-        //private void OrderFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        //{
-        //    string selectedStatus = (OrderFilterComboBox.SelectedItem as ComboBoxItem)?.Content.ToString() ?? "1 month";
-
-        //    if (selectedStatus != "1 month")
-        //    {
-
-        //    }
-        //}
 
         private async void AddButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {

@@ -28,7 +28,7 @@ namespace CoffeeShopPointOfSale.Views
         public DeviceManagement()
         {
             this.InitializeComponent();
-            PagingBar.PagingInfo.PageSize = 10;
+            PagingBar.PagingInfo.PageSize = 5;
         }
 
         private async Task Load(int offset , int limit)

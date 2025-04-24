@@ -54,7 +54,7 @@ namespace CoffeeShopPointOfSale.Views
                     Icon = "\uE728",
                     Title = "Khuyến mãi",
                     Description = "Chủ shop có thế quản lý các chương trình khuyến mãi hoặc các voucher giảm giá ngay tại đây.",
-                    TargetPage = typeof(SalesPromotionFormPage)
+                    TargetPage = typeof(SalesPromotionManagement)
                 },
                 new DashboardView
                 {
