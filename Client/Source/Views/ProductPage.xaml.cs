@@ -42,7 +42,7 @@ namespace CoffeeShopPointOfSale.Views
             base.OnNavigatedTo(e);
             await LoadIngredients();
             await LoadDevices();
-            PagingBar.PagingInfo.PageSize = 20;
+            PagingBar.PagingInfo.PageSize = 5;
         }
 
         private async Task LoadProducts(int offset, int limit)

@@ -32,7 +32,7 @@ namespace CoffeeShopPointOfSale.Views
         public VoucherManagement()
         {
             this.InitializeComponent();
-            PagingBar.PagingInfo.PageSize = 10;
+            PagingBar.PagingInfo.PageSize = 3;
         }
 
         

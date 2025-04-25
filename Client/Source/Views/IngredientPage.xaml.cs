@@ -26,7 +26,7 @@ namespace CoffeeShopPointOfSale.Views
 
             if (PagingBar != null && PagingBar.PagingInfo != null)
             {
-                PagingBar.PagingInfo.PageSize = 10;
+                PagingBar.PagingInfo.PageSize = 5;
             }
 
             LoadIngredients(0, PagingBar.PagingInfo.PageSize);

@@ -2,7 +2,6 @@ using CoffeeShopPointOfSale.ViewModels;
 using DTO;
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Text.RegularExpressions;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -26,27 +25,39 @@ namespace CoffeeShopPointOfSale.Views.Components
 
         private void InvoicePrice_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!Regex.IsMatch(InvoicePriceTextBox.Text, @"^\d+$"))
+            if (int.TryParse(InvoicePriceTextBox.Text, out int price))
             {
-                InvoicePriceTextBox.Header = "* Invalid Price *";
-                return;
+                if (price < 0)
+                {
+                    InvoicePriceTextBox.Text = "0";
+                    DetailedInvoiceViewModel.ExpenseAmount = 0;
+                    return;
+                }
             }
             else
             {
-                InvoicePriceTextBox.Header = "";
+                InvoicePriceTextBox.Text = "0";
+                DetailedInvoiceViewModel.ExpenseAmount = 0;
+                return;
             }
         }
 
         private void InvoiceTax_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!Regex.IsMatch(InvoiceTaxTextBox.Text, @"^\d+(\.\d+)?$"))
+            if (int.TryParse(InvoiceTaxTextBox.Text, out int tax))
             {
-                InvoiceTaxTextBox.Header = "* Invalid Tax *";
-                return;
+                if (tax < 0)
+                {
+                    InvoiceTaxTextBox.Text = "0";
+                    DetailedInvoiceViewModel.Tax = 0;
+                    return;
+                }
             }
             else
             {
-                InvoiceTaxTextBox.Header = "";
+                InvoiceTaxTextBox.Text = "0";
+                DetailedInvoiceViewModel.Tax = 0;
+                return;
             }
         }
 
