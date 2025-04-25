@@ -10,6 +10,10 @@ using LiveChartsCore.Kernel.Sketches;
 using Microsoft.VisualBasic;
 using System.Threading.Tasks;
 using DTO;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI;
+using LiveChartsCore.SkiaSharpView.Painting;
+using SkiaSharp;
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
@@ -108,7 +112,7 @@ namespace CoffeeShopPointOfSale.ViewModels
                 },
                 ReportCategory.Expenses => new List<DisplayItem<TimeRange>>
                 {
-                    new DisplayItem<TimeRange>(TimeRange.Quarterly, "Tronng quý"),
+                    new DisplayItem<TimeRange>(TimeRange.Quarterly, "Trong quý"),
                     new DisplayItem<TimeRange>(TimeRange.Yearly, "Trong năm")
                 },
                 ReportCategory.Profit => new List<DisplayItem<TimeRange>>
@@ -390,7 +394,9 @@ namespace CoffeeShopPointOfSale.ViewModels
                 Values = data,
                 Name = seriesName,
                 Padding = 0,
-                MaxBarWidth = float.MaxValue
+                MaxBarWidth = float.MaxValue,
+                Fill = new SolidColorPaint(SKColor.Parse("#AF8F6F")),
+                Stroke = null,
             });
         }
 

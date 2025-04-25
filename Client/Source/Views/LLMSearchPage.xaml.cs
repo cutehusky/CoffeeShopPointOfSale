@@ -28,6 +28,8 @@ namespace CoffeeShopPointOfSale.Views
                 if (_displayedType == 0)
                 {
                     LLMDataTypeComboBox.IsEnabled = true;
+                    LLMSearchTextBox.IsEnabled = false;
+                    LLMSearchButton.IsEnabled = false;
                 } 
                 else if (_displayedType == 1)
                 {
