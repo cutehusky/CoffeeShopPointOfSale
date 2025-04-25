@@ -28,11 +28,20 @@ public class CustomFormPage: Page
     
     protected void ButtonOK_OnClick(object sender, RoutedEventArgs e)
     {
+        if (!CheckValid())
+        {
+            return;
+        }
         ButtonOkClick?.Invoke(FormValue);
     }
 
     protected void ButtonCancel_OnClick(object sender, RoutedEventArgs e)
     {
         ButtonCancelClick?.Invoke(FormValue);
+    }
+    
+    protected virtual bool CheckValid()
+    {
+        return true;
     }
 }

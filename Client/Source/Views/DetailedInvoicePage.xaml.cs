@@ -91,7 +91,7 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                // TODO: Handle error
+                ShowError("Lỗi khi xóa hóa đơn chi tiêu/ nhập hàng");
             }
         }
 
@@ -101,13 +101,11 @@ namespace CoffeeShopPointOfSale.Views
             {
                 EditButton.IsEnabled = true;
                 DelButton.IsEnabled = true;
-                UpdateButton.IsEnabled = true;
             }
             else
             {
                 EditButton.IsEnabled = false;
                 DelButton.IsEnabled = false;
-                UpdateButton.IsEnabled = false;
             }
         }
 
@@ -123,7 +121,7 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                // TODO: Handle error
+                ShowError("Lỗi khi thêm hóa đơn chi tiêu/ nhập hàng");
             }
         }
 
@@ -137,22 +135,23 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                // TODO: Handle error
+                ShowError("Lỗi khi sửa hóa đơn chi tiêu/ nhập hàng");
             }
         }
-
-        private async void UpdateButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        
+        private void ShowError(string message)
         {
-            var invoiceService = ServicesProvider.GetService<IInvoiceService>()!;
-            var invoiceDto = CurrentInvoice.ToDTO();
-            if (await invoiceService.Update(invoiceDto))
+            DispatcherQueue.TryEnqueue(() =>
             {
-
-            }
-            else
-            {
-                // TODO: Handle error
-            }
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Lỗi",
+                    Content = message,
+                    CloseButtonText = "OK"
+                };
+                dialog.ShowAsync();
+            });
         }
     }
 }

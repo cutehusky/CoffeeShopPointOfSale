@@ -86,8 +86,7 @@ namespace CoffeeShopPointOfSale.Views
             var res = await voucherService.Add(voucherDto);
             if (!res)
             {
-                // TODO: show error message
-                
+                ShowError("Thêm mã giảm giá thất bại");
             }
             else
             {
@@ -122,7 +121,7 @@ namespace CoffeeShopPointOfSale.Views
             Debug.WriteLine(voucherDto);
             if (!res)
             {
-                // TODO: show error message
+                ShowError("Cập nhật mã giảm giá thất bại");
                 _lastSelectedIndex = VoucherListView.SelectedIndex;
                 PagingBar.PagingInfo.ForceRefresh();
             }
@@ -143,7 +142,7 @@ namespace CoffeeShopPointOfSale.Views
             var res = await voucherService.DeleteById(voucherId);
             if (!res)
             {
-                // TODO: show error message
+                ShowError("Xóa mã giảm giá thất bại");
                 _lastSelectedIndex = VoucherListView.SelectedIndex;
                 PagingBar.PagingInfo.ForceRefresh();
             }
@@ -194,6 +193,20 @@ namespace CoffeeShopPointOfSale.Views
                 _filter = (VoucherStatusFilter) comboBox.SelectedIndex;
                 PagingBar?.PagingInfo?.ForceSetPage(1);
             }
+        }
+        private void ShowError(string message)
+        {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Lỗi",
+                    Content = message,
+                    CloseButtonText = "OK"
+                };
+                dialog.ShowAsync();
+            });
         }
     }
 }

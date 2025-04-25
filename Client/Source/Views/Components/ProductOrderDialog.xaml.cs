@@ -11,7 +11,7 @@ namespace CoffeeShopPointOfSale.Views.Components
     {
         public ObservableCollection<ProductDTO> AvailableProducts { get; set; } = new();
         public int Quantity { get; private set; } = 1;
-        private ProductDTO SelectedProductDTO;
+        private ProductDTO _selectedProductDto;
 
         public DetailedOrderViewModel SelectedProduct
         {
@@ -33,16 +33,16 @@ namespace CoffeeShopPointOfSale.Views.Components
                 SelectedProduct.ProductId = product.ProductId;
                 SelectedProduct.Price = product.Price ?? 0;
                 SelectedProduct.Quantity = Quantity;
-                SelectedProductDTO = product;
+                _selectedProductDto = product;
+                QuantityTextBox.IsEnabled = true;
             }
         }
 
         private void QuantityTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            // TODO: Use number box instead of text box
             if (int.TryParse(QuantityTextBox.Text, out int quantity))
             {
-                var valid = SelectedProductDTO.ProductIngredientInstances
+                var valid = _selectedProductDto.ProductIngredientInstances
                     !.All(x => x.Item1.Quantity > x.Item2 * quantity);
                 if (!valid)
                 {

@@ -78,7 +78,7 @@ namespace CoffeeShopPointOfSale.Views
             Debug.WriteLine(salesPromotionDto);
             if (!res)
             {
-                // TODO: show error message
+                ShowError("Thêm khuyến mãi thất bại");
                 //_lastSelectedIndex = PromotionListView.SelectedIndex;
                 //PagingBar.PagingInfo.ForceRefresh();
             }
@@ -122,7 +122,7 @@ namespace CoffeeShopPointOfSale.Views
             Debug.WriteLine(salesPromotionDto);
             if (!res)
             {
-                // TODO: show error message
+                ShowError("Cập nhật khuyến mãi thất bại");
                 //_lastSelectedIndex = PromotionListView.SelectedIndex;
                 //PagingBar.PagingInfo.ForceRefresh();
             }
@@ -144,7 +144,7 @@ namespace CoffeeShopPointOfSale.Views
             var res = await salesPromotionService.DeleteById(promoId);
             if (!res)
             {
-                // TODO: show error message
+                ShowError("Xóa khuyến mãi thất bại");
                 _lastSelectedIndex = PromotionListView.SelectedIndex;
                 PagingBar.PagingInfo.ForceRefresh();
             }
@@ -195,6 +195,21 @@ namespace CoffeeShopPointOfSale.Views
                 _filter = (PromotionStatusFilter) comboBox.SelectedIndex;
                 PagingBar?.PagingInfo?.ForceSetPage(1);
             }
+        }
+        
+        private void ShowError(string message)
+        {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Lỗi",
+                    Content = message,
+                    CloseButtonText = "OK"
+                };
+                dialog.ShowAsync();
+            });
         }
     }
 }

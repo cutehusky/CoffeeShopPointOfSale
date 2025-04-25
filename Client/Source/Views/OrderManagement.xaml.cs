@@ -75,7 +75,7 @@ namespace CoffeeShopPointOfSale.Views
 
             if (!await orderService.Add(orderDto))
             {
-                // TODO: show error message
+                ShowError("Thêm đơn hàng thất bại");
             }
             else
             {
@@ -98,7 +98,7 @@ namespace CoffeeShopPointOfSale.Views
 
             if (!res)
             {
-                // TODO: show error message
+                ShowError("Xóa đơn hàng thất bại");
                 _lastSelectedIndex = OrdersDataGrid.SelectedIndex;
                 PagingBar.PagingInfo.ForceRefresh();
             }
@@ -184,7 +184,7 @@ namespace CoffeeShopPointOfSale.Views
             });
             if (!res)
             {
-                // TODO: show error message
+                ShowError("Cập nhật đơn hàng thất bại");
                 _lastSelectedIndex = OrdersDataGrid.SelectedIndex;
                 PagingBar.PagingInfo.ForceRefresh();
             }
@@ -208,7 +208,7 @@ namespace CoffeeShopPointOfSale.Views
             });
             if (!res)
             {
-                // TODO: show error message
+                ShowError("Hủy đơn hàng thất bại");
                 _lastSelectedIndex = OrdersDataGrid.SelectedIndex;
                 PagingBar.PagingInfo.ForceRefresh();
             }
@@ -217,6 +217,21 @@ namespace CoffeeShopPointOfSale.Views
                 _lastSelectedIndex = 0;
                 PagingBar.PagingInfo.ForceSetPage(1);
             }
+        }
+        
+        private void ShowError(string message)
+        {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Lỗi",
+                    Content = message,
+                    CloseButtonText = "OK"
+                };
+                dialog.ShowAsync();
+            });
         }
     }
 }

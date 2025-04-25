@@ -143,7 +143,7 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                // TODO: Handle error
+                ShowError("Lỗi khi xuất đơn đơn hàng");
             }
         }
 

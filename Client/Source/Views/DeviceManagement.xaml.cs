@@ -14,7 +14,6 @@ namespace CoffeeShopPointOfSale.Views
 {
     public sealed partial class DeviceManagement : Page, IPaginationPage
     {
-        // TODO: Add filtering
         public DeviceCollectionViewModel DevicesViewModel { get; set; } = new();
 
         /// <summary>
@@ -70,7 +69,7 @@ namespace CoffeeShopPointOfSale.Views
             var deviceDto = deviceViewModel.ToDTO();
             if (!await deviceService.Add(deviceDto))
             {
-                // TODO: show error message
+                ShowError("Thêm thiết bị thất bại");
             }
             else
             {
@@ -89,7 +88,7 @@ namespace CoffeeShopPointOfSale.Views
             var res = await deviceService.DeleteById(deviceId);
             if (!res)
             {
-                // TODO: show error message
+                ShowError("Xóa thiết bị thất bại");
                 _lastSelectedIndex = DevicesListView.SelectedIndex;
                 PagingBar.PagingInfo.ForceRefresh();
             }
@@ -150,7 +149,7 @@ namespace CoffeeShopPointOfSale.Views
             var res = await deviceService.Update(deviceDto);
             if (!res)
             {
-                // TODO: show error message
+                ShowError("Cập nhật thiết bị thất bại");
                 _lastSelectedIndex = DevicesListView.SelectedIndex;
                 PagingBar.PagingInfo.ForceRefresh();
             }
@@ -180,6 +179,21 @@ namespace CoffeeShopPointOfSale.Views
                 _filter = (DeviceStatusFilter) comboBox.SelectedIndex;
                 PagingBar?.PagingInfo?.ForceSetPage(1);
             }
+        }
+        
+        private void ShowError(string message)
+        {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Lỗi",
+                    Content = message,
+                    CloseButtonText = "OK"
+                };
+                dialog.ShowAsync();
+            });
         }
     }
 }

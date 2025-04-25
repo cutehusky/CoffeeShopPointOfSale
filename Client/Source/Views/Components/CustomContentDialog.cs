@@ -1,4 +1,5 @@
-﻿using Microsoft.UI.Xaml;
+﻿using System;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
 namespace CoffeeShopPointOfSale.Views.Components;
@@ -15,8 +16,17 @@ public class CustomContentDialog: ContentDialog
     
     protected void ButtonOK_OnClick(object sender, RoutedEventArgs e)
     {
+        if (!CheckValid())
+        {
+            return;
+        }
         ButtonOkClick?.Invoke(FormValue);
         Hide();
+    }
+    
+    protected virtual bool CheckValid()
+    {
+        return true;
     }
 
     protected void ButtonCancel_OnClick(object sender, RoutedEventArgs e)

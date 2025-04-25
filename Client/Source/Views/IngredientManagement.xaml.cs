@@ -47,59 +47,11 @@ namespace CoffeeShopPointOfSale.Views
             _lastSelectedIndex = -2;
         }
 
-        private async void OpenIngredientDialog(IngredientViewModel? ingredient = null)
-        {
-            var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
-            var dialog = new IngredientDialog(ingredient?.ToDTO() ?? new IngredientDTO())
-            {
-                XamlRoot = this.XamlRoot
-            };
-
-            var result = await dialog.ShowAsync();
-            if (result == ContentDialogResult.Primary)
-            {
-                if (ingredient == null)
-                {
-                    if (await ingredientService.Add(dialog.Ingredient))
-                    {
-                        _lastSelectedIndex = 0;
-                        PagingBar.PagingInfo.ForceSetPage(1);
-                    }
-                    else
-                    {
-                        // TODO: Show error
-                    }
-                }
-                else
-                {
-                    if (await ingredientService.Update(dialog.Ingredient))
-                    {
-                        _lastSelectedIndex = 0;
-                        PagingBar.PagingInfo.ForceSetPage(1);
-                    }
-                    else
-                    {
-                        // TODO: Show error
-                        _lastSelectedIndex = IngredientDataGrid.SelectedIndex;
-                        PagingBar.PagingInfo.ForceRefresh();
-                    }
-                }
-            }
-        }
-
         private void IngredientDataGrid_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             bool hasSelection = IngredientDataGrid.SelectedItem != null;
             UpdateButton.IsEnabled = hasSelection;
             DelButton.IsEnabled = hasSelection;
-        }
-
-        private void UpdateButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (IngredientDataGrid.SelectedItem is IngredientViewModel ingredient)
-            {
-                OpenIngredientDialog(ingredient);
-            }
         }
 
         private async void DeleteButton_Click(object sender, RoutedEventArgs e)
@@ -131,14 +83,41 @@ namespace CoffeeShopPointOfSale.Views
                 }
                 else
                 {
-                    // TODO: Show error
+                    ShowError("Xóa nguyên liệu thất bại");
                     _lastSelectedIndex = IngredientDataGrid.SelectedIndex;
                     PagingBar.PagingInfo.ForceRefresh();
                 }
             }
         }
 
-        private void AddButton_Click(object sender, RoutedEventArgs e) => OpenIngredientDialog();
+        private async void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
+            var dialog = new IngredientDialog()
+            {
+                XamlRoot = this.XamlRoot,
+                Title = "Thêm nguyên liệu",
+                Ingredient = new IngredientViewModel(),
+                CustomCloseButtonText = "Hủy",
+                CustomPrimaryButtonText = "Thêm"
+            };
+            dialog.ButtonOkClick += async value =>
+            {
+                var viewModel = (IngredientViewModel)value;
+                var dto = viewModel.ToDTO();
+                var res = await ingredientService.Add(dto);
+                if (res)
+                {
+                    _lastSelectedIndex = 0;
+                    PagingBar.PagingInfo.ForceSetPage(1);
+                }
+                else
+                {
+                    ShowError("Thêm nguyên liệu thất bại");
+                }
+            };
+            await dialog.ShowAsync();
+        }
 
         /// <summary>
         /// Called when a different state filter is selected.
@@ -160,6 +139,53 @@ namespace CoffeeShopPointOfSale.Views
         private Task PagingBar_OnPageChanged(int offset, int limit)
         {
             return LoadIngredients(offset, limit);
+        }
+        
+        private void ShowError(string message)
+        {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Lỗi",
+                    Content = message,
+                    CloseButtonText = "OK"
+                };
+                dialog.ShowAsync();
+            });
+        }
+
+        private async void UpdateButton_OnClick(object sender, RoutedEventArgs e)
+        {
+            if (IngredientDataGrid.SelectedItem is not IngredientViewModel selectedIngredient)
+                return;
+            var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
+            var dialog = new IngredientDialog()
+            {
+                XamlRoot = this.XamlRoot,
+                Title = "Sửa nguyên liệu",
+                Ingredient = selectedIngredient,
+                CustomCloseButtonText = "Hủy",
+                CustomPrimaryButtonText = "Cập nhật"
+            };
+            dialog.ButtonOkClick += async value =>
+            {
+                var viewModel = (IngredientViewModel)value;
+                var dto = viewModel.ToDTO();
+                if (await ingredientService.Update(dto))
+                {
+                    _lastSelectedIndex = 0;
+                    PagingBar.PagingInfo.ForceSetPage(1);
+                }
+                else
+                {
+                    ShowError("Cập nhật nguyên liệu thất bại");
+                    _lastSelectedIndex = IngredientDataGrid.SelectedIndex;
+                    PagingBar.PagingInfo.ForceRefresh();
+                }
+            };
+            await dialog.ShowAsync();
         }
     }
 }

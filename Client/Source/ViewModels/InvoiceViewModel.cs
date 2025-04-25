@@ -41,7 +41,6 @@ namespace CoffeeShopPointOfSale.ViewModels
             set => SetProperty(ref _invoiceDescription, value);
         }
 
-        // TODO: Handle this in client (UI to add/update, and show in table)
         public string Name
         {
             get => _name;
@@ -96,7 +95,6 @@ namespace CoffeeShopPointOfSale.ViewModels
                 InvoiceDescription = InvoiceDescription,
                 Name = Name,
                 ExpenseAmount = ExpenseAmount,
-                //Timestamp = Timestamp, // TODO: should be set in backend ?
                 InvoiceDetail = Invoices.Select(detailedInvoice => new InvoiceDetailDTO()
                 {
                     No = detailedInvoice.No,

@@ -7,10 +7,10 @@ namespace CoffeeShopPointOfSale.ViewModels
     public class IngredientViewModel : ViewModelBase
     {
         private Guid _ingredientId;
-        private string _name;
-        private string _unit;
-        private float _quantity;
-        private float? _warningThreshold;
+        private string _name = "";
+        private string _unit = "";
+        private float _quantity = 1;
+        private float _warningThreshold = 0;
 
         public Guid IngredientId
         {
@@ -36,7 +36,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             set => SetProperty(ref _quantity, value);
         }
 
-        public float? WarningThreshold
+        public float WarningThreshold
         {
             get => _warningThreshold;
             set => SetProperty(ref _warningThreshold, value);
@@ -49,7 +49,7 @@ namespace CoffeeShopPointOfSale.ViewModels
             {
                 if (Quantity <= 0)
                     return "Hết hàng";
-                if (WarningThreshold.HasValue && Quantity <= WarningThreshold.Value)
+                if (Quantity <= WarningThreshold)
                     return "Sắp hết";
                 return "Còn hàng";
             }
@@ -61,8 +61,10 @@ namespace CoffeeShopPointOfSale.ViewModels
             Name = dto.Name ?? string.Empty;
             Unit = dto.Unit ?? string.Empty;
             Quantity = dto.Quantity ?? 0;
-            WarningThreshold = dto.WarningThreshold;
+            WarningThreshold = dto.WarningThreshold ?? 0;
         }
+        
+        public IngredientViewModel() {}
 
         public IngredientDTO ToDTO() => new()
         {

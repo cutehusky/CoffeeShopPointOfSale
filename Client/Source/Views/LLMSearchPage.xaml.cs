@@ -1,6 +1,5 @@
 using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
-using CoffeeShopPointOfSale.Services.RestServices;
 using CoffeeShopPointOfSale.ViewModels;
 using Microsoft.UI.Xaml.Controls;
 using System;

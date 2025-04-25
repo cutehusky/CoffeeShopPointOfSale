@@ -110,7 +110,7 @@ namespace CoffeeShopPointOfSale.Views
 
             if (!await invoiceService.Add(invoiceDto))
             {
-                // TODO: show error message
+                ShowError("Thêm hóa đơn chi tiêu/ nhập hàng thất bại");
             }
             else
             {
@@ -130,5 +130,19 @@ namespace CoffeeShopPointOfSale.Views
                        PagingBar.PagingInfo.PageSize, PagingBar.PagingInfo.PageSize);
         }
 
+        private void ShowError(string message)
+        {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                var dialog = new ContentDialog
+                {
+                    XamlRoot = this.XamlRoot,
+                    Title = "Lỗi",
+                    Content = message,
+                    CloseButtonText = "OK"
+                };
+                dialog.ShowAsync();
+            });
+        }
     }
 }

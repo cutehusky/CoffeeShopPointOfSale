@@ -123,5 +123,13 @@ namespace CoffeeShopPointOfSale.Views.Components
                 }
             }
         }
+
+        private void MaxUseCountBox_OnValueChanged(NumberBox sender, NumberBoxValueChangedEventArgs args)
+        {
+            if (double.IsNaN(sender.Value))
+            {
+                sender.Value = 0; 
+            }
+        }
     }
 }

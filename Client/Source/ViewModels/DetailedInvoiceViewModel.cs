@@ -25,8 +25,6 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _name;
             set => SetProperty(ref _name, value);
         }
-        
-        // TODO: Handle this in client (UI to add/update, and show in table)
         public float Tax
         {
             get => _tax;

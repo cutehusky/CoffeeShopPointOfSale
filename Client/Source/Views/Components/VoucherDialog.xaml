@@ -113,6 +113,7 @@
                     BorderBrush="{StaticResource White}"
                     Minimum="{x:Bind Voucher.UsedCount, Mode=OneWay}"
                     SpinButtonPlacementMode="Inline"
+                    ValueChanged="MaxUseCountBox_OnValueChanged"
                     Value="{x:Bind Voucher.MaxUseCount, Mode=TwoWay}" />
 
                 <TextBlock

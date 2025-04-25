@@ -146,7 +146,7 @@
                 Width="150"
                 Height="40"
                 Margin="10,10,0,10"
-                Click="UpdateButton_Click"
+                Click="UpdateButton_OnClick"
                 IsEnabled="False">
                 <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                     <FontIcon
