@@ -9,10 +9,10 @@ namespace Backend.Controllers;
 public class SalesPromotionController: Controller
 {
     private readonly ILogger<SalesPromotionController> _logger;
-    private SalesPromotionService _salesPromotionService;
+    private ISalesPromotionService _salesPromotionService;
 
     public SalesPromotionController(ILogger<SalesPromotionController> logger, 
-        SalesPromotionService salesPromotionService)
+        ISalesPromotionService salesPromotionService)
     {
         _logger = logger;
         _salesPromotionService = salesPromotionService;

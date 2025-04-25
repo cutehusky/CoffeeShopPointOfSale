@@ -6,17 +6,16 @@ using Model = Mscc.GenerativeAI.Model;
 
 namespace Backend.Services.Application;
 
-public class LLmSearch: EntityFrameworkService
+public class LLMSearch: EntityFrameworkService, ILLMSearch
 {
-    private readonly GoogleAI _googleAI;
     private readonly  GenerativeModel _model;
-    private readonly LLMSystemInstruction _llmSystemInstruction;
+    private readonly ILLMSystemInstruction _llmSystemInstruction;
     
-    public LLmSearch(AppDbContext appDbContext, LLMSystemInstruction llmSystemInstruction) : base(appDbContext)
+    public LLMSearch(AppDbContext appDbContext, ILLMSystemInstruction llmSystemInstruction) : base(appDbContext)
     {
         _llmSystemInstruction = llmSystemInstruction;
-        _googleAI = new GoogleAI(apiKey: _llmSystemInstruction.APIKey);
-        _model = _googleAI.GenerativeModel(model: Model.Gemini15Flash);
+        var googleAi = new GoogleAI(apiKey: _llmSystemInstruction.APIKey);
+        _model = googleAi.GenerativeModel(model: Model.Gemini15Flash);
     }
     
     public async Task<List<OrderDTO>> SearchOrder(string prompt)

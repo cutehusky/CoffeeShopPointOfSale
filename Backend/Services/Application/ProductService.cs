@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Services.Application;
 
-public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
+public class ProductService : EntityFrameworkService, IProductService
 {
     private readonly IFileStorage _fileStorage;
     public ProductService(AppDbContext appDbContext, IFileStorage fileStorage) : base(appDbContext)

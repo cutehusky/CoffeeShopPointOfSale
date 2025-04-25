@@ -10,10 +10,10 @@ namespace Backend.Controllers;
 public class InvoiceController : Controller
 {
     private readonly ILogger<InvoiceController> _logger;
-    private InvoiceService _invoiceService;
+    private IInvoiceService _invoiceService;
 
     public InvoiceController(ILogger<InvoiceController> logger,
-        InvoiceService invoiceService)
+        IInvoiceService invoiceService)
     {
         _logger = logger;
         _invoiceService = invoiceService;

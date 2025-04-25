@@ -9,10 +9,10 @@ namespace Backend.Controllers;
 public class VoucherController : Controller
 {
     private readonly ILogger<VoucherController> _logger;
-    private VoucherService _voucherService;
+    private IVoucherService _voucherService;
 
     public VoucherController(ILogger<VoucherController> logger,
-        VoucherService voucherService)
+        IVoucherService voucherService)
     {
         _logger = logger;
         _voucherService = voucherService;

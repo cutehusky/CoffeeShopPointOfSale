@@ -1,6 +1,6 @@
-﻿namespace Backend.Services;
+﻿namespace Backend.Services.Application;
 
-public interface IRepository<T>
+public interface ICRUDService<T>
 {
     Task<bool> Add(T value);
     Task<List<T>> GetAll(int offset, int limit, int filter);

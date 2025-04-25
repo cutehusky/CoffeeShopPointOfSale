@@ -9,10 +9,10 @@ namespace Backend.Controllers;
 public class IngredientController : Controller
 {
     private readonly ILogger<IngredientController> _logger;
-    private IngredientService _ingredientService;
+    private IIngredientService _ingredientService;
 
     public IngredientController(ILogger<IngredientController> logger,
-        IngredientService ingredientService)
+        IIngredientService ingredientService)
     {
         _logger = logger;
         _ingredientService = ingredientService;

@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Services.Application;
 
-public class SalesPromotionService: EntityFrameworkService, IRepository<SalesPromotionDTO>
+public class SalesPromotionService: EntityFrameworkService, ISalesPromotionService
 {
     public SalesPromotionService(AppDbContext appDbContext) : base(appDbContext)
     {

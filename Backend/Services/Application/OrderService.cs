@@ -6,7 +6,7 @@ using OrderStatus = DTO.OrderStatus;
 
 namespace Backend.Services.Application;
 
-public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
+public class OrderService : EntityFrameworkService, IOrderService
 {
     public OrderService(AppDbContext appDbContext) : base(appDbContext)
     {

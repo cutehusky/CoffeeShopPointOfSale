@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Services.Application;
 
-public class VoucherService : EntityFrameworkService, IRepository<VoucherDTO>
+public class VoucherService : EntityFrameworkService, IVoucherService
 {
     public VoucherService(AppDbContext appDbContext) : base(appDbContext)
     {

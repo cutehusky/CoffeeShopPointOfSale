@@ -10,9 +10,9 @@ namespace Backend.Controllers;
 public class ProductController : Controller
 {
     private readonly ILogger<ProductController> _logger;
-    private readonly ProductService _productService;
+    private readonly IProductService _productService;
 
-    public ProductController(ILogger<ProductController> logger, ProductService productService)
+    public ProductController(ILogger<ProductController> logger, IProductService productService)
     {
         _logger = logger;
         _productService = productService;

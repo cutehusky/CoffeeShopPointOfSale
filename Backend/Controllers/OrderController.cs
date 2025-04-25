@@ -9,9 +9,9 @@ namespace Backend.Controllers;
 public class OrderController : Controller
 {
     private readonly ILogger<OrderController> _logger;
-    private readonly OrderService _orderService;
+    private readonly IOrderService _orderService;
 
-    public OrderController(ILogger<OrderController> logger, OrderService orderService)
+    public OrderController(ILogger<OrderController> logger, IOrderService orderService)
     {
         _logger = logger;
         _orderService = orderService;

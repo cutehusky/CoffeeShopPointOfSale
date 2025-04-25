@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Services.Application;
 
-public class IngredientService: EntityFrameworkService, IRepository<IngredientDTO>
+public class IngredientService: EntityFrameworkService, IIngredientService
 {
     public IngredientService(AppDbContext appDbContext) : base(appDbContext)
     {
@@ -21,7 +21,7 @@ public class IngredientService: EntityFrameworkService, IRepository<IngredientDT
             return rowAffected != 0;
 
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             return false;
         }

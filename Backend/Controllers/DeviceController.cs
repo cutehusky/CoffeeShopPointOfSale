@@ -10,10 +10,10 @@ namespace Backend.Controllers;
 public class DeviceController: Controller
 {
     private readonly ILogger<DeviceController> _logger;
-    private DeviceService _deviceService;
+    private IDeviceService _deviceService;
 
     public DeviceController(ILogger<DeviceController> logger, 
-        DeviceService deviceService)
+        IDeviceService deviceService)
     {
         _logger = logger;
         _deviceService = deviceService;

@@ -8,8 +8,8 @@ namespace Backend.Controllers;
 [Route("api/llmSearch")]
 public class LlmController: Controller
 {
-    private readonly LLmSearch _llmService;
-    public LlmController(LLmSearch llmService)
+    private readonly ILLMSearch _llmService;
+    public LlmController(ILLMSearch llmService)
     {
         _llmService = llmService;
     }

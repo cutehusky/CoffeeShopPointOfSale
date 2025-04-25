@@ -2,20 +2,19 @@
 
 namespace Backend.Services.Application;
 
-public class LLMSystemInstruction
+public class LLMSystemInstruction: ILLMSystemInstruction
 {
     private readonly IFileStorage _fileStorage;
     
-    public string APIKey { get; set; }
+    public string APIKey { get; private set; }
     
     private string TableStruct { get; set; }
     private string StartPromptSearch { get; set; }
-
+    private string StartPromptChart { get; set; }
     private string ConstraintCommon { get; set; }
     private string ConstraintSearch { get; set; }
-
-    private string StartPromptChart { get; set; }
     private string ConstraintChart { get; set; }
+
     
     public string ConstraintBuildChart => String.Format(ConstraintChart, ConstraintCommon);
     

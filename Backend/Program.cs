@@ -11,15 +11,15 @@ builder.Services.AddDistributedMemoryCache();
 builder.Services.AddDbContext<AppDbContext>();
 
 builder.Services.AddSingleton<IFileStorage, LocalFileStorage>();
-builder.Services.AddScoped<DeviceService>();
-builder.Services.AddScoped<IngredientService>();
-builder.Services.AddScoped<InvoiceService>();
-builder.Services.AddScoped<OrderService>();
-builder.Services.AddScoped<ProductService>();
-builder.Services.AddScoped<SalesPromotionService>();
-builder.Services.AddScoped<VoucherService>();
-builder.Services.AddScoped<LLmSearch>();
-builder.Services.AddSingleton<LLMSystemInstruction>();
+builder.Services.AddScoped<IDeviceService, DeviceService>();
+builder.Services.AddScoped<IIngredientService, IngredientService>();
+builder.Services.AddScoped<IInvoiceService, InvoiceService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<ISalesPromotionService, SalesPromotionService>();
+builder.Services.AddScoped<IVoucherService, VoucherService>();
+builder.Services.AddScoped<ILLMSearch, LLMSearch>();
+builder.Services.AddSingleton<ILLMSystemInstruction, LLMSystemInstruction>();
 
 var app = builder.Build();
 

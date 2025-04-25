@@ -5,7 +5,7 @@ using Backend.Models;
 
 namespace Backend.Services.Application;
 
-public class InvoiceService : EntityFrameworkService, IRepository<InvoiceDTO>
+public class InvoiceService : EntityFrameworkService, IInvoiceService
 {
     public InvoiceService(AppDbContext appDbContext) : base(appDbContext)
     {

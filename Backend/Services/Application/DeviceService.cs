@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Services.Application;
 
-public class DeviceService: EntityFrameworkService, IRepository<DeviceDTO>
+public class DeviceService: EntityFrameworkService, IDeviceService
 {
     public DeviceService(AppDbContext appDbContext) : base(appDbContext)
     {
@@ -19,7 +19,7 @@ public class DeviceService: EntityFrameworkService, IRepository<DeviceDTO>
             var rowAffected = await AppDbContext.SaveChangesAsync();
             return rowAffected != 0;
         }
-        catch (Exception e)
+        catch (Exception)
         {
             // Console.WriteLine(e);
             return false;
