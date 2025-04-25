@@ -88,9 +88,14 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _tax;
             set
             {
-                SetProperty(ref _tax, value);
-                OnPropertyChanged(nameof(TaxPrice));
-                OnPropertyChanged(nameof(OrderPrice));
+                if (!float.IsNaN(value))
+                {
+                    if (value < 0)
+                        value = 0;
+                    SetProperty(ref _tax, value);
+                    OnPropertyChanged(nameof(TaxPrice));
+                    OnPropertyChanged(nameof(OrderPrice));
+                }
             }
         }
 
@@ -100,9 +105,14 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _serviceCharge;
             set
             {
-                SetProperty(ref _serviceCharge, value);
-                OnPropertyChanged(nameof(ServiceChargePrice));
-                OnPropertyChanged(nameof(OrderPrice));
+                if (!float.IsNaN(value))
+                {
+                    if (value < 0)
+                        value = 0;
+                    SetProperty(ref _serviceCharge, value);
+                    OnPropertyChanged(nameof(ServiceChargePrice));
+                    OnPropertyChanged(nameof(OrderPrice));
+                }
             }
         }
 
@@ -111,11 +121,16 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _discountAmount;
             private set
             {
-                SetProperty(ref _discountAmount, value);
-                OnPropertyChanged(nameof(OrderPriceAfterDiscount));
-                OnPropertyChanged(nameof(OrderPrice));
-                OnPropertyChanged(nameof(TaxPrice));
-                OnPropertyChanged(nameof(ServiceChargePrice));
+                if (!float.IsNaN(value))
+                {
+                    if (value < 0)
+                        value = 0;
+                    SetProperty(ref _discountAmount, value);
+                    OnPropertyChanged(nameof(OrderPriceAfterDiscount));
+                    OnPropertyChanged(nameof(OrderPrice));
+                    OnPropertyChanged(nameof(TaxPrice));
+                    OnPropertyChanged(nameof(ServiceChargePrice));
+                }
             }
         }
 

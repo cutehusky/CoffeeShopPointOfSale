@@ -48,13 +48,31 @@ public class VoucherViewModel: ViewModelBase
     public float DiscountAmount
     {
         get => _discountAmount;
-        set => SetProperty(ref _discountAmount, value);
+        set
+        {
+            if (!float.IsNaN(value))
+            {
+                if (value < 0)
+                    value = 0;
+                SetProperty(ref _discountAmount, value);
+            }
+        }
     }
 
     public float DiscountPercent
     {
         get => _discountPercent;
-        set => SetProperty(ref _discountPercent, value);
+        set
+        {
+            if (!float.IsNaN(value))
+            {
+                if (value < 0)
+                    value = 0;
+                if (value > 100)
+                    value = 100;
+                SetProperty(ref _discountPercent, value);
+            }
+        }
     }
 
     public DateTimeOffset StartDate
@@ -84,13 +102,23 @@ public class VoucherViewModel: ViewModelBase
     public int UsedCount
     {
         get => _usedCount;
-        set => SetProperty(ref _usedCount, value);
+        set
+        {
+            if (value < 0)
+                value = 0;
+            SetProperty(ref _usedCount, value);
+        }
     }
 
     public int MaxUseCount
     {
         get => _maxUseCount;
-        set => SetProperty(ref _maxUseCount, value);
+        set
+        {
+            if (value < 1)
+                value = 1;
+            SetProperty(ref _maxUseCount, value);
+        }
     }
 
     public static VoucherViewModel FromDTO(VoucherDTO dto)

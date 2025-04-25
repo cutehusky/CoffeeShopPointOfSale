@@ -148,7 +148,7 @@
                             Grid.Column="0"
                             HorizontalAlignment="Left"
                             FontWeight="Bold"
-                            Text="Liên lạc" />
+                            Text="Số bàn" />
                         <TextBlock
                             Grid.Row="1"
                             Grid.Column="1"

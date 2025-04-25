@@ -49,19 +49,43 @@ public class SalesPromotionViewModel: ViewModelBase
     public float DiscountAmount
     {
         get => _discountAmount;
-        set => SetProperty(ref _discountAmount, value);
+        set
+        {
+            if (!float.IsNaN(value))
+            {
+                if (value < 0)
+                    value = 0;
+                SetProperty(ref _discountAmount, value);
+            }
+        }
     }
     
     public float DiscountPercent
     {
         get => _discountPercent;
-        set => SetProperty(ref _discountPercent, value);
+        set
+        {
+            if (!float.IsNaN(value))
+            {
+                if (value < 0)
+                    value = 0;
+                SetProperty(ref _discountPercent, value);
+            }
+        }
     }
 
     public float MinOrderAmount
     {
         get => _minOrderAmount;
-        set => SetProperty(ref _minOrderAmount, value);
+        set
+        {
+            if (!float.IsNaN(value))
+            {
+                if (value < 0)
+                    value = 0;
+                SetProperty(ref _minOrderAmount, value);
+            }
+        }
     }
 
     public DateTimeOffset StartDate

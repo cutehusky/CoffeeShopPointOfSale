@@ -33,16 +33,32 @@ namespace CoffeeShopPointOfSale.ViewModels
         public float Quantity
         {
             get => _quantity;
-            set => SetProperty(ref _quantity, value);
+            set
+            {
+                if (!float.IsNaN(value))
+                {
+                    if (value <= 0)
+                        value = 1;
+                    SetProperty(ref _quantity, value);
+                }
+            }
         }
 
         public float WarningThreshold
         {
             get => _warningThreshold;
-            set => SetProperty(ref _warningThreshold, value);
+            set
+            {
+                if (!float.IsNaN(value))
+                {
+                    if (value <= 0)
+                        value = 0;
+                    SetProperty(ref _warningThreshold, value);
+                }
+            }
         }
 
-        // Computed property based on Quantity and WarningThreshold.
+        // Computed property based on Quantity and WarningThreshold.    
         public string State
         {
             get

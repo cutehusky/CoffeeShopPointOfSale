@@ -33,7 +33,7 @@
             PlaceholderForeground="{StaticResource White}"
             BorderBrush="{StaticResource White}" 
             Text="{x:Bind Order.CustomerTable, Mode=TwoWay}"
-            TextChanged="CutomerTable_TextChanged"/>
+            TextChanged="CustomerTable_TextChanged"/>
 
         <Grid>
             <Grid.ColumnDefinitions>

@@ -2,7 +2,7 @@
 
 namespace CoffeeShopPointOfSale.ViewModels
 {
-    public class DetailedOrderViewModel: ViewModelBase
+    public class DetailedOrderViewModel : ViewModelBase
     {
         
         private string _name = "";
@@ -28,8 +28,10 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _quantity;
             set
             {
-                if (value != null && value > 0)
+                if (!float.IsNaN(value))
                 {
+                    if (value <= 0)
+                        value = 1;
                     SetProperty(ref _quantity, value);
                     OnPropertyChanged(nameof(TotalPrice));
                 }
@@ -41,15 +43,25 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _price;
             set
             {
-                SetProperty(ref _price, value);
-                OnPropertyChanged(nameof(TotalPrice));
+                if (!float.IsNaN(value))
+                {
+                    if (value <= 0)
+                        value = 1;
+                    SetProperty(ref _price, value);
+                    OnPropertyChanged(nameof(TotalPrice));
+                }
             }
         }
 
         public int EstimatedPrepTime
         {
             get => (int)_estimatedPrepTime;
-            set => SetProperty(ref _estimatedPrepTime, value);
+            set
+            {
+                if (value <= 0)
+                    value = 1;
+                SetProperty(ref _estimatedPrepTime, value);
+            }
         }
 
         public float TotalPrice => Price * Quantity;
