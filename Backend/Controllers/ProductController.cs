@@ -95,11 +95,7 @@ public class ProductController : Controller
         DateTime end = DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
 
         var product = await _productService.CountByDateRangeAsync(start, end, offset, limit);
-
-        return Ok(new GetAllResponse<ProductAndCount>
-        {
-            Result = product
-        });
+        return Ok(product);
     }
     
     
@@ -114,10 +110,7 @@ public class ProductController : Controller
 
         var product = await _productService.TotalByDateRangeAsync(start, end, offset, limit);
         
-        return Ok(new GetAllResponse<ProductAndTotal>
-        {
-            Result = product
-        });
+        return Ok(product);
     }
     
     [HttpGet("percent-count-by-date-range")]
@@ -129,10 +122,7 @@ public class ProductController : Controller
 
         var product = await _productService.PercentageOfCountByDateRangeAsync(start, end);
 
-        return Ok(new GetAllResponse<ProductAndPercentage>
-        {
-            Result = product
-        });
+        return Ok(product);
     }
     
     
@@ -145,10 +135,7 @@ public class ProductController : Controller
 
         var product = await _productService.PercentageOfTotalByDateRangeAsync(start, end);
 
-        return Ok(new GetAllResponse<ProductAndPercentage>
-        {
-            Result = product
-        });
+        return Ok(product);
     }
     
     
@@ -164,10 +151,7 @@ public class ProductController : Controller
 
         var product = await _productService.CountProductByDateRangeAsync(productId, start, end, timeRange);
 
-        return Ok(new GetAllResponse<ProductAndCountPerDate>
-        {
-            Result = product
-        });
+        return Ok(product);
     }
     
     
@@ -183,9 +167,6 @@ public class ProductController : Controller
 
         var product = await _productService.TotalProductByDateRangeAsync(productId, start, end, timeRange);
 
-        return Ok(new GetAllResponse<ProductAndTotalPerDate>
-        {
-            Result = product
-        });
+        return Ok(product);
     }
 }

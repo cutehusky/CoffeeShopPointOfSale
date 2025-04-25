@@ -216,7 +216,7 @@ namespace CoffeeShopPointOfSale.ViewModels
 
         private bool CheckProductPromotion(SalesPromotionDTO promotion)
         {
-            if (promotion.ProductRequired == null) return false;
+            if (promotion.ProductRequired == null) return true;
 
             foreach (var required in promotion.ProductRequired)
             {

@@ -67,6 +67,8 @@ public class ProductReportViewModel : ViewModelBase
         }
     };
     
+    public ObservableCollection<ChartDataFloat> ChartData { get; set; } = new();
+    
     public DisplayItem<int>? SelectedLimitRange
     {
         get => _selectedLimitRange;
@@ -217,98 +219,59 @@ public class ProductReportViewModel : ViewModelBase
         var (startDate, endDate) = GetStartAndEndDate(timeRange);
         if (category == ReportCategory.TopNSellingProducts)
         {
-            var (pcList, _) = await productService.CountByDateRangeAsync(startDate,
+            var data = await productService.CountByDateRangeAsync(startDate,
                 endDate, limitRange, 0); 
-            UpdateChart(pcList.Select(pc => pc.Quantity).ToList(), pcList.Select(pc => pc.Name).ToList());
+            UpdateChart(data.Select(chartDataInt => chartDataInt.Value).ToList(), 
+                data.Select(chartDataInt => chartDataInt.Label).ToList());
         } else if (category == ReportCategory.TopNTotalProducts)
         {
-            var (pcList, _) = await productService.TotalByDateRangeAsync(startDate,
+            var data = await productService.TotalByDateRangeAsync(startDate,
                 endDate, limitRange, 0); 
-            UpdateChart<float>(pcList.Select(pc => pc.Total).ToList(),
-                pcList.Select(pc => pc.Name).ToList());
+            UpdateChart(data.Select(chartData => chartData.Value).ToList(),
+                data.Select(chartData => chartData.Label).ToList());
         }  else if (category == ReportCategory.PercentageSelling)
         {
-            var (pcList, _) = await productService.PercentageOfCountByDateRangeAsync(startDate, endDate); 
-            UpdateChart<float>(pcList.Select(pc => pc.Percentage).ToList(),
-                pcList.Select(pc => pc.Name).ToList()); 
+            var data = await productService.PercentageOfCountByDateRangeAsync(startDate, endDate); 
+            UpdateChart(data.Select(chartData => chartData.Value).ToList(),
+                data.Select(chartData => chartData.Label).ToList()); 
         } else if (category == ReportCategory.PercentageTotal)
         {
-            var (pcList, _) = await productService.PercentageOfTotalByDateRangeAsync(startDate, endDate); 
-            UpdateChart<float>(pcList.Select(pc => pc.Percentage).ToList(),
-                pcList.Select(pc => pc.Name).ToList()); 
+            var data = await productService.PercentageOfTotalByDateRangeAsync(startDate, endDate); 
+            UpdateChart(data.Select(chartData => chartData.Value).ToList(),
+                data.Select(chartData => chartData.Label).ToList()); 
         } else if (category == ReportCategory.SellingOfProducts)
         {
             if (_selectedProduct == null)
                 return;
             startDate = DateTime.MinValue;
             endDate = DateTime.MaxValue; // TODO: Add filter for date range
-            var (pcList, _) = await productService.CountProductByDateRangeAsync(_selectedProduct.ProductId, 
+            var data = await productService.CountProductByDateRangeAsync(_selectedProduct.ProductId, 
                 startDate, endDate, timeRange);
-            switch (timeRange)
-            {
-                case TimeRange.Daily:
-                    UpdateChart(pcList.Select(pc => pc.Quantity).ToList(),
-                        pcList.Select(pc => pc.Date.ToString("dd/MM/yyyy")).ToList());
-                    break;
-                case TimeRange.Weekly:
-                    UpdateChart(pcList.Select(pc => pc.Quantity).ToList(), 
-                        pcList.Select(pc => pc.Week + "/" + pc.Year).ToList());
-                    break;
-                case TimeRange.Monthly:
-                    UpdateChart(pcList.Select(pc => pc.Quantity).ToList(),
-                        pcList.Select(pc => pc.Month + "/" + pc.Year).ToList());
-                    break;
-                case TimeRange.Quarterly:
-                    UpdateChart(pcList.Select(pc => pc.Quantity).ToList(), 
-                        pcList.Select(pc => pc.Quarter + "/" + pc.Year).ToList());
-                    break;
-                case TimeRange.Yearly:
-                    UpdateChart(pcList.Select(pc => pc.Quantity).ToList(), 
-                        pcList.Select(pc => pc.Year.ToString()).ToList());
-                    break;
-            }
+            UpdateChart(data.Select(chartDataInt => chartDataInt.Value).ToList(),
+                data.Select(chartDataInt => chartDataInt.Label).ToList()); 
         }else if (category == ReportCategory.TotalOfProducts)
         {
             if (_selectedProduct == null)
                 return;
             startDate = DateTime.MinValue;
             endDate = DateTime.MaxValue; // TODO: Add filter for date range
-            var (pcList, _) = await productService.TotalProductByDateRangeAsync(_selectedProduct.ProductId, startDate, endDate, timeRange);
-            switch (timeRange)
-            {
-                case TimeRange.Daily:
-                    UpdateChart(pcList.Select(pc => pc.Total).ToList(),
-                        pcList.Select(pc => pc.Date.ToString("dd/MM/yyyy")).ToList());
-                    break;
-                case TimeRange.Weekly:
-                    UpdateChart(pcList.Select(pc => pc.Total).ToList(), 
-                        pcList.Select(pc => pc.Week + "/" + pc.Year).ToList());
-                    break;
-                case TimeRange.Monthly:
-                    UpdateChart(pcList.Select(pc => pc.Total).ToList(),
-                        pcList.Select(pc => pc.Month + "/" + pc.Year).ToList());
-                    break;
-                case TimeRange.Quarterly:
-                    UpdateChart(pcList.Select(pc => pc.Total).ToList(), 
-                        pcList.Select(pc => pc.Quarter + "/" + pc.Year).ToList());
-                    break;
-                case TimeRange.Yearly:
-                    UpdateChart(pcList.Select(pc => pc.Total).ToList(), 
-                        pcList.Select(pc => pc.Year.ToString()).ToList());
-                    break;
-            }
+            var data = await productService.TotalProductByDateRangeAsync(_selectedProduct.ProductId, startDate, endDate, timeRange);
+            UpdateChart(data.Select(chartData => chartData.Value).ToList(),
+                data.Select(chartData => chartData.Label).ToList());
         }
     }
     
-private void UpdateChart<T>(IList<T> data, IList<string> labels)
+    private void UpdateChart<T>(IList<T> data, IList<string> labels)
     {
         Series.Clear();
         XAxes.Clear();
         XAxes.Add(new Axis
         {
-            Labels = labels,
+            Labels = labels.Select(name => name ?? "-").ToArray(),
             LabelsRotation = 0
         });
+        
+        Series.Clear();
 
         Series.Add(
             new ColumnSeries<T>
@@ -317,9 +280,16 @@ private void UpdateChart<T>(IList<T> data, IList<string> labels)
                 Padding = 0,
                 MaxBarWidth = double.MaxValue,
             });
-
-        OnPropertyChanged(nameof(Series));
-        OnPropertyChanged(nameof(XAxes));
+        
+        ChartData.Clear();
+        for (int i = 0; i < data.Count; i++)
+        {
+            ChartData.Add(new ChartDataFloat()
+            {
+                Label = labels[i],
+                Value = Convert.ToSingle(data[i])
+            });
+        }
     }
 
     public enum ReportCategory

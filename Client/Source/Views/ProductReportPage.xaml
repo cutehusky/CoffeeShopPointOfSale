@@ -3,6 +3,7 @@
     x:Class="CoffeeShopPointOfSale.Views.ProductReportPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:viewModels="using:CoffeeShopPointOfSale.ViewModels"
@@ -12,8 +13,33 @@
 
 
     <Grid>
+        <Grid.Resources>
+            <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
+            <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
+
+            <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color=" Transparent" />
+
+            <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
+            <StaticResource x:Key="DataGridRowSelectedUnfocusedBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundColor" ResourceKey="Brown300" />
+
+            <StaticResource x:Key="DataGridColumnHeaderForegroundBrush" ResourceKey="White" />
+            <StaticResource x:Key="DataGridColumnHeaderBackgroundColor" ResourceKey="Brown500" />
+            <StaticResource x:Key="DataGridColumnHeaderHoveredBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridColumnHeaderPressedBackgroundColor" ResourceKey="Brown700" />
+            <StaticResource x:Key="DataGridColumnHeaderDraggedBackgroundBrush" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridColumnHeaderPointerOverBrush" ResourceKey="DataGridColumnHeaderHoveredBackgroundColor" />
+            <StaticResource x:Key="DataGridColumnHeaderPressedBrush" ResourceKey="DataGridColumnHeaderPressedBackgroundColor" />
+
+            <StaticResource x:Key="DataGridDetailsPresenterBackgroundBrush" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridFillerColumnGridLinesBrush" ResourceKey="Brown300" />
+        </Grid.Resources>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
@@ -50,5 +76,39 @@
             Grid.Row="1"
             Series="{x:Bind ViewModel.Series, Mode=OneWay}"
             XAxes="{x:Bind ViewModel.XAxes, Mode=OneWay}" />
+
+
+        <controls:DataGrid
+            x:Name="DataGrid"
+            Grid.Row="2"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            AutoGenerateColumns="False"
+            ColumnHeaderStyle="{StaticResource CustomHeaderStyle}"
+            GridLinesVisibility="All"
+            HeadersVisibility="Column"
+            ItemsSource="{x:Bind ViewModel.ChartData, Mode=OneWay}"
+            RowStyle="{StaticResource CustomDataGridRowStyle}"
+            SelectionMode="Single">
+            <controls:DataGrid.Resources />
+
+            <controls:DataGrid.Columns>
+                <controls:DataGridTemplateColumn Width="1*" Header="Label">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Label}" />
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+
+                <controls:DataGridTemplateColumn Width="1*" Header="Value">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Value}" />
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+            </controls:DataGrid.Columns>
+        </controls:DataGrid>
     </Grid>
 </Page>

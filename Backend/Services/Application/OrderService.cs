@@ -132,7 +132,7 @@ public class OrderService : EntityFrameworkService, IRepository<OrderDTO>
             case Models.OrderStatus.Processing when
                 newValue.Status == OrderStatus.Canceled:
             {
-                new OrderDTOMapper().CopyFrom(target, newValue);
+                target.Status = (Models.OrderStatus)newValue.Status;
                 var rowAffected = await AppDbContext.SaveChangesAsync();
                 return rowAffected != 0;
             }

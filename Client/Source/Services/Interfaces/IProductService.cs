@@ -7,14 +7,14 @@ namespace CoffeeShopPointOfSale.Services.Interfaces;
 
 public interface IProductService: IRepository<ProductDTO>, IFileStorage
 {
-    Task<Tuple<List<ProductAndCount>, int>> CountByDateRangeAsync(DateTime startDate, DateTime endDate, int limit, int offset);
-    Task<Tuple<List<ProductAndTotal>, int>> TotalByDateRangeAsync(DateTime startDate, DateTime endDate, int limit, int offset);
+    Task<List<ChartDataInt>> CountByDateRangeAsync(DateTime startDate, DateTime endDate, int limit, int offset);
+    Task<List<ChartDataFloat>> TotalByDateRangeAsync(DateTime startDate, DateTime endDate, int limit, int offset);
     
-    Task<Tuple<List<ProductAndPercentage>, int>> PercentageOfCountByDateRangeAsync(DateTime startDate, DateTime endDate);
-    Task<Tuple<List<ProductAndPercentage>, int>> PercentageOfTotalByDateRangeAsync(DateTime startDate, DateTime endDate);
+    Task<List<ChartDataFloat>> PercentageOfCountByDateRangeAsync(DateTime startDate, DateTime endDate);
+    Task<List<ChartDataFloat>> PercentageOfTotalByDateRangeAsync(DateTime startDate, DateTime endDate);
     
-    Task<Tuple<List<ProductAndCountPerDate>, int>> CountProductByDateRangeAsync(Guid productId, DateTime startDate, DateTime endDate, TimeRange timeRange);
-    Task<Tuple<List<ProductAndTotalPerDate>, int>> TotalProductByDateRangeAsync(Guid productId, DateTime startDate, DateTime endDate, TimeRange timeRange);
+    Task<List<ChartDataInt>> CountProductByDateRangeAsync(Guid productId, DateTime startDate, DateTime endDate, TimeRange timeRange);
+    Task<List<ChartDataFloat>> TotalProductByDateRangeAsync(Guid productId, DateTime startDate, DateTime endDate, TimeRange timeRange);
 
 
 }

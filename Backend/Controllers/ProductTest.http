@@ -64,3 +64,5 @@ GET http://localhost:5057/api/Product/GetAll
 GET http://localhost:5057/api/Product/GetById?id=4fc413ea-94f5-4333-a1f8-6e301637208c
 
 ###
+
+GET http://localhost:5057/api/Product/product-count-by-date-range?productId=8c052e57-f329-4a0a-bb1e-daafe18d399a&timeRange=3

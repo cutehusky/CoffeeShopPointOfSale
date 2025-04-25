@@ -160,7 +160,7 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
         return rowAffected != 0;
     }
 
-    public async Task<List<ProductAndCount>> CountByDateRangeAsync(DateTime start, DateTime end, int offset, int limit)
+    public async Task<List<ChartDataInt>> CountByDateRangeAsync(DateTime start, DateTime end, int offset, int limit)
     {
         if (offset < 0)
             offset = 0;
@@ -170,12 +170,12 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             .Include(od => od.Order)
             .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
             .GroupBy(order => order.Product)
-            .Select(group => new ProductAndCount()
+            .Select(group => new ChartDataInt()
             {
-                Name = group.Key!.Name,
-                Quantity = group.Sum(order => order.Quantity)
+                Label = group.Key!.Name,
+                Value = group.Sum(order => order.Quantity)
             })
-            .OrderByDescending(pc => pc.Quantity);
+            .OrderByDescending(pc => pc.Value);
         if (limit <= 0)
         {
             return await query.ToListAsync();
@@ -184,7 +184,7 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
         return await query.Skip(offset).Take(limit).ToListAsync();
     }
     
-    public async Task<List<ProductAndTotal>> TotalByDateRangeAsync(DateTime start, DateTime end, int offset, int limit)
+    public async Task<List<ChartDataFloat>> TotalByDateRangeAsync(DateTime start, DateTime end, int offset, int limit)
     {
         if (offset < 0)
             offset = 0;
@@ -193,12 +193,12 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             .Include(od => od.Order)
             .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
             .GroupBy(order => order.Product)
-            .Select(group => new ProductAndTotal()
+            .Select(group => new ChartDataFloat()
             {
-                Name = group.Key!.Name,
-                Total = group.Sum(order => order.Quantity * order.Price)
+                Label = group.Key!.Name,
+                Value = group.Sum(order => order.Quantity * order.Price)
             })
-            .OrderByDescending(pc => pc.Total);
+            .OrderByDescending(pc => pc.Value);
         if (limit <= 0)
         {
             return await query.ToListAsync();
@@ -207,7 +207,7 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
         return await query.Skip(offset).Take(limit).ToListAsync();
     }
     
-    public async Task<List<ProductAndPercentage>> PercentageOfTotalByDateRangeAsync(DateTime start, DateTime end)
+    public async Task<List<ChartDataFloat>> PercentageOfTotalByDateRangeAsync(DateTime start, DateTime end)
     {
         var total = await AppDbContext.OrderDetails
             .Include(od => od.Product)
@@ -220,17 +220,17 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             .Include(od => od.Order)
             .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
             .GroupBy(order => order.Product)
-            .Select(group => new ProductAndPercentage()
+            .Select(group => new ChartDataFloat()
             {
-                Name = group.Key!.Name,
-                Percentage = group.Sum(order => order.Quantity * order.Price) / total * 100
+                Label = group.Key!.Name,
+                Value = group.Sum(order => order.Quantity * order.Price) / total * 100
             })
-            .OrderByDescending(pc => pc.Percentage);
+            .OrderByDescending(pc => pc.Value);
         
         return await query.ToListAsync();
     }
     
-    public async Task<List<ProductAndPercentage>> PercentageOfCountByDateRangeAsync(DateTime start, DateTime end)
+    public async Task<List<ChartDataFloat>> PercentageOfCountByDateRangeAsync(DateTime start, DateTime end)
     {
         float total = await AppDbContext.OrderDetails
             .Include(od => od.Product)
@@ -243,17 +243,17 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             .Include(od => od.Order)
             .Where(order => order.Order!.CreatedAt >= start && order.Order!.CreatedAt <= end)
             .GroupBy(order => order.Product)
-            .Select(group => new ProductAndPercentage()
+            .Select(group => new ChartDataFloat()
             {
-                Name = group.Key!.Name,
-                Percentage = group.Sum(order => order.Quantity) / total * 100
+                Label = group.Key!.Name,
+                Value = group.Sum(order => order.Quantity) / total * 100
             })
-            .OrderByDescending(pc => pc.Percentage);
+            .OrderByDescending(pc => pc.Value);
         
         return await query.ToListAsync();
     }
     
-    public async Task<List<ProductAndCountPerDate>> CountProductByDateRangeAsync(
+    public async Task<List<ChartDataInt>> CountProductByDateRangeAsync(
         Guid productId, DateTime start, DateTime end, TimeRange timeRange)
     {
         var query = AppDbContext.OrderDetails
@@ -271,11 +271,10 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
                     {
                         date = order.Order!.CreatedAt.Date
                     })
-                    .Select(group => new ProductAndCountPerDate()
+                    .Select(group => new ChartDataInt()
                     {
-                        Quantity = group.Sum(order => order.Quantity),
-                        Date = group.Key.date,
-                        TimeRange = TimeRange.Daily
+                        Value = group.Sum(order => order.Quantity),
+                        Label = group.Key.date.ToString("yyyy-MM-dd")
                     });
                 return await selectQuery.ToListAsync();
             }
@@ -283,15 +282,13 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             {
                 var selectQuery = query.GroupBy(x => new
                     {
-                        Year = x.Order!.CreatedAt.Year,
+                        x.Order!.CreatedAt.Year,
                         Week = (x.Order!.CreatedAt.DayOfYear - 1) / 7 + 1
                     })
-                    .Select(group => new ProductAndCountPerDate()
+                    .Select(group => new ChartDataInt()
                     {
-                        Quantity = group.Sum(order => order.Quantity),
-                        TimeRange = TimeRange.Weekly,
-                        Week = group.Key.Week,
-                        Year = group.Key.Year,
+                        Value = group.Sum(order => order.Quantity),
+                        Label = group.Key.Year + " - W" + group.Key.Week,
                     });
                 return await selectQuery.ToListAsync();
             }
@@ -299,14 +296,11 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             {
                 var selectQuery = query.GroupBy(x => new
                 {
-                    Year = x.Order!.CreatedAt.Year,
-                    Month = x.Order!.CreatedAt.Month
-                }).Select(group => new ProductAndCountPerDate()
+                    x.Order!.CreatedAt.Year, x.Order!.CreatedAt.Month
+                }).Select(group => new ChartDataInt()
                 {
-                    Quantity = group.Sum(order => order.Quantity),
-                    TimeRange = TimeRange.Monthly,
-                    Month = group.Key.Month,
-                    Year = group.Key.Year,
+                    Value = group.Sum(order => order.Quantity),
+                    Label = group.Key.Year + " / " + group.Key.Month,
                 });
                 return await selectQuery.ToListAsync();
             }
@@ -314,14 +308,12 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             {
                 var selectQuery = query.GroupBy(x => new
                 {
-                    Year = x.Order!.CreatedAt.Year,
+                    x.Order!.CreatedAt.Year,
                     Quarter = ((x.Order!.CreatedAt.Month - 1) / 3) + 1
-                }).Select(group => new ProductAndCountPerDate()
+                }).Select(group => new ChartDataInt()
                 {
-                    Quantity = group.Sum(order => order.Quantity),
-                    TimeRange = TimeRange.Quarterly,
-                    Quarter = group.Key.Quarter,
-                    Year = group.Key.Year,
+                    Value = group.Sum(order => order.Quantity),
+                    Label = group.Key.Year + " / Q" + group.Key.Quarter,
                 });
                 return await selectQuery.ToListAsync();
             }
@@ -329,12 +321,11 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             {
                 var selectQuery = query.GroupBy(order => new
                 {
-                    Year = order.Order!.CreatedAt.Year
-                }).Select(group => new ProductAndCountPerDate()
+                    order.Order!.CreatedAt.Year
+                }).Select(group => new ChartDataInt()
                 {
-                    Quantity = group.Sum(order => order.Quantity),
-                    TimeRange = TimeRange.Yearly,
-                    Year = group.Key.Year,
+                    Value = group.Sum(order => order.Quantity),
+                    Label = group.Key.Year.ToString(),
                 });
                 return await selectQuery.ToListAsync();
             }
@@ -343,7 +334,7 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
         }
     }
     
-    public async Task<List<ProductAndTotalPerDate>> TotalProductByDateRangeAsync(
+    public async Task<List<ChartDataFloat>> TotalProductByDateRangeAsync(
         Guid productId, DateTime start, DateTime end, TimeRange timeRange)
     {
         
@@ -362,11 +353,10 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
                     {
                         date = order.Order!.CreatedAt.Date
                     })
-                    .Select(group => new ProductAndTotalPerDate()
+                    .Select(group => new ChartDataFloat()
                     {
-                        Total = group.Sum(order => order.Quantity * order.Price),
-                        Date = group.Key.date,
-                        TimeRange = TimeRange.Daily
+                        Value = group.Sum(order => order.Quantity * order.Price),
+                        Label = group.Key.date.ToString("yyyy-MM-dd")
                     });
                 return await selectQuery.ToListAsync();
             }
@@ -374,15 +364,13 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             {
                 var selectQuery = query.GroupBy(x => new
                     {
-                        Year = x.Order!.CreatedAt.Year,
+                        x.Order!.CreatedAt.Year,
                         Week = (x.Order!.CreatedAt.DayOfYear - 1) / 7 + 1
                     })
-                    .Select(group => new ProductAndTotalPerDate()
+                    .Select(group => new ChartDataFloat()
                     {
-                        Total = group.Sum(order => order.Quantity * order.Price),
-                        TimeRange = TimeRange.Weekly,
-                        Week = group.Key.Week,
-                        Year = group.Key.Year,
+                        Value = group.Sum(order => order.Quantity * order.Price),
+                        Label = group.Key.Year + " - W" + group.Key.Week
                     });
                 return await selectQuery.ToListAsync();
             }
@@ -390,14 +378,11 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             {
                 var selectQuery = query.GroupBy(x => new
                 {
-                    Year = x.Order!.CreatedAt.Year,
-                    Month = x.Order!.CreatedAt.Month
-                }).Select(group => new ProductAndTotalPerDate()
+                    x.Order!.CreatedAt.Year, x.Order!.CreatedAt.Month
+                }).Select(group => new ChartDataFloat()
                 {
-                    Total = group.Sum(order => order.Quantity * order.Price),
-                    TimeRange = TimeRange.Monthly,
-                    Month = group.Key.Month,
-                    Year = group.Key.Year,
+                    Value = group.Sum(order => order.Quantity * order.Price),
+                    Label = group.Key.Year + " / " + group.Key.Month
                 });
                 return await selectQuery.ToListAsync();
             }
@@ -405,14 +390,12 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             {
                 var selectQuery = query.GroupBy(x => new
                 {
-                    Year = x.Order!.CreatedAt.Year,
+                    x.Order!.CreatedAt.Year,
                     Quarter = ((x.Order!.CreatedAt.Month - 1) / 3) + 1
-                }).Select(group => new ProductAndTotalPerDate()
+                }).Select(group => new ChartDataFloat()
                 {
-                    Total = group.Sum(order => order.Quantity * order.Price),
-                    TimeRange = TimeRange.Quarterly,
-                    Quarter = group.Key.Quarter,
-                    Year = group.Key.Year,
+                    Value = group.Sum(order => order.Quantity * order.Price),
+                    Label = group.Key.Year + " / Q" + group.Key.Quarter
                 });
                 return await selectQuery.ToListAsync();
             }
@@ -420,12 +403,11 @@ public class ProductService : EntityFrameworkService, IRepository<ProductDTO>
             {
                 var selectQuery = query.GroupBy(order => new
                 {
-                    Year = order.Order!.CreatedAt.Year
-                }).Select(group => new ProductAndTotalPerDate()
+                    order.Order!.CreatedAt.Year
+                }).Select(group => new ChartDataFloat()
                     {
-                        Total = group.Sum(order => order.Quantity * order.Price),
-                        TimeRange = TimeRange.Yearly,
-                        Year = group.Key.Year,
+                        Value = group.Sum(order => order.Quantity * order.Price),
+                        Label = group.Key.Year.ToString(),
                     });
                 return await selectQuery.ToListAsync();
             }
