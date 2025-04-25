@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <components:CustomContentDialog
-    x:Class="CoffeeShopPointOfSale.Views.Components.IEOrderDialog"
+    x:Class="CoffeeShopPointOfSale.Views.Components.InvoiceDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:components="using:CoffeeShopPointOfSale.Views.Components"
-    xmlns:local="using:CoffeeShopPointOfSale.Views.Components"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CoffeeShopPointOfSale.Views.Components"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Background="{StaticResource Brown200}"
     Foreground="White"
@@ -14,29 +14,30 @@
     mc:Ignorable="d">
 
     <StackPanel>
-        <TextBlock Margin="0,8" Text="Tên hóa đơn"/>
-        <TextBox 
-            x:Name="IEOrdernameTextBox" 
+        <TextBlock Margin="0,8" Text="Tên hóa đơn" />
+        <TextBox
+            x:Name="IEOrdernameTextBox"
             Width="400"
             Margin="0,8"
-            TextWrapping="Wrap"
-            Text="{x:Bind Order.Name, Mode=TwoWay}"/>
-        
-        <TextBlock Margin="0,8" Text="Mô tả hóa đơn"/>
-        <TextBox 
-            x:Name="IEOrderDescriptionTextBox" 
-            Width="400"
-            Margin="0,8"
-            TextWrapping="Wrap" Height="200"
-            Text="{x:Bind Order.InvoiceDescription, Mode=TwoWay}"/>
+            Text="{x:Bind Order.Name, Mode=TwoWay}"
+            TextWrapping="Wrap" />
 
-        <TextBlock Margin="0,8" Text="Ngày lập hóa đơn"/>
-        <TextBlock 
-            x:Name="IEOrderCreatedAtTextBlock" 
+        <TextBlock Margin="0,8" Text="Mô tả hóa đơn" />
+        <TextBox
+            x:Name="IEOrderDescriptionTextBox"
+            Width="400"
+            Height="200"
+            Margin="0,8"
+            Text="{x:Bind Order.InvoiceDescription, Mode=TwoWay}"
+            TextWrapping="Wrap" />
+
+        <TextBlock Margin="0,8" Text="Ngày lập hóa đơn" />
+        <TextBlock
+            x:Name="IEOrderCreatedAtTextBlock"
             Width="400"
             Margin="0,8"
-            Text="{x:Bind Order.Timestamp, Mode=TwoWay}"/>
-        
+            Text="{x:Bind Order.Timestamp, Mode=TwoWay}" />
+
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />

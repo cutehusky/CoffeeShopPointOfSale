@@ -14,14 +14,11 @@ using CoffeeShopPointOfSale.Views.Components;
 
 namespace CoffeeShopPointOfSale.Views
 {
-    public sealed partial class ProductPage : Page
+    public sealed partial class ProductManagement : Page
     {
         // The collection of products displayed on the page.
         public ProductCollectionViewModel ProductViewModel { get; set; } = new();
-
-        public static ObservableCollection<IngredientDTO> AvailableIngredients { get; } = new();
-        public static ObservableCollection<DeviceDTO> AvailableDevices { get; } = new();
-
+        
         private ProductStatusFilter _filter = ProductStatusFilter.All;
 
         /// <summary>
@@ -32,16 +29,14 @@ namespace CoffeeShopPointOfSale.Views
         /// </summary>
         private int _lastSelectedIndex = -2;
 
-        public ProductPage()
+        public ProductManagement()
         {
             this.InitializeComponent();
         }
 
-        protected override async void OnNavigatedTo(NavigationEventArgs e)
+        protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
-            await LoadIngredients();
-            await LoadDevices();
             PagingBar.PagingInfo.PageSize = 5;
         }
 
@@ -54,11 +49,6 @@ namespace CoffeeShopPointOfSale.Views
             foreach (var productDto in res.Item1)
             {
                 var previewImage = await productService.GetFileAsync(productDto.ImageUrl ?? "");
-                if (previewImage != null)
-                {
-                    Debug.WriteLine("Preview image found for product: " + productDto.ProductId
-                                                                        + " with size: " + previewImage.Length);
-                }
                 ProductViewModel.Add(productDto, previewImage);
             }
 
@@ -72,29 +62,6 @@ namespace CoffeeShopPointOfSale.Views
             else
                 ProductsListView.SelectedIndex = ProductViewModel.Products.Count - 1;
             _lastSelectedIndex = -2;
-        }
-
-        private async Task LoadIngredients()
-        {
-            var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
-            var ingredients = await ingredientService.GetAll(0, 0, 0);
-            AvailableIngredients.Clear();
-            foreach (var ingredientDto in ingredients.Item1)
-            {
-                AvailableIngredients.Add(ingredientDto);
-            }
-        }
-
-        private async Task LoadDevices()
-        {
-            var deviceService = ServicesProvider.GetService<IDeviceService>()!;
-            // Assuming GetAll returns a tuple: (List<DeviceDTO>, int totalItems)
-            var devices = await deviceService.GetAll(0, 0, 0);
-            AvailableDevices.Clear();
-            foreach (var deviceDto in devices.Item1)
-            {
-                AvailableDevices.Add(deviceDto);
-            }
         }
 
         private void ButtonAddProductDialog_OnClick(object sender, RoutedEventArgs e)
@@ -152,12 +119,15 @@ namespace CoffeeShopPointOfSale.Views
             var product = (ProductViewModel)value;
             var productDTO = product.ToDTO();
             var res = await productService.Update(productDTO);
-            if (product.PreviewImage != null)
-                await productService.UploadFileAsync(productDTO.ProductId, "product",
-                    "preview" + "_" + productDTO.ProductId, product.PreviewImage);
             if (!res)
             {
                 // TODO: show error message
+            }
+            else
+            {
+                if (product.PreviewImage != null)
+                    await productService.UploadFileAsync(productDTO.ProductId, "product",
+                        "preview" + "_" + productDTO.ProductId, product.PreviewImage);
             }
             Frame.Navigate(GetType());
         }
@@ -222,8 +192,7 @@ namespace CoffeeShopPointOfSale.Views
             if (sender is ComboBox comboBox)
             {
                 _filter = (ProductStatusFilter)comboBox.SelectedIndex;
-                if (PagingBar != null && PagingBar.PagingInfo != null)
-                    PagingBar.PagingInfo.ForceSetPage(1);
+                PagingBar?.PagingInfo?.ForceSetPage(1);
             }
         }
     }

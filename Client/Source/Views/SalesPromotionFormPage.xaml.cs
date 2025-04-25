@@ -45,7 +45,7 @@ namespace CoffeeShopPointOfSale.Views
                 CustomPrimaryButtonText = formContent.CustomPrimaryButtonText;
                 CustomCloseButtonText = formContent.CustomCloseButtonText;
                 Title = formContent.Title;
-                var salesPromotionViewModel = (SalesPromotionViewModel) formContent.FormValue;
+                var salesPromotionViewModel = formContent.FormValue as SalesPromotionViewModel;
                 if (salesPromotionViewModel == null)
                     return;
                 SalesPromotion = salesPromotionViewModel;

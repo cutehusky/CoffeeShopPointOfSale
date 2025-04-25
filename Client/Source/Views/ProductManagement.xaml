@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Page
-    x:Class="CoffeeShopPointOfSale.Views.IngredientPage"
+    x:Class="CoffeeShopPointOfSale.Views.ProductManagement"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CoffeeShopPointOfSale.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:viewModel="using:CoffeeShopPointOfSale.ViewModels"
     xmlns:userControls="using:CoffeeShopPointOfSale.Views.Components"
+    xmlns:viewModel="using:CoffeeShopPointOfSale.ViewModels"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
     mc:Ignorable="d">
+
     <Page.Resources>
         <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="Transparent" />
         <SolidColorBrush x:Key="TextBoxFocusVisualSecondaryBrush" Color="Transparent" />
@@ -28,7 +30,7 @@
         <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
         <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
         <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
-        <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="White" />
+        <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
         <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Transparent" />
         <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Transparent" />
         <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Transparent" />
@@ -62,14 +64,6 @@
         <StaticResource x:Key="DataGridDetailsPresenterBackgroundBrush" ResourceKey="Brown300" />
         <StaticResource x:Key="DataGridFillerColumnGridLinesBrush" ResourceKey="Brown300" />
 
-        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="{StaticResource Brown400}" />
-            <Setter Property="Foreground" Value="{StaticResource White}" />
-            <Setter Property="BorderBrush" Value="{StaticResource Brown400}" />
-            <Setter Property="Padding" Value="10,5" />
-            <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Margin" Value="4,8" />
-        </Style>
 
     </Page.Resources>
 
@@ -78,54 +72,47 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
-
         </Grid.RowDefinitions>
-
-
 
         <Grid.Resources>
             <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown400}" />
             <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
-
             <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown200}" />
             <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{StaticResource White}" />
             <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource Brown500}" />
             <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
         </Grid.Resources>
 
-
         <StackPanel
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="10">
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="10">
             <ComboBox
-                    x:Name="StateFilterCombobox"
-                    Width="150"
-                    PlaceholderText="Chọn trạng thái"
-                    SelectedIndex="0"
-                    SelectionChanged="StateFilter_SelectionChanged">
+                x:Name="StateFilterCombobox"
+                Width="150"
+                PlaceholderText="Chọn trạng thái"
+                SelectedIndex="0"
+                SelectionChanged="StateFilter_SelectionChanged">
                 <ComboBoxItem Content="Tất cả" IsSelected="True" />
                 <ComboBoxItem Content="Còn hàng" />
-                <ComboBoxItem Content="Sắp hết" />
                 <ComboBoxItem Content="Hết hàng" />
             </ComboBox>
         </StackPanel>
 
-        <!--  Buttons for Adding, Editing, and Deleting Ingredients  -->
+        <!--  Buttons Panel  -->
         <StackPanel
             Grid.Row="0"
-            Grid.Column="1"
             Margin="0,0,10,10"
             HorizontalAlignment="Right"
             Orientation="Horizontal">
             <!--  Add Button  -->
             <Button
-                x:Name="AddButton"
+                x:Name="AddProductButton"
                 Width="150"
                 Height="40"
                 Margin="10,10,0,10"
-                Click="AddButton_Click">
+                Click="ButtonAddProductDialog_OnClick">
                 <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                     <FontIcon
                         Margin="0,2,0,0"
@@ -142,11 +129,11 @@
 
             <!--  Edit Button  -->
             <Button
-                x:Name="UpdateButton"
+                x:Name="EditProductButton"
                 Width="150"
                 Height="40"
                 Margin="10,10,0,10"
-                Click="UpdateButton_Click"
+                Click="ButtonEditProductDialog_OnClick"
                 IsEnabled="False">
                 <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                     <FontIcon
@@ -164,11 +151,11 @@
 
             <!--  Delete Button  -->
             <Button
-                x:Name="DelButton"
+                x:Name="DelProductButton"
                 Width="150"
                 Height="40"
                 Margin="10,10,0,10"
-                Click="DeleteButton_Click"
+                Click="ButtonDeleteProduct_OnClick"
                 IsEnabled="False">
                 <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                     <FontIcon
@@ -185,23 +172,21 @@
             </Button>
         </StackPanel>
 
-        <!-- Ingredient Data Grid -->
+        <!--  DataGrid for Products  -->
         <controls:DataGrid
-            x:Name="IngredientDataGrid"
+            x:Name="ProductsListView"
             Grid.Row="1"
-            Grid.Column="0"
-            Grid.ColumnSpan="2"
-            VerticalAlignment="Stretch"
+            Margin="10"
             AutoGenerateColumns="False"
             ColumnHeaderStyle="{StaticResource CustomHeaderStyle}"
             GridLinesVisibility="All"
-            HeadersVisibility="Column"
+            ItemsSource="{x:Bind ProductViewModel.Products, Mode=OneWay}"
             RowStyle="{StaticResource CustomDataGridRowStyle}"
-            SelectionChanged="IngredientDataGrid_OnSelectionChanged"
-            SelectionMode="Single"
-            ItemsSource="{x:Bind IngredientsViewModel.Ingredients, Mode=OneWay}">
+            SelectionChanged="ProductsListView_OnSelectionChanged"
+            SelectionMode="Single">
             <controls:DataGrid.Columns>
-                <controls:DataGridTemplateColumn Width="*" Header="Nguyên liệu">
+                <!--  Product Name Column  -->
+                <controls:DataGridTemplateColumn Width="*" Header="Tên sản phẩm">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Name}" />
@@ -209,24 +194,71 @@
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
 
-                <controls:DataGridTemplateColumn Width="*" Header="Số lượng còn lại">
+                <!--  Price Column  -->
+                <controls:DataGridTemplateColumn Width="Auto" Header="Giá">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Converter={StaticResource QuantityUnitConverter}}" />
+                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Price}" />
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
 
-                <controls:DataGridTemplateColumn Width="*" Header="Trạng thái">
+                <!--  Category Column  -->
+                <controls:DataGridTemplateColumn Width="1*" Header="Danh mục">
                     <controls:DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock
-                                Foreground="{Binding State, Converter={StaticResource StateColorConverter}}"
-                                Style="{StaticResource CellTextBlockStyle}"
-                                Text="{Binding State}" />
+                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Category}" />
                         </DataTemplate>
                     </controls:DataGridTemplateColumn.CellTemplate>
                 </controls:DataGridTemplateColumn>
+
+                <!--  Estimated Prep Time Column  -->
+                <controls:DataGridTemplateColumn Width="Auto" Header="Thời gian chuẩn bị">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding EstimatedPrepTime}" />
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+
+                <!--  Description Column  -->
+                <controls:DataGridTemplateColumn Width="1*" Header="Mô tả">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Description}" />
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+
+                <!--  Image Column  -->
+                <controls:DataGridTemplateColumn Width="Auto" Header="Hình ảnh">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image
+                                Width="50"
+                                Height="50"
+                                Source="{Binding PreviewBitmap}"
+                                Stretch="UniformToFill" />
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+
+
+
+                <!--  View Details Column  -->
+                <controls:DataGridTemplateColumn Width="Auto" Header="Chi tiết">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Button
+                                    Click="ViewProductDetails_OnClick"
+                                    Content="Xem"
+                                    DataContext="{Binding}" />
+                            </Grid>
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+
             </controls:DataGrid.Columns>
         </controls:DataGrid>
         <userControls:PagingBar

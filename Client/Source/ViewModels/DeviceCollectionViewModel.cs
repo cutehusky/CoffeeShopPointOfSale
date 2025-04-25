@@ -25,16 +25,4 @@ public class DeviceCollectionViewModel: ICollectionViewModel<DeviceDTO>
     {
         Devices.Clear();
     }
-    
-    public void Update(int idx, DeviceDTO deviceDto)
-    {
-        Devices[idx].Name = deviceDto.Name!;
-        Devices[idx].Description = deviceDto.Description!;
-        Devices[idx].DeviceStatus = deviceDto.DeviceStatus ?? DeviceStatus.Active;
-    }
-    
-    public void RemoveAt(int idx)
-    {
-        Devices.RemoveAt(idx);
-    }
 }

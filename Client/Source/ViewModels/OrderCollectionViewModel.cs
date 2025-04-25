@@ -8,11 +8,7 @@ namespace CoffeeShopPointOfSale.ViewModels
     public class OrderCollectionViewModel
     {
         public ObservableCollection<OrderViewModel> Orders { get; set; } = new();
-
-        public void Add(OrderDTO orderDto)
-        {
-            Orders.Add(OrderViewModel.FromDTO(orderDto));
-        }
+        
 
         public void Add(List<OrderDTO> orders)
         {
@@ -25,16 +21,6 @@ namespace CoffeeShopPointOfSale.ViewModels
         public void Clear()
         {
             Orders.Clear();
-        }
-
-        public void Update(int idx, OrderDTO orderDto)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void RemoveAt(int idx)
-        {
-            Orders.RemoveAt(idx);
         }
     }
 }

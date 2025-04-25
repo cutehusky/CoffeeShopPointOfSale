@@ -91,7 +91,7 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                // Handle error
+                // TODO: Handle error
             }
         }
 
@@ -123,7 +123,7 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                // Handle error
+                // TODO: Handle error
             }
         }
 
@@ -137,7 +137,7 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                // Handle error
+                // TODO: Handle error
             }
         }
 
@@ -151,7 +151,7 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                // Handle error
+                // TODO: Handle error
             }
         }
     }

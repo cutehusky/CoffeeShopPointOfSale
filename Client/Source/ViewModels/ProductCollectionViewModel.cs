@@ -25,15 +25,8 @@ namespace CoffeeShopPointOfSale.ViewModels
             }
             Products.Add(vm);
         }
-
-        // Updates the product at the given index using the provided ProductDTO
-        public void Update(int idx, ProductDTO productDto)
-        {
-            throw new NotImplementedException();
-        }
-
+        
         // Existing methods remain the same
         public void Clear() => Products.Clear();
-        public void RemoveAt(int idx) => Products.RemoveAt(idx);
     }
 }

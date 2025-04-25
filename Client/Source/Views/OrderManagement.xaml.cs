@@ -11,12 +11,12 @@ using DTO;
 
 namespace CoffeeShopPointOfSale.Views
 {
-    public sealed partial class OrderManagementPage : Page, IPaginationPage
+    public sealed partial class OrderManagement : Page, IPaginationPage
     {
         private int _lastSelectedIndex = -2;
         public OrderCollectionViewModel OrdersViewModel { get; set; } = new();
 
-        public OrderManagementPage()
+        public OrderManagement()
         {
             this.InitializeComponent();
             PagingBar.PagingInfo.PageSize = 5;
@@ -48,8 +48,7 @@ namespace CoffeeShopPointOfSale.Views
             if (sender is ComboBox comboBox)
             {
                 _filter = (OrderStatusFilter)comboBox.SelectedIndex;
-                if (PagingBar != null && PagingBar.PagingInfo != null)
-                    PagingBar.PagingInfo.ForceSetPage(1);
+                PagingBar?.PagingInfo?.ForceSetPage(1);
             }
         }
 
@@ -105,10 +104,12 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                if (OrdersDataGrid.SelectedIndex == 0)
+                if (OrdersDataGrid.SelectedIndex == 0
+                    && PagingBar.PagingInfo.CurrentPage > 1)
                     _lastSelectedIndex = -1;
                 else
                     _lastSelectedIndex = OrdersDataGrid.SelectedIndex;
+                PagingBar.PagingInfo.ForceRefresh();
                 PagingBar.PagingInfo.ForceRefresh();
             }
         }
@@ -183,7 +184,9 @@ namespace CoffeeShopPointOfSale.Views
             });
             if (!res)
             {
-
+                // TODO: show error message
+                _lastSelectedIndex = OrdersDataGrid.SelectedIndex;
+                PagingBar.PagingInfo.ForceRefresh();
             }
             else
             {
@@ -205,7 +208,9 @@ namespace CoffeeShopPointOfSale.Views
             });
             if (!res)
             {
-
+                // TODO: show error message
+                _lastSelectedIndex = OrdersDataGrid.SelectedIndex;
+                PagingBar.PagingInfo.ForceRefresh();
             }
             else
             {

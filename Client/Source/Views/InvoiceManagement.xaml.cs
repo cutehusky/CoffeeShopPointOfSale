@@ -38,7 +38,7 @@ namespace CoffeeShopPointOfSale.Views
 
         private async void AddButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
-            var dialog = new IEOrderDialog
+            var dialog = new InvoiceDialog
             {
                 Title = "Thêm đơn hàng",
                 XamlRoot = this.XamlRoot,
@@ -67,7 +67,8 @@ namespace CoffeeShopPointOfSale.Views
             }
             else
             {
-                if (IEOrdersDataGrid.SelectedIndex == 0)
+                if (IEOrdersDataGrid.SelectedIndex == 0
+                    && PagingBar.PagingInfo.CurrentPage > 1)
                     _lastSelectedIndex = -1;
                 else
                     _lastSelectedIndex = IEOrdersDataGrid.SelectedIndex;
@@ -109,7 +110,7 @@ namespace CoffeeShopPointOfSale.Views
 
             if (!await invoiceService.Add(invoiceDto))
             {
-
+                // TODO: show error message
             }
             else
             {
@@ -118,10 +119,6 @@ namespace CoffeeShopPointOfSale.Views
             }
         }
 
-        private void DetailedOrderComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-
-        }
         public int GetPageNumber()
         {
             return PagingBar.PagingInfo.CurrentPage;

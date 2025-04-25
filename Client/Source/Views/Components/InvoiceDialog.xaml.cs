@@ -6,7 +6,7 @@ using CoffeeShopPointOfSale.Views.Components;
 
 namespace CoffeeShopPointOfSale.Views.Components
 {
-    public sealed partial class IEOrderDialog : CustomContentDialog
+    public sealed partial class InvoiceDialog : CustomContentDialog
     {
         public InvoiceViewModel Order
         {
@@ -14,7 +14,7 @@ namespace CoffeeShopPointOfSale.Views.Components
             set => FormValue = value;
         }
     
-        public IEOrderDialog()
+        public InvoiceDialog()
         {
             this.InitializeComponent();
         }

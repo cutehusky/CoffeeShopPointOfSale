@@ -26,14 +26,14 @@ namespace CoffeeShopPointOfSale.Views
                     Icon = "\uEC5B",
                     Title = "Hoá đơn và đơn hàng",
                     Description = "Manage your products and inventory",
-                    TargetPage = typeof(OrderManagementPage)
+                    TargetPage = typeof(OrderManagement)
                 },
                 new DashboardView
                 {
                     Icon = "\uEC5B",
                     Title = "Quản lý sản phẩm",
                     Description = "Chủ shop có thể quản lý các sản phẩm đang tồn tại trong cửa hàng tại đây.",
-                    TargetPage = typeof(ProductPage)
+                    TargetPage = typeof(ProductManagement)
                 },
                 new DashboardView
                 {
@@ -47,7 +47,7 @@ namespace CoffeeShopPointOfSale.Views
                     Icon = "\uF133",
                     Title = "Tồn kho",
                     Description = "Chủ shop có thể quản lý các nguyên liệu trong kho ngay tại đây.",
-                    TargetPage = typeof(IngredientPage)
+                    TargetPage = typeof(IngredientManagement)
                 },
                 new DashboardView
                 {

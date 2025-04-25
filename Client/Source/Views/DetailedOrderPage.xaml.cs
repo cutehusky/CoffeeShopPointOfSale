@@ -139,7 +139,7 @@ namespace CoffeeShopPointOfSale.Views
             var success = await orderService.Update(orderDto);
             if (success)
             {
-                Frame.Navigate(typeof(OrderManagementPage));
+                Frame.Navigate(typeof(OrderManagement));
             }
             else
             {

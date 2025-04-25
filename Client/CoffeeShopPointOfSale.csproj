@@ -138,11 +138,6 @@
 		</Page>
 	</ItemGroup>
 	<ItemGroup>
-		<Page Update="Source\Views\Components\ProductDialog.xaml">
-			<Generator>MSBuild:Compile</Generator>
-		</Page>
-	</ItemGroup>
-	<ItemGroup>
 		<Page Update="Source\Views\InvoiceManagement.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</Page>
@@ -157,7 +152,7 @@
 		</Page>
 	</ItemGroup>
 	<ItemGroup>
-		<Page Update="Source\Views\OrderManagementPage.xaml">
+		<Page Update="Source\Views\OrderManagement.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</Page>
 	</ItemGroup>

@@ -178,8 +178,7 @@ namespace CoffeeShopPointOfSale.Views
             if (sender is ComboBox comboBox)
             {
                 _filter = (DeviceStatusFilter) comboBox.SelectedIndex;
-                if (PagingBar != null && PagingBar.PagingInfo != null)
-                    PagingBar.PagingInfo.ForceSetPage(1);
+                PagingBar?.PagingInfo?.ForceSetPage(1);
             }
         }
     }

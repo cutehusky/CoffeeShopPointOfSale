@@ -19,8 +19,6 @@ public class LLmSearch: EntityFrameworkService
         _model = _googleAI.GenerativeModel(model: Model.Gemini15Flash);
     }
     
-    // TODO: load prompt from file
-    
     public async Task<List<OrderDTO>> SearchOrder(string prompt)
     {
         var query = _llmSystemInstruction.PromptOrder + prompt + _llmSystemInstruction.ConstraintOrder;

@@ -6,61 +6,50 @@ using CoffeeShopPointOfSale.ViewModels;
 using CoffeeShopPointOfSale.Services;
 using CoffeeShopPointOfSale.Services.Interfaces;
 using IngredientDialog = CoffeeShopPointOfSale.Views.Components.IngredientDialog;
-using CoffeeShopPointOfSale.Views.Components;
 using System.Threading.Tasks;
 
 namespace CoffeeShopPointOfSale.Views
 {
-    public sealed partial class IngredientPage : Page
+    public sealed partial class IngredientManagement : Page
     {
         public IngredientCollectionViewModel IngredientsViewModel { get; set; } = new();
-        private readonly IIngredientService _ingredientService;
         private IngredientStatusFilter _filter = IngredientStatusFilter.All;
         // Track the last selected index (used for reselection after refresh)
         private int _lastSelectedIndex = -2;
 
-        public IngredientPage()
+        public IngredientManagement()
         {
             this.InitializeComponent();
-            _ingredientService = ServicesProvider.GetService<IIngredientService>() ?? throw new NullReferenceException("IIngredientService is not registered.");
-
-            if (PagingBar != null && PagingBar.PagingInfo != null)
-            {
-                PagingBar.PagingInfo.PageSize = 5;
-            }
-
-            LoadIngredients(0, PagingBar.PagingInfo.PageSize);
+            PagingBar.PagingInfo.PageSize = 5;
         }
 
         /// <summary>
         /// Loads ingredients based on the specified offset and limit.
         /// Updates the paging bar with the total items.
         /// </summary>
-        private async void LoadIngredients(int offset, int limit)
+        private async Task LoadIngredients(int offset, int limit)
         {
-            var (ingredients, count) = await _ingredientService.GetAll(offset, limit, (int)_filter);
+            var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
+            var (ingredients, count) = await ingredientService.GetAll(offset, limit, (int)_filter);
             IngredientsViewModel.Clear();
             IngredientsViewModel.Add(ingredients);
-
-            if (PagingBar != null && PagingBar.PagingInfo != null)
-            {
-                PagingBar.PagingInfo.TotalItems = count;
-            }
+            PagingBar.PagingInfo.TotalItems = count;
 
             // Reselect the previous selection if available.
-            if (_lastSelectedIndex >= 0 && _lastSelectedIndex < IngredientsViewModel.Ingredients.Count)
-            {
+            if (_lastSelectedIndex < -1)
+                return;
+            if (_lastSelectedIndex == -1)
+                IngredientDataGrid.SelectedIndex = IngredientsViewModel.Ingredients.Count - 1;
+            else if (_lastSelectedIndex < IngredientsViewModel.Ingredients.Count)
                 IngredientDataGrid.SelectedIndex = _lastSelectedIndex;
-            }
             else
-            {
-                IngredientDataGrid.SelectedIndex = -1;
-            }
+                IngredientDataGrid.SelectedIndex = IngredientsViewModel.Ingredients.Count - 1;
             _lastSelectedIndex = -2;
         }
 
         private async void OpenIngredientDialog(IngredientViewModel? ingredient = null)
         {
+            var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
             var dialog = new IngredientDialog(ingredient?.ToDTO() ?? new IngredientDTO())
             {
                 XamlRoot = this.XamlRoot
@@ -71,12 +60,10 @@ namespace CoffeeShopPointOfSale.Views
             {
                 if (ingredient == null)
                 {
-                    if (await _ingredientService.Add(dialog.Ingredient))
+                    if (await ingredientService.Add(dialog.Ingredient))
                     {
-                        IngredientsViewModel.Add(dialog.Ingredient);
-                        if (PagingBar?.PagingInfo != null)
-                            LoadIngredients((PagingBar.PagingInfo.CurrentPage - 1) * PagingBar.PagingInfo.PageSize,
-                                            PagingBar.PagingInfo.PageSize);
+                        _lastSelectedIndex = 0;
+                        PagingBar.PagingInfo.ForceSetPage(1);
                     }
                     else
                     {
@@ -85,17 +72,16 @@ namespace CoffeeShopPointOfSale.Views
                 }
                 else
                 {
-                    var updatedIngredient = new IngredientViewModel(dialog.Ingredient);
-                    if (await _ingredientService.Update(dialog.Ingredient))
+                    if (await ingredientService.Update(dialog.Ingredient))
                     {
-                        IngredientsViewModel.Update(ingredient, updatedIngredient);
-                        // Force DataGrid refresh
-                        IngredientDataGrid.ItemsSource = null;
-                        IngredientDataGrid.ItemsSource = IngredientsViewModel.Ingredients;
+                        _lastSelectedIndex = 0;
+                        PagingBar.PagingInfo.ForceSetPage(1);
                     }
                     else
                     {
                         // TODO: Show error
+                        _lastSelectedIndex = IngredientDataGrid.SelectedIndex;
+                        PagingBar.PagingInfo.ForceRefresh();
                     }
                 }
             }
@@ -121,6 +107,7 @@ namespace CoffeeShopPointOfSale.Views
             if (IngredientDataGrid.SelectedItem is not IngredientViewModel selectedIngredient)
                 return;
 
+            var ingredientService = ServicesProvider.GetService<IIngredientService>()!;
             var deleteDialog = new ContentDialog
             {
                 Title = "Xác nhận xóa",
@@ -133,20 +120,20 @@ namespace CoffeeShopPointOfSale.Views
 
             if (await deleteDialog.ShowAsync() == ContentDialogResult.Primary)
             {
-                if (await _ingredientService.DeleteById(selectedIngredient.IngredientId))
+                if (await ingredientService.DeleteById(selectedIngredient.IngredientId))
                 {
-                    IngredientsViewModel.Remove(selectedIngredient);
-                    _lastSelectedIndex = IngredientDataGrid.SelectedIndex;
-                    if (PagingBar?.PagingInfo != null)
-                    {
-                        // Reload the current page
-                        LoadIngredients((PagingBar.PagingInfo.CurrentPage - 1) * PagingBar.PagingInfo.PageSize,
-                                        PagingBar.PagingInfo.PageSize);
-                    }
+                    if (IngredientDataGrid.SelectedIndex == 0
+                        && PagingBar.PagingInfo.CurrentPage > 1)
+                        _lastSelectedIndex = -1;
+                    else
+                        _lastSelectedIndex = IngredientDataGrid.SelectedIndex;
+                    PagingBar.PagingInfo.ForceRefresh();
                 }
                 else
                 {
                     // TODO: Show error
+                    _lastSelectedIndex = IngredientDataGrid.SelectedIndex;
+                    PagingBar.PagingInfo.ForceRefresh();
                 }
             }
         }
@@ -162,10 +149,7 @@ namespace CoffeeShopPointOfSale.Views
             if (sender is ComboBox comboBox)
             {
                 _filter = (IngredientStatusFilter)comboBox.SelectedIndex;
-                if (PagingBar?.PagingInfo != null)
-                {
-                    PagingBar.PagingInfo.ForceSetPage(1);
-                }
+                PagingBar?.PagingInfo?.ForceSetPage(1);
             }
         }
 
@@ -175,8 +159,7 @@ namespace CoffeeShopPointOfSale.Views
         /// </summary>
         private Task PagingBar_OnPageChanged(int offset, int limit)
         {
-            LoadIngredients(offset, limit);
-            return Task.CompletedTask;
+            return LoadIngredients(offset, limit);
         }
     }
 }

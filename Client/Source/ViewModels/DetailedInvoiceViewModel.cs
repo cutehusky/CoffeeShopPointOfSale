@@ -56,7 +56,6 @@ namespace CoffeeShopPointOfSale.ViewModels
         }
 
         private float _quantity = 1;
-        // TODO: Handle this in client (UI to add/update, and show in table)
         public float Quantity
         {
             get => _quantity;

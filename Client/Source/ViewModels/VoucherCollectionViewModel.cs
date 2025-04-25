@@ -9,11 +9,6 @@ public class VoucherCollectionViewModel: ICollectionViewModel<VoucherDTO>
 {
     public ObservableCollection<VoucherViewModel> Vouchers { get; set; } = new();
     
-    public void Add(VoucherDTO item)
-    {
-        Vouchers.Add(VoucherViewModel.FromDTO(item));
-    }
-
     public void Add(IEnumerable<VoucherDTO> items)
     {
         foreach (var item in items)
@@ -25,15 +20,5 @@ public class VoucherCollectionViewModel: ICollectionViewModel<VoucherDTO>
     public void Clear()
     {
         Vouchers.Clear();
-    }
-
-    public void Update(int index, VoucherDTO item)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void RemoveAt(int index)
-    {
-        Vouchers.RemoveAt(index);
     }
 }

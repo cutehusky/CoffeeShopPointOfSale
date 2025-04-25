@@ -68,6 +68,10 @@ namespace CoffeeShopPointOfSale.Views
         {
             if (args.SelectedItem is NavigationViewItem selectedItem)
             {
+                if (selectedItem.Tag == null)
+                {
+                    return;
+                }
                 // Get the selected item's text
                 HeaderViewModel.Text = selectedItem.Content.ToString()!;
 

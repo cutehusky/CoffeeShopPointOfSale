@@ -162,6 +162,14 @@
                 Margin="0,0,10,10"
                 HorizontalAlignment="Right"
                 Orientation="Horizontal">
+                <StackPanel.Resources>
+                    <SolidColorBrush x:Key="ButtonBackground" Color="{StaticResource Brown400}" />
+                    <SolidColorBrush x:Key="ButtonForeground" Color="{StaticResource White}" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource Brown200}" />
+                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{StaticResource White}" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{StaticResource Brown500}" />
+                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{StaticResource White}" />
+                </StackPanel.Resources>
                 <!--  Add Button  -->
                 <Button
                     x:Name="AddButton"
