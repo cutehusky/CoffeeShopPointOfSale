@@ -32,7 +32,15 @@ namespace CoffeeShopPointOfSale.ViewModels
         public float Amount
         {
             get => _amount;
-            set => SetProperty(ref _amount, value);
+            set
+            {
+                if (!float.IsNaN(value))
+                {
+                    if (value <= 0)
+                        value = 1;
+                    SetProperty(ref _amount, value);
+                }
+            }
         }
 
         public string Unit
@@ -77,9 +85,30 @@ namespace CoffeeShopPointOfSale.ViewModels
 
         public Guid ProductId { get => _productId; set => SetProperty(ref _productId, value); }
         public string Name { get => _name; set => SetProperty(ref _name, value); }
-        public float Price { get => _price; set => SetProperty(ref _price, value); }
+        public float Price 
+        { 
+            get => _price; 
+            set
+            {
+                if (!float.IsNaN(value))
+                {
+                    if (value < 0)
+                        value = 0;
+                    SetProperty(ref _price, value);
+                }
+            }
+        }
         public string Category { get => _category; set => SetProperty(ref _category, value); }
-        public int EstimatedPrepTime { get => _estimatedPrepTime; set => SetProperty(ref _estimatedPrepTime, value); }
+        public int EstimatedPrepTime 
+        { 
+            get => _estimatedPrepTime; 
+            set
+            {
+                if (value <= 0)
+                    value = 1;
+                SetProperty(ref _estimatedPrepTime, value);
+            }
+        }
         public string Description { get => _description; set => SetProperty(ref _description, value); }
 
         public ObservableCollection<ProductIngredientViewModel> ProductIngredientInstances

@@ -30,8 +30,13 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _tax;
             set
             {
-                SetProperty(ref _tax, value);
-                OnPropertyChanged(nameof(TotalPrice));
+                if (!float.IsNaN(value))
+                {
+                    if (value < 0)
+                        value = 0;
+                    SetProperty(ref _tax, value);
+                    OnPropertyChanged(nameof(TotalPrice));
+                }
             }
         }
 
@@ -41,8 +46,13 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _expenseAmount;
             set
             {
-                SetProperty(ref _expenseAmount, value);
-                OnPropertyChanged(nameof(TotalPrice));
+                if (!float.IsNaN(value))
+                {
+                    if (value < 0)
+                        value = 0;
+                    SetProperty(ref _expenseAmount, value);
+                    OnPropertyChanged(nameof(TotalPrice));
+                }
             }
         }
 
@@ -59,8 +69,13 @@ namespace CoffeeShopPointOfSale.ViewModels
             get => _quantity;
             set
             {
-                SetProperty(ref _quantity, value);
-                OnPropertyChanged(nameof(TotalPrice));
+                if (!float.IsNaN(value))
+                {
+                    if (value <= 0)
+                        value = 1;
+                    SetProperty(ref _quantity, value);
+                    OnPropertyChanged(nameof(TotalPrice));
+                }
             }
         }
 
