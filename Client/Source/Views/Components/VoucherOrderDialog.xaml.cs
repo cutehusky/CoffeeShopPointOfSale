@@ -30,7 +30,7 @@ namespace CoffeeShopPointOfSale.Views.Components
         private async void LoadVouchers()
         {
             var voucherService = ServicesProvider.GetService<IVoucherService>()!;
-            var vouchers = await voucherService.GetAll(0, 0, (int) VoucherStatusFilter.Active);
+            var vouchers = await voucherService.GetAll(0, 0, (int)VoucherStatusFilter.Active);
             AvailableVouchers.Clear();
             foreach (var voucher in vouchers.Item1)
             {
@@ -55,6 +55,13 @@ namespace CoffeeShopPointOfSale.Views.Components
             {
                 VoucherComboBox.SelectedItem = null;
             }
+        }
+
+        protected override bool CheckValid()
+        {
+            if (string.IsNullOrEmpty(EnteredCode))
+                return false;
+            return true;
         }
     }
 }

@@ -95,5 +95,18 @@ namespace CoffeeShopPointOfSale.Views.Components
             }
         }
 
+        override protected bool CheckValid()
+        {
+            if (DetailedInvoiceViewModel.Name.Length == 0 || DetailedInvoiceViewModel.Name.Trim().Length == 0)
+                return false;
+            if (DetailedInvoiceViewModel.ExpenseAmount < 0)
+                return false;
+            if (DetailedInvoiceViewModel.Tax < 0)
+                return false;
+            if (DetailedInvoiceViewModel.Quantity <= 0)
+                return false;
+            return true;
+        }
+
     }
 }

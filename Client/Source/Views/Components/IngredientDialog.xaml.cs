@@ -14,6 +14,19 @@ namespace CoffeeShopPointOfSale.Views.Components
             set => FormValue = value;
         }
 
+        override protected bool CheckValid()
+        {
+            if (Ingredient.Name.Length == 0 || Ingredient.Name.Trim().Length == 0)
+                return false;
+            if (Ingredient.Quantity <= 0)
+                return false;
+            if (Ingredient.WarningThreshold < 0)
+                return false;
+            if (Ingredient.Unit.Length == 0 || Ingredient.Unit.Trim().Length == 0)
+                return false;
+            return true;
+        }
+
         public ObservableCollection<string> AvailableUnits { get; } = new() { "g", "ml", "l", "kg", "oz" };
 
         public IngredientDialog()
@@ -33,19 +46,6 @@ namespace CoffeeShopPointOfSale.Views.Components
             {
                 Ingredient.WarningThreshold = 0;
             }
-        }
-
-        protected override bool CheckValid()
-        {
-            if (Ingredient.Name.Length == 0 || Ingredient.Name.Trim().Length == 0)
-                return false;
-            if (Ingredient.Quantity <= 0)
-                return false;
-            if (Ingredient.WarningThreshold < 0)
-                return false;
-            if (Ingredient.Unit.Length == 0 || Ingredient.Unit.Trim().Length == 0)
-                return false;
-            return true;
         }
     }
 }

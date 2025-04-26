@@ -13,10 +13,17 @@ namespace CoffeeShopPointOfSale.Views.Components
             get => (InvoiceViewModel)FormValue;
             set => FormValue = value;
         }
-    
+
         public InvoiceDialog()
         {
             this.InitializeComponent();
+        }
+
+        protected override bool CheckValid()
+        {
+            if (Order.Name.Length == 0 || Order.Name.Trim().Length == 0)
+                return false;
+            return true;
         }
     }
 }

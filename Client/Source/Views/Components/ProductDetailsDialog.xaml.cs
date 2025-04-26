@@ -13,5 +13,12 @@ namespace CoffeeShopPointOfSale.Views.Components
             this.InitializeComponent();
         }
 
+        protected override bool CheckValid()
+        {
+            if (Product.Name.Length == 0 || Product.Name.Trim().Length == 0)
+                return false;
+            return true;
+        }
+
     }
 }

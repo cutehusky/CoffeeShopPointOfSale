@@ -14,27 +14,33 @@ namespace CoffeeShopPointOfSale.Views.Components
             get => (OrderViewModel)FormValue;
             set => FormValue = value;
         }
- 
+
         public OrderDialog()
         {
             this.InitializeComponent();
         }
 
+        protected override bool CheckValid()
+        {
+            if (Order.CustomerName.Length == 0 || Order.CustomerName.Trim().Length == 0)
+                return false;
+            if (Order.CustomerTable.Length == 0 || Order.CustomerTable.Trim().Length == 0)
+                return false;
+            if (!Regex.IsMatch(Order.CustomerTable, @"^\d+$"))
+                return false;
+            return true;
+        }
+
         private void CustomerTable_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (int.TryParse(CustomerTableTextBox.Text, out int tableNumber))
+            if (!Regex.IsMatch(CustomerTableTextBox.Text, @"^\d+$"))
             {
-                if (tableNumber <= 0)
-                {
-                    CustomerTableTextBox.Text = "1";
-                    tableNumber = 1;
-                }
-                Order.CustomerTable = tableNumber.ToString();
-            } 
+                CustomerTableTextBox.Header = "* Invalid Contact Number *";
+                return;
+            }
             else
             {
-                CustomerTableTextBox.Text = "1";
-                Order.CustomerTable = "1";
+                CustomerTableTextBox.Header = "";
             }
         }
     }

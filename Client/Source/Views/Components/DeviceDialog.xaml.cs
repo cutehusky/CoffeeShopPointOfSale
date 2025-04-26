@@ -12,10 +12,17 @@ namespace CoffeeShopPointOfSale.Views.Components
     {
         public DeviceViewModel Device
         {
-            get => (DeviceViewModel) FormValue;
+            get => (DeviceViewModel)FormValue;
             set => FormValue = value;
         }
-        
+
+        protected override bool CheckValid()
+        {
+            if (Device.Name.Length == 0 || Device.Name.Trim().Length == 0)
+                return false;
+            return true;
+        }
+
         public DeviceDialog()
         {
             this.InitializeComponent();

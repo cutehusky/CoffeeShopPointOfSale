@@ -20,7 +20,7 @@ namespace CoffeeShopPointOfSale.Views
     {
         public SalesPromotionViewModel SalesPromotion
         {
-            get => (SalesPromotionViewModel) FormValue; 
+            get => (SalesPromotionViewModel)FormValue;
             set => FormValue = value;
         }
 
@@ -29,13 +29,29 @@ namespace CoffeeShopPointOfSale.Views
             "Giảm giá theo giá trị đơn hàng",
             "Giảm giá theo sản phẩm"
         };
-        
-        
+
+
         public SalesPromotionFormPage()
         {
             this.InitializeComponent();
         }
-        
+
+        protected override bool CheckValid()
+        {
+            if (SalesPromotion.Name.Length == 0 || SalesPromotion.Name.Trim().Length == 0)
+                return false;
+            if (SalesPromotion.DiscountPercent > 100)
+                return false;
+            if (SalesPromotion.StartDate.Date + SalesPromotion.StartTime < DateTime.Now)
+                return false;
+            if (SalesPromotion.ValidUntil.Date + SalesPromotion.ValidUntilTime < DateTime.Now)
+                return false;
+            if (SalesPromotion.StartDate.Date + SalesPromotion.StartTime >=
+                SalesPromotion.ValidUntil.Date + SalesPromotion.ValidUntilTime)
+                return false;
+            return true;
+        }
+
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             if (e.Parameter is FormContent formContent)
@@ -55,7 +71,7 @@ namespace CoffeeShopPointOfSale.Views
 
         private void StartDatePicker_OnSelectedDateChanged(DatePicker sender, DatePickerSelectedValueChangedEventArgs args)
         {
-            if (!args.NewDate.HasValue) 
+            if (!args.NewDate.HasValue)
                 return;
             if (args.NewDate.Value.Date + SalesPromotion.StartTime
                 > SalesPromotion.ValidUntil.Date + SalesPromotion.ValidUntilTime)
@@ -75,7 +91,7 @@ namespace CoffeeShopPointOfSale.Views
 
         private void StartTimePicker_OnSelectedTimeChanged(TimePicker sender, TimePickerSelectedValueChangedEventArgs args)
         {
-            if (!args.NewTime.HasValue) 
+            if (!args.NewTime.HasValue)
                 return;
             if (SalesPromotion.StartDate.Date + args.NewTime.Value
                 > SalesPromotion.ValidUntil.Date + SalesPromotion.ValidUntilTime)
@@ -95,9 +111,9 @@ namespace CoffeeShopPointOfSale.Views
 
         private void ValidUntilDatePicker_OnSelectedDateChanged(DatePicker sender, DatePickerSelectedValueChangedEventArgs args)
         {
-            if (!args.NewDate.HasValue) 
+            if (!args.NewDate.HasValue)
                 return;
-            if (SalesPromotion.StartDate.Date + SalesPromotion.StartTime > 
+            if (SalesPromotion.StartDate.Date + SalesPromotion.StartTime >
                 args.NewDate.Value.Date + SalesPromotion.ValidUntilTime)
             {
                 var startDate = SalesPromotion.StartDate.Date + SalesPromotion.StartTime;
@@ -115,7 +131,7 @@ namespace CoffeeShopPointOfSale.Views
 
         private void ValidUntilTimePicker_OnSelectedTimeChanged(TimePicker sender, TimePickerSelectedValueChangedEventArgs args)
         {
-            if (!args.NewTime.HasValue) 
+            if (!args.NewTime.HasValue)
                 return;
             if (SalesPromotion.StartDate.Date + SalesPromotion.StartTime
                 > SalesPromotion.ValidUntil.Date + args.NewTime.Value)
@@ -135,7 +151,7 @@ namespace CoffeeShopPointOfSale.Views
 
         private void PromoTypeSelector_OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            Debug.WriteLine(SalesPromotion.PromotionType==PromotionType.MinCount);
+            Debug.WriteLine(SalesPromotion.PromotionType == PromotionType.MinCount);
             if (SalesPromotion.PromotionType == PromotionType.MinCount)
             {
                 ProductsDataGrid.Visibility = Visibility.Collapsed;
@@ -160,10 +176,10 @@ namespace CoffeeShopPointOfSale.Views
             };
             addProductDialog.ButtonOkClick += (value) =>
             {
-                var addProduct = (DetailedOrderViewModel) value;
+                var addProduct = (DetailedOrderViewModel)value;
                 foreach (var detailedOrderViewModel in SalesPromotion.ProductRequiredInstance)
                 {
-                    if (detailedOrderViewModel.ProductId != addProduct.ProductId) 
+                    if (detailedOrderViewModel.ProductId != addProduct.ProductId)
                         continue;
                     detailedOrderViewModel.Quantity += addProduct.Quantity;
                     return;
@@ -187,8 +203,8 @@ namespace CoffeeShopPointOfSale.Views
                 SalesPromotion.ProductRequiredInstance.Remove(selectedItem);
             }
         }
-        
-        
+
+
         private void AddQuantityButton_OnClick(object sender, RoutedEventArgs e)
         {
             if (ProductsDataGrid.SelectedItem is DetailedOrderViewModel selectedItem)
@@ -196,7 +212,7 @@ namespace CoffeeShopPointOfSale.Views
                 selectedItem.Quantity++;
             }
         }
-        
+
         private void SubtractQuantityButton_OnClick(object sender, RoutedEventArgs e)
         {
             if (ProductsDataGrid.SelectedItem is DetailedOrderViewModel selectedItem)
