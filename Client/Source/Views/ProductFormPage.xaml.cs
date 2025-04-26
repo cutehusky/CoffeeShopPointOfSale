@@ -209,5 +209,20 @@ namespace CoffeeShopPointOfSale.Views
         {
 
         }
+
+        override protected bool CheckValid()
+        {
+            if (Product.Name.Length == 0 || Product.Name.Trim().Length == 0)
+                return false;
+            if (Product.Price <= 0)
+                return false;
+            if (Product.Category.Length == 0 || Product.Category.Trim().Length == 0)
+                return false;
+            if (Product.EstimatedPrepTime < 0)
+                return false;
+            if (Product.Description.Length == 0 || Product.Description.Trim().Length == 0)
+                return false;
+            return true;
+        }
     }
 }

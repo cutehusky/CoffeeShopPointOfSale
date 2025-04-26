@@ -14,10 +14,21 @@ namespace CoffeeShopPointOfSale.Views.Components
             get => (OrderViewModel)FormValue;
             set => FormValue = value;
         }
- 
+
         public OrderDialog()
         {
             this.InitializeComponent();
+        }
+
+        protected override bool CheckValid()
+        {
+            if (Order.CustomerName.Length == 0 || Order.CustomerName.Trim().Length == 0)
+                return false;
+            if (Order.CustomerTable.Length == 0 || Order.CustomerTable.Trim().Length == 0)
+                return false;
+            if (!Regex.IsMatch(Order.CustomerTable, @"^\d+$"))
+                return false;
+            return true;
         }
 
         private void CutomerTable_TextChanged(object sender, TextChangedEventArgs e)

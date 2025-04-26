@@ -13,17 +13,26 @@ namespace CoffeeShopPointOfSale.Views.Components
     public sealed partial class EditProductInDetailListDialog : CustomContentDialog
     {
         private ObservableCollection<ProductDTO> Products { get; set; } = new();
-        
+
         public DetailedOrderViewModel CurrentProduct
         {
-            get => (DetailedOrderViewModel) FormValue;
+            get => (DetailedOrderViewModel)FormValue;
             set => FormValue = value;
         }
-        
+
         public EditProductInDetailListDialog()
         {
             this.InitializeComponent();
             Load();
+        }
+
+        protected override bool CheckValid()
+        {
+            if (ProductComboBox.SelectedItem == null)
+                return false;
+            if (CurrentProduct.Quantity <= 0)
+                return false;
+            return true;
         }
 
         private async void Load()

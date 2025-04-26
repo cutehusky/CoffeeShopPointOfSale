@@ -24,6 +24,15 @@ namespace CoffeeShopPointOfSale.Views.Components
             InitializeComponent();
         }
 
+        protected override bool CheckValid()
+        {
+            if (ProductComboBox.SelectedItem == null)
+                return false;
+            if (SelectedProduct.Quantity <= 0)
+                return false;
+            return true;
+        }
+
         private void ProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (ProductComboBox.SelectedItem is ProductDTO product)
@@ -51,7 +60,7 @@ namespace CoffeeShopPointOfSale.Views.Components
                     SelectedProduct.Quantity = Quantity;
                     return;
                 }
-                
+
                 Quantity = quantity;
                 SelectedProduct.Quantity = Quantity;
             }
