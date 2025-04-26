@@ -13,19 +13,34 @@ namespace CoffeeShopPointOfSale.Views.Components
     {
         public VoucherViewModel Voucher
         {
-            get => (VoucherViewModel)FormValue; 
-            set=> FormValue = value;
+            get => (VoucherViewModel)FormValue;
+            set => FormValue = value;
         }
-        
+
         public VoucherDialog()
         {
             this.InitializeComponent();
         }
 
-        
+        protected override bool CheckValid()
+        {
+            if (Voucher.Code == null || Voucher.Code.Length == 0)
+                return false;
+            if (Voucher.Code.Contains(" "))
+                return false;
+            if (Voucher.StartDate.Date + Voucher.StartTime >
+                Voucher.ValidUntil.Date + Voucher.ValidUntilTime)
+                return false;
+            if (Voucher.MaxUseCount < 1)
+                return false;
+            return true;
+        }
+
+
+
         private void StartDatePicker_OnSelectedDateChanged(DatePicker sender, DatePickerSelectedValueChangedEventArgs args)
         {
-            if (!args.NewDate.HasValue) 
+            if (!args.NewDate.HasValue)
                 return;
             if (args.NewDate.Value.Date + Voucher.StartTime
                 > Voucher.ValidUntil.Date + Voucher.ValidUntilTime)
@@ -45,7 +60,7 @@ namespace CoffeeShopPointOfSale.Views.Components
 
         private void StartTimePicker_OnSelectedTimeChanged(TimePicker sender, TimePickerSelectedValueChangedEventArgs args)
         {
-            if (!args.NewTime.HasValue) 
+            if (!args.NewTime.HasValue)
                 return;
             if (Voucher.StartDate.Date + args.NewTime.Value
                 > Voucher.ValidUntil.Date + Voucher.ValidUntilTime)
@@ -65,9 +80,9 @@ namespace CoffeeShopPointOfSale.Views.Components
 
         private void ValidUntilDatePicker_OnSelectedDateChanged(DatePicker sender, DatePickerSelectedValueChangedEventArgs args)
         {
-            if (!args.NewDate.HasValue) 
+            if (!args.NewDate.HasValue)
                 return;
-            if (Voucher.StartDate.Date + Voucher.StartTime > 
+            if (Voucher.StartDate.Date + Voucher.StartTime >
                 args.NewDate.Value.Date + Voucher.ValidUntilTime)
             {
                 var startDate = Voucher.StartDate.Date + Voucher.StartTime;
@@ -85,7 +100,7 @@ namespace CoffeeShopPointOfSale.Views.Components
 
         private void ValidUntilTimePicker_OnSelectedTimeChanged(TimePicker sender, TimePickerSelectedValueChangedEventArgs args)
         {
-            if (!args.NewTime.HasValue) 
+            if (!args.NewTime.HasValue)
                 return;
             if (Voucher.StartDate.Date + Voucher.StartTime
                 > Voucher.ValidUntil.Date + args.NewTime.Value)
@@ -128,7 +143,7 @@ namespace CoffeeShopPointOfSale.Views.Components
         {
             if (double.IsNaN(sender.Value))
             {
-                sender.Value = 0; 
+                sender.Value = 0;
             }
         }
     }

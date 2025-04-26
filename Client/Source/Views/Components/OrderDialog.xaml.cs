@@ -31,21 +31,16 @@ namespace CoffeeShopPointOfSale.Views.Components
             return true;
         }
 
-        private void CutomerTable_TextChanged(object sender, TextChangedEventArgs e)
+        private void CustomerTable_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (int.TryParse(CustomerTableTextBox.Text, out int tableNumber))
+            if (!Regex.IsMatch(CustomerTableTextBox.Text, @"^\d+$"))
             {
-                if (tableNumber <= 0)
-                {
-                    CustomerTableTextBox.Text = "1";
-                    tableNumber = 1;
-                }
-                Order.CustomerTable = tableNumber.ToString();
-            } 
+                CustomerTableTextBox.Header = "* Invalid Contact Number *";
+                return;
+            }
             else
             {
-                CustomerTableTextBox.Text = "1";
-                Order.CustomerTable = "1";
+                CustomerTableTextBox.Header = "";
             }
         }
     }
