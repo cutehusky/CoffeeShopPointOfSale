@@ -9,6 +9,8 @@ class Product {
     + EstimatedPrepTime : int <<get>> <<set>>
     + ProductIngredients : ICollection<Product_Ingredient> <<get>> <<set>>
     + ProductDevices : ICollection<Product_Device> <<get>> <<set>>
+    + CreatedAt : DateTime <<get>> <<set>>
+    + UpdatedAt : DateTime <<get>> <<set>>
 }
 class Product_Device {
     + ProductId : Guid <<get>> <<set>>
@@ -23,4 +25,5 @@ class Product_Ingredient {
     + Ingredient : Ingredient? <<get>> <<set>>
     + Quantity : float <<get>> <<set>>
 }
+ITimestampedEntity <|-- Product
 @enduml

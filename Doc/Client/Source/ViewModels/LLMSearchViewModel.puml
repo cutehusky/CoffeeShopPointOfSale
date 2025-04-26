@@ -1,0 +1,29 @@
+@startuml
+class DisplayItem {
+    + Key : string <<get>> <<set>> = ""
+    + Value : string <<get>> <<set>> = ""
+}
+class LLMSearchViewModel {
+    - _dataType : DataTypes
+    - _dtoFormat : object?
+    - _flatData : ObservableCollection<DisplayItem>
+    + DataType : DataTypes <<get>> <<set>>
+    + DTOFormat : object? <<get>> <<set>>
+    + FlatData : ObservableCollection<DisplayItem> <<get>>
+    + Series : ObservableCollection<ISeries> <<get>> <<set>>
+    + XAxes : ObservableCollection<ICartesianAxis> <<get>> <<set>>
+    - LoadData() : void
+    - ExtractFlatData(dto:object?) : ObservableCollection<DisplayItem>
+    - UpdateChart(data:object?) : void
+}
+enum DataTypes {
+    Order,
+    Ingredient,
+    Product,
+    Invoice,
+    Device,
+    Chart,
+}
+ViewModelBase <|-- LLMSearchViewModel
+LLMSearchViewModel +-- DataTypes
+@enduml

@@ -8,6 +8,7 @@
 !include .\\ProductDTO.puml
 !include .\\SalesPromotionDTO.puml
 !include .\\VoucherDTO.puml
+
 OrderDTO *-- OrderDetailDTO
 OrderDetailDTO o-- ProductDTO
 OrderDTO o-- OrderStatus

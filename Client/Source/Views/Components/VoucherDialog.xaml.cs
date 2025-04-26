@@ -25,11 +25,11 @@ namespace CoffeeShopPointOfSale.Views.Components
 
         protected override bool CheckValid()
         {
-            if (Voucher.Code == null || Voucher.Code.Length == 0)
+            if (Voucher.Code == null || Voucher.Code.Length == 0 || Voucher.Code.Trim().Length == 0)
                 return false;
             if (Voucher.Code.Contains(" "))
                 return false;
-            if (Voucher.StartDate.Date + Voucher.StartTime >
+            if (Voucher.StartDate.Date + Voucher.StartTime >=
                 Voucher.ValidUntil.Date + Voucher.ValidUntilTime)
                 return false;
             if ((bool)Voucher.IsUnlimited!)

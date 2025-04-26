@@ -18,7 +18,7 @@ namespace CoffeeShopPointOfSale.Views.Components
         {
             if (Ingredient.Name.Length == 0 || Ingredient.Name.Trim().Length == 0)
                 return false;
-            if (Ingredient.Quantity <= 0)
+            if (Ingredient.Quantity < 0)
                 return false;
             if (Ingredient.WarningThreshold < 0)
                 return false;

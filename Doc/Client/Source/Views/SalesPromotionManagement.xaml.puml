@@ -1,0 +1,21 @@
+@startuml
+class SalesPromotionManagement <<sealed>> <<partial>> {
+    + SalesPromotionsViewModel : SalesPromotionCollectionViewModel <<get>> <<set>>
+    - _lastSelectedIndex : int
+    - <<async>> Load(offset:int, limit:int) : Task
+    + SalesPromotionManagement()
+    - ButtonAddDialog_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonAdd_OnClick(value:object) : void
+    - ButtonEditDialog_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonEdit_OnClick(value:object) : void
+    - <<async>> ButtonDelete_OnClick(sender:object, e:RoutedEventArgs) : void
+    - SalesPromotionListView_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - PagingBar_OnPageChanged(offset:int, limit:int) : Task
+    + GetPageNumber() : int
+    - _filter : PromotionStatusFilter
+    - PromotionFilter_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - ShowError(message:string) : void
+}
+Page <|-- SalesPromotionManagement
+IPaginationPage <|-- SalesPromotionManagement
+@enduml

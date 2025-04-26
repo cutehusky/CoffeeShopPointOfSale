@@ -1,9 +1,7 @@
 @startuml
 class DeviceController {
-    - <<readonly>> _logger : ILogger<DeviceController>
-    - _deviceService : DeviceService
-    + DeviceController(logger:ILogger<DeviceController>, deviceService:DeviceService)
-    + <<async>> GetAll(limit:int, offset:int) : Task<IActionResult>
+    + DeviceController(logger:ILogger<DeviceController>, deviceService:IDeviceService)
+    + <<async>> GetAll(limit:int, offset:int, filter:DeviceStatusFilter) : Task<IActionResult>
     + <<async>> Add(data:DeviceDTO) : Task<IActionResult>
     + <<async>> Update(data:DeviceDTO) : Task<IActionResult>
     + <<async>> DeleteById(request:IdRequest) : Task<IActionResult>

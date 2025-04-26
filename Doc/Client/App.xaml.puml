@@ -6,7 +6,7 @@ class App <<partial>> {
     - SetupMockService() : void
     - SetupRestService() : void
     # <<override>> OnLaunched(args:LaunchActivatedEventArgs) : void
-    - m_window : Window?
+    + MWindow : MainWindow? <<get>> <<set>>
 }
 Application <|-- App
 @enduml

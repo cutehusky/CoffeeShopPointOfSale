@@ -1,0 +1,21 @@
+@startuml
+class ProductManagement <<sealed>> <<partial>> {
+    + ProductViewModel : ProductCollectionViewModel <<get>> <<set>>
+    - _filter : ProductStatusFilter
+    - _lastSelectedIndex : int
+    + ProductManagement()
+    # <<override>> OnNavigatedTo(e:NavigationEventArgs) : void
+    - <<async>> LoadProducts(offset:int, limit:int) : Task
+    - ButtonAddProductDialog_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonAdd_OnClick(value:object) : void
+    - ButtonEditProductDialog_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonEdit_OnClick(value:object) : void
+    - <<async>> ButtonDeleteProduct_OnClick(sender:object, e:RoutedEventArgs) : void
+    - ProductsListView_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - PagingBar_OnPageChanged(offset:int, limit:int) : Task
+    - <<async>> ViewProductDetails_OnClick(sender:object, e:RoutedEventArgs) : void
+    - StateFilter_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - ShowError(message:string) : void
+}
+Page <|-- ProductManagement
+@enduml

@@ -8,9 +8,13 @@ class SalesPromotion {
     + Name : string <<get>> <<set>> = ""
     + PromotionType : PromotionType <<get>> <<set>>
     + DiscountAmount : float <<get>> <<set>>
+    + DiscountPercent : float <<get>> <<set>>
     + MinOrderAmount : float <<get>> <<set>>
+    + StartDate : DateTime <<get>> <<set>>
     + ValidUntil : DateTime <<get>> <<set>>
     + ProductRequired : ICollection<SalesPromotion_Product> <<get>> <<set>>
+    + CreatedAt : DateTime <<get>> <<set>>
+    + UpdatedAt : DateTime <<get>> <<set>>
 }
 class SalesPromotion_Product {
     + PromoId : Guid <<get>> <<set>>
@@ -18,4 +22,5 @@ class SalesPromotion_Product {
     + Quantity : int <<get>> <<set>>
     + Product : Product? <<get>> <<set>>
 }
+ITimestampedEntity <|-- SalesPromotion
 @enduml

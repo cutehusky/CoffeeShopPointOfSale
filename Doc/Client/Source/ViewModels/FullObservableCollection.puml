@@ -1,5 +1,6 @@
 @startuml
 class "FullObservableCollection`1"<T> <<sealed>> {
+    +  <<event>> CollectionItemChanged : NotifyCollectionChangedEventHandler? 
     + FullObservableCollection()
     + FullObservableCollection(pItems:IEnumerable<T>)
     - FullObservableCollectionCollectionChanged(sender:object?, e:NotifyCollectionChangedEventArgs) : void

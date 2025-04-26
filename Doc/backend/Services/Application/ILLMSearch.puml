@@ -1,0 +1,10 @@
+@startuml
+interface ILLMSearch {
+    + SearchOrder(prompt:string) : Task<List<OrderDTO>>
+    + SearchProduct(prompt:string) : Task<List<ProductDTO>>
+    + SearchIngredient(prompt:string) : Task<List<IngredientDTO>>
+    + SearchDevice(prompt:string) : Task<List<DeviceDTO>>
+    + SearchInvoice(prompt:string) : Task<List<InvoiceDTO>>
+    + BuildChartData(prompt:string) : Task<List<ChartDataFloat>>
+}
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+class DetailedInvoiceViewModel {
+    - _invoiceId : Guid
+    + InvoiceId : Guid <<get>> <<set>>
+    - _no : int
+    + No : int <<get>> <<set>>
+    - _name : string = ""
+    + Name : string <<get>> <<set>>
+    + Tax : float <<get>> <<set>>
+    - _expenseAmount : float = 0
+    + ExpenseAmount : float <<get>> <<set>>
+    - _ingredientId : Guid?
+    + IngredientId : Guid? <<get>> <<set>>
+    - _quantity : float = 1
+    + Quantity : float <<get>> <<set>>
+    - _tax : float = 0.1f
+    + TotalPrice : float <<get>>
+}
+ViewModelBase <|-- DetailedInvoiceViewModel
+@enduml

@@ -1,0 +1,7 @@
+@startuml
+class TimestampInterceptor {
+    + <<override>> SavingChanges(eventData:DbContextEventData, result:InterceptionResult<int>) : InterceptionResult<int>
+    + <<override>> <<async>> SavingChangesAsync(eventData:DbContextEventData, result:InterceptionResult<int>, cancellationToken:CancellationToken) : ValueTask<InterceptionResult<int>>
+}
+SaveChangesInterceptor <|-- TimestampInterceptor
+@enduml

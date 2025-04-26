@@ -1,0 +1,22 @@
+@startuml
+class FormContent {
+    + FormValue : object <<get>> <<set>>
+    + Title : string <<get>> <<set>> = ""
+    + CustomCloseButtonText : string <<get>> <<set>> = "Cancel"
+    + CustomPrimaryButtonText : string <<get>> <<set>> = "OK"
+    + ButtonOkClick : CustomFormPage.ButtonAction?
+    + ButtonCancelClick : CustomFormPage.ButtonAction?
+}
+class CustomFormPage {
+    + FormValue : object <<get>> <<set>>
+    + Title : string <<get>> <<set>> = ""
+    + CustomCloseButtonText : string <<get>> <<set>> = "Cancel"
+    + CustomPrimaryButtonText : string <<get>> <<set>> = "OK"
+    +  <<event>> ButtonOkClick : ButtonAction? 
+    +  <<event>> ButtonCancelClick : ButtonAction? 
+    # ButtonOK_OnClick(sender:object, e:RoutedEventArgs) : void
+    # ButtonCancel_OnClick(sender:object, e:RoutedEventArgs) : void
+    # <<virtual>> CheckValid() : bool
+}
+Page <|-- CustomFormPage
+@enduml

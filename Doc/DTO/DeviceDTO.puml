@@ -3,6 +3,11 @@ enum DeviceStatus {
     Active= 0,
     Inactive= 1,
 }
+enum DeviceStatusFilter {
+    All= 0,
+    Active= 1,
+    Inactive= 2,
+}
 class DeviceDTO {
     + DeviceId : Guid <<get>> <<set>>
     + Name : string? <<get>> <<set>>

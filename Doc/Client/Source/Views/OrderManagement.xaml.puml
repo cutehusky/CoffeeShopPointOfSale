@@ -1,0 +1,22 @@
+@startuml
+class OrderManagement <<sealed>> <<partial>> {
+    - _lastSelectedIndex : int
+    + OrdersViewModel : OrderCollectionViewModel <<get>> <<set>>
+    + OrderManagement()
+    + <<async>> Load(offset:int, limit:int) : Task
+    - _filter : OrderStatusFilter
+    - OrderFilter_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - <<async>> AddButton_Click(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonAddDialog_OnClick(value:object) : void
+    - <<async>> DeleteButton_Click(sender:object, e:RoutedEventArgs) : void
+    - ViewDetailButton_Click(sender:object, e:RoutedEventArgs) : void
+    - OrderDataGrid_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - PagingBar_OnPageChanged(offset:int, limit:int) : Task
+    + GetPageNumber() : int
+    - <<async>> CompleteButton_ClickAsync(sender:object, e:RoutedEventArgs) : void
+    - <<async>> CancelButton_ClickAsync(sender:object, e:RoutedEventArgs) : void
+    - ShowError(message:string) : void
+}
+Page <|-- OrderManagement
+IPaginationPage <|-- OrderManagement
+@enduml

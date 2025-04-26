@@ -1,7 +1,7 @@
 @startuml
 class MockDeviceService {
     + Add(value:DeviceDTO) : Task<bool>
-    + GetAll(offset:int, limit:int) : Task<List<DeviceDTO>>
+    + GetAll(offset:int, limit:int, filter:int) : Task<Tuple<List<DeviceDTO>, int>>
     + GetById(id:Guid) : Task<DeviceDTO?>
     + Update(newValue:DeviceDTO) : Task<bool>
     + DeleteById(id:Guid) : Task<bool>

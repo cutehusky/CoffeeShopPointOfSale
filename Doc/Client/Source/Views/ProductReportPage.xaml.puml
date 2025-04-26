@@ -1,0 +1,7 @@
+@startuml
+class ProductReportPage <<sealed>> <<partial>> {
+    + ViewModel : ProductReportViewModel <<get>> <<set>>
+    + ProductReportPage()
+}
+Page <|-- ProductReportPage
+@enduml

@@ -1,6 +1,7 @@
 @startuml
 class RestService {
-    # HttpClient : HttpClient
-    + RestService(httpClient:HttpClient)
+    # <<readonly>> HttpClient : HttpClient
+    # RestService(httpClient:HttpClient)
+    # {static} GetStreamContent(fileStream:Stream) : StreamContent
 }
 @enduml

@@ -8,6 +8,7 @@
 !include .\Interfaces\IProductService.puml
 !include .\Interfaces\ISalesPromotionService.puml
 !include .\Interfaces\IVoucherService.puml
+!include .\Interfaces\ILLMService.puml
 !include .\MockServices\MockDeviceService.puml
 !include .\MockServices\MockIngredientService.puml
 !include .\MockServices\MockInvoiceService.puml
@@ -23,4 +24,6 @@
 !include .\RestServices\RestSalesPromotionService.puml
 !include .\RestServices\RestService.puml
 !include .\RestServices\RestVoucherService.puml
+!include .\RestServices\RestLLMService.puml
+!include .\IFileStorage.puml
 @enduml

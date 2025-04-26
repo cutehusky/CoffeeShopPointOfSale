@@ -1,0 +1,14 @@
+@startuml
+class VoucherDialog <<sealed>> <<partial>> {
+    + Voucher : VoucherViewModel <<get>> <<set>>
+    + VoucherDialog()
+    # <<override>> CheckValid() : bool
+    - StartDatePicker_OnSelectedDateChanged(sender:DatePicker, args:DatePickerSelectedValueChangedEventArgs) : void
+    - StartTimePicker_OnSelectedTimeChanged(sender:TimePicker, args:TimePickerSelectedValueChangedEventArgs) : void
+    - ValidUntilDatePicker_OnSelectedDateChanged(sender:DatePicker, args:DatePickerSelectedValueChangedEventArgs) : void
+    - ValidUntilTimePicker_OnSelectedTimeChanged(sender:TimePicker, args:TimePickerSelectedValueChangedEventArgs) : void
+    - ToggleSwitch_OnToggled(sender:object, e:RoutedEventArgs) : void
+    - MaxUseCountBox_OnValueChanged(sender:NumberBox, args:NumberBoxValueChangedEventArgs) : void
+}
+CustomContentDialog <|-- VoucherDialog
+@enduml

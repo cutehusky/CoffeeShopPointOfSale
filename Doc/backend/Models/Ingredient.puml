@@ -5,5 +5,8 @@ class Ingredient {
     + Unit : string <<get>> <<set>> = ""
     + Quantity : float <<get>> <<set>>
     + WarningThreshold : float <<get>> <<set>> = 0
+    + CreatedAt : DateTime <<get>> <<set>>
+    + UpdatedAt : DateTime <<get>> <<set>>
 }
+ITimestampedEntity <|-- Ingredient
 @enduml

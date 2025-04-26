@@ -1,17 +1,21 @@
 @startuml
 class DeviceManagement <<sealed>> <<partial>> {
     + DevicesViewModel : DeviceCollectionViewModel <<get>> <<set>>
+    - _lastSelectedIndex : int
     + DeviceManagement()
-    # <<override>> OnNavigatedTo(e:NavigationEventArgs) : void
-    - <<async>> Load() : Task
+    - <<async>> Load(offset:int, limit:int) : Task
     - <<async>> ButtonAddDialog_OnClick(sender:object, e:RoutedEventArgs) : void
-    - <<async>> ButtonAdd_OnClick(sender:object, e:RoutedEventArgs) : void
-    - ButtonAddDialogCancel_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonAdd_OnClick(value:object) : void
     - <<async>> ButtonDelete_OnClick(sender:object, e:RoutedEventArgs) : void
     - DevicesListView_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
-    - ButtonEditDialog_OnClick(sender:object, e:RoutedEventArgs) : void
-    - <<async>> ButtonEdit_OnClick(sender:object, e:RoutedEventArgs) : void
-    - ButtonEditDialogCancel_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonEditDialog_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonEdit_OnClick(value:object) : void
+    + GetPageNumber() : int
+    - PagingBar_OnPageChanged(offset:int, limit:int) : Task
+    - _filter : DeviceStatusFilter
+    - DeviceFilter_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - ShowError(message:string) : void
 }
 Page <|-- DeviceManagement
+IPaginationPage <|-- DeviceManagement
 @enduml

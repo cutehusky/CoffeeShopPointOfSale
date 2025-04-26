@@ -1,4 +1,9 @@
 @startuml
+enum ProductStatusFilter {
+    All= 0,
+    Available,
+    Unavailable,
+}
 class ProductDTO {
     + ProductId : Guid <<get>> <<set>>
     + Category : string? <<get>> <<set>>

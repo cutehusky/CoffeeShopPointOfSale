@@ -1,0 +1,8 @@
+@startuml
+class DeviceDialog <<sealed>> <<partial>> {
+    + Device : DeviceViewModel <<get>> <<set>>
+    # <<override>> CheckValid() : bool
+    + DeviceDialog()
+}
+CustomContentDialog <|-- DeviceDialog
+@enduml

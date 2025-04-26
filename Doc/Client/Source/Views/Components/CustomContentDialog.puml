@@ -1,0 +1,13 @@
+@startuml
+class CustomContentDialog {
+    # FormValue : object <<get>> <<set>>
+    + CustomCloseButtonText : string <<get>> <<set>> = "Cancel"
+    + CustomPrimaryButtonText : string <<get>> <<set>> = "OK"
+    +  <<event>> ButtonOkClick : ButtonAction? 
+    +  <<event>> ButtonCancelClick : ButtonAction? 
+    # ButtonOK_OnClick(sender:object, e:RoutedEventArgs) : void
+    # <<virtual>> CheckValid() : bool
+    # ButtonCancel_OnClick(sender:object, e:RoutedEventArgs) : void
+}
+ContentDialog <|-- CustomContentDialog
+@enduml

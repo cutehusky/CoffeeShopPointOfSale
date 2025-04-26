@@ -2,10 +2,10 @@
 
 public interface ICRUDService<T>
 {
-    Task<bool> Add(T value);
-    Task<List<T>> GetAll(int offset, int limit, int filter);
-    Task<T?> GetById(Guid id);
-    Task<bool> Update(T newValue);
-    Task<bool> DeleteById(Guid id);
-    Task<int> Count(int filter);
+    public Task<bool> Add(T value);
+    public Task<List<T>> GetAll(int offset, int limit, int filter);
+    public Task<T?> GetById(Guid id);
+    public Task<bool> Update(T newValue);
+    public Task<bool> DeleteById(Guid id);
+    public Task<int> Count(int filter);
 }

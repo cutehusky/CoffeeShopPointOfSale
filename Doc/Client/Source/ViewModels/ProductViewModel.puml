@@ -1,0 +1,45 @@
+@startuml
+class ProductIngredientViewModel {
+    - _ingredientId : Guid
+    - _name : string = ""
+    - _amount : float = 0
+    - _unit : string = ""
+    + IngredientId : Guid <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + Amount : float <<get>> <<set>>
+    + Unit : string <<get>> <<set>>
+}
+class ProductDeviceViewModel {
+    - _name : string = ""
+    - _deviceId : Guid
+    + DeviceId : Guid <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+}
+class ProductViewModel {
+    - _productId : Guid
+    - _name : string = ""
+    - _price : float = 0
+    - _category : string = ""
+    - _estimatedPrepTime : int = 0
+    - _description : string = ""
+    - _productIngredientInstances : ObservableCollection<ProductIngredientViewModel>
+    - _productDeviceInstances : ObservableCollection<ProductDeviceViewModel>
+    - _previewImage : Stream?
+    - _previewBitmap : BitmapImage?
+    + ProductId : Guid <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + Price : float <<get>> <<set>>
+    + Category : string <<get>> <<set>>
+    + EstimatedPrepTime : int <<get>> <<set>>
+    + Description : string <<get>> <<set>>
+    + ProductIngredientInstances : ObservableCollection<ProductIngredientViewModel> <<get>> <<set>>
+    + ProductDeviceInstances : ObservableCollection<ProductDeviceViewModel> <<get>> <<set>>
+    + PreviewImage : Stream? <<get>> <<set>>
+    + PreviewBitmap : BitmapImage? <<get>> <<set>>
+    + {static} FromDTO(dto:ProductDTO) : ProductViewModel
+    + ToDTO() : ProductDTO
+}
+ViewModelBase <|-- ProductIngredientViewModel
+ViewModelBase <|-- ProductDeviceViewModel
+ViewModelBase <|-- ProductViewModel
+@enduml

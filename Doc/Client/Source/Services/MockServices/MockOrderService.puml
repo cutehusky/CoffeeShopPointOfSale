@@ -1,10 +1,11 @@
 @startuml
 class MockOrderService {
     + Add(value:OrderDTO) : Task<bool>
-    + GetAll(offset:int, limit:int) : Task<List<OrderDTO>>
+    + GetAll(offset:int, limit:int, filter:int) : Task<Tuple<List<OrderDTO>, int>>
     + GetById(id:Guid) : Task<OrderDTO?>
     + Update(newValue:OrderDTO) : Task<bool>
     + DeleteById(id:Guid) : Task<bool>
+    + GetByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<Tuple<List<OrderDTO>, int>>
 }
 IOrderService <|-- MockOrderService
 @enduml

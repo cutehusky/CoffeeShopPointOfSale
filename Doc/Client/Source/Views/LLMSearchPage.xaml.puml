@@ -1,0 +1,11 @@
+@startuml
+class LLMSearchPage <<sealed>> <<partial>> {
+    - _displayedType : int
+    + ViewModel : LLMSearchViewModel <<get>>
+    + LLMSearchPage()
+    - LLMComboBox_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - LLMDataTypeComboBox_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - <<async>> LLMSearchButton_Click(sender:object, e:Microsoft.UI.Xaml.RoutedEventArgs) : void
+}
+Page <|-- LLMSearchPage
+@enduml

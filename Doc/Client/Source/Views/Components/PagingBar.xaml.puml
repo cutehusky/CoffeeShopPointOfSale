@@ -1,0 +1,12 @@
+@startuml
+class PagingBar <<sealed>> <<partial>> {
+    +  <<event>> PageChanged : OnPageChanged? 
+    + PagingInfo : PagingInfo <<get>> <<set>>
+    + PagingBar()
+    - PageNumberBox_OnValueChanged(sender:NumberBox, args:NumberBoxValueChangedEventArgs) : void
+    - PageNumber_Click(sender:object, e:RoutedEventArgs) : void
+    - PreviousPage_Click(sender:object, e:RoutedEventArgs) : void
+    - NextPage_Click(sender:object, e:RoutedEventArgs) : void
+}
+UserControl <|-- PagingBar
+@enduml

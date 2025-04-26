@@ -1,4 +1,11 @@
 @startuml
+enum OrderStatusFilter {
+    All= 0,
+    Pending,
+    Processing,
+    Completed,
+    Canceled,
+}
 enum OrderStatus {
     Pending,
     Processing,
@@ -9,8 +16,10 @@ class OrderDTO {
     + OrderId : Guid <<get>> <<set>>
     + TotalPrice : float? <<get>> <<set>>
     + DiscountApplied : float? <<get>> <<set>>
-    + Tax : float? <<get>> <<set>>
-    + ServiceCharge : float? <<get>> <<set>>
+    + AppliedVoucherId : Guid? <<get>> <<set>>
+    + AppliedVoucher : VoucherDTO? <<get>> <<set>>
+    + Tax : float? <<get>> <<set>> = 0.1f
+    + ServiceCharge : float? <<get>> <<set>> = 0.05f
     + Status : OrderStatus? <<get>> <<set>>
     + CreatedAt : DateTime? <<get>> <<set>>
     + CustomerName : string? <<get>> <<set>>
@@ -20,7 +29,7 @@ class OrderDTO {
 class OrderDetailDTO {
     + Quantity : int <<get>> <<set>>
     + Price : float <<get>> <<set>>
-    + ProductId : Guid <<get>> <<set>>
+    + ProductId : Guid? <<get>> <<set>>
     + Product : ProductDTO? <<get>> <<set>>
 }
 @enduml

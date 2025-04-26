@@ -1,0 +1,21 @@
+@startuml
+class VoucherManagement <<sealed>> <<partial>> {
+    + VouchersViewModel : VoucherCollectionViewModel <<get>> <<set>>
+    - _lastSelectedIndex : int
+    + VoucherManagement()
+    - <<async>> Load(offset:int, limit:int) : Task
+    - <<async>> ButtonAddDialog_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonAdd_OnClick(value:object) : void
+    - <<async>> ButtonEditDialog_OnClick(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ButtonEdit_OnClick(value:object) : void
+    - <<async>> ButtonDelete_OnClick(sender:object, e:RoutedEventArgs) : void
+    - VoucherListView_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - PagingBar_OnPageChanged(offset:int, limit:int) : Task
+    + GetPageNumber() : int
+    - _filter : VoucherStatusFilter
+    - VoucherFilter_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - ShowError(message:string) : void
+}
+Page <|-- VoucherManagement
+IPaginationPage <|-- VoucherManagement
+@enduml

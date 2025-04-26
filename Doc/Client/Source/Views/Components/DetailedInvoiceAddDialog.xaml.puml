@@ -1,0 +1,13 @@
+@startuml
+class DetailedInvoiceDialog <<sealed>> <<partial>> {
+    + AvailableIngredients : ObservableCollection<IngredientDTO> <<get>> <<set>>
+    + DetailedInvoiceViewModel : DetailedInvoiceViewModel <<get>> <<set>>
+    + DetailedInvoiceDialog()
+    - InvoicePrice_TextChanged(sender:object, e:TextChangedEventArgs) : void
+    - InvoiceTax_TextChanged(sender:object, e:TextChangedEventArgs) : void
+    - DetailedInvoiceTypeComboBox_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - DetailedInvoiceIngredientsComboBox_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    <<override>> # CheckValid() : bool
+}
+CustomContentDialog <|-- DetailedInvoiceDialog
+@enduml

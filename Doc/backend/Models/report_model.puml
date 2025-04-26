@@ -6,6 +6,7 @@
 !include ./Product.puml
 !include ./SalesPromotion.puml
 !include ./Voucher.puml
+!include ./ITimestampedEntity.puml
 
 Order *-- OrderDetail
 OrderDetail o-- Product

@@ -1,5 +1,6 @@
 @startuml
 interface IInvoiceService {
+    GetByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<Tuple<List<InvoiceDTO>, int>>
 }
 "IRepository`1" "<InvoiceDTO>" <|-- IInvoiceService
 @enduml

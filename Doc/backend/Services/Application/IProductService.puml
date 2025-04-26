@@ -1,0 +1,13 @@
+@startuml
+interface IProductService {
+    + GetImage(fileName:string) : Task<Stream?>
+    + AddImage(fileUpload:FileUpload) : Task<bool>
+    + CountByDateRangeAsync(start:DateTime, end:DateTime, offset:int, limit:int) : Task<List<ChartDataInt>>
+    + TotalByDateRangeAsync(start:DateTime, end:DateTime, offset:int, limit:int) : Task<List<ChartDataFloat>>
+    + PercentageOfTotalByDateRangeAsync(start:DateTime, end:DateTime) : Task<List<ChartDataFloat>>
+    + PercentageOfCountByDateRangeAsync(start:DateTime, end:DateTime) : Task<List<ChartDataFloat>>
+    + CountProductByDateRangeAsync(productId:Guid, start:DateTime, end:DateTime, timeRange:TimeRange) : Task<List<ChartDataInt>>
+    + TotalProductByDateRangeAsync(productId:Guid, start:DateTime, end:DateTime, timeRange:TimeRange) : Task<List<ChartDataFloat>>
+}
+"ICRUDService`1" "<ProductDTO>" <|-- IProductService
+@enduml

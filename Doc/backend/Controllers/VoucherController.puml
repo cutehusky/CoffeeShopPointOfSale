@@ -1,13 +1,12 @@
 @startuml
-class InvoiceController {
-    - <<readonly>> _logger : ILogger<InvoiceController>
-    - _invoiceService : InvoiceService
-    + InvoiceController(logger:ILogger<InvoiceController>, invoiceService:InvoiceService)
-    + <<async>> GetAll(limit:int, offset:int) : Task<IActionResult>
-    + <<async>> Add(data:InvoiceDTO) : Task<IActionResult>
-    + <<async>> Update(data:InvoiceDTO) : Task<IActionResult>
+class VoucherController {
+    + VoucherController(logger:ILogger<VoucherController>, voucherService:IVoucherService)
+    + <<async>> GetAll(limit:int, offset:int, filter:VoucherStatusFilter) : Task<IActionResult>
+    + <<async>> Add(data:VoucherDTO) : Task<IActionResult>
+    + <<async>> Update(data:VoucherDTO) : Task<IActionResult>
     + <<async>> DeleteById(request:IdRequest) : Task<IActionResult>
     + <<async>> GetById(id:string) : Task<IActionResult>
+    + <<async>> GetByCode(code:string) : Task<IActionResult>
 }
-Controller <|-- InvoiceController
+Controller <|-- VoucherController
 @enduml

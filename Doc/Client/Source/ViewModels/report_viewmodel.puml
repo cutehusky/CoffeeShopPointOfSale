@@ -1,0 +1,17 @@
+﻿@startuml
+!include .\ViewModelBase.puml
+!include .\HeaderViewModel.puml
+!include .\FullObservableCollection.puml
+
+!include .\LLMSearchViewModel.puml
+
+!include .\DeviceViewModel.puml
+!include .\IngredientViewModel.puml
+!include .\InvoiceViewModel.puml
+!include .\OrderViewModel.puml
+!include .\VoucherViewModel.puml
+!include .\SalesPromotionViewModel.puml
+!include .\ProductViewModel.puml
+!include .\RevenueReportViewModel.puml
+!include .\ProductReportViewModel.puml
+@enduml

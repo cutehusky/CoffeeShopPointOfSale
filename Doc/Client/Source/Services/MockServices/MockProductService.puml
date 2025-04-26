@@ -1,10 +1,20 @@
 @startuml
 class MockProductService {
     + Add(value:ProductDTO) : Task<bool>
-    + GetAll(offset:int, limit:int) : Task<List<ProductDTO>>
+    + GetAll(offset:int, limit:int, filter:int) : Task<Tuple<List<ProductDTO>, int>>
     + GetById(id:Guid) : Task<ProductDTO?>
     + Update(newValue:ProductDTO) : Task<bool>
     + DeleteById(id:Guid) : Task<bool>
+    + UploadFileAsync(id:Guid, path:string, fileName:string, stream:Stream) : Task<bool>
+    + DeleteFileAsync(fileName:string) : Task<bool>
+    + GetFileAsync(filePath:string) : Task<Stream?>
+    + FileExistsAsync(fileName:string) : Task<bool>
+    + CountByDateRangeAsync(startDate:DateTime, endDate:DateTime, limit:int, offset:int) : Task<List<ChartDataInt>>
+    + TotalByDateRangeAsync(startDate:DateTime, endDate:DateTime, limit:int, offset:int) : Task<List<ChartDataFloat>>
+    + PercentageOfCountByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<List<ChartDataFloat>>
+    + PercentageOfTotalByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<List<ChartDataFloat>>
+    + CountProductByDateRangeAsync(productId:Guid, startDate:DateTime, endDate:DateTime, timeRange:TimeRange) : Task<List<ChartDataInt>>
+    + TotalProductByDateRangeAsync(productId:Guid, startDate:DateTime, endDate:DateTime, timeRange:TimeRange) : Task<List<ChartDataFloat>>
 }
 IProductService <|-- MockProductService
 @enduml

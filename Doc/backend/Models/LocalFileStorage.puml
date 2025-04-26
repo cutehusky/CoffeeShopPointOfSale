@@ -1,0 +1,11 @@
+@startuml
+class LocalFileStorage {
+    + LocalFileStorage(hostEnvironment:IHostEnvironment)
+    + SaveFileAsync(fileName:string, filePath:string, stream:Stream, contentType:string) : Task<string>
+    + DeleteFileAsync(fileName:string) : Task<bool>
+    + GetFileAsync(fileName:string) : Task<Stream?>
+    + FileExistsAsync(fileName:string) : Task<bool>
+    + <<async>> ReadTextFileAsync(fileName:string) : Task<string>
+}
+IFileStorage <|-- LocalFileStorage
+@enduml

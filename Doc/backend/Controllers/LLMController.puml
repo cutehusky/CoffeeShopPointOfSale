@@ -1,0 +1,16 @@
+@startuml
+class LlmController {
+    + LlmController(llmService:ILLMSearch)
+    + <<async>> LLMSearchOrder(prompt:LLMSearchPrompt) : Task<IActionResult>
+    + <<async>> LLMSearchIngredient(prompt:LLMSearchPrompt) : Task<IActionResult>
+    + <<async>> LLMSearchProduct(prompt:LLMSearchPrompt) : Task<IActionResult>
+    + <<async>> LLMSearchInvoice(prompt:LLMSearchPrompt) : Task<IActionResult>
+    + <<async>> LLMSearchDevice(prompt:LLMSearchPrompt) : Task<IActionResult>
+    + <<async>> LLMBuildChart(prompt:LLMSearchPrompt) : Task<IActionResult>
+}
+class LLMSearchPrompt {
+    + Prompt : string <<get>> <<set>>
+}
+Controller <|-- LlmController
+LlmController +-- LLMSearchPrompt
+@enduml

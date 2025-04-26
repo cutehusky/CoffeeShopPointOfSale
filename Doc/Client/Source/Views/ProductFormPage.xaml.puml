@@ -1,0 +1,21 @@
+@startuml
+class ProductFormPage <<sealed>> <<partial>> {
+    + AvailableIngredients : ObservableCollection<IngredientDTO> <<get>> <<set>>
+    + AvailableDevices : ObservableCollection<DeviceDTO> <<get>> <<set>>
+    + Product : ProductViewModel <<get>> <<set>>
+    + ProductFormPage()
+    # <<override>> <<async>> OnNavigatedTo(e:NavigationEventArgs) : void
+    - <<async>> LoadIngredients() : Task
+    - <<async>> LoadDevices() : Task
+    - <<async>> SetImagePreviewSource(stream:IRandomAccessStream) : Task
+    - DisableImagePreview() : void
+    - <<async>> UploadImageButton_Click(sender:object, e:RoutedEventArgs) : void
+    - ButtonAddIngredient_OnClick(sender:object, e:RoutedEventArgs) : void
+    - ButtonRemoveIngredient_OnClick(sender:object, e:RoutedEventArgs) : void
+    - ButtonAddDevice_OnClick(sender:object, e:RoutedEventArgs) : void
+    - ButtonRemoveDevice_OnClick(sender:object, e:RoutedEventArgs) : void
+    - ProductsDataGrid_OnSelectionChanged(sender:object, e:Microsoft.UI.Xaml.Controls.SelectionChangedEventArgs) : void
+    <<override>> # CheckValid() : bool
+}
+CustomFormPage <|-- ProductFormPage
+@enduml

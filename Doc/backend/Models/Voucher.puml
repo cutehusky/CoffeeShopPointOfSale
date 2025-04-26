@@ -3,7 +3,14 @@ class Voucher {
     + VoucherId : Guid <<get>> <<set>>
     + Code : string <<get>> <<set>> = ""
     + DiscountAmount : float <<get>> <<set>>
-    + IsSingleUse : bool <<get>> <<set>>
+    + DiscountPercent : float <<get>> <<set>>
+    + MaxUseCount : int <<get>> <<set>>
+    + UsedCount : int <<get>> <<set>>
+    + IsUnlimited : bool <<get>> <<set>>
+    + StartDate : DateTime <<get>> <<set>>
     + ExpirationDate : DateTime <<get>> <<set>>
+    + CreatedAt : DateTime <<get>> <<set>>
+    + UpdatedAt : DateTime <<get>> <<set>>
 }
+ITimestampedEntity <|-- Voucher
 @enduml

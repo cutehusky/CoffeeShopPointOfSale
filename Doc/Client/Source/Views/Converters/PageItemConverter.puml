@@ -1,0 +1,12 @@
+@startuml
+class PageHighlightConverter {
+    + Convert(value:object, targetType:Type, parameter:object, language:string) : object
+    + ConvertBack(value:object, targetType:Type, parameter:object, language:string) : object
+}
+class PageItemActiveConverter {
+    + Convert(value:object, targetType:Type, parameter:object, language:string) : object
+    + ConvertBack(value:object, targetType:Type, parameter:object, language:string) : object
+}
+IValueConverter <|-- PageHighlightConverter
+IValueConverter <|-- PageItemActiveConverter
+@enduml

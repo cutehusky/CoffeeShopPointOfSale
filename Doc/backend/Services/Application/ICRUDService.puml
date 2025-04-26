@@ -1,0 +1,10 @@
+@startuml
+interface "ICRUDService`1"<T> {
+    + Add(value:T) : Task<bool>
+    + GetAll(offset:int, limit:int, filter:int) : Task<List<T>>
+    + GetById(id:Guid) : Task<T?>
+    + Update(newValue:T) : Task<bool>
+    + DeleteById(id:Guid) : Task<bool>
+    + Count(filter:int) : Task<int>
+}
+@enduml

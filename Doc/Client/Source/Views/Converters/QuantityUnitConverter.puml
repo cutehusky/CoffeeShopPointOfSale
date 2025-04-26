@@ -1,6 +1,5 @@
 @startuml
 class QuantityUnitConverter {
-    + {static} Instance : QuantityUnitConverter <<get>>
     + Convert(value:object, targetType:Type, parameter:object, language:string) : object
     + ConvertBack(value:object, targetType:Type, parameter:object, language:string) : object
 }

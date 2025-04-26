@@ -8,5 +8,8 @@ class Device {
     + Name : string <<get>> <<set>> = ""
     + DeviceStatus : DeviceStatus <<get>> <<set>>
     + Description : string? <<get>> <<set>>
+    + CreatedAt : DateTime <<get>> <<set>>
+    + UpdatedAt : DateTime <<get>> <<set>>
 }
+ITimestampedEntity <|-- Device
 @enduml

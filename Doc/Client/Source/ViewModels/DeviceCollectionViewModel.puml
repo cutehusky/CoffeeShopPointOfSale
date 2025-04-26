@@ -2,9 +2,8 @@
 class DeviceCollectionViewModel {
     + Devices : ObservableCollection<DeviceViewModel> <<get>> <<set>>
     + Add(deviceDto:DeviceDTO) : void
-    + Add(deviceDtos:List<DeviceDTO>) : void
+    + Add(deviceDtos:IEnumerable<DeviceDTO>) : void
     + Clear() : void
-    + Update(idx:int, deviceDto:DeviceDTO) : void
-    + RemoveAt(idx:int) : void
 }
+"ICollectionViewModel`1" "<DeviceDTO>" <|-- DeviceCollectionViewModel
 @enduml

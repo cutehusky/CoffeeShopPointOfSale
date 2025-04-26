@@ -1,7 +1,7 @@
 @startuml
 interface "IRepository`1"<T> {
     Add(value:T) : Task<bool>
-    GetAll(offset:int, limit:int) : Task<List<T>>
+    GetAll(offset:int, limit:int, filter:int) : Task<Tuple<List<T>, int>>
     GetById(id:Guid) : Task<T?>
     Update(newValue:T) : Task<bool>
     DeleteById(id:Guid) : Task<bool>

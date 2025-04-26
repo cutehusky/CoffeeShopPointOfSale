@@ -1,0 +1,32 @@
+@startuml
+class PageItem {
+    + Name : string <<get>> <<set>>
+    + Number : int? <<get>> <<set>>
+}
+class PagingInfo {
+    - _canGoNext : bool
+    - _canGoBack : bool
+    - _currentPage : int
+    - _totalPages : int
+    - _totalItems : int
+    + TotalItems : int <<set>>
+    + PageSize : int <<get>> <<set>>
+    - <<readonly>> _visiblePageCount : int
+    - _canGoToLast : bool
+    - _canGoToFirst : bool
+    - _pageSize : int = 10
+    + PagingInfo(visiblePageCount:int)
+    + PageNumbers : ObservableCollection<PageItem> <<get>>
+    + SetPage(page:int) : void
+    + TotalPages : int <<get>>
+    + CurrentPage : int <<get>> <<set>>
+    + ForceSetPage(page:int) : void
+    + ForceRefresh() : void
+    + CanGoBack : bool <<get>>
+    + CanGoNext : bool <<get>>
+    + GoToNextPage() : void
+    + GoToPreviousPage() : void
+    + UpdatePagingState() : void
+}
+ViewModelBase <|-- PagingInfo
+@enduml

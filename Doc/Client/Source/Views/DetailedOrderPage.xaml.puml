@@ -1,0 +1,19 @@
+@startuml
+class DetailedOrderPage <<sealed>> <<partial>> {
+    + AvailableProducts : ObservableCollection<ProductDTO> <<get>> <<set>>
+    + CurrentOrder : OrderViewModel <<get>> <<set>>
+    + DetailedOrderPage()
+    # <<override>> <<async>> OnNavigatedTo(e:Microsoft.UI.Xaml.Navigation.NavigationEventArgs) : void
+    - <<async>> LoadProducts(offset:int, limit:int) : Task
+    - OrderDataGrid_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - <<async>> AddButton_Click(sender:object, e:RoutedEventArgs) : void
+    - <<async>> DeleteButton_Click(sender:object, e:RoutedEventArgs) : void
+    - <<async>> NewOrder_ClickAsync(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ApplyVoucher_Click(sender:object, e:RoutedEventArgs) : void
+    - <<async>> ValidateVoucher(voucher:VoucherDTO?) : Task<bool>
+    - ShowError(message:string) : void
+    - IncreaseButton_Click(sender:object, e:RoutedEventArgs) : void
+    - DecreaseButton_Click(sender:object, e:RoutedEventArgs) : void
+}
+Page <|-- DetailedOrderPage
+@enduml

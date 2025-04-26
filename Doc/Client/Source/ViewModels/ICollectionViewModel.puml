@@ -1,0 +1,6 @@
+@startuml
+interface "ICollectionViewModel`1"<TDTO> {
+    Add(items:IEnumerable<TDTO>) : void
+    Clear() : void
+}
+@enduml

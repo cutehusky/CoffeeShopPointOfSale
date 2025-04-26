@@ -1,0 +1,7 @@
+@startuml
+class OrderCollectionViewModel {
+    + Orders : ObservableCollection<OrderViewModel> <<get>> <<set>>
+    + Add(orders:List<OrderDTO>) : void
+    + Clear() : void
+}
+@enduml

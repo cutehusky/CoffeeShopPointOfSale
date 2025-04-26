@@ -1,0 +1,22 @@
+﻿@startuml
+!include ./Application/DeviceService.puml
+!include ./Application/IngredientService.puml
+!include ./Application/InvoiceService.puml
+!include ./Application/OrderService.puml
+!include ./Application/ProductService.puml
+!include ./Application/SalesPromotionService.puml
+!include ./Application/VoucherService.puml
+!include ./EntityFrameworkService.puml
+!include ./Application/IDeviceService.puml
+!include ./Application/IIngredientService.puml
+!include ./Application/IInvoiceService.puml
+!include ./Application/IOrderService.puml
+!include ./Application/IProductService.puml
+!include ./Application/ISalesPromotionService.puml
+!include ./Application/IVoucherService.puml
+!include ./Application/ICRUDService.puml
+!include ../Models/LocalFileStorage.puml
+!include ../Models/IFileStorage.puml
+
+ProductService -- IFileStorage
+@enduml

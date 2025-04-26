@@ -81,9 +81,27 @@
             SelectionMode="Single"
             ItemsSource="{x:Bind Product.ProductIngredientInstances}">
             <controls:DataGrid.Columns>
-                <controls:DataGridTextColumn Header="Thành phần" Binding="{Binding Name}" Width="2*" />
-                <controls:DataGridTextColumn Header="Số lượng" Binding="{Binding Amount}" Width="1*" />
-                <controls:DataGridTextColumn Header="Đơn vị" Binding="{Binding Unit}" Width="1*" />
+                <controls:DataGridTemplateColumn Header="Thành phần"  Width="2*">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Name}" />
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+                <controls:DataGridTemplateColumn Header="Số lượng" Width="1*">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Amount}" />
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
+                <controls:DataGridTemplateColumn Header="Đơn vị" Width="1*">
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Unit}" />
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
             </controls:DataGrid.Columns>
         </controls:DataGrid>
 
@@ -101,7 +119,13 @@
                 SelectionMode="Single"
                 ItemsSource="{x:Bind Product.ProductDeviceInstances}">
             <controls:DataGrid.Columns>
-                <controls:DataGridTextColumn Header="Thiết bị" Binding="{Binding Name}" Width="2*" />
+                <controls:DataGridTemplateColumn Header="Thiết bị" >
+                    <controls:DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{StaticResource CellTextBlockStyle}" Text="{Binding Name}" />
+                        </DataTemplate>
+                    </controls:DataGridTemplateColumn.CellTemplate>
+                </controls:DataGridTemplateColumn>
             </controls:DataGrid.Columns>
         </controls:DataGrid>
     </StackPanel>

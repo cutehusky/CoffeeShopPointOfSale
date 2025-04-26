@@ -1,0 +1,9 @@
+@startuml
+interface IFileStorage {
+    + SaveFileAsync(fileName:string, filePath:string, stream:Stream, contentType:string) : Task<string>
+    + DeleteFileAsync(fileName:string) : Task<bool>
+    + GetFileAsync(fileName:string) : Task<Stream?>
+    + FileExistsAsync(fileName:string) : Task<bool>
+    + ReadTextFileAsync(fileName:string) : Task<string>
+}
+@enduml

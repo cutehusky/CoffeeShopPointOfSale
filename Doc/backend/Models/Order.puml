@@ -13,16 +13,21 @@ class Order {
     + ServiceCharge : float <<get>> <<set>> = 0
     + Status : OrderStatus <<get>> <<set>>
     + CreatedAt : DateTime <<get>> <<set>>
+    + UpdatedAt : DateTime <<get>> <<set>>
     + CustomerName : string? <<get>> <<set>>
     + CustomerTable : string? <<get>> <<set>>
+    + AppliedVoucherId : Guid? <<get>> <<set>>
+    + AppliedVoucher : Voucher? <<get>> <<set>>
     + OrderDetails : ICollection<OrderDetail> <<get>> <<set>>
 }
 class OrderDetail {
     + OrderId : Guid <<get>> <<set>>
+    + Order : Order? <<get>> <<set>>
     + No : int <<get>> <<set>>
     + Quantity : int <<get>> <<set>>
     + Price : float <<get>> <<set>>
-    + ProductId : Guid <<get>> <<set>>
+    + ProductId : Guid? <<get>> <<set>>
     + Product : Product? <<get>> <<set>>
 }
+ITimestampedEntity <|-- Order
 @enduml

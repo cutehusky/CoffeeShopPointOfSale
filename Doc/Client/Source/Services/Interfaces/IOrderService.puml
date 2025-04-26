@@ -1,5 +1,6 @@
 @startuml
 interface IOrderService {
+    GetByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<Tuple<List<OrderDTO>, int>>
 }
 "IRepository`1" "<OrderDTO>" <|-- IOrderService
 @enduml

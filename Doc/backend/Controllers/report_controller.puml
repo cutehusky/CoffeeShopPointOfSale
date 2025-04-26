@@ -6,4 +6,5 @@
 !include ./ProductController.puml
 !include ./SalesPromotionController.puml
 !include ./VoucherController.puml
+!include ./LLMController.puml
 @enduml

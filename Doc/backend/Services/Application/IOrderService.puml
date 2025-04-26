@@ -1,0 +1,6 @@
+@startuml
+interface IOrderService {
+    + GetByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<List<OrderDTO>>
+}
+"ICRUDService`1" "<OrderDTO>" <|-- IOrderService
+@enduml

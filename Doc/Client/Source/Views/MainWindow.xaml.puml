@@ -2,6 +2,7 @@
 class MainWindow <<sealed>> <<partial>> {
     + HeaderViewModel : HeaderViewModel <<get>> <<set>>
     + MainWindow()
+    + GetFrame() : Frame
     - Navigation_ItemInvoked(sender:NavigationView, args:NavigationViewItemInvokedEventArgs) : void
     - Navigation_SelectionChanged(sender:NavigationView, args:NavigationViewSelectionChangedEventArgs) : void
 }

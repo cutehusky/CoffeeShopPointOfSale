@@ -1,0 +1,8 @@
+@startuml
+interface IFileStorage {
+    UploadFileAsync(id:Guid, path:string, fileName:string, stream:Stream) : Task<bool>
+    DeleteFileAsync(fileName:string) : Task<bool>
+    GetFileAsync(filePath:string) : Task<Stream?>
+    FileExistsAsync(fileName:string) : Task<bool>
+}
+@enduml

@@ -1,0 +1,19 @@
+@startuml
+class IngredientViewModel {
+    - _ingredientId : Guid
+    - _name : string = ""
+    - _unit : string = ""
+    - _quantity : float = 1
+    - _warningThreshold : float = 0
+    + IngredientId : Guid <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + Unit : string <<get>> <<set>>
+    + Quantity : float <<get>> <<set>>
+    + WarningThreshold : float <<get>> <<set>>
+    + State : string <<get>>
+    + IngredientViewModel(dto:IngredientDTO)
+    + IngredientViewModel()
+    + ToDTO() : IngredientDTO
+}
+ViewModelBase <|-- IngredientViewModel
+@enduml

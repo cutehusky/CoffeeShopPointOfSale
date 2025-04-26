@@ -1,0 +1,57 @@
+@startuml
+class RevenueReportViewModel {
+    + Categories : List<DisplayItem<ReportCategory>> <<get>> <<set>>
+    - _initialYear : int = 2024
+    - _availableTimeRanges : List<DisplayItem<TimeRange>>
+    - _selectedCategory : DisplayItem<ReportCategory>?
+    - _selectedTimeRange : DisplayItem<TimeRange>?
+    + Series : ObservableCollection<ISeries> <<get>> <<set>>
+    + XAxes : ObservableCollection<ICartesianAxis> <<get>> <<set>>
+    + AvailableTimeRanges : List<DisplayItem<TimeRange>> <<get>> <<set>>
+    + SelectedCategory : DisplayItem<ReportCategory>? <<get>> <<set>>
+    + SelectedTimeRange : DisplayItem<TimeRange>? <<get>> <<set>>
+    + RevenueReportViewModel()
+    - LoadTimeRange(category:ReportCategory?) : void
+    - <<async>> LoadChartForCategory(category:ReportCategory, timeRange:TimeRange) : void
+    - <<async>> LoadTotalRevenueChart(orderService:IOrderService, timeRange:TimeRange, startDate:DateTime, endDate:DateTime) : Task
+    - <<async>> LoadExpensesChart(invoiceService:IInvoiceService, timeRange:TimeRange, startDate:DateTime, endDate:DateTime) : Task
+    - <<async>> LoadProfitChart(orderService:IOrderService, invoiceService:IInvoiceService, timeRange:TimeRange, startDate:DateTime, endDate:DateTime) : Task
+    - <<async>> LoadTotalRevenueComparisonChart(orderService:IOrderService, endDate:DateTime) : Task
+    - <<async>> LoadProfitComparisonChart(orderService:IOrderService, invoiceService:IInvoiceService, endDate:DateTime) : Task
+    - AccumulateProfitData(data:float[], orders:IEnumerable<OrderDTO>, invoices:IEnumerable<InvoiceDTO>, byQuarter:bool) : void
+    - RenderChart(data:float[], labels:string[], seriesName:string?, rotation:double) : void
+    - RenderChart(seriesCollection:IEnumerable<ColumnSeries<float>>, labels:string[], rotation:double) : void
+    - GetStartAndEndDate(timeRange:TimeRange) : Tuple<DateTime, DateTime>
+    {static} - ConvertUtcToLocal(utcTime:DateTime) : DateTime
+}
+enum ReportCategory {
+    TotalRevenue,
+    Expenses,
+    Profit,
+    TotalRevenueComparison,
+    ProfitComparison,
+}
+enum TimeRange {
+    Daily,
+    Weekly,
+    Monthly,
+    Quarterly,
+    Yearly,
+}
+enum ChartType {
+    Column,
+    Line,
+    Bar,
+}
+class "DisplayItem`1"<T> {
+    + Value : T <<get>> <<set>>
+    + DisplayName : string <<get>> <<set>>
+    + DisplayItem(value:T, displayName:string)
+    + <<override>> ToString() : string
+}
+ViewModelBase <|-- RevenueReportViewModel
+RevenueReportViewModel +-- ReportCategory
+RevenueReportViewModel +-- TimeRange
+RevenueReportViewModel +-- ChartType
+RevenueReportViewModel +-- "DisplayItem`1"
+@enduml

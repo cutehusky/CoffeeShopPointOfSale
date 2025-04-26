@@ -2,7 +2,7 @@
 class RestDeviceService {
     + RestDeviceService(httpClient:HttpClient)
     + <<async>> Add(value:DeviceDTO) : Task<bool>
-    + <<async>> GetAll(offset:int, limit:int) : Task<List<DeviceDTO>>
+    + <<async>> GetAll(offset:int, limit:int, filter:int) : Task<Tuple<List<DeviceDTO>, int>>
     + <<async>> GetById(id:Guid) : Task<DeviceDTO?>
     + <<async>> Update(newValue:DeviceDTO) : Task<bool>
     + <<async>> DeleteById(id:Guid) : Task<bool>

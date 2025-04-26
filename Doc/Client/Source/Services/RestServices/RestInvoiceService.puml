@@ -2,10 +2,11 @@
 class RestInvoiceService {
     + RestInvoiceService(httpClient:HttpClient)
     + <<async>> Add(value:InvoiceDTO) : Task<bool>
-    + <<async>> GetAll(offset:int, limit:int) : Task<List<InvoiceDTO>>
+    + <<async>> GetAll(offset:int, limit:int, filter:int) : Task<Tuple<List<InvoiceDTO>, int>>
     + <<async>> GetById(id:Guid) : Task<InvoiceDTO?>
     + <<async>> Update(newValue:InvoiceDTO) : Task<bool>
     + <<async>> DeleteById(id:Guid) : Task<bool>
+    + <<async>> GetByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<Tuple<List<InvoiceDTO>, int>>
 }
 RestService <|-- RestInvoiceService
 IInvoiceService <|-- RestInvoiceService

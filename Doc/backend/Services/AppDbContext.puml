@@ -9,8 +9,6 @@ class AppDbContext {
     + Invoices : DbSet<Invoice> <<get>> <<set>>
     + SalesPromotions : DbSet<SalesPromotion> <<get>> <<set>>
     + Vouchers : DbSet<Voucher> <<get>> <<set>>
-    # <<override>> OnModelCreating(modelBuilder:ModelBuilder) : void
-    # <<override>> OnConfiguring(options:DbContextOptionsBuilder) : void
 }
 DbContext <|-- AppDbContext
 @enduml

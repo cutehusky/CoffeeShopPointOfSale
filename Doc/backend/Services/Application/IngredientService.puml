@@ -2,11 +2,12 @@
 class IngredientService {
     + IngredientService(appDbContext:AppDbContext)
     + <<async>> Add(value:IngredientDTO) : Task<bool>
-    + <<async>> GetAll(offset:int, limit:int) : Task<List<IngredientDTO>>
+    + <<async>> GetAll(offset:int, limit:int, filter:int) : Task<List<IngredientDTO>>
     + <<async>> GetById(id:Guid) : Task<IngredientDTO?>
     + <<async>> Update(newValue:IngredientDTO) : Task<bool>
     + <<async>> DeleteById(id:Guid) : Task<bool>
+    + Count(filter:int) : Task<int>
 }
 EntityFrameworkService <|-- IngredientService
-"IRepository`1" "<IngredientDTO>" <|-- IngredientService
+IIngredientService <|-- IngredientService
 @enduml

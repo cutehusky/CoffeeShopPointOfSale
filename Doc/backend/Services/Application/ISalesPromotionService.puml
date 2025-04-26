@@ -1,0 +1,5 @@
+@startuml
+interface ISalesPromotionService {
+}
+"ICRUDService`1" "<SalesPromotionDTO>" <|-- ISalesPromotionService
+@enduml

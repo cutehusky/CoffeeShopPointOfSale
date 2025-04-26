@@ -1,5 +1,6 @@
 @startuml
 interface IVoucherService {
+    GetByCode(code:string) : Task<VoucherDTO?>
 }
 "IRepository`1" "<VoucherDTO>" <|-- IVoucherService
 @enduml
