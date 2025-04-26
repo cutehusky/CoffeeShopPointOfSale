@@ -42,10 +42,10 @@ namespace CoffeeShopPointOfSale.Views
                 return false;
             if (SalesPromotion.DiscountPercent > 100)
                 return false;
-            if (SalesPromotion.StartDate.Date + SalesPromotion.StartTime < DateTime.Now)
-                return false;
-            if (SalesPromotion.ValidUntil.Date + SalesPromotion.ValidUntilTime < DateTime.Now)
-                return false;
+            //if (SalesPromotion.StartDate.Date + SalesPromotion.StartTime < DateTime.Now)
+            //    return false;
+            //if (SalesPromotion.ValidUntil.Date + SalesPromotion.ValidUntilTime < DateTime.Now)
+            //    return false;
             if (SalesPromotion.StartDate.Date + SalesPromotion.StartTime >=
                 SalesPromotion.ValidUntil.Date + SalesPromotion.ValidUntilTime)
                 return false;

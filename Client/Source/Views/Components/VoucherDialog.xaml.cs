@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using CoffeeShopPointOfSale.ViewModels;
+using DTO;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
@@ -31,8 +32,12 @@ namespace CoffeeShopPointOfSale.Views.Components
             if (Voucher.StartDate.Date + Voucher.StartTime >
                 Voucher.ValidUntil.Date + Voucher.ValidUntilTime)
                 return false;
-            if (Voucher.MaxUseCount < 1)
-                return false;
+            if ((bool)Voucher.IsUnlimited!)
+                Voucher.MaxUseCount = 0;
+            else
+                Voucher.MaxUseCount = Voucher.MaxUseCount < Voucher.UsedCount
+                                    ? Voucher.UsedCount
+                                    : Voucher.MaxUseCount;
             return true;
         }
 
