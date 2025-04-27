@@ -1,0 +1,8 @@
+@startuml
+class ProductDetailsDialog <<sealed>> <<partial>> {
+    + Product : ProductViewModel <<get>> <<set>>
+    + ProductDetailsDialog()
+    # <<override>> CheckValid() : bool
+}
+CustomContentDialog <|-- ProductDetailsDialog
+@enduml

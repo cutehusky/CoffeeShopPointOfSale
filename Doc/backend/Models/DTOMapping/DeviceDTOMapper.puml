@@ -1,0 +1,9 @@
+@startuml
+class DeviceDTOMapper {
+    + ConvertTo(obj:Device) : DeviceDTO
+    + ConvertFrom(obj:DeviceDTO) : Device
+    + CopyTo(from:Device, to:DeviceDTO) : void
+    + CopyFrom(from:Device, to:DeviceDTO) : void
+}
+"IDTOMapper`2" "<Device,DeviceDTO>" <|-- DeviceDTOMapper
+@enduml

@@ -1,0 +1,41 @@
+﻿POST http://localhost:5057/api/Device/DeleteById
+Content-Type: application/json
+
+{
+  "id": "74bb676c-f50f-4ed4-ae23-b92a62e9e5e6"
+}
+
+###
+POST http://localhost:5057/api/Device/Update
+Content-Type: application/json
+
+
+{
+  "DeviceId": "310d97e4-443c-42c2-9f89-a480399c121f",
+  "name": "test device 2 ",
+  "deviceStatus": 1,
+  "description": "test description"
+}
+
+###
+POST http://localhost:5057/api/Device/Add
+Content-Type: application/json
+
+{
+  "name": "test device",
+  "deviceStatus": 1,
+  "description": "test description"
+}
+###
+GET http://localhost:5057/api/Device/GetById?id=310d97e4-443c-42c2-9f89-a480399c121f
+Content-Type: application/json
+
+{}
+
+###
+### GET request to example server
+GET http://localhost:5057/api/Device/GetAll
+
+###
+
+GET http://localhost:5057/api/Device/GetAll?filter=1

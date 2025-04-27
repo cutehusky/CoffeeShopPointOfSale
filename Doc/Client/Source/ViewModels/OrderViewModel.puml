@@ -1,0 +1,43 @@
+@startuml
+class OrderViewModel {
+    - _orderId : Guid
+    - _orderStatus : OrderStatus
+    - _orderCreatedAt : DateTime
+    - _customerName : string = ""
+    - _customerTable : string = ""
+    - _discountAmount : float
+    - _selectedVoucher : VoucherDTO?
+    - _appliedVoucherCode : string = ""
+    - _tax : float = 0.1f
+    - _serviceCharge : float = 0.05f
+    + Products : FullObservableCollection<DetailedOrderViewModel> <<get>>
+    - <<readonly>> _promotionService : ISalesPromotionService
+    + OrderViewModel()
+    + OrderId : Guid <<get>> <<set>>
+    + OrderStatus : OrderStatus <<get>> <<set>>
+    + OrderCreatedAt : DateTime <<get>> <<set>>
+    + CustomerName : string <<get>> <<set>>
+    + CustomerTable : string <<get>> <<set>>
+    + OrderPriceBeforeTax : float <<get>>
+    + OrderPriceAfterDiscount : float <<get>>
+    + OrderPrice : float <<get>>
+    + TaxPrice : float <<get>>
+    + ServiceChargePrice : float <<get>>
+    + TimeNeeded : int <<get>>
+    + Tax : float <<get>> <<set>>
+    + ServiceCharge : float <<get>> <<set>>
+    + DiscountAmount : float <<get>>
+    + SelectedVoucher : VoucherDTO? <<get>> <<set>>
+    + AppliedVoucherCode : string <<get>>
+    + AppliedPromotionsDescription : string <<get>>
+    - <<async>> UpdateDiscount() : void
+    - <<async>> GetActivePromotions() : Task<List<SalesPromotionDTO>>
+    - IsPromotionApplicable(promotion:SalesPromotionDTO) : bool
+    - CheckMinCountPromotion(promotion:SalesPromotionDTO) : bool
+    - CheckProductPromotion(promotion:SalesPromotionDTO) : bool
+    - CalculatePromotionDiscount(promotion:SalesPromotionDTO) : float
+    + {static} FromDTO(orderDto:OrderDTO) : OrderViewModel
+    + ToDTO() : OrderDTO
+}
+ViewModelBase <|-- OrderViewModel
+@enduml

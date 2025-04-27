@@ -1,0 +1,13 @@
+@startuml
+class RestLLMService {
+    + RestLLMService(httpClient:HttpClient)
+    + <<async>> GetLLMSearchChart(prompt:string) : Task<List<ChartDataFloat>>
+    + <<async>> GetLLMSearchDevice(prompt:string) : Task<List<DeviceDTO>>
+    + <<async>> GetLLMSearchIngredient(prompt:string) : Task<List<IngredientDTO>>
+    + <<async>> GetLLMSearchInvoice(prompt:string) : Task<List<InvoiceDTO>>
+    + <<async>> GetLLMSearchOrder(prompt:string) : Task<List<OrderDTO>>
+    + <<async>> GetLLMSearchProduct(prompt:string) : Task<List<ProductDTO>>
+}
+RestService <|-- RestLLMService
+ILLMService <|-- RestLLMService
+@enduml

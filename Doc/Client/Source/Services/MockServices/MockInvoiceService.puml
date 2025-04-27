@@ -1,0 +1,11 @@
+@startuml
+class MockInvoiceService {
+    + Add(value:InvoiceDTO) : Task<bool>
+    + GetAll(offset:int, limit:int, filter:int) : Task<Tuple<List<InvoiceDTO>, int>>
+    + GetById(id:Guid) : Task<InvoiceDTO?>
+    + Update(newValue:InvoiceDTO) : Task<bool>
+    + DeleteById(id:Guid) : Task<bool>
+    - GetByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<Tuple<List<InvoiceDTO>, int>>
+}
+IInvoiceService <|-- MockInvoiceService
+@enduml

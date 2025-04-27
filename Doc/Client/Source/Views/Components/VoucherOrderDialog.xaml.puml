@@ -1,0 +1,13 @@
+@startuml
+class VoucherOrderDialog <<sealed>> <<partial>> {
+    + AvailableVouchers : ObservableCollection<VoucherDTO> <<get>>
+    + SelectedVoucher : VoucherDTO <<get>> <<set>>
+    + EnteredCode : string <<get>> <<set>>
+    + VoucherOrderDialog()
+    - <<async>> LoadVouchers() : void
+    - VoucherComboBox_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - CodeTextBox_TextChanged(sender:object, e:TextChangedEventArgs) : void
+    # <<override>> CheckValid() : bool
+}
+CustomContentDialog <|-- VoucherOrderDialog
+@enduml

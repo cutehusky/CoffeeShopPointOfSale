@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  CoffeeShopSaleOfPoint:
+    image: postgres:latest
+    container_name: CoffeeShopSaleOfPoint_postgres_db
+    restart: always
+    environment:
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: coffeeshop_pos
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "1234"
+    ports:
+      - "5432:5432"

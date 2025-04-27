@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Application
+    x:Class="CoffeeShopPointOfSale.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
+    xmlns:converters="using:CoffeeShopPointOfSale.Views.Converters"
+    xmlns:local="using:CoffeeShopPointOfSale">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <!--  Other merged dictionaries here  -->
+            </ResourceDictionary.MergedDictionaries>
+            <!--  Other app resources here  -->
+            <Color x:Key="Brown50">#fdecd5</Color>
+            <Color x:Key="Brown100">#e3caae</Color>
+            <Color x:Key="Brown200">#C6A989</Color>
+            <Color x:Key="Brown250">#b69674</Color>
+            <Color x:Key="Brown300">#a78863</Color>
+            <Color x:Key="Brown400">#906f46</Color>
+            <Color x:Key="Brown500">#78562a</Color>
+            <Color x:Key="Brown700">#5f401b</Color>
+            <Color x:Key="White">#FFFFFF</Color>
+            <Color x:Key="Gray">Gray</Color>
+            <Color x:Key="LightGray">LightGray</Color>
+            <Color x:Key="Transparent">Transparent</Color>
+            <SolidColorBrush x:Key="SystemControlAccentBrush" Color="{StaticResource Brown200}" />
+            <SolidColorBrush x:Key="SystemAccentColor" Color="{StaticResource Brown200}" />
+
+            <!--
+                Get resources key in here to modify:
+                "C:\Program Files (x86)\Windows Kits\10\DesignTime\CommonConfiguration\Neutral\UAP\10.0.22621.0\Generic\generic.xaml"
+                thank to: https://stackoverflow.com/questions/69741745/winui-3-0-desktop-background-color-of-textbox-gets-changed-on-mouse-over
+            -->
+
+            <!--  Define the colors for the toggle switch  -->
+            <Color x:Key="ToggleSwitchFillOn">#78562a</Color>
+            <Color x:Key="ToggleSwitchFillOnPointerOver">#78562a</Color>
+            <Color x:Key="ToggleSwitchFillOnPressed">#5f401b</Color>
+            <Color x:Key="ToggleSwitchStrokeOn">#5f401b</Color>
+
+
+            <!--  Define the colors for the text box  -->
+            <Style TargetType="TextBox">
+                <Setter Property="Background" Value="{StaticResource Brown200}" />
+                <Setter Property="Foreground" Value="{StaticResource White}" />
+                <Setter Property="BorderBrush" Value="{StaticResource White}" />
+                <Setter Property="SelectionHighlightColor" Value="{StaticResource TextBoxSelectionHighlightColor}" />
+                <Setter Property="SelectionHighlightColorWhenNotFocused" Value="{StaticResource TextBoxSelectionHighlightColor}" />
+                <Setter Property="PlaceholderForeground" Value="{StaticResource White}" />
+            </Style>
+
+            <Style TargetType="NumberBox">
+                <Setter Property="Background" Value="{StaticResource Brown200}" />
+                <Setter Property="Foreground" Value="{StaticResource White}" />
+                <Setter Property="BorderBrush" Value="{StaticResource White}" />
+                <Setter Property="SelectionHighlightColor" Value="{StaticResource TextBoxSelectionHighlightColor}" />
+            </Style>
+
+            <SolidColorBrush x:Key="TextBoxFocusVisualPrimaryBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="TextBoxFocusVisualSecondaryBrush" Color="Transparent" />
+
+            <StaticResource x:Key="TextControlForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="White" />
+            <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="White" />
+            <StaticResource x:Key="TextControlBackground" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Brown200" />
+            <StaticResource x:Key="TextControlBorderBrush" ResourceKey="Brown100" />
+            <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="White" />
+            <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="White" />
+            <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="White" />
+            <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="White" />
+            <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlHeaderForegroundDisabled" ResourceKey="White" />
+            <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="Brown300" />
+            <SolidColorBrush x:Key="TextBoxSelectionHighlightColor" Color="{StaticResource Brown300}" />
+
+            <StaticResource x:Key="TextControlButtonBackground" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrush" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrushPointerOver" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonBorderBrushPressed" ResourceKey="Transparent" />
+            <StaticResource x:Key="TextControlButtonForeground" ResourceKey="White" />
+            <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="LightGray" />
+            <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="Gray" />
+
+            <!--  Define the colors for the Content dialog  -->
+            <Style TargetType="ContentDialog">
+                <Setter Property="Background" Value="{StaticResource Brown200}" />
+                <Setter Property="Foreground" Value="{StaticResource White}" />
+            </Style>
+
+            <!--  Define the colors for the NavigationView  -->
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="NavigationViewButtonForegroundPointerOver" Color="{StaticResource Brown300}" />
+            <SolidColorBrush x:Key="NavigationViewItemForeground" Color="{StaticResource Brown200}" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelectedPressed" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundPressed" Color="{StaticResource Brown400}" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundPointerOver" Color="{StaticResource Brown300}" />
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelectedPointerOver" Color="{StaticResource Brown500}" />
+
+            <!--  Define the colors for the ListView  -->
+            <Style TargetType="ListViewItem">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListViewItem">
+                            <ListViewItemPresenter
+                                SelectionIndicatorBrush="{StaticResource ListViewItemSelectionIndicator}"
+                                SelectionIndicatorMode="Inline"
+                                SelectionIndicatorPointerOverBrush="{StaticResource ListViewItemSelectionIndicatorPointerOver}"
+                                SelectionIndicatorPressedBrush="{StaticResource ListViewSelectionIndicatorPressed}" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <SolidColorBrush x:Key="ListViewItemSelectionIndicator" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="ListViewItemSelectionIndicatorPointerOver" Color="{StaticResource Brown500}" />
+            <SolidColorBrush x:Key="ListViewSelectionIndicatorPressed" Color="{StaticResource Brown200}" />
+
+            <!--  Define the colors for the DataGrid  -->
+            <Style x:Key="CellTextBlockStyle" TargetType="TextBlock">
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="Margin" Value="10" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <Style x:Key="CustomHeaderStyle" TargetType="ContentControl">
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Padding" Value="10" />
+            </Style>
+
+            <Style x:Key="CustomDataGridRowStyle" TargetType="controls:DataGridRow">
+                <Setter Property="Background" Value="{StaticResource Brown50}" />
+                <Setter Property="Foreground" Value="{StaticResource Brown500}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+            </Style>
+
+            <SolidColorBrush x:Key="DataGridCellFocusVisualPrimaryBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="DataGridCellFocusVisualSecondaryBrush" Color=" Transparent" />
+
+            <StaticResource x:Key="DataGridRowSelectedBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridRowSelectedHoveredBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridRowHoveredBackgroundColor" ResourceKey="Brown100" />
+            <StaticResource x:Key="DataGridRowSelectedUnfocusedBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundColor" ResourceKey="Brown300" />
+
+            <StaticResource x:Key="DataGridColumnHeaderForegroundBrush" ResourceKey="White" />
+            <StaticResource x:Key="DataGridColumnHeaderBackgroundColor" ResourceKey="Brown500" />
+            <StaticResource x:Key="DataGridColumnHeaderHoveredBackgroundColor" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridColumnHeaderPressedBackgroundColor" ResourceKey="Brown700" />
+            <StaticResource x:Key="DataGridColumnHeaderDraggedBackgroundBrush" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridColumnHeaderPointerOverBrush" ResourceKey="DataGridColumnHeaderHoveredBackgroundColor" />
+            <StaticResource x:Key="DataGridColumnHeaderPressedBrush" ResourceKey="DataGridColumnHeaderPressedBackgroundColor" />
+
+            <StaticResource x:Key="DataGridDetailsPresenterBackgroundBrush" ResourceKey="Brown300" />
+            <StaticResource x:Key="DataGridFillerColumnGridLinesBrush" ResourceKey="Brown300" />
+            <Color x:Key="AppTitleBackgroundColor">#C6A989</Color>
+            <Color x:Key="TableHeaderBackground">#6D4C41</Color>
+            <Color x:Key="AppTitleForegroundColor">#FFFF</Color>
+
+
+            <converters:PageItemActiveConverter x:Key="PageItemActiveConverter" />
+            <converters:PageHighlightConverter x:Key="PageHighlightConverter" />
+            <converters:QuantityUnitConverter x:Key="QuantityUnitConverter" />
+            <converters:StateColorConverter x:Key="StateColorConverter" />
+            <converters:DeviceStateConverter x:Key="DeviceStateConverter" />
+            <converters:DeviceStateViewConverter x:Key="DeviceStateViewConverter" />
+            <converters:DeviceStateColorConverter x:Key="DeviceStateColorConverter" />
+            <converters:PromotionTypeConverter x:Key="PromotionTypeConverter" />
+            <converters:DateTimeConverter x:Key="DateTimeConverter" />
+            <converters:DateExpirationColorConverter x:Key="DateExpirationColorConverter" />
+            <converters:OrderStateColorConverter x:Key="OrderStateColorConverter" />
+
+            <converters:VoucherUseCountConverter x:Key="VoucherUseCountConverter" />
+        </ResourceDictionary>
+
+    </Application.Resources>
+</Application>

@@ -1,0 +1,8 @@
+@startuml
+class VoucherCollectionViewModel {
+    + Vouchers : ObservableCollection<VoucherViewModel> <<get>> <<set>>
+    + Add(items:IEnumerable<VoucherDTO>) : void
+    + Clear() : void
+}
+"ICollectionViewModel`1" "<VoucherDTO>" <|-- VoucherCollectionViewModel
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+class IngredientDialog <<sealed>> <<partial>> {
+    + Ingredient : IngredientViewModel <<get>> <<set>>
+    <<override>> # CheckValid() : bool
+    + AvailableUnits : ObservableCollection<string> <<get>>
+    + IngredientDialog()
+    - QuantityBox_ValueChanged(sender:NumberBox, args:NumberBoxValueChangedEventArgs) : void
+    - WarningThresholdBox_ValueChanged(sender:NumberBox, args:NumberBoxValueChangedEventArgs) : void
+}
+CustomContentDialog <|-- IngredientDialog
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+class SalesPromotionFormPage <<sealed>> <<partial>> {
+    + SalesPromotion : SalesPromotionViewModel <<get>> <<set>>
+    + PromotionTypeOption : ObservableCollection<string>
+    + SalesPromotionFormPage()
+    # <<override>> CheckValid() : bool
+    # <<override>> OnNavigatedTo(e:NavigationEventArgs) : void
+    - StartDatePicker_OnSelectedDateChanged(sender:DatePicker, args:DatePickerSelectedValueChangedEventArgs) : void
+    - StartTimePicker_OnSelectedTimeChanged(sender:TimePicker, args:TimePickerSelectedValueChangedEventArgs) : void
+    - ValidUntilDatePicker_OnSelectedDateChanged(sender:DatePicker, args:DatePickerSelectedValueChangedEventArgs) : void
+    - ValidUntilTimePicker_OnSelectedTimeChanged(sender:TimePicker, args:TimePickerSelectedValueChangedEventArgs) : void
+    - PromoTypeSelector_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - <<async>> AddButton_OnClick(sender:object, e:RoutedEventArgs) : void
+    - ProductsDataGrid_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - DelButton_OnClick(sender:object, e:RoutedEventArgs) : void
+    - AddQuantityButton_OnClick(sender:object, e:RoutedEventArgs) : void
+    - SubtractQuantityButton_OnClick(sender:object, e:RoutedEventArgs) : void
+}
+CustomFormPage <|-- SalesPromotionFormPage
+@enduml

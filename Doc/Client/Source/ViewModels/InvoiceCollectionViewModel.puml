@@ -1,0 +1,8 @@
+@startuml
+class InvoiceCollectionViewModel {
+    + Invoices : ObservableCollection<InvoiceViewModel> <<get>> <<set>>
+    + Add(invoiceDtos:IEnumerable<InvoiceDTO>) : void
+    + Clear() : void
+}
+"ICollectionViewModel`1" "<InvoiceDTO>" <|-- InvoiceCollectionViewModel
+@enduml

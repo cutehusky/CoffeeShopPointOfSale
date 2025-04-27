@@ -1,0 +1,7 @@
+﻿use case-sensitive table name and column name. 
+use "" for table name and column name.
+Don't end with ;
+sql query must be used for PostgreSQL.
+don't use markdown output.
+don't output in format ```sql ```
+output sql query string only without any explanation.

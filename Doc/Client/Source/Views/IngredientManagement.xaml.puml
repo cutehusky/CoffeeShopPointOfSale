@@ -1,0 +1,17 @@
+@startuml
+class IngredientManagement <<sealed>> <<partial>> {
+    + IngredientsViewModel : IngredientCollectionViewModel <<get>> <<set>>
+    - _filter : IngredientStatusFilter
+    - _lastSelectedIndex : int
+    + IngredientManagement()
+    - <<async>> LoadIngredients(offset:int, limit:int) : Task
+    - IngredientDataGrid_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - <<async>> DeleteButton_Click(sender:object, e:RoutedEventArgs) : void
+    - <<async>> AddButton_Click(sender:object, e:RoutedEventArgs) : void
+    - StateFilter_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - PagingBar_OnPageChanged(offset:int, limit:int) : Task
+    - ShowError(message:string) : void
+    - <<async>> UpdateButton_OnClick(sender:object, e:RoutedEventArgs) : void
+}
+Page <|-- IngredientManagement
+@enduml

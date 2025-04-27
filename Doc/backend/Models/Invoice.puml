@@ -1,0 +1,23 @@
+@startuml
+class Invoice {
+    + InvoiceId : Guid <<get>> <<set>>
+    + Name : string <<get>> <<set>> = ""
+    + InvoiceDescription : string? <<get>> <<set>>
+    + ExpenseAmount : float <<get>> <<set>>
+    + Timestamp : DateTime <<get>> <<set>>
+    + InvoiceDetail : ICollection<InvoiceDetail> <<get>> <<set>>
+    + CreatedAt : DateTime <<get>> <<set>>
+    + UpdatedAt : DateTime <<get>> <<set>>
+}
+class InvoiceDetail {
+    + InvoiceId : Guid <<get>> <<set>>
+    + No : int <<get>> <<set>>
+    + Name : string <<get>> <<set>> = ""
+    + Tax : float <<get>> <<set>> = 0
+    + ExpenseAmount : float <<get>> <<set>> = 0
+    + Quantity : float <<get>> <<set>> = 0
+    + IngredientId : Guid? <<get>> <<set>>
+    + Ingredient : Ingredient? <<get>> <<set>>
+}
+ITimestampedEntity <|-- Invoice
+@enduml

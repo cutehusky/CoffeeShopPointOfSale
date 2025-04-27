@@ -1,0 +1,13 @@
+@startuml
+class RestOrderService {
+    + RestOrderService(httpClient:HttpClient)
+    + <<async>> Add(value:OrderDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int, filter:int) : Task<Tuple<List<OrderDTO>, int>>
+    + <<async>> GetById(id:Guid) : Task<OrderDTO?>
+    + <<async>> GetByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<Tuple<List<OrderDTO>, int>>
+    + <<async>> Update(newValue:OrderDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+}
+RestService <|-- RestOrderService
+IOrderService <|-- RestOrderService
+@enduml

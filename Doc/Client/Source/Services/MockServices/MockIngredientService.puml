@@ -1,0 +1,10 @@
+@startuml
+class MockIngredientService {
+    + Add(value:IngredientDTO) : Task<bool>
+    + GetAll(offset:int, limit:int, filter:int) : Task<Tuple<List<IngredientDTO>, int>>
+    + GetById(id:Guid) : Task<IngredientDTO?>
+    + Update(newValue:IngredientDTO) : Task<bool>
+    + DeleteById(id:Guid) : Task<bool>
+}
+IIngredientService <|-- MockIngredientService
+@enduml

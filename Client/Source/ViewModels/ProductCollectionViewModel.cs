@@ -1,0 +1,32 @@
+﻿using System;
+using System.Collections.ObjectModel;
+using System.IO;
+using DTO;
+using Microsoft.UI.Xaml.Media.Imaging;
+
+namespace CoffeeShopPointOfSale.ViewModels
+{
+    public class ProductCollectionViewModel
+    {
+        public ObservableCollection<ProductViewModel> Products { get; set; } = new();
+
+        // Keep the existing DTO-based Add method
+        public async void Add(ProductDTO productDto, Stream? preview)
+        {
+            var vm = ProductViewModel.FromDTO(productDto);
+            vm.PreviewImage = preview;
+            if (preview != null)
+            {
+                var bmpImage = new BitmapImage();
+                var randomAccessStream = preview.AsRandomAccessStream();
+                await bmpImage.SetSourceAsync(randomAccessStream);
+                vm.PreviewBitmap = bmpImage;
+                randomAccessStream.Seek(0);
+            }
+            Products.Add(vm);
+        }
+        
+        // Existing methods remain the same
+        public void Clear() => Products.Clear();
+    }
+}

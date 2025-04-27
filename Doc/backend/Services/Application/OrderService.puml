@@ -1,0 +1,14 @@
+@startuml
+class OrderService {
+    + OrderService(appDbContext:AppDbContext)
+    + <<async>> Add(value:OrderDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int, filter:int) : Task<List<OrderDTO>>
+    + <<async>> GetById(id:Guid) : Task<OrderDTO?>
+    + <<async>> GetByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<List<OrderDTO>>
+    + <<async>> Update(newValue:OrderDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+    + Count(filter:int) : Task<int>
+}
+EntityFrameworkService <|-- OrderService
+IOrderService <|-- OrderService
+@enduml

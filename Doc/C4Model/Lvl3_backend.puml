@@ -1,0 +1,80 @@
+﻿@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+System_Ext(geminiAlias, "Google Gemini", "Provides AI-powered language and data processing services.")
+Container(desktopApp, "Desktop Application", "C#, WinUI3", "User-facing application for managing manage orders, invoice, ingredient, device, and viewing sales reports")
+ContainerDb(db, "Database", "PostgreSQL", "Stores product details, orders, invoices, and customer transactions securely.")
+
+Container_Boundary(asp_server, "API Server", "C#, ASP.NET Core 9 MVC") {
+    Component(deviceController, "DeviceController", "MVC API Controller", "Handles individual device operations")
+    Component(ingredientController, "IngredientController", "MVC API Controller", "Handles ingredient operations")
+    Component(invoiceController, "InvoiceController", "MVC API Controller", "Handles invoice operations")
+    Component(orderController, "OrderController", "MVC API Controller", "Handles order operations")
+    Component(productController, "ProductController", "MVC API Controller", "Handles product operations")
+    Component(salesPromotionController, "SalesPromotionController", "MVC API Controller", "Handles sales promotion operations")
+    Component(voucherController, "VoucherController", "MVC API Controller", "Handles voucher operations")
+    Component(llmController, "LLMController", "MVC API Controller", "Handles AI-powered language and data processing services")
+        
+    Component(deviceService, "DeviceService", "Service provides device-related operations")
+    Component(ingredientService, "IngredientService", "Service provides ingredient management")
+    Component(invoiceService, "InvoiceService", "Service provides invoice handling")
+    Component(orderService, "OrderService", "Service provides order processing")
+    Component(productService, "ProductService", "Service provides product management")
+    Component(salesPromotionService, "SalesPromotionService", "Service provides sales promotions")
+    Component(voucherService, "VoucherService", "Service provides voucher handling")
+    Component(llmService, "LLMService", "Service provides AI-powered language and data processing services")
+    
+    Component(deviceModel, "DeviceModel", "Entity Model", "Device entity model")
+    Component(ingredientModel, "IngredientModel", "Entity Model", "Ingredient entity model")
+    Component(invoiceModel, "InvoiceModel", "Entity Model", "Invoice entity model")
+    Component(orderModel, "OrderModel", "Entity Model", "Order entity model")
+    Component(productModel, "ProductModel", "Entity Model", "Product entity model")
+    Component(salesPromotionModel, "SalesPromotionModel", "Entity Model", "Sales promotion entity model")
+    Component(voucherModel, "VoucherModel", "Entity Model", "Voucher entity model")
+    Component(fileStorage, "FileStorage", "FileStorage", "File storage for images and files")
+}
+
+Rel(desktopApp, deviceController, "Make API call to", "HTTP/REST")
+Rel(desktopApp, ingredientController, "Make API call to", "HTTP/REST")
+Rel(desktopApp, invoiceController, "Make API call to", "HTTP/REST")
+Rel(desktopApp, orderController, "Make API call to", "HTTP/REST")
+Rel(desktopApp, productController, "Make API call to", "HTTP/REST")
+Rel(desktopApp, salesPromotionController, "Make API call to", "HTTP/REST")
+Rel(desktopApp, voucherController, "Make API call to", "HTTP/REST")
+
+Rel(deviceController, deviceService, "Uses")
+Rel(ingredientController, ingredientService, "Uses")
+Rel(invoiceController, invoiceService, "Uses")
+Rel(orderController, orderService, "Uses")
+Rel(productController, productService, "Uses")
+Rel(salesPromotionController, salesPromotionService, "Uses")
+Rel(voucherController, voucherService, "Uses")
+
+Rel(deviceService, deviceModel, "Uses")
+Rel(ingredientService, ingredientModel, "Uses")
+Rel(invoiceService, invoiceModel, "Uses")
+Rel(orderService, orderModel, "Uses")
+Rel(productService, productModel, "Uses")
+Rel(productService, fileStorage, "Uses")
+Rel(salesPromotionService, salesPromotionModel, "Uses")
+Rel(voucherService, voucherModel, "Uses")
+Rel(llmService, voucherModel, "Uses")
+Rel(llmService, productModel, "Uses")
+Rel(llmService, invoiceModel, "Uses")
+Rel(llmService, deviceModel, "Uses")
+Rel(llmService, ingredientModel, "Uses")
+
+Rel(deviceModel, db, "Reads from and writes to", "Entity Framework")
+Rel(ingredientModel, db, "Reads from and writes to", "Entity Framework")
+Rel(invoiceModel, db, "Reads from and writes to", "Entity Framework")
+Rel(orderModel, db, "Reads from and writes to", "Entity Framework")
+Rel(productModel, db, "Reads from and writes to", "Entity Framework")
+Rel(salesPromotionModel, db, "Reads from and writes to", "Entity Framework")
+Rel(voucherModel, db, "Reads from and writes to", "Entity Framework")
+
+Rel(desktopApp, llmController, "Uses")
+Rel(llmController, llmService, "Uses")
+Rel(llmService, geminiAlias, "Utilizes for AI-based assistance and report", "HTTP/REST")
+@enduml

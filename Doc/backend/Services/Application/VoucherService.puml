@@ -1,0 +1,14 @@
+@startuml
+class VoucherService {
+    + VoucherService(appDbContext:AppDbContext)
+    + <<async>> Add(value:VoucherDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int, filter:int) : Task<List<VoucherDTO>>
+    + <<async>> GetById(id:Guid) : Task<VoucherDTO?>
+    + <<async>> GetByCode(code:string) : Task<VoucherDTO?>
+    + <<async>> Update(newValue:VoucherDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+    + Count(filter:int) : Task<int>
+}
+EntityFrameworkService <|-- VoucherService
+IVoucherService <|-- VoucherService
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+class MockSalesPromotionService {
+    + Add(value:SalesPromotionDTO) : Task<bool>
+    + GetAll(offset:int, limit:int, filter:int) : Task<Tuple<List<SalesPromotionDTO>, int>>
+    + GetById(id:Guid) : Task<SalesPromotionDTO?>
+    + Update(newValue:SalesPromotionDTO) : Task<bool>
+    + DeleteById(id:Guid) : Task<bool>
+}
+ISalesPromotionService <|-- MockSalesPromotionService
+@enduml

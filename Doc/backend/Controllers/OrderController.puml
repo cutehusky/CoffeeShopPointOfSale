@@ -1,0 +1,12 @@
+@startuml
+class OrderController {
+    + OrderController(logger:ILogger<OrderController>, orderService:IOrderService)
+    + <<async>> Add(order:OrderDTO) : Task<IActionResult>
+    + <<async>> GetAll(limit:int, offset:int, filter:OrderStatusFilter) : Task<IActionResult>
+    + <<async>> GetById(id:string) : Task<IActionResult>
+    + <<async>> GetByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<IActionResult>
+    + <<async>> Update(order:OrderDTO) : Task<IActionResult>
+    + <<async>> DeleteById(request:IdRequest) : Task<IActionResult>
+}
+Controller <|-- OrderController
+@enduml

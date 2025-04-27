@@ -1,0 +1,9 @@
+@startuml
+class DeviceCollectionViewModel {
+    + Devices : ObservableCollection<DeviceViewModel> <<get>> <<set>>
+    + Add(deviceDto:DeviceDTO) : void
+    + Add(deviceDtos:IEnumerable<DeviceDTO>) : void
+    + Clear() : void
+}
+"ICollectionViewModel`1" "<DeviceDTO>" <|-- DeviceCollectionViewModel
+@enduml

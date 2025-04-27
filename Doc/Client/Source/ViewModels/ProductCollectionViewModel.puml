@@ -1,0 +1,7 @@
+@startuml
+class ProductCollectionViewModel {
+    + Products : ObservableCollection<ProductViewModel> <<get>> <<set>>
+    + <<async>> Add(productDto:ProductDTO, preview:Stream?) : void
+    + Clear() : void
+}
+@enduml

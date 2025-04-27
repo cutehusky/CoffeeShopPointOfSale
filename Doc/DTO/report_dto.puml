@@ -1,0 +1,22 @@
+@startuml
+!include .\\CommonRequest.puml
+!include .\\CommonResponse.puml
+!include .\\DeviceDTO.puml
+!include .\\IngredientDTO.puml
+!include .\\InvoiceDTO.puml
+!include .\\OrderDTO.puml
+!include .\\ProductDTO.puml
+!include .\\SalesPromotionDTO.puml
+!include .\\VoucherDTO.puml
+
+OrderDTO *-- OrderDetailDTO
+OrderDetailDTO o-- ProductDTO
+OrderDTO o-- OrderStatus
+SalesPromotionDTO o-- PromotionType
+SalesPromotionDTO o-- ProductDTO
+InvoiceDTO *-- InvoiceDetailDTO
+InvoiceDetailDTO o-- IngredientDTO
+DeviceDTO o-- DeviceStatus
+ProductDTO o-- IngredientDTO
+ProductDTO o-- DeviceDTO
+@enduml

@@ -1,0 +1,6 @@
+@startuml
+interface IInvoiceService {
+    + GetByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<List<InvoiceDTO>>
+}
+"ICRUDService`1" "<InvoiceDTO>" <|-- IInvoiceService
+@enduml

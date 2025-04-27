@@ -1,0 +1,12 @@
+@startuml
+class App <<partial>> {
+    - <<const>> ServerBaseUri : string = "http://localhost:5057/"
+    - {static} <<readonly>> HttpClient : HttpClient
+    + App()
+    - SetupMockService() : void
+    - SetupRestService() : void
+    # <<override>> OnLaunched(args:LaunchActivatedEventArgs) : void
+    + MWindow : MainWindow? <<get>> <<set>>
+}
+Application <|-- App
+@enduml

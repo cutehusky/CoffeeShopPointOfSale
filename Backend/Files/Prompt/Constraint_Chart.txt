@@ -1,0 +1,4 @@
+﻿The SQL query must be valid and return a list of chart data. 
+The SQL query must be in the format of:
+SELECT xxx as "Label", yyy as "Value" FROM ... WHERE ... base on description.
+{0}

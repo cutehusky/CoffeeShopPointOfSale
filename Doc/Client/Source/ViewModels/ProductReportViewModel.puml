@@ -1,0 +1,50 @@
+@startuml
+class ProductReportViewModel {
+    + Categories : List<DisplayItem<ReportCategory>> <<get>>
+    + AvailableTimeRanges : List<DisplayItem<TimeRange>> <<get>>
+    + AvailableLimitRanges : List<DisplayItem<int>> <<get>>
+    - _initialYear : int = 2024
+    - _selectedCategory : DisplayItem<ReportCategory>?
+    - _selectedTimeRange : DisplayItem<TimeRange>?
+    - _selectedLimitRange : DisplayItem<int>?
+    + Series : ObservableCollection<ISeries> <<get>> <<set>>
+    + XAxes : ObservableCollection<ICartesianAxis> <<get>> <<set>>
+    + ChartData : ObservableCollection<ChartDataFloat> <<get>> <<set>>
+    + SelectedLimitRange : DisplayItem<int>? <<get>> <<set>>
+    + SelectedCategory : DisplayItem<ReportCategory>? <<get>> <<set>>
+    + Products : ObservableCollection<ProductDTO> <<get>> <<set>>
+    - _selectedProduct : ProductDTO?
+    + SelectedProduct : ProductDTO? <<get>> <<set>>
+    + ShowProductSelection : Visibility <<get>>
+    + ShowLimitRangeSelection : Visibility <<get>>
+    + SelectedTimeRange : DisplayItem<TimeRange>? <<get>> <<set>>
+    + ProductReportViewModel()
+    + <<async>> LoadProducts() : void
+    - GetStartAndEndDate(timeRange:TimeRange) : Tuple<DateTime, DateTime>
+    - <<async>> LoadChartForCategory(category:ReportCategory, timeRange:TimeRange, limitRange:int) : void
+    - UpdateChart(data:IList<T>, labels:IList<string>) : void
+}
+enum ReportCategory {
+    TopNSellingProducts,
+    TopNTotalProducts,
+    PercentageSelling,
+    PercentageTotal,
+    SellingOfProducts,
+    TotalOfProducts,
+}
+enum ChartType {
+    Column,
+    Line,
+    Bar,
+}
+class "DisplayItem`1"<T> {
+    + Value : T <<get>> <<set>>
+    + DisplayName : string <<get>> <<set>>
+    + DisplayItem(value:T, displayName:string)
+    + <<override>> ToString() : string
+}
+ViewModelBase <|-- ProductReportViewModel
+ProductReportViewModel +-- ReportCategory
+ProductReportViewModel +-- ChartType
+ProductReportViewModel +-- "DisplayItem`1"
+@enduml

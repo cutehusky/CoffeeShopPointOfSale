@@ -1,0 +1,12 @@
+@startuml
+interface IProductService {
+    CountByDateRangeAsync(startDate:DateTime, endDate:DateTime, limit:int, offset:int) : Task<List<ChartDataInt>>
+    TotalByDateRangeAsync(startDate:DateTime, endDate:DateTime, limit:int, offset:int) : Task<List<ChartDataFloat>>
+    PercentageOfCountByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<List<ChartDataFloat>>
+    PercentageOfTotalByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<List<ChartDataFloat>>
+    CountProductByDateRangeAsync(productId:Guid, startDate:DateTime, endDate:DateTime, timeRange:TimeRange) : Task<List<ChartDataInt>>
+    TotalProductByDateRangeAsync(productId:Guid, startDate:DateTime, endDate:DateTime, timeRange:TimeRange) : Task<List<ChartDataFloat>>
+}
+"IRepository`1" "<ProductDTO>" <|-- IProductService
+IFileStorage <|-- IProductService
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+class SalesPromotionViewModel {
+    - _promoId : Guid
+    - _name : string = ""
+    - _promotionType : PromotionType
+    - _discountAmount : float
+    - _discountPercent : float
+    - _minOrderAmount : float
+    - _validUntil : DateTimeOffset
+    - _validUntilTime : TimeSpan
+    - _startDate : DateTimeOffset
+    - _startTime : TimeSpan
+    + ValidUntilLocalTime : DateTimeOffset <<get>>
+    + StartDateLocalTime : DateTimeOffset <<get>>
+    + PromoId : Guid <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + PromotionType : PromotionType <<get>> <<set>>
+    + DiscountAmount : float <<get>> <<set>>
+    + DiscountPercent : float <<get>> <<set>>
+    + MinOrderAmount : float <<get>> <<set>>
+    + StartDate : DateTimeOffset <<get>> <<set>>
+    + ValidUntil : DateTimeOffset <<get>> <<set>>
+    + StartTime : TimeSpan <<get>> <<set>>
+    + ValidUntilTime : TimeSpan <<get>> <<set>>
+    + ProductRequiredInstance : ObservableCollection<DetailedOrderViewModel> <<get>> <<set>>
+    + {static} FromDTO(salesPromotionDto:SalesPromotionDTO) : SalesPromotionViewModel
+    + ToDTO() : SalesPromotionDTO
+}
+ViewModelBase <|-- SalesPromotionViewModel
+@enduml

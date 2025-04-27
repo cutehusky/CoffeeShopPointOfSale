@@ -1,0 +1,14 @@
+@startuml
+class IdRequest {
+    + Id : string <<get>> <<set>>
+}
+enum FilterType {
+}
+enum TimeRange {
+    Daily,
+    Weekly,
+    Monthly,
+    Quarterly,
+    Yearly,
+}
+@enduml

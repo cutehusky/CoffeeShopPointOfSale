@@ -1,0 +1,17 @@
+@startuml
+interface ILLMSystemInstruction {
+    + APIKey : string <<get>>
+    + PromptChart : string <<get>>
+    + ConstraintBuildChart : string <<get>>
+    + PromptOrder : string <<get>>
+    + ConstraintOrder : string <<get>>
+    + PromptProduct : string <<get>>
+    + ConstraintProduct : string <<get>>
+    + PromptIngredient : string <<get>>
+    + ConstraintIngredient : string <<get>>
+    + PromptDevice : string <<get>>
+    + ConstraintDevice : string <<get>>
+    + PromptInvoice : string <<get>>
+    + ConstraintInvoice : string <<get>>
+}
+@enduml

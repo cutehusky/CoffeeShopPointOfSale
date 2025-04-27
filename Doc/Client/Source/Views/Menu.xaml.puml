@@ -1,0 +1,9 @@
+@startuml
+class Menu <<sealed>> <<partial>> {
+    + ProductViewModel : ProductCollectionViewModel <<get>> <<set>>
+    + Menu()
+    # <<override>> <<async>> OnNavigatedTo(e:NavigationEventArgs) : void
+    - <<async>> LoadProducts() : Task
+}
+Page <|-- Menu
+@enduml

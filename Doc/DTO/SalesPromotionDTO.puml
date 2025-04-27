@@ -1,0 +1,24 @@
+@startuml
+enum PromotionStatusFilter {
+    All= 0,
+    Active= 1,
+    NotStarted= 2,
+    Expired= 3,
+}
+enum PromotionType {
+    MinCount,
+    Product,
+}
+class SalesPromotionDTO {
+    + PromoId : Guid <<get>> <<set>>
+    + Name : string? <<get>> <<set>>
+    + PromotionType : PromotionType? <<get>> <<set>>
+    + DiscountAmount : float? <<get>> <<set>>
+    + DiscountPercent : float? <<get>> <<set>>
+    + MinOrderAmount : float? <<get>> <<set>>
+    + StartDate : DateTime? <<get>> <<set>>
+    + ValidUntil : DateTime? <<get>> <<set>>
+    + ProductRequired : ICollection<Tuple<Guid, int>>? <<get>> <<set>>
+    + ProductRequiredInstance : ICollection<Tuple<ProductDTO, int>>? <<get>> <<set>>
+}
+@enduml

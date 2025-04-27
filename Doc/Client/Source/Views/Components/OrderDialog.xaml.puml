@@ -1,0 +1,9 @@
+@startuml
+class OrderDialog <<sealed>> <<partial>> {
+    + Order : OrderViewModel <<get>> <<set>>
+    + OrderDialog()
+    # <<override>> CheckValid() : bool
+    - CustomerTable_TextChanged(sender:object, e:TextChangedEventArgs) : void
+}
+CustomContentDialog <|-- OrderDialog
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+enum ProductStatusFilter {
+    All= 0,
+    Available,
+    Unavailable,
+}
+class ProductDTO {
+    + ProductId : Guid <<get>> <<set>>
+    + Category : string? <<get>> <<set>>
+    + Name : string? <<get>> <<set>>
+    + Price : float? <<get>> <<set>>
+    + Description : string? <<get>> <<set>>
+    + ImageUrl : string? <<get>> <<set>>
+    + EstimatedPrepTime : int? <<get>> <<set>>
+    + ProductIngredients : ICollection<Tuple<Guid, float>>? <<get>> <<set>>
+    + ProductIngredientInstances : ICollection<Tuple<IngredientDTO, float>>? <<get>> <<set>>
+    + ProductDevices : ICollection<Guid>? <<get>> <<set>>
+    + ProductDeviceInstances : ICollection<DeviceDTO>? <<get>> <<set>>
+}
+@enduml

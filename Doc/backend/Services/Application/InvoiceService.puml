@@ -1,0 +1,14 @@
+@startuml
+class InvoiceService {
+    + InvoiceService(appDbContext:AppDbContext)
+    + <<async>> Add(value:InvoiceDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int, filter:int) : Task<List<InvoiceDTO>>
+    + <<async>> GetById(id:Guid) : Task<InvoiceDTO?>
+    + <<async>> GetByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<List<InvoiceDTO>>
+    + <<async>> Update(newValue:InvoiceDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+    + Count(filter:int) : Task<int>
+}
+EntityFrameworkService <|-- InvoiceService
+IInvoiceService <|-- InvoiceService
+@enduml

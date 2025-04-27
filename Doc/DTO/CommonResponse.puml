@@ -1,0 +1,19 @@
+@startuml
+class "ActionResponse`1"<T> {
+    + Result : T <<get>> <<set>>
+}
+class "GetAllResponse`1"<T> {
+    + Result : List<T> <<get>> <<set>>
+    + Total : int <<get>> <<set>>
+}
+class "ChartData`1"<T> {
+    + Label : string <<get>> <<set>>
+    + Value : T <<get>> <<set>>
+}
+class ChartDataFloat {
+}
+class ChartDataInt {
+}
+"ChartData`1" "<float>" <|-- ChartDataFloat
+"ChartData`1" "<int>" <|-- ChartDataInt
+@enduml

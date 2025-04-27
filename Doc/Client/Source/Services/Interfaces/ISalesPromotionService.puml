@@ -1,0 +1,5 @@
+@startuml
+interface ISalesPromotionService {
+}
+"IRepository`1" "<SalesPromotionDTO>" <|-- ISalesPromotionService
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+class AppDbContext {
+    + Products : DbSet<Product> <<get>> <<set>>
+    + Orders : DbSet<Order> <<get>> <<set>>
+    + OrderDetails : DbSet<OrderDetail> <<get>> <<set>>
+    + Devices : DbSet<Device> <<get>> <<set>>
+    + Ingredients : DbSet<Ingredient> <<get>> <<set>>
+    + InvoiceDetails : DbSet<InvoiceDetail> <<get>> <<set>>
+    + Invoices : DbSet<Invoice> <<get>> <<set>>
+    + SalesPromotions : DbSet<SalesPromotion> <<get>> <<set>>
+    + Vouchers : DbSet<Voucher> <<get>> <<set>>
+}
+DbContext <|-- AppDbContext
+@enduml

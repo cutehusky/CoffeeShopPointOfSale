@@ -1,0 +1,32 @@
+﻿@startuml
+!include ./Device.puml
+!include ./Ingredient.puml
+!include ./Invoice.puml
+!include ./Order.puml
+!include ./Product.puml
+!include ./SalesPromotion.puml
+!include ./Voucher.puml
+!include ./ITimestampedEntity.puml
+
+Order *-- OrderDetail
+OrderDetail o-- Product
+
+Product_Ingredient o-- Ingredient
+Product_Ingredient --o Product
+
+Device o-- DeviceStatus
+Order o-- OrderStatus
+
+SalesPromotion o-- PromotionType
+
+Product_Device --o Product
+Product_Device o-- Device
+
+Invoice *-- InvoiceDetail
+InvoiceDetail o-- Ingredient
+
+SalesPromotion_Product --o SalesPromotion
+SalesPromotion_Product o-- Product
+
+
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+class InvoiceManagement <<sealed>> <<partial>> {
+    - _lastSelectedIndex : int
+    + InvoicesViewModel : InvoiceCollectionViewModel <<get>> <<set>>
+    + InvoiceManagement()
+    + <<async>> Load(offset:int, limit:int) : Task
+    - <<async>> AddButton_Click(sender:object, e:Microsoft.UI.Xaml.RoutedEventArgs) : void
+    - <<async>> DeleteButton_Click(sender:object, e:Microsoft.UI.Xaml.RoutedEventArgs) : void
+    - ViewDetailButton_Click(sender:object, e:Microsoft.UI.Xaml.RoutedEventArgs) : void
+    - OrderDataGrid_OnSelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - <<async>> ButtonAddDialog_OnClick(value:object) : void
+    + GetPageNumber() : int
+    - PagingBar_OnPageChanged(offset:int, limit:int) : Task
+    - ShowError(message:string) : void
+}
+Page <|-- InvoiceManagement
+IPaginationPage <|-- InvoiceManagement
+@enduml

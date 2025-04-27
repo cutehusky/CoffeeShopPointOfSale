@@ -1,0 +1,10 @@
+﻿@startuml
+!include ./DeviceController.puml
+!include ./IngredientController.puml
+!include ./InvoiceController.puml
+!include ./OrderController.puml
+!include ./ProductController.puml
+!include ./SalesPromotionController.puml
+!include ./VoucherController.puml
+!include ./LLMController.puml
+@enduml

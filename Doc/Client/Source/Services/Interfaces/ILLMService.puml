@@ -1,0 +1,10 @@
+@startuml
+interface ILLMService {
+    GetLLMSearchOrder(prompt:string) : Task<List<OrderDTO>>
+    GetLLMSearchIngredient(prompt:string) : Task<List<IngredientDTO>>
+    GetLLMSearchProduct(prompt:string) : Task<List<ProductDTO>>
+    GetLLMSearchInvoice(prompt:string) : Task<List<InvoiceDTO>>
+    GetLLMSearchDevice(prompt:string) : Task<List<DeviceDTO>>
+    GetLLMSearchChart(prompt:string) : Task<List<ChartDataFloat>>
+}
+@enduml

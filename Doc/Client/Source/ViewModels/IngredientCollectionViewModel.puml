@@ -1,0 +1,8 @@
+@startuml
+class IngredientCollectionViewModel {
+    + Ingredients : ObservableCollection<IngredientViewModel> <<get>> <<set>>
+    + Add(ingredientDtos:IEnumerable<IngredientDTO>) : void
+    + Clear() : void
+}
+"ICollectionViewModel`1" "<IngredientDTO>" <|-- IngredientCollectionViewModel
+@enduml

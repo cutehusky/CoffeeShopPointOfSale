@@ -1,0 +1,29 @@
+@startuml
+class Product {
+    + ProductId : Guid <<get>> <<set>>
+    + Category : string? <<get>> <<set>>
+    + Name : string <<get>> <<set>> = ""
+    + Price : float <<get>> <<set>>
+    + Description : string? <<get>> <<set>>
+    + ImageUrl : string? <<get>> <<set>>
+    + EstimatedPrepTime : int <<get>> <<set>>
+    + ProductIngredients : ICollection<Product_Ingredient> <<get>> <<set>>
+    + ProductDevices : ICollection<Product_Device> <<get>> <<set>>
+    + CreatedAt : DateTime <<get>> <<set>>
+    + UpdatedAt : DateTime <<get>> <<set>>
+}
+class Product_Device {
+    + ProductId : Guid <<get>> <<set>>
+    + Product : Product? <<get>> <<set>>
+    + DeviceId : Guid <<get>> <<set>>
+    + Device : Device? <<get>> <<set>>
+}
+class Product_Ingredient {
+    + ProductId : Guid <<get>> <<set>>
+    + Product : Product? <<get>> <<set>>
+    + IngredientId : Guid <<get>> <<set>>
+    + Ingredient : Ingredient? <<get>> <<set>>
+    + Quantity : float <<get>> <<set>>
+}
+ITimestampedEntity <|-- Product
+@enduml

@@ -1,0 +1,58 @@
+﻿POST http://localhost:5057/api/Invoice/Add
+Content-Type: application/json
+
+{
+  "ExpenseAmount": 150.75,
+  "Name": "ABC",
+  "InvoiceDescription": "Monthly ingredient expenses",
+  "Timestamp": "2025-03-28T10:30:00Z",
+  "InvoiceDetail": [
+    {
+      "Name": "Sugar",
+      "ExpenseAmount": 50.25,
+      "IngredientId": "e4639b36-83dd-4781-a8d2-4007b4563b2d",
+      "Quantity": 10.5
+    },
+    {
+      "Name": "Milk",
+      "ExpenseAmount": 70.00,
+      "IngredientId": "9741970a-2f68-4813-b71f-8382f3d1f18d",
+      "Quantity": 20.0
+    }
+  ]
+}
+
+
+###
+### GET request to example server
+GET http://localhost:5057/api/Invoice/GetAll
+
+###
+POST http://localhost:5057/api/Invoice/DeleteById
+Content-Type: application/json
+{
+  "id": "0a5c011a-dbf2-4593-a954-a1801df69855"
+}
+
+###
+GET http://localhost:5057/api/Invoice/by-date-range?startDate=2025-01-01&endDate=2026-01-01
+
+###
+POST http://localhost:5057/api/Invoice/Update
+Content-Type: application/json
+{
+  "invoiceId": "019639fe-efe0-7485-991a-d89be8c75302",
+  "name": "cr7",
+  "expenseAmount": 200,
+  "invoiceDetail": [
+        {
+          "no": 1,
+          "name": "Coffee bean",
+          "tax": 0.1,
+          "expenseAmount": 100000,
+          "ingredientId": null,
+          "ingredient": null,
+          "quantity": 2
+        }
+      ]
+}

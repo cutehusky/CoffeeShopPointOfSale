@@ -1,0 +1,15 @@
+@startuml
+class DeviceViewModel {
+    - _deviceId : Guid
+    - _name : string = ""
+    - _deviceStatus : DeviceStatus
+    - _description : string = ""
+    + DeviceId : Guid <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + DeviceStatus : DeviceStatus <<get>> <<set>>
+    + Description : string <<get>> <<set>>
+    + {static} FromDTO(deviceDto:DeviceDTO) : DeviceViewModel
+    + ToDTO() : DeviceDTO
+}
+ViewModelBase <|-- DeviceViewModel
+@enduml

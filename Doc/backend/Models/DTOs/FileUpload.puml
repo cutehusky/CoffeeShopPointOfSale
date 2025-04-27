@@ -1,0 +1,7 @@
+@startuml
+class FileUpload {
+    + <<required>> Id : Guid <<get>> <<set>>
+    + <<required>> Path : string <<get>> <<set>>
+    + <<required>> File : IFormFile <<get>> <<set>>
+}
+@enduml

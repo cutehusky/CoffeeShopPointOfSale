@@ -1,0 +1,19 @@
+@startuml
+class InvoiceDTO {
+    + InvoiceId : Guid <<get>> <<set>>
+    + Name : string? <<get>> <<set>> = ""
+    + InvoiceDescription : string? <<get>> <<set>>
+    + ExpenseAmount : float? <<get>> <<set>>
+    + Timestamp : DateTime? <<get>> <<set>>
+    + InvoiceDetail : ICollection<InvoiceDetailDTO>? <<get>> <<set>>
+}
+class InvoiceDetailDTO {
+    + No : int <<get>> <<set>>
+    + Name : string <<get>> <<set>> = ""
+    + Tax : float? <<get>> <<set>> = 0
+    + ExpenseAmount : float <<get>> <<set>>
+    + IngredientId : Guid? <<get>> <<set>>
+    + Ingredient : IngredientDTO? <<get>> <<set>>
+    + Quantity : float <<get>> <<set>> = 0
+}
+@enduml

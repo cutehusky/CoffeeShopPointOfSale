@@ -1,0 +1,8 @@
+@startuml
+class InvoiceDialog <<sealed>> <<partial>> {
+    + Order : InvoiceViewModel <<get>> <<set>>
+    + InvoiceDialog()
+    # <<override>> CheckValid() : bool
+}
+CustomContentDialog <|-- InvoiceDialog
+@enduml

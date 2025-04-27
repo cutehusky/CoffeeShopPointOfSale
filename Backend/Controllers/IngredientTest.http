@@ -1,0 +1,46 @@
+### Update an ingredient
+POST http://localhost:5057/api/Ingredient/Update
+Content-Type: application/json
+
+{
+  "IngredientId": "2b4b048f-301b-4066-b51c-a87d2b3aa079",
+  "Name": "Flour",
+  "Unit": "Kg",
+  "Quantity": 20.5,
+  "WarningThreshold": 5.0
+}
+
+###
+
+### Delete an ingredient by ID
+POST http://localhost:5057/api/Ingredient/DeleteById
+Content-Type: application/json
+
+{
+  "id": "2b4b048f-301b-4066-b51c-a87d2b3aa079"
+}
+
+###
+
+### Get an ingredient by ID
+GET http://localhost:5057/api/Ingredient/GetById?id=2b4b048f-301b-4066-b51c-a87d2b3aa079
+Accept: application/json
+
+###
+
+### Add a new ingredient
+POST http://localhost:5057/api/Ingredient/Add
+Content-Type: application/json
+
+{
+  "Name": "Sugar",
+  "Unit": "Kg",
+  "Quantity": 10.0,
+  "WarningThreshold": 2.0
+}
+
+###
+
+### Get all ingredients (limit=0 fetches all)
+GET http://localhost:5057/api/Ingredient/GetAll?limit=0
+Accept: application/json

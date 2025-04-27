@@ -1,0 +1,9 @@
+@startuml
+class IngredientDTOMapper {
+    + ConvertFrom(obj:IngredientDTO) : Ingredient
+    + ConvertTo(obj:Ingredient) : IngredientDTO
+    + CopyFrom(from:Ingredient, to:IngredientDTO) : void
+    + CopyTo(from:Ingredient, to:IngredientDTO) : void
+}
+"IDTOMapper`2" "<Ingredient,IngredientDTO>" <|-- IngredientDTOMapper
+@enduml

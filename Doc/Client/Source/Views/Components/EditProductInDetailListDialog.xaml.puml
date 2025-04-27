@@ -1,0 +1,11 @@
+@startuml
+class EditProductInDetailListDialog <<sealed>> <<partial>> {
+    - Products : ObservableCollection<ProductDTO> <<get>> <<set>>
+    + CurrentProduct : DetailedOrderViewModel <<get>> <<set>>
+    + EditProductInDetailListDialog()
+    # <<override>> CheckValid() : bool
+    - <<async>> Load() : void
+    - ProductComboBox_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+}
+CustomContentDialog <|-- EditProductInDetailListDialog
+@enduml

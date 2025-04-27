@@ -1,0 +1,8 @@
+@startuml
+class ViewModelBase {
+    +  <<event>> PropertyChanged : PropertyChangedEventHandler? 
+    # SetProperty(field:T, value:T, propertyName:string) : void
+    # OnPropertyChanged(propertyName:string) : void
+}
+INotifyPropertyChanged <|-- ViewModelBase
+@enduml

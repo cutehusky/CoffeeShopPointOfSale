@@ -1,0 +1,12 @@
+@startuml
+class InvoiceController {
+    + InvoiceController(logger:ILogger<InvoiceController>, invoiceService:IInvoiceService)
+    + <<async>> GetAll(limit:int, offset:int) : Task<IActionResult>
+    + <<async>> Add(data:InvoiceDTO) : Task<IActionResult>
+    + <<async>> Update(data:InvoiceDTO) : Task<IActionResult>
+    + <<async>> DeleteById(request:IdRequest) : Task<IActionResult>
+    + <<async>> GetById(id:string) : Task<IActionResult>
+    + <<async>> GetByDateRange(startDate:DateTime, endDate:DateTime) : Task<IActionResult>
+}
+Controller <|-- InvoiceController
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+class LLMSearch {
+    + LLMSearch(appDbContext:AppDbContext, llmSystemInstruction:ILLMSystemInstruction)
+    + <<async>> SearchOrder(prompt:string) : Task<List<OrderDTO>>
+    + <<async>> SearchProduct(prompt:string) : Task<List<ProductDTO>>
+    + <<async>> SearchIngredient(prompt:string) : Task<List<IngredientDTO>>
+    + <<async>> SearchDevice(prompt:string) : Task<List<DeviceDTO>>
+    + <<async>> SearchInvoice(prompt:string) : Task<List<InvoiceDTO>>
+    + <<async>> BuildChartData(prompt:string) : Task<List<ChartDataFloat>>
+}
+EntityFrameworkService <|-- LLMSearch
+ILLMSearch <|-- LLMSearch
+@enduml

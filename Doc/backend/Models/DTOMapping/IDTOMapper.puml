@@ -1,0 +1,8 @@
+@startuml
+interface "IDTOMapper`2"<TFrom,TTo> {
+    + ConvertTo(obj:TFrom) : TTo
+    + ConvertFrom(obj:TTo) : TFrom
+    + CopyTo(from:TFrom, to:TTo) : void
+    + CopyFrom(from:TFrom, to:TTo) : void
+}
+@enduml

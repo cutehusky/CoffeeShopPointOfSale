@@ -1,0 +1,90 @@
+﻿POST http://localhost:5057/api/SalesPromotion/Update
+Content-Type: application/json
+
+{
+  "PromoId": "9c13ba05-4d8e-4414-af31-a0d823aebb3d",
+  "Name": "New Spring Discount 2",
+  "PromotionType": 1,
+  "DiscountAmount": 10.5,
+  "ValidUntil": "2025-06-30T23:59:59Z",
+  "ProductRequired": [
+    {
+      "Item1": "53fb7ccd-5735-45df-9c09-a04a47de003f",
+      "Item2": 3
+    },
+    {
+      "Item1": "efd5c3d2-60d1-4483-9312-a9f900041357",
+      "Item2": 1
+    },
+    {
+      "Item1": "e2a13392-a520-40bf-a38c-436f81f14c94",
+      "Item2": 1
+    }
+  ]
+}
+
+###
+
+POST http://localhost:5057/api/SalesPromotion/Update
+Content-Type: application/json
+
+{
+  "PromoId": "d4e97d59-8c44-4a0f-9d13-6d3f2b0a2b8a",
+  "Name": "New Spring Discount",
+  "PromotionType": 0,
+  "DiscountAmount": 10.5,
+  "MinOrderAmount": 40.0,
+  "ValidUntil": "2025-06-30T23:59:59Z"
+}
+
+###
+POST http://localhost:5057/api/SalesPromotion/DeleteById
+Content-Type: application/json
+
+{
+  "id": "3151cf81-bd5b-4673-ade2-b7d8188156fa"
+}
+
+###
+POST http://localhost:5057/api/SalesPromotion/Add
+Content-Type: application/json
+
+{
+  "Name": "Spring Discount",
+  "PromotionType": 0,
+  "DiscountAmount": 10.5,
+  "MinOrderAmount": 50.0,
+  "ValidUntil": "2025-06-30T23:59:59Z"
+}
+
+###
+
+POST http://localhost:5057/api/SalesPromotion/Add
+Content-Type: application/json
+
+{
+  "Name": "Spring Discount 2",
+  "PromotionType": 1,
+  "DiscountAmount": 10.5,
+  "ValidUntil": "2025-06-30T23:59:59Z",
+  "ProductRequired": [
+    {
+      "Item1": "fef6e0c3-2feb-4bb4-aee3-fd7693299576",
+      "Item2": 2
+    },
+    {
+      "Item1": "f08a0308-0560-4941-8b41-6ab55e3dd011",
+      "Item2": 1
+    }
+  ]
+}
+
+###
+GET http://localhost:5057/api/SalesPromotion/GetById?id=88059a5a-e5b5-436a-8297-49c763d08907
+Accept: application/json
+
+###
+### GET request to example server
+GET http://localhost:5057/api/SalesPromotion/GetAll
+
+###

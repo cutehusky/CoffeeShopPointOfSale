@@ -1,0 +1,8 @@
+@startuml
+class SalesPromotionCollectionViewModel {
+    + SalesPromotions : ObservableCollection<SalesPromotionViewModel> <<get>> <<set>>
+    + Add(items:IEnumerable<SalesPromotionDTO>) : void
+    + Clear() : void
+}
+"ICollectionViewModel`1" "<SalesPromotionDTO>" <|-- SalesPromotionCollectionViewModel
+@enduml

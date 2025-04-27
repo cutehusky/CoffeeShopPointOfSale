@@ -1,0 +1,11 @@
+@startuml
+class SalesPromotionController {
+    + SalesPromotionController(logger:ILogger<SalesPromotionController>, salesPromotionService:ISalesPromotionService)
+    + <<async>> GetAll(limit:int, offset:int, filter:PromotionStatusFilter) : Task<IActionResult>
+    + <<async>> Add(data:SalesPromotionDTO) : Task<IActionResult>
+    + <<async>> Update(data:SalesPromotionDTO) : Task<IActionResult>
+    + <<async>> DeleteById(request:IdRequest) : Task<IActionResult>
+    + <<async>> GetById(id:string) : Task<IActionResult>
+}
+Controller <|-- SalesPromotionController
+@enduml

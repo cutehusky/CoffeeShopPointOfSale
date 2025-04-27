@@ -1,0 +1,21 @@
+@startuml
+class ProductService {
+    + ProductService(appDbContext:AppDbContext, fileStorage:IFileStorage)
+    + <<async>> Add(value:ProductDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int, filter:int) : Task<List<ProductDTO>>
+    + <<async>> GetById(id:Guid) : Task<ProductDTO?>
+    + <<async>> Update(newValue:ProductDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+    + Count(filter:int) : Task<int>
+    + <<async>> GetImage(fileName:string) : Task<Stream?>
+    + <<async>> AddImage(fileUpload:FileUpload) : Task<bool>
+    + <<async>> CountByDateRangeAsync(start:DateTime, end:DateTime, offset:int, limit:int) : Task<List<ChartDataInt>>
+    + <<async>> TotalByDateRangeAsync(start:DateTime, end:DateTime, offset:int, limit:int) : Task<List<ChartDataFloat>>
+    + <<async>> PercentageOfTotalByDateRangeAsync(start:DateTime, end:DateTime) : Task<List<ChartDataFloat>>
+    + <<async>> PercentageOfCountByDateRangeAsync(start:DateTime, end:DateTime) : Task<List<ChartDataFloat>>
+    + <<async>> CountProductByDateRangeAsync(productId:Guid, start:DateTime, end:DateTime, timeRange:TimeRange) : Task<List<ChartDataInt>>
+    + <<async>> TotalProductByDateRangeAsync(productId:Guid, start:DateTime, end:DateTime, timeRange:TimeRange) : Task<List<ChartDataFloat>>
+}
+EntityFrameworkService <|-- ProductService
+IProductService <|-- ProductService
+@enduml

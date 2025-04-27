@@ -1,0 +1,7 @@
+@startuml
+class RevenueReportPage <<sealed>> <<partial>> {
+    + ViewModel : RevenueReportViewModel <<get>>
+    + RevenueReportPage()
+}
+Page <|-- RevenueReportPage
+@enduml

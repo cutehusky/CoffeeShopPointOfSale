@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="CoffeeShopPointOfSale.Views.Menu"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CoffeeShopPointOfSale.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModel="using:CoffeeShopPointOfSale.ViewModels"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <Style x:Key="ProductCardStyle" TargetType="GridViewItem">
+            <Setter Property="Margin" Value="10" />
+            <Setter Property="Padding" Value="15" />
+            <Setter Property="Background" Value="{StaticResource Brown300}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Brown100}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+
+        <Style x:Key="ProductTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+    </Page.Resources>
+
+    <Grid Padding="10">
+        <GridView
+            x:Name="MenuGridView"
+            ItemContainerStyle="{StaticResource ProductCardStyle}"
+            ItemsSource="{x:Bind ProductViewModel.Products, Mode=OneWay}"
+            SelectionMode="None">
+            <GridView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Width="260" Spacing="10">
+                        <!-- Product Image -->
+                        <Image
+                            Source="{Binding PreviewBitmap}"
+                            Stretch="UniformToFill"
+                            Height="250"
+                            Width="250"
+                            HorizontalAlignment="Center" />
+
+                        <!-- Product Details -->
+                        <StackPanel Spacing="5">
+                            <TextBlock
+                                Style="{StaticResource ProductTextStyle}"
+                                FontSize="16"
+                                >
+                                <Run FontWeight="Bold" Text="Tên: " />
+                                <Run Text="{Binding Name}" />
+                            </TextBlock>
+
+                            <TextBlock
+                                Style="{StaticResource ProductTextStyle}"
+                            >
+                                <Run FontWeight="Bold" Text="Danh mục: " />
+                                <Run Text="{Binding Category}" />
+                            </TextBlock>
+
+                            <TextBlock
+                                Style="{StaticResource ProductTextStyle}"
+                            >
+                                <Run FontWeight="Bold" Text="Giá: " />
+                                <Run Text="{Binding Price}" />
+                                <Run Text="VND" />
+                            </TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+        </GridView>
+    </Grid>
+</Page>

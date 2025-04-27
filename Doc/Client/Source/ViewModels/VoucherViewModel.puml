@@ -1,0 +1,32 @@
+@startuml
+class VoucherViewModel {
+    - _voucherId : Guid
+    - _code : string
+    - _discountAmount : float
+    - _discountPercent : float
+    - _validUntil : DateTimeOffset
+    - _validUntilTime : TimeSpan
+    - _startDate : DateTimeOffset
+    - _startTime : TimeSpan
+    - _usedCount : int
+    - _maxUseCount : int
+    - _isUnlimited : bool
+    + ValidUntilLocalTime : DateTimeOffset <<get>>
+    + StartDateLocalTime : DateTimeOffset <<get>>
+    + RemainingCount : int <<get>>
+    + IsUnlimited : bool <<set>> <<get>>
+    + VoucherId : Guid <<get>> <<set>>
+    + Code : string <<get>> <<set>>
+    + DiscountAmount : float <<get>> <<set>>
+    + DiscountPercent : float <<get>> <<set>>
+    + StartDate : DateTimeOffset <<get>> <<set>>
+    + StartTime : TimeSpan <<get>> <<set>>
+    + ValidUntil : DateTimeOffset <<get>> <<set>>
+    + ValidUntilTime : TimeSpan <<get>> <<set>>
+    + UsedCount : int <<get>> <<set>>
+    + MaxUseCount : int <<get>> <<set>>
+    + {static} FromDTO(dto:VoucherDTO) : VoucherViewModel
+    + ToDTO() : VoucherDTO
+}
+ViewModelBase <|-- VoucherViewModel
+@enduml

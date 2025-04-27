@@ -1,0 +1,15 @@
+@startuml
+enum DeviceStatus {
+    Active= 0,
+    Inactive= 1,
+}
+class Device {
+    + DeviceId : Guid <<get>> <<set>>
+    + Name : string <<get>> <<set>> = ""
+    + DeviceStatus : DeviceStatus <<get>> <<set>>
+    + Description : string? <<get>> <<set>>
+    + CreatedAt : DateTime <<get>> <<set>>
+    + UpdatedAt : DateTime <<get>> <<set>>
+}
+ITimestampedEntity <|-- Device
+@enduml

@@ -1,0 +1,15 @@
+﻿### GET request to example server
+POST http://localhost:5057/api/llmSearch/searchOrder
+Content-Type: application/json
+
+{
+  "Prompt": "Find Order Total Price over 500 and product count over 3 (count detail count * quantity)"
+}
+###
+
+POST http://localhost:5057/api/llmSearch/buildChart
+Content-Type: application/json
+
+{
+  "Prompt": "Draw chart of the product count in each category"
+}

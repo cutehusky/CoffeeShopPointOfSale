@@ -1,0 +1,20 @@
+@startuml
+class InvoiceViewModel {
+    - _invoiceId : Guid
+    - _invoiceDescription : string?
+    - _timestamp : DateTime?
+    - _name : string = ""
+    + Invoices : FullObservableCollection<DetailedInvoiceViewModel> <<get>>
+    + InvoiceViewModel()
+    + InvoiceId : Guid <<get>> <<set>>
+    + InvoiceDescription : string? <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + Timestamp : DateTime? <<get>> <<set>>
+    + ExpenseAmount : float <<get>>
+    + InvoicePriceBeforeTax : float <<get>>
+    + TaxPrice : float <<get>>
+    + {static} FromDTO(invoiceDto:InvoiceDTO) : InvoiceViewModel
+    + ToDTO() : InvoiceDTO
+}
+ViewModelBase <|-- InvoiceViewModel
+@enduml

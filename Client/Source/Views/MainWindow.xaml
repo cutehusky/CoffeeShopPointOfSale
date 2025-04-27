@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="CoffeeShopPointOfSale.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:CoffeeShopPointOfSale.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="CoffeeShopPointOfSale">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50" />
+            <RowDefinition Height="2" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  Header  -->
+
+        <StackPanel
+            Grid.Row="0"
+            Width="300"
+            Padding="12"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Background="{StaticResource Brown200}"
+            Orientation="Horizontal">
+            <FontIcon
+                Margin="0,0,8,0"
+                FontSize="18"
+                Foreground="{StaticResource White}"
+                Glyph="{x:Bind HeaderViewModel.Glyph, Mode=OneWay}" />
+            <TextBlock
+                FontSize="18"
+                FontWeight="Bold"
+                Foreground="{StaticResource White}"
+                Text="{x:Bind HeaderViewModel.Text, Mode=OneWay}" />
+        </StackPanel>
+
+        <Rectangle
+            Grid.Row="1"
+            Height="2"
+            Fill="{StaticResource Brown200}"
+            RadiusX="0"
+            RadiusY="0"
+            StrokeThickness="0" />
+
+        <NavigationView
+            x:Name="NavView"
+            Grid.Row="2"
+            IsBackButtonVisible="Collapsed"
+            ItemInvoked="Navigation_ItemInvoked"
+            SelectionChanged="Navigation_SelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem
+                    Content="Dashboard"
+                    IsSelected="True"
+                    Tag="Dashboard">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xE80F;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem Content="Menu" Tag="Menu">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEADF;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <!--  Hoa Don  -->
+                <NavigationViewItem Content="Hóa đơn" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEC5B;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Quản lý chi tiêu và nhập hàng" Tag="InvoiceManagement" />
+                        <NavigationViewItem Content="Quản lý Đơn hàng" Tag="OrderManagement" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--  San pham  -->
+                <NavigationViewItem Content="Quản lý sản phẩm" Tag="ProductManagement">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEC5B;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <!--  Thiet bi  -->
+                <NavigationViewItem Content="Thiết bị" Tag="DeviceManagement">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xEC7A;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <!--  Ton Kho  -->
+                <NavigationViewItem Content="Quản lí nguyên liệu" Tag="IngredientManagement">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xF133;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <!--  Khuyen Mai  -->
+                <NavigationViewItem Content="Khuyến mãi" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xE728;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Chương trình khuyến mãi" Tag="SalesPromotionManagement" />
+                        <NavigationViewItem Content="Voucher" Tag="VoucherManagement" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--  Bao cao  -->
+                <NavigationViewItem Content="Báo cáo" IsExpanded="False">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xE9F9;" />
+                    </NavigationViewItem.Icon>
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem Content="Báo cáo Doanh thu - Lợi nhuận" Tag="RevenueReportPage" />
+                        <NavigationViewItem Content="Báo cáo sản phẩm" Tag="ProductReportPage" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+
+                <!--  LLM Search  -->
+                <NavigationViewItem
+                    Content="Tìm kiếm bằng LLM"
+                    IsExpanded="False"
+                    Tag="LLMSearchPage">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Foreground="{StaticResource Brown200}" Glyph="&#xE773;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+            <Frame x:Name="Container" />
+        </NavigationView>
+    </Grid>
+</Window>

@@ -1,0 +1,22 @@
+@startuml
+class RestProductService {
+    + RestProductService(httpClient:HttpClient)
+    + <<async>> Add(value:ProductDTO) : Task<bool>
+    + <<async>> GetAll(offset:int, limit:int, filter:int) : Task<Tuple<List<ProductDTO>, int>>
+    + <<async>> GetById(id:Guid) : Task<ProductDTO?>
+    + <<async>> Update(newValue:ProductDTO) : Task<bool>
+    + <<async>> DeleteById(id:Guid) : Task<bool>
+    + <<async>> UploadFileAsync(id:Guid, path:string, fileName:string, stream:Stream) : Task<bool>
+    + DeleteFileAsync(fileName:string) : Task<bool>
+    + <<async>> GetFileAsync(filePath:string) : Task<Stream?>
+    + FileExistsAsync(fileName:string) : Task<bool>
+    + <<async>> CountByDateRangeAsync(startDate:DateTime, endDate:DateTime, limit:int, offset:int) : Task<List<ChartDataInt>>
+    + <<async>> TotalByDateRangeAsync(startDate:DateTime, endDate:DateTime, limit:int, offset:int) : Task<List<ChartDataFloat>>
+    + <<async>> PercentageOfCountByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<List<ChartDataFloat>>
+    + <<async>> PercentageOfTotalByDateRangeAsync(startDate:DateTime, endDate:DateTime) : Task<List<ChartDataFloat>>
+    + <<async>> CountProductByDateRangeAsync(productId:Guid, startDate:DateTime, endDate:DateTime, timeRange:TimeRange) : Task<List<ChartDataInt>>
+    + <<async>> TotalProductByDateRangeAsync(productId:Guid, startDate:DateTime, endDate:DateTime, timeRange:TimeRange) : Task<List<ChartDataFloat>>
+}
+RestService <|-- RestProductService
+IProductService <|-- RestProductService
+@enduml

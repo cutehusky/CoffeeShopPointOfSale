@@ -1,0 +1,14 @@
+@startuml
+class Dashboard <<sealed>> <<partial>> {
+    + DashboardViews : List<DashboardView> <<get>> <<set>>
+    + Dashboard()
+    - DashboardGridView_ItemClick(sender:object, e:ItemClickEventArgs) : void
+}
+class DashboardView {
+    + Icon : string <<get>> <<set>> = ""
+    + Title : string <<get>> <<set>> = ""
+    + Description : string <<get>> <<set>> = ""
+    + TargetPage : Type <<get>> <<set>>
+}
+Page <|-- Dashboard
+@enduml

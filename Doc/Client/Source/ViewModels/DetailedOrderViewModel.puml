@@ -1,0 +1,16 @@
+@startuml
+class DetailedOrderViewModel {
+    - _name : string = ""
+    - _quantity : int
+    - _price : float
+    - _estimatedPrepTime : float
+    - _productId : Guid?
+    + ProductId : Guid? <<get>> <<set>>
+    + Name : string <<get>> <<set>>
+    + Quantity : int <<get>> <<set>>
+    + Price : float <<get>> <<set>>
+    + EstimatedPrepTime : int <<get>> <<set>>
+    + TotalPrice : float <<get>>
+}
+ViewModelBase <|-- DetailedOrderViewModel
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+class ProductOrderDialog <<sealed>> <<partial>> {
+    + AvailableProducts : ObservableCollection<ProductDTO> <<get>> <<set>>
+    + Quantity : int <<get>> = 1
+    - _selectedProductDto : ProductDTO
+    + SelectedProduct : DetailedOrderViewModel <<get>> <<set>>
+    + ProductOrderDialog()
+    # <<override>> CheckValid() : bool
+    - ProductComboBox_SelectionChanged(sender:object, e:SelectionChangedEventArgs) : void
+    - QuantityTextBox_TextChanged(sender:object, e:TextChangedEventArgs) : void
+}
+CustomContentDialog <|-- ProductOrderDialog
+@enduml
